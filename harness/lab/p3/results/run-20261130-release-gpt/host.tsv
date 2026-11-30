@@ -1,0 +1,19 @@
+T0-image	PASS	image winrbd/wrtest-p3-a id 3ee17c1707426 size 1073741824 order 22 features layering, user client.wrtest-p3-a created (legacy aes key, caps limited to one pool)
+T0-pattern	PASS	the pattern written from Linux through the core: every range reads back identically through the core, rbd export and krbd (6 ranges)
+T3-sign	PASS	winrbd.sys and winrbd.cat signed with thumbprint 1F8AFD656223DACEABA1BD58DA288B1CA231927F, signatures verified, private key deleted
+T1-inject	PASS	winrbd.sys/.inf/.cat (signed), rbdsmoke.exe, devcon.exe, winrbd-smoke.cmd, startnet.cmd in boot.wim (339844404 bytes, sha256 d61559237010b6fa)
+T2-registry	PASS	service key winrbd + Parameters + Secret\Key (sha256 of the key text starts 86c87ad9), certificate 1F8AFD656223DACEABA1BD58DA288B1CA231927F in Root and TrustedPublisher
+T3-bcd	PASS	element testsigning set in: EFI/Microsoft/Boot/BCD({7619dcc9-fafe-11d9-b411-000476eba25f}) boot/BCD({7619dcc9-fafe-11d9-b411-000476eba25f})
+T1-inject	PASS	verify: the files, the registry values and the BCD element read back from the image
+T4-boot	PASS	WinPE booted with the driver package in place: the marker reached COM1 after 230 s
+T8-sessions-open	PASS	4 established TCP connections from the guest to the cluster while the disk is online, source ports 49668 49669 49670 49671(the control for the check after the removal; 3 left over from an earlier guest are not counted)
+T8-sessions-closed	PASS	none of the first session's 4 connections was left 1 s after the removal was seen (seconds:left 1:0)
+T8-sessions-again	PASS	4 established connections of the new session after the adapter was installed again (the first session had 4), none of the first session's left
+T9-fault	PASS	stopped osd.0 osd.1 for 23 s under the write loop, started again; the first object was served again 4 s after the start, all OSDs up and in and every PG active+clean 54 s after the start
+T5-image-info	PASS	image id 3ee17c1707426, size 1073741824, order 22, features layering (the guest compared size, sector size and serial itself in T5-info)
+T6-linux-core	PASS	what Windows wrote in T6 reads back on Linux through core with the same SHA-256 as Windows printed and as the pattern (5 ranges)
+T6-linux-export	PASS	what Windows wrote in T6 reads back on Linux through export with the same SHA-256 as Windows printed and as the pattern (5 ranges)
+T6-linux-krbd	PASS	what Windows wrote in T6 reads back on Linux through krbd with the same SHA-256 as Windows printed and as the pattern (5 ranges)
+T7-linux-ntfs	PASS	the 64 MiB file on the NTFS volume reads on Linux (ntfscat on the krbd-mapped image) with the pattern's SHA-256 426b4fc9f109b0c8
+T7-linux-trim	SKIP	2 of 6 ranges inside the volume read as zeros after the quick format (informational: Windows decides whether to trim; not a failure)
+T9-stall	PASS	80 steps finished, the slowest took 45203 ms (felt the stall, below the 90000 ms timeout, no I/O error)

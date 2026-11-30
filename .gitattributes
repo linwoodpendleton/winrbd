@@ -2,3 +2,6 @@
 harness/fuzz/seeds/** -text
 harness/vectors/** -text
 *.pcap binary
+
+# Windows batch files need CRLF line endings for labels and goto to work, whatever the checkout settings.
+*.cmd text eol=crlf

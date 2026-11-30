@@ -41,6 +41,14 @@ the table is a bug: please open an issue.
   third_party/     Pinned git submodules (iPXE, WNBD) keep their own licenses.
                    They are references and build inputs, not part of winrbd.
 
+Test files under harness/ are MIT, including the ones that #include a source
+file of the Windows driver to run it on Linux (harness/test/test_win_config_reg.c,
+test_wrbcfg_parse.c, test_wrbscsi_*.c and wrbscsi_rig.h). The test program built
+from such a file contains LGPL-2.1 driver code, so it is a combined work under
+the LGPL's terms; it exists to test the driver and is never part of the core
+library (wr_core) or any other host. harness/test/test_core_docs.c checks the
+MIT line of the files of harness/test.
+
 Full license texts in this repository:
 
   COPYING.MIT        MIT License (core/, harness/)

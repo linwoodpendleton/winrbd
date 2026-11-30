@@ -1,0 +1,170 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  SPDX-License-Identifier: LGPL-2.1-or-later
+
+  winrbd.vcxproj - the winrbd storport virtual miniport, built with Visual Studio 2022 Build Tools (v143) and the WDK from NuGet,
+  through the three property sheets of windows/build/msbuild (no system-wide WDK; windows/build/README.md).
+
+  Inputs (msbuild /p:, all optional): WinrbdPackages (restored NuGet packages, trailing backslash), WinrbdWdkDir (the three sheets,
+  trailing backslash), WinrbdWdkVersion, OutDir. windows/build/build-driver.cmd passes them.
+
+  The core is compiled into the driver from core/sources.txt (the list gen_sources.sh keeps in sync with the harness build); a
+  C file added to core/ needs no change here.
+-->
+<Project DefaultTargets="Build" ToolsVersion="12.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <ItemGroup Label="ProjectConfigurations">
+    <ProjectConfiguration Include="Debug|x64">
+      <Configuration>Debug</Configuration>
+      <Platform>x64</Platform>
+    </ProjectConfiguration>
+    <ProjectConfiguration Include="Release|x64">
+      <Configuration>Release</Configuration>
+      <Platform>x64</Platform>
+    </ProjectConfiguration>
+  </ItemGroup>
+  <PropertyGroup Label="Globals">
+    <ProjectGuid>{6B2B3A1E-5F0D-4C7B-9A53-0D6E7C0F4A21}</ProjectGuid>
+    <TemplateGuid>{dd38f7fc-d7bd-488b-9242-7d8754cde80d}</TemplateGuid>
+    <MinimumVisualStudioVersion>12.0</MinimumVisualStudioVersion>
+    <Configuration Condition="'$(Configuration)' == ''">Release</Configuration>
+    <Platform Condition="'$(Platform)' == ''">x64</Platform>
+    <RootNamespace>winrbd</RootNamespace>
+    <WindowsTargetPlatformVersion>10.0.26100.0</WindowsTargetPlatformVersion>
+  </PropertyGroup>
+  <PropertyGroup Label="WinrbdWdkNuGet">
+    <WinrbdWdkDir Condition="'$(WinrbdWdkDir)' == ''">$(MSBuildThisFileDirectory)..\build\msbuild\</WinrbdWdkDir>
+    <WrbCoreDir>$(MSBuildThisFileDirectory)..\..\core\</WrbCoreDir>
+    <!-- Every directory of core/ that holds a header is an include directory of the core's own files (what harness/CMakeLists.txt does). -->
+    <WrbCoreIncludes>$(WrbCoreDir)include\winrbd;$(WrbCoreDir)crush_ln;$(WrbCoreDir)src\auth;$(WrbCoreDir)src\client;$(WrbCoreDir)src\crush;$(WrbCoreDir)src\crypto;$(WrbCoreDir)src\denc;$(WrbCoreDir)src\handoff;$(WrbCoreDir)src\mon;$(WrbCoreDir)src\msgr2;$(WrbCoreDir)src\osd;$(WrbCoreDir)src\osdmap;$(WrbCoreDir)src\ra;$(WrbCoreDir)src\rbd;$(WrbCoreDir)src\rburl;$(WrbCoreDir)src\util</WrbCoreIncludes>
+  </PropertyGroup>
+  <Import Project="$(WinrbdWdkDir)winrbd-wdk-1-nuget.props" />
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.Default.props" />
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Debug|x64'" Label="Configuration">
+    <TargetVersion>Windows10</TargetVersion>
+    <UseDebugLibraries>true</UseDebugLibraries>
+    <PlatformToolset>v143</PlatformToolset>
+    <ConfigurationType>Driver</ConfigurationType>
+    <DriverType>WDM</DriverType>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Release|x64'" Label="Configuration">
+    <TargetVersion>Windows10</TargetVersion>
+    <UseDebugLibraries>false</UseDebugLibraries>
+    <PlatformToolset>v143</PlatformToolset>
+    <ConfigurationType>Driver</ConfigurationType>
+    <DriverType>WDM</DriverType>
+  </PropertyGroup>
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.props" />
+  <Import Project="$(WinrbdWdkDir)winrbd-wdk-2-toolset.props" />
+  <PropertyGroup Label="UserMacros" />
+  <PropertyGroup>
+    <DebuggerFlavor>DbgengKernelDebugger</DebuggerFlavor>
+    <TargetName>winrbd</TargetName>
+    <IncludePath>$(CRT_IncludePath);$(KM_IncludePath);$(KIT_SHARED_IncludePath);$(IncludePath)</IncludePath>
+    <OutDir>$(MSBuildThisFileDirectory)out\$(Configuration)\</OutDir>
+    <IntDir>$(MSBuildThisFileDirectory)out\obj\$(Configuration)\</IntDir>
+    <Inf2CatUseLocalTime>true</Inf2CatUseLocalTime>
+  </PropertyGroup>
+  <ItemDefinitionGroup>
+    <ClCompile>
+      <AdditionalIncludeDirectories>$(MSBuildThisFileDirectory)src\km;$(WrbCoreDir)include;$(MSBuildThisFileDirectory)src;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+      <PreprocessorDefinitions>_WIN64;_AMD64_;AMD64;POOL_ZERO_DOWN_LEVEL_SUPPORT;WINRBD_DRIVER=1;WR_HOST_CONFIG_HEADER="wrb_core_cfg.h";%(PreprocessorDefinitions)</PreprocessorDefinitions>
+      <WarningLevel>Level4</WarningLevel>
+      <TreatWarningAsError>true</TreatWarningAsError>
+      <SDLCheck>true</SDLCheck>
+    </ClCompile>
+    <Link>
+      <AdditionalDependencies>$(DDK_LIB_PATH)libcntpr.lib;$(DDK_LIB_PATH)netio.lib;$(DDK_LIB_PATH)storport.lib;$(DDK_LIB_PATH)cng.lib;%(AdditionalDependencies)</AdditionalDependencies>
+      <ProgramDatabaseFile>$(OutDir)pdb\$(TargetName).pdb</ProgramDatabaseFile>
+    </Link>
+    <DriverSign>
+      <FileDigestAlgorithm>SHA256</FileDigestAlgorithm>
+    </DriverSign>
+    <Inf>
+      <SpecifyDriverVerDirectiveVersion>false</SpecifyDriverVerDirectiveVersion>
+      <SpecifyDriverVerDirectiveDate>false</SpecifyDriverVerDirectiveDate>
+    </Inf>
+  </ItemDefinitionGroup>
+  <!-- Code Analysis for Drivers: the WDK's own CA plugin next to the C++ engine (the property sheets of the NuGet WDK do not add it). -->
+  <ItemDefinitionGroup Condition="'$(RunCodeAnalysis)' == 'true'">
+    <ClCompile>
+      <AdditionalOptions>/analyze:plugin"$(WDKContentRoot)bin\$(WDKBuildFolder)\x64\DRIVERS.dll" %(AdditionalOptions)</AdditionalOptions>
+    </ClCompile>
+  </ItemDefinitionGroup>
+  <ItemGroup>
+    <Inf Include="winrbd.inf" />
+  </ItemGroup>
+  <ItemGroup>
+    <FilesToPackage Include="$(TargetPath)" />
+  </ItemGroup>
+  <!-- Lab only: msbuild /p:WrbLabSerial=true also writes every log line to COM2 (src\wrb_lab_serial.c, wrb_log.h). Never part of a release. -->
+  <ItemGroup Condition="'$(WrbLabSerial)' == 'true'">
+    <ClCompile Include="src\wrb_lab_serial.c">
+      <PreprocessorDefinitions>WRB_LAB_SERIAL_LOG=1;%(PreprocessorDefinitions)</PreprocessorDefinitions>
+    </ClCompile>
+  </ItemGroup>
+  <ItemDefinitionGroup Condition="'$(WrbLabSerial)' == 'true'">
+    <ClCompile>
+      <PreprocessorDefinitions>WRB_LAB_SERIAL_LOG=1;%(PreprocessorDefinitions)</PreprocessorDefinitions>
+    </ClCompile>
+  </ItemDefinitionGroup>
+  <ItemGroup>
+    <ClCompile Include="src\wrb_adapter.c" />
+    <ClCompile Include="src\wrb_bounce.c" />
+    <ClCompile Include="src\wrb_config.c" />
+    <ClCompile Include="src\wrb_config_parse.c" />
+    <ClCompile Include="src\wrb_config_reg.c" />
+    <ClCompile Include="src\wrb_driver.c" />
+    <ClCompile Include="src\wrb_engine.c" />
+    <ClCompile Include="src\wrb_engine_loop.c" />
+    <ClCompile Include="src\wrb_hostops.c" />
+    <ClCompile Include="src\wrb_io.c" />
+    <ClCompile Include="src\wrb_profile.c" />
+    <ClCompile Include="src\wrb_scsi.c" />
+    <ClCompile Include="src\wrb_scsi_cmd.c" />
+    <ClCompile Include="src\wrb_scsi_io.c" />
+    <ClCompile Include="src\wrb_scsi_vpd.c" />
+    <ClCompile Include="src\wrb_sense.c" />
+    <ClCompile Include="src\wrb_sense_map.c" />
+    <ClCompile Include="src\wrb_wsk.c" />
+    <ClCompile Include="src\wrb_wsk_slot.c" />
+  </ItemGroup>
+  <ItemGroup>
+    <ClInclude Include="src\wrb_adapter.h" />
+    <ClInclude Include="src\km\stdint.h" />
+    <ClInclude Include="src\wrb_bounce.h" />
+    <ClInclude Include="src\wrb_common.h" />
+    <ClInclude Include="src\km\wrb_core_cfg.h" />
+    <ClInclude Include="src\wrb_config.h" />
+    <ClInclude Include="src\wrb_config_parse.h" />
+    <ClInclude Include="src\wrb_driver.h" />
+    <ClInclude Include="src\wrb_engine.h" />
+    <ClInclude Include="src\wrb_engine_int.h" />
+    <ClInclude Include="src\wrb_hostops.h" />
+    <ClInclude Include="src\wrb_io.h" />
+    <ClInclude Include="src\wrb_log.h" />
+    <ClInclude Include="src\wrb_profile.h" />
+    <ClInclude Include="src\wrb_scsi.h" />
+    <ClInclude Include="src\wrb_scsi_fmt.h" />
+    <ClInclude Include="src\wrb_sense.h" />
+    <ClInclude Include="src\wrb_srb_helper.h" />
+    <ClInclude Include="src\wrb_version.h" />
+    <ClInclude Include="src\wrb_wsk.h" />
+    <ClInclude Include="src\wrb_wsk_slot.h" />
+  </ItemGroup>
+  <ItemGroup>
+    <ResourceCompile Include="winrbd.rc" />
+  </ItemGroup>
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
+  <Import Project="$(WinrbdWdkDir)winrbd-wdk-3-toolset.targets" />
+  <!-- The portable core: every C file of core/sources.txt, compiled by this project's own flags (/W4 /WX, /kernel, no CRT). -->
+  <Target Name="WrbCoreSources" BeforeTargets="SelectClCompile">
+    <ReadLinesFromFile File="$(WrbCoreDir)sources.txt">
+      <Output TaskParameter="Lines" ItemName="WrbCoreLine" />
+    </ReadLinesFromFile>
+    <ItemGroup>
+      <ClCompile Include="@(WrbCoreLine->'$(WrbCoreDir)%(Identity)')">
+        <AdditionalIncludeDirectories>$(WrbCoreIncludes);$(MSBuildThisFileDirectory)src\km;$(WrbCoreDir)include</AdditionalIncludeDirectories>
+      </ClCompile>
+    </ItemGroup>
+  </Target>
+</Project>

@@ -1,0 +1,70 @@
+{
+  "bcd": "testsigning",
+  "digest": "6c2f11e3ebc1",
+  "image": {
+    "block": 512,
+    "id": "3ee17c1707426",
+    "name": "wrtest-p3-a",
+    "pool": "winrbd",
+    "size": 1073741824,
+    "user": "wrtest-p3-a"
+  },
+  "layout": "gpt",
+  "net": {
+    "ghost": "10.77.0.99",
+    "ip": "10.77.0.21",
+    "mac": "52:54:00:77:12:21",
+    "mask": "255.255.255.0",
+    "mon": "10.77.0.10"
+  },
+  "params": {
+    "io_timeout_ms": 90000,
+    "open_timeout_ms": 60000
+  },
+  "t0": {
+    "ranges": [
+      "4M-512:1K",
+      "20M:512",
+      "28M-512:2M+512",
+      "40M-512:4M+1K",
+      "64M+4K:64K",
+      "300M-512:1M+1K"
+    ],
+    "seed": 7001
+  },
+  "t10": {
+    "decoy_key": "AQAAAAAAAAAAABAANA2ThMOymS+yNixnrt7NeQ==",
+    "open_timeout_ms": 8000,
+    "variants": [
+      "badpool",
+      "badmon",
+      "badblock",
+      "badkey"
+    ],
+    "wait_s": 25
+  },
+  "t6": {
+    "ranges": [
+      "700M-512:2M+1K",
+      "760M:1M",
+      "800M-512:4M+1K",
+      "900M:512",
+      "960M-1K:64K"
+    ],
+    "seed": 7002
+  },
+  "t7": {
+    "file": "R:\\f64.bin",
+    "letter": "R",
+    "part_mb": 512,
+    "seed": 7003,
+    "size": "64M"
+  },
+  "t9": {
+    "file": "R:\\loop.bin",
+    "iterations": 40,
+    "seed": 8000,
+    "size": "8M"
+  },
+  "version": 1
+}

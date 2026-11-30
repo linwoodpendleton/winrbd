@@ -115,6 +115,11 @@ harness/.ceph-ref/
 !/harness/lab/p2/results/**/*.log
 !/harness/lab/p2/results/**/build/
 
+# The Phase 3 part A evidence is committed on the same terms: the COM1 log of the WinPE guest (serial.log) and the driver's own log lines of
+# the lab-serial build (driver.log) are what the verdict tables were made from. They carry no key (a hash prefix at most); the screenshots
+# and the other result files were never ignored.
+!/harness/lab/p3/results/**/*.log
+
 # Python bytecode
 __pycache__/
 *.pyc

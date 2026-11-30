@@ -1,0 +1,98 @@
+# SPDX-License-Identifier: MIT
+#
+# The Windows driver winrbd.sys (windows/driver), built on a GitHub-hosted Windows runner with the WDK and SDK from NuGet: the same three
+# packages, the same version and the same SHA-256 values as windows/build/README.md (restore-wdk.ps1 refuses a package that does not
+# match), the same property sheets, no system-wide WDK. Nothing here needs a secret, a Ceph cluster or a signing certificate: the build
+# signs nothing (SignMode=Off), nothing is installed or loaded, and no binary is uploaded as an artifact (the project ships none).
+# The live test (a WinPE guest against the lab cluster, harness/lab/p3) is never part of CI.
+#
+#   lint     windows/build/check-driver-sources.sh (no pageable code, no allocation outside attach time, no secret in a log call, SPDX and
+#            WNBD notices) and the offline selftest of the lab scripts; Linux, a few seconds
+#   driver   x64 Release and Debug at /W4 /WX, and the Code Analysis for Drivers must-fix rule set (warnings are errors) on both, each in
+#            a copy of the sources of its own (build-driver.cmd builds in a copy, never in the checkout, and an analysis run must not
+#            find an up-to-date object file from a plain build)
+#
+# The host tests of the driver's pure files (the "win" label of ctest: configuration, profile, SCSI emulation, WSK slot) run in harness.yml
+# with every other test of the harness, so they are not repeated here.
+#
+# Status: written and run step by step on the lab's Windows host (Visual Studio 2022 Build Tools 17.13, MSVC 14.43), not yet run on a hosted
+# runner. A hosted windows-2022 image carries a newer MSVC (14.44 or later) than the 14.43 the zero-warning claim of the docs was measured with: if
+# this job turns red on its first run, a new compiler warning at /W4 /WX is the first thing to look at (the log names the file and line).
+name: windows-driver
+
+on:
+  push:
+    paths:
+      - "windows/**"
+      - "core/**"
+      - ".github/workflows/windows-driver.yml"
+  pull_request:
+    paths:
+      - "windows/**"
+      - "core/**"
+      - ".github/workflows/windows-driver.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: windows-driver-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  lint:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - name: Driver source rules
+        run: bash windows/build/check-driver-sources.sh
+      - name: Lab scripts, offline selftest
+        run: bash harness/lab/p3/selftest.sh
+
+  driver:
+    name: ${{ matrix.config }}${{ matrix.analyze != '' && ' + Code Analysis' || '' }}
+    runs-on: windows-2022
+    timeout-minutes: 45
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { config: Release, analyze: "" }
+          - { config: Debug, analyze: "" }
+          - { config: Release, analyze: analyze }
+          - { config: Debug, analyze: analyze }
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Restore the WDK and SDK from NuGet
+        shell: powershell
+        run: |
+          ./windows/build/restore-wdk.ps1 -Out "$env:RUNNER_TEMP\wb\packages" -Feed "$env:RUNNER_TEMP\wb\nuget-local"
+
+      # build-driver.cmd builds in a copy of the repository (core\ and windows\), never in the checkout.
+      - name: Copy the sources
+        shell: cmd
+        run: |
+          mkdir "%RUNNER_TEMP%\wb\src"
+          xcopy /e /i /q /y core "%RUNNER_TEMP%\wb\src\core"
+          xcopy /e /i /q /y windows "%RUNNER_TEMP%\wb\src\windows"
+
+      - name: Build winrbd.sys (${{ matrix.config }} ${{ matrix.analyze }})
+        shell: cmd
+        run: |
+          call "%GITHUB_WORKSPACE%\windows\build\build-driver.cmd" ${{ matrix.config }} "%RUNNER_TEMP%\wb\src" "%RUNNER_TEMP%\wb\packages\" ${{ matrix.analyze }}
+
+      # What a build must leave: the unsigned driver, its INF and an unsigned catalog. A warning is already an error (/WX; /analyze
+      # with TreatWarningsAsErrors), so a build that finished is a build without one.
+      - name: Check the outputs
+        shell: powershell
+        run: |
+          $out = "$env:RUNNER_TEMP\wb\src\windows\driver\out\${{ matrix.config }}"
+          foreach ($f in 'winrbd.sys', 'winrbd.inf', 'winrbd\winrbd.cat') {
+            if (-not (Test-Path (Join-Path $out $f))) { throw "missing: $f" }
+          }
+          $sig = Get-AuthenticodeSignature (Join-Path $out 'winrbd.sys')
+          if ($sig.Status -ne 'NotSigned') { throw "winrbd.sys is signed: $($sig.Status)" }
+          "{0} bytes, {1}" -f (Get-Item (Join-Path $out 'winrbd.sys')).Length, $sig.Status

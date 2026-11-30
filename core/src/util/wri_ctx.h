@@ -26,9 +26,11 @@ void wri_log_emit(const wri_ctx *x, unsigned level, unsigned module, wr_conn_id 
 
 #define WRI_LOG(x, lvl, mod, conn, st, msg, a0, a1, a2, a3)                                      \
 	do {                                                                                     \
+		WR_CONSTCOND_BEGIN                                                               \
 		if ((lvl) <= WR_LOG_MAX_LEVEL)                                                   \
 			wri_log_emit((x), (lvl), (mod), (conn), (st), (msg), (uint64_t)(a0),     \
 				     (uint64_t)(a1), (uint64_t)(a2), (uint64_t)(a3));           \
+		WR_CONSTCOND_END                                                                 \
 	} while (0)
 
 /* Record the first error into an errinfo (ignored if one is already recorded). */

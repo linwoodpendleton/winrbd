@@ -1,0 +1,41 @@
+winrbd Phase 3 WinPE smoke test, plan 6c2f11e3ebc1
+
+step result   what
+------------------------------------------------------------------------------
+T0   PASS     the lab: image, pattern, throwaway user
+       T0-image                 PASS    image winrbd/wrtest-p3-a id 3ee17c1707426 size 1073741824 order 22 features layering, user client.wr
+       T0-pattern               PASS    the pattern written from Linux through the core: every range reads back identically through the core
+T1   PASS     the driver, tools and scripts are in the WinPE copy
+       T1-inject                PASS    verify: the files, the registry values and the BCD element read back from the image
+T2   PASS     the configuration is in the copy's registry
+       T2-registry              PASS    service key winrbd + Parameters + Secret\Key (sha256 of the key text starts 86c87ad9), certificate 1
+T3   PASS     test signing is in the copy's BCD
+       T3-bcd                   PASS    element testsigning set in: EFI/Microsoft/Boot/BCD({7619dcc9-fafe-11d9-b411-000476eba25f}) boot/BCD(
+       T3-sign                  PASS    winrbd.sys and winrbd.cat signed with thumbprint 1F8AFD656223DACEABA1BD58DA288B1CA231927F, signature
+T4   PASS     the lab NIC, test signing, the driver installs and loads
+       T4-boot                  PASS    WinPE booted with the driver package in place: the marker reached COM1 after 230 s
+T5   PASS     the disk appears with the right size and identity
+       T5-image-info            PASS    image id 3ee17c1707426, size 1073741824, order 22, features layering (the guest compared size, secto
+T6   PASS     raw read and write across object boundaries
+       T6-linux-core            PASS    what Windows wrote in T6 reads back on Linux through core with the same SHA-256 as Windows printed a
+       T6-linux-export          PASS    what Windows wrote in T6 reads back on Linux through export with the same SHA-256 as Windows printed
+       T6-linux-krbd            PASS    what Windows wrote in T6 reads back on Linux through krbd with the same SHA-256 as Windows printed a
+T7   PASS     NTFS: format, a 64 MiB file, chkdsk
+       T7-linux-ntfs            PASS    the 64 MiB file on the NTFS volume reads on Linux (ntfscat on the krbd-mapped image) with the patter
+T8   PASS     offline, remove the adapter, install it again, the volume is still there
+       T8-gone                  PASS    (expected FAIL) no disk with INQUIRY vendor WINRBD among PhysicalDrive0..63 (and no adapter node root\winrbd: the dr
+       T8-sessions-open         PASS    4 established TCP connections from the guest to the cluster while the disk is online, source ports 4
+       T8-sessions-closed       PASS    none of the first session's 4 connections was left 1 s after the removal was seen (seconds:left 1:0)
+       T8-sessions-again        PASS    4 established connections of the new session after the adapter was installed again (the first sessio
+T9   PASS     the cluster stalls and comes back under a write loop
+       T9-fault                 PASS    stopped osd.0 osd.1 for 23 s under the write loop, started again; the first object was served again 
+       T9-stall                 PASS    80 steps finished, the slowest took 45203 ms (felt the stall, below the 90000 ms timeout, no I/O err
+T10  FAIL     a wrong pool, monitor, block size or key gives no disk; the right setting brings it back
+       T10-badpool-nodisk       PASS    (expected FAIL) no disk with INQUIRY vendor WINRBD among PhysicalDrive0..63
+       T10-badmon-nodisk        PASS    (expected FAIL) no disk with INQUIRY vendor WINRBD among PhysicalDrive0..63
+       T10-badmon-disk          FAIL    no disk with INQUIRY vendor WINRBD among PhysicalDrive0..63
+       T10-badblock-nodisk      PASS    (expected FAIL) no disk with INQUIRY vendor WINRBD among PhysicalDrive0..63
+       T10-badkey-nodisk        PASS    (expected FAIL) no disk with INQUIRY vendor WINRBD among PhysicalDrive0..63
+     T7-linux-trim              SKIP    2 of 6 ranges inside the volume read as zeros after the quick format (informational: Windows decides
+------------------------------------------------------------------------------
+10 of 11 groups PASS

@@ -1,0 +1,78 @@
+; SPDX-License-Identifier: LGPL-2.1-only
+;
+; Copyright (c) 2019 SUSE LLC
+;
+; Licensed under LGPL-2.1 (see LICENSE)
+;
+; winrbd: derived from wnbd.inf of WNBD 0.7.0 (third_party/wnbd/driver/wnbd.inf). Changed: names, the hardware id (root\winrbd),
+; StartType (demand start for the data disk of Phase 3; the boot-start values are in the comments, Phase 4 flips them), the
+; Parameters key. The configuration (monitors, pool, image, user, key) is NOT written by this file: see docs/design/windows-driver.md
+; section 8. Unsigned: the build leaves no catalog signature; test-signing is for throwaway lab guests only (windows/build/README.md).
+
+[Version]
+Signature="$WINDOWS NT$"
+Class=SCSIAdapter
+ClassGUID={4D36E97B-E325-11CE-BFC1-08002BE10318}
+Provider=%winrbd%
+; Stamped by the build (stampinf) when it runs; the value here is a placeholder with the right shape.
+DriverVer = 11/29/2026,0.1.0.0
+CatalogFile = winrbd.cat
+PnpLockdown = 1
+
+[DestinationDirs]
+DefaultDestDir = 12
+
+[Manufacturer]
+%winrbd%=winrbdSVM, NTamd64.10.0...17763
+
+[winrbdSVM.NTamd64.10.0...17763]
+%WinrbdDeviceDesc%=winrbdSVM_Device, %rootstr%
+
+[winrbdSVM_Device]
+CopyFiles=@winrbd.sys
+
+[winrbdSVM_Device.HW]
+AddReg = winrbdSVM_Device_AddReg
+
+[winrbdSVM_Device_AddReg]
+HKR, "ScsiPort", "NeedsSystemShutdownNotification", 0x00010001, 1
+
+[winrbdSVM_Device.Services]
+AddService = winrbd, %SPSVCINST_ASSOCSERVICE%, winrbdSVM_Service_Inst
+
+[SourceDisksNames.amd64]
+0 = %DiskId1%,,,
+
+[SourceDisksFiles.amd64]
+winrbd.sys = 0
+
+[winrbdSVM_Service_Inst]
+DisplayName    = %WinrbdDeviceDesc%
+ServiceType    = %SERVICE_KERNEL_DRIVER%
+; Phase 3 (data disk): demand start. Phase 4 (system disk): SERVICE_BOOT_START (0) with the LoadOrderGroup below, plus the
+; boot-critical device entries that design section 13.2 lists. Nothing in the driver depends on which one is in use.
+StartType      = %SERVICE_DEMAND_START%
+ErrorControl   = %SERVICE_ERROR_NORMAL%
+ServiceBinary  = %12%\winrbd.sys
+LoadOrderGroup = SCSI Miniport
+AddReg         = winrbd_service_addreg
+
+[winrbd_service_addreg]
+HKR, "Parameters", "BusType", %REG_DWORD%, 0x0000000A
+
+[Strings]
+winrbd                 = "winrbd project"
+SCSIClassName          = "SCSI and RAID controllers"
+WinrbdDeviceDesc       = "winrbd RBD Virtual Adapter"
+DiskId1                = "winrbd RBD Virtual Adapter Installation Disk #1"
+rootstr                = "root\winrbd"
+
+SPSVCINST_ASSOCSERVICE = 0x00000002
+SERVICE_KERNEL_DRIVER  = 1
+SERVICE_BOOT_START     = 0
+SERVICE_DEMAND_START   = 3
+SERVICE_ERROR_NORMAL   = 1
+
+REG_DWORD              = 0x00010001
+REG_BINARY             = 0x00000001
+REG_SZ                 = 0x00000000

@@ -24,7 +24,7 @@ WR_FILE_LICENCE_MIT
 
 wr_status wri_osdc_mem(const wr_config *cfg, size_t *arena_bytes, size_t *bulk_bytes)
 {
-	size_t used = 0, bulk = 0, sess = 0, total;
+	size_t used = 0, bulk = 0, sess = 0, total = 0;
 	wr_status st;
 
 	if (cfg == NULL || arena_bytes == NULL || bulk_bytes == NULL)

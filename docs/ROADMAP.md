@@ -160,15 +160,30 @@ WNBD:
 6. Performance comparison against Ceph's Windows client (`rbd-wnbd`) on the same cluster and VM.
 7. Driver Verifier and static analysis clean on the data-disk path.
 
+**Status.** Part A (milestones 1 to 3) is done and shown live: the driver `windows/driver/winrbd.sys` loads in a test-signed WinPE guest (QEMU/KVM, a copy of the owner's WinPE image), connects to a real Ceph v20.2.5 (the Phase 2 lab cluster), opens an RBD image through the core and Windows shows a disk of the right size and identity. Part B (milestones 4 to 7 and the exit criteria) needs a full Windows guest and is **not started**. The evidence is `harness/lab/p3/results/` (one directory per run: the table, the COM1 log of the guest, the driver's own log lines of a lab build, screenshots; the last complete run is `run-20261130-debug-mbr`, 11 of 11) and `docs/design/windows-driver.md` (the design, section 24 for the live test, section 25 for the final review and build matrix). No defect of the driver was found in the live runs; every failure of the runs was in the test scripts or the lab and was fixed there. Nothing has run on real hardware, in any Windows other than WinPE, or under Driver Verifier.
+
+| # | Milestone | State |
+|---|---|---|
+| 1 | Fork `wnbd.sys` | done: the storport virtual-miniport registration and the SCSI emulation (rewritten: the defects W1 to W9 of the design are not inherited), abort / reset / stop / restart, one fixed LUN; the user-space request channel, the device list, the IOCTLs and the persistent options are gone. WNBD-derived files stay LGPL-2.1-only with WNBD's notices (`wrb_driver.c`, `wrb_adapter.*`, `wrb_sense.*`, `wrb_srb_helper.h`, `winrbd.inf`, `winrbd.rc`); everything else is new and LGPL-2.1-or-later; `third_party/wnbd` is untouched |
+| 2 | WSK transport shim | done: one engine thread owns the core and the shim; per connection preallocated IRPs, MDLs and staging buffers; the completion routines only record a result; timeouts are the core's plus two shim deadlines; all I/O-path memory is non-paged and allocated at attach (no allocation per I/O); no kernel API unavailable to a boot-start driver (the table with IRQL and the Microsoft page is design section 11). Shown live: reads and writes across object boundaries, and a 24 s stall of two of three OSDs under a write loop with no I/O error and the first session's connections reset within about a second of a detach |
+| 3 | Attach by configuration, size and identity from the image header | done: the driver reads its own registry key at start (`Parameters`: monitors, user, pool, image and options; the cephx key as `Parameters\Secret\Key`) into the struct that the Phase 4 handoff table also fills, validates it once and opens the image through the core; no user-mode service. `INQUIRY` vendor `WINRBD`, serial = the image id, size and 512-byte sectors equal `rbd info` (step T5). A wrong pool, monitor, key or block size gives an adapter that started and no disk (T10). The key's registry ACL (SYSTEM and Administrators) is a decision for the owner and is not exercised in WinPE |
+| 4 | 512 and 4096 byte blocks | **not done**: designed and host-tested (validator, SCSI length rules); no guest has run 4096 |
+| 5 | Correctness: `diskspd` / `fio` verify, NTFS with `chkdsk`, flush, unmap | **partly**: NTFS format, a 64 MiB seeded file and `chkdsk` exit 0, and Linux (`ntfscat`, krbd) read the same file hash (T7); raw SHA-256 equal on Windows, through the core and through `rbd export` / krbd in both directions (T6). `diskspd` / `fio` verify, flush and unmap on a guest: not done |
+| 6 | Performance against `rbd-wnbd` | **not done** |
+| 7 | Driver Verifier and static analysis | **partly**: Code Analysis for Drivers (`DriverMustFixRules` on Release and Debug with warnings as errors, `DriverRecommendedRules` on Release) reports nothing at `/W4 /WX`; Static Driver Verifier and Driver Verifier were not run |
+
 **Deliverables.** `windows/` driver and INF, build instructions (VS and WDK versions confirmed against Microsoft documentation), test-signing instructions.
 
 **Exit criteria.** Several hours of verify-mode I/O with Driver Verifier enabled, no corruption, no bugchecks; throughput and latency reported next to the reference client.
 
+**Where the exit criteria stand.** *Several hours of verify-mode I/O with Driver Verifier enabled, no corruption, no bugchecks:* **not shown** (part B). What part A showed instead: eleven groups of steps in a WinPE guest, no bugcheck and no dump in any of the runs, NTFS intact after a detach, a reinstall and a cluster stall. *Throughput and latency next to the reference client:* not measured. *Deliverables:* the driver and INF (`windows/driver/`), build instructions confirmed on the build host (`windows/build/README.md`, a CI job in `.github/workflows/windows-driver.yml` that has not yet run on a hosted runner) and test-signing instructions (`windows/README.md`; test-signing was done in a throwaway WinPE guest only; the project signs nothing).
+
 **Open questions / risks.**
-- Toolchain: WNBD uses VS2019 and WDK 10.0.20348; confirm which current VS / WDK to use, and whether ARM64 matters.
-- Per-I/O context: storport SRB extension or an own preallocated pool.
-- Whether a storport virtual miniport can be the boot disk adapter at all (see Phase 4) should be tested early, even in this phase, to avoid a dead end.
-- Licensing: keep WNBD-derived files LGPL-2.1-only; keep the MIT notice if any code from the old WSK wrapper is reused.
+- Toolchain: WNBD uses VS2019 and WDK 10.0.20348; confirm which current VS / WDK to use, and whether ARM64 matters. **Decided and built:** Visual Studio 2022 Build Tools 17.13 (MSVC 14.43, `v143`) with the WDK / SDK 10.0.26100.6584 from NuGet, x64 only (`windows/build/README.md`, with the hashes of the packages); ARM64 is out of scope until the owner asks.
+- Per-I/O context: storport SRB extension or an own preallocated pool. **Decided:** an own pool; the SRB extension holds a pointer and a generation, because a request inside the core cannot be torn out when storport must complete the SRB in a reset (design D3).
+- Whether a storport virtual miniport can be the boot disk adapter at all (see Phase 4) should be tested early, even in this phase, to avoid a dead end. **Partly answered:** a root-enumerated virtual miniport loads and serves a data disk in WinPE; whether it can be the *boot* adapter (critical device database, `Enum\Root` without a user-mode install step) is **unverified** and is the first experiment of Phase 4 (design 13.3).
+- Licensing: keep WNBD-derived files LGPL-2.1-only; keep the MIT notice if any code from the old WSK wrapper is reused. **Done:** every file derived from WNBD is LGPL-2.1-only with WNBD's notice and a statement of what changed; no code of the old WSK wrapper was copied.
+- Where the cephx key lives (registry value under a key with an ACL for SYSTEM and Administrators): **an open decision for the owner** (design 8.4). It protects from non-administrators only.
 
 ### Phase 4: boot-start system disk
 
@@ -376,15 +391,30 @@ WNBD:
 6. 在同一集群、同一虚拟机上与 Ceph 的 Windows 客户端(`rbd-wnbd`)做性能对比。
 7. 数据盘路径通过 Driver Verifier 和静态分析。
 
+**当前状态。** A 部分(里程碑 1 到 3)已完成并经实机验证:驱动 `windows/driver/winrbd.sys` 在测试签名的 WinPE 客户机(QEMU/KVM,业主 WinPE 镜像的副本)里加载,连上真实的 Ceph v20.2.5(第二阶段的实验集群),经核心打开 RBD 镜像,Windows 显示出大小与标识都正确的磁盘。B 部分(里程碑 4 到 7 和退出标准)需要完整的 Windows 客户机,**尚未开始**。证据在 `harness/lab/p3/results/`(每次运行一个目录:结果表、客户机 COM1 日志、实验构建的驱动自身日志、截图;最后一次完整运行是 `run-20261130-debug-mbr`,11 项全过)和 `docs/design/windows-driver.md`(设计;第 24 节是实机测试,第 25 节是最终复核与构建矩阵)。实机运行没有发现驱动本身的缺陷;运行中所有失败都出在测试脚本或实验环境,已在那里修复。没有在真机上、WinPE 以外的 Windows 里或 Driver Verifier 下跑过。
+
+| # | 里程碑 | 状态 |
+|---|---|---|
+| 1 | 分叉 `wnbd.sys` | 完成:保留 storport virtual miniport 注册和 SCSI 模拟(已重写,设计文档里的 W1 到 W9 缺陷没有继承)、abort / reset / stop / restart、固定的单个 LUN;用户态请求通道、设备列表、IOCTL 和持久选项都已去掉。派生自 WNBD 的文件保持 LGPL-2.1-only 并保留 WNBD 的声明(`wrb_driver.c`、`wrb_adapter.*`、`wrb_sense.*`、`wrb_srb_helper.h`、`winrbd.inf`、`winrbd.rc`),其余都是新文件,LGPL-2.1-or-later;`third_party/wnbd` 未改动 |
+| 2 | WSK 传输适配层 | 完成:一个引擎线程拥有核心和适配层;每个连接预分配 IRP、MDL 和暂存缓冲区;完成例程只记录结果;超时是核心的加上适配层的两个期限;I/O 路径上的内存全部非分页、挂载时一次分配(每次 I/O 不再分配);没有用到启动期驱动不可用的内核 API(带 IRQL 与 Microsoft 页面的表见设计第 11 节)。实机验证:跨对象边界的读写;写循环中停掉三个 OSD 里的两个 24 秒,没有 I/O 错误;卸载后第一次会话的连接在约一秒内被复位 |
+| 3 | 按配置挂载,大小与标识来自镜像头部 | 完成:驱动启动时自己读取注册表键(`Parameters`:monitor、用户、pool、镜像与选项;cephx 密钥为 `Parameters\Secret\Key`),填入第四阶段交接表也要填的同一个结构,校验一次,经核心打开镜像;不依赖任何用户态服务。`INQUIRY` 厂商 `WINRBD`,序列号 = 镜像 id,大小与 512 字节扇区同 `rbd info` 一致(T5)。错误的 pool、monitor、密钥或块大小得到"适配器已启动、没有磁盘"(T10)。密钥注册表键的 ACL(SYSTEM 与 Administrators)是待业主决定的事项,WinPE 里没有演练 |
+| 4 | 512 与 4096 字节块 | **未完成**:已设计并做过主机测试(校验器、SCSI 长度规则);没有客户机跑过 4096 |
+| 5 | 正确性:`diskspd` / `fio` 校验、NTFS 加 `chkdsk`、flush、unmap | **部分**:NTFS 格式化、64 MiB 种子文件、`chkdsk` 退出码 0,Linux(`ntfscat`、krbd)读到相同的文件哈希(T7);裸 SHA-256 在 Windows、核心、`rbd export` / krbd 之间双向一致(T6)。客户机上的 `diskspd` / `fio` 校验、flush、unmap:未做 |
+| 6 | 对比 `rbd-wnbd` 的性能 | **未完成** |
+| 7 | Driver Verifier 与静态分析 | **部分**:驱动代码分析(Release 与 Debug 的 `DriverMustFixRules`,告警即错误;Release 的 `DriverRecommendedRules`)在 `/W4 /WX` 下零告警;Static Driver Verifier 与 Driver Verifier 没有跑 |
+
 **交付物。** `windows/` 驱动与 INF、构建说明(VS 与 WDK 版本对照 Microsoft 文档确认)、测试签名说明。
 
 **退出标准。** 开启 Driver Verifier,连续数小时校验模式 I/O,无损坏、无 bugcheck;吞吐与延迟与参考客户端并列报告。
 
+**退出标准目前的状态。** *开启 Driver Verifier,连续数小时校验模式 I/O,无损坏、无 bugcheck:* **未证明**(B 部分)。A 部分换来的是:在 WinPE 客户机里完成十一组步骤,所有运行都没有 bugcheck 和转储,卸载、重装和集群停顿之后 NTFS 完好。*与参考客户端并列的吞吐与延迟:* 未测量。*交付物:* 驱动与 INF(`windows/driver/`)、在构建机上确认过的构建说明(`windows/build/README.md`;`.github/workflows/windows-driver.yml` 里的 CI 任务还没有在托管 runner 上跑过)、测试签名说明(`windows/README.md`;测试签名只在一次性的 WinPE 客户机里做过,项目不签任何东西)。
+
 **未决问题 / 风险。**
-- 工具链:WNBD 用 VS2019 和 WDK 10.0.20348;需确认现在该用哪个 VS / WDK,以及 ARM64 是否重要。
-- 每个 I/O 的上下文:storport 的 SRB 扩展,还是自己预分配的池。
-- storport 虚拟 miniport 究竟能不能充当启动盘适配器(见 Phase 4),应该尽早测,哪怕在这一阶段,以免走进死路。
-- 许可:派生自 WNBD 的文件保持 LGPL-2.1-only;如果复用旧 WSK 封装的代码,要保留 MIT 声明。
+- 工具链:WNBD 用 VS2019 和 WDK 10.0.20348;需确认现在该用哪个 VS / WDK,以及 ARM64 是否重要。**已决定并已构建:** Visual Studio 2022 Build Tools 17.13(MSVC 14.43,`v143`)加上来自 NuGet 的 WDK / SDK 10.0.26100.6584,只做 x64(`windows/build/README.md`,含软件包哈希);业主提出之前不做 ARM64。
+- 每个 I/O 的上下文:storport 的 SRB 扩展,还是自己预分配的池。**已决定:** 自己的池;SRB 扩展里只放指针和代数,因为 storport 要求在 reset 里完成 SRB 时,核心里的请求无法被立刻撕出来(设计 D3)。
+- storport 虚拟 miniport 究竟能不能充当启动盘适配器(见 Phase 4),应该尽早测,哪怕在这一阶段,以免走进死路。**部分已回答:** 根枚举的虚拟 miniport 能在 WinPE 里加载并提供数据盘;它能否作为**启动**适配器(关键设备数据库、无需用户态安装步骤的 `Enum\Root`)**尚未验证**,是第四阶段的第一个实验(设计 13.3)。
+- 许可:派生自 WNBD 的文件保持 LGPL-2.1-only;如果复用旧 WSK 封装的代码,要保留 MIT 声明。**已做:** 派生自 WNBD 的文件都是 LGPL-2.1-only,保留 WNBD 声明并说明改动;没有复制旧 WSK 封装的代码。
+- cephx 密钥放哪里(注册表值,所在键的 ACL 只给 SYSTEM 与 Administrators):**待业主决定**(设计 8.4)。它只能防住非管理员。
 
 ### Phase 4:启动期系统盘
 

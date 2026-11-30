@@ -10,7 +10,7 @@
 
 **winrbd** is an open research project to boot and run Windows directly from a Ceph RBD image, with no iSCSI and no gateway in between. The client speaks Ceph's native protocol end to end.
 
-**Status: Phase 2 works in QEMU, against a real Ceph v20.2.5; Windows cannot boot from it yet.** The core logs in over msgr2 (crc and secure mode, AES-GCM) with cephx, follows the OSDMap, maps objects with CRUSH and reads and writes RBD format-2 images, byte for byte identical to the Linux kernel client (krbd) in the lab (Phase 1). The iPXE driver (Phase 2) boots a Linux image (and the owner's WinPE image, to the point where WinPE has started) straight from RBD, with no gateway, under UEFI (OVMF) and legacy BIOS (SeaBIOS), from PXE, an iPXE USB stick image and an iPXE CD, and publishes the handoff table that a Linux guest reads and checks field by field. It has not run on real hardware. The Windows driver (later phases) is not written yet, so there is nothing to deploy. If you like hard systems problems and want to help build it in spare time, read on.
+**Status: Phase 3 part A works in a throwaway WinPE guest (QEMU), Phase 2 in QEMU, both against a real Ceph v20.2.5; Windows cannot boot from it yet.** The core logs in over msgr2 (crc and secure mode, AES-GCM) with cephx, follows the OSDMap, maps objects with CRUSH and reads and writes RBD format-2 images, byte for byte identical to the Linux kernel client (krbd) in the lab (Phase 1). The iPXE driver (Phase 2) boots a Linux image (and the owner's WinPE image, to the point where WinPE has started) straight from RBD, with no gateway, under UEFI (OVMF) and legacy BIOS (SeaBIOS), from PXE, an iPXE USB stick image and an iPXE CD, and publishes the handoff table that a Linux guest reads and checks field by field. The Windows driver (`windows/`, Phase 3 part A) loads in a test-signed WinPE guest, reads its configuration from the registry, opens an RBD image through the same core over WSK and shows it as a disk that holds an NTFS volume (`chkdsk` clean) and survives a stalled cluster without an I/O error; 4096-byte blocks, flush and unmap, performance and Driver Verifier (part B) are not done, and it is not a boot-start disk yet (Phase 4). Nothing has run on real hardware, and the repository ships no signed binary, so there is nothing to deploy. If you like hard systems problems and want to help build it in spare time, read on.
 
 ### Why
 
@@ -71,7 +71,7 @@ The same core is hosted three ways: in the Linux harness, in iPXE, and in the Wi
 
 ### Status
 
-Phase 1 works in the Linux harness: msgr2 (crc and secure mode), cephx, OSDMap and CRUSH, OSD object I/O and RBD format-2 image I/O, compared byte for byte with krbd on a lab cluster; the long exit run of Phase 1 is still being reported (see the roadmap). Phase 2 works in QEMU: the iPXE `rbd://` driver (`ipxe/`) boots Linux (and the owner's WinPE image, to the point where WinPE has started) from RBD under OVMF and SeaBIOS, and its review, measurements and open issues are in [docs/design/ipxe-driver.md](docs/design/ipxe-driver.md) (section 18). The Windows driver is a later phase: nothing boots Windows from RBD yet. See [docs/ROADMAP.md](docs/ROADMAP.md) for the phased plan, the per-milestone state and the evidence and [docs/design/handoff-table.md](docs/design/handoff-table.md) for the handoff table (version 1).
+Phase 1 works in the Linux harness: msgr2 (crc and secure mode), cephx, OSDMap and CRUSH, OSD object I/O and RBD format-2 image I/O, compared byte for byte with krbd on a lab cluster; the long exit run of Phase 1 is still being reported (see the roadmap). Phase 2 works in QEMU: the iPXE `rbd://` driver (`ipxe/`) boots Linux (and the owner's WinPE image, to the point where WinPE has started) from RBD under OVMF and SeaBIOS, and its review, measurements and open issues are in [docs/design/ipxe-driver.md](docs/design/ipxe-driver.md) (section 18). Phase 3 part A (milestones 1 to 3 of the roadmap) works in a throwaway WinPE guest: the forked storport driver `windows/driver` with the core and a WSK shim, attached by registry configuration, shown by [docs/design/windows-driver.md](docs/design/windows-driver.md) (section 24: the live test, 11 of 11 in the last complete run) and `harness/lab/p3/results/`; part B (4096-byte blocks, `diskspd` / `fio` verify, flush and unmap, performance against `rbd-wnbd`, Driver Verifier) and boot-start (Phase 4) are not done: nothing boots Windows from RBD yet. See [docs/ROADMAP.md](docs/ROADMAP.md) for the phased plan, the per-milestone state and the evidence and [docs/design/handoff-table.md](docs/design/handoff-table.md) for the handoff table (version 1).
 
 What we have checked so far, against the pinned source trees:
 
@@ -137,10 +137,11 @@ winrbd/
     design/
       ipxe-driver.md    the iPXE driver: design, notes, review
       handoff-table.md  v1: ACPI handoff table
+      windows-driver.md the Windows driver: design, live test, reviews
   core/                 portable C core (MIT)
-  harness/              Linux test harness, lab scripts, the Phase 2 QEMU matrix
+  harness/              Linux test harness, lab scripts, the Phase 2 QEMU matrix, the Phase 3 WinPE smoke test
   ipxe/                 iPXE rbd:// SAN driver (patches, glue, tests, build script)
-  windows/              planned: Windows boot-start driver
+  windows/              the Windows storport driver (data disk works in WinPE; boot-start is Phase 4), build and test tools
   third_party/
     ipxe/               git submodule, pinned reference
     wnbd/               git submodule, pinned reference
@@ -169,7 +170,7 @@ or, in an existing clone, `git submodule update --init --recursive`.
 
 **winrbd** 是一个开源研究项目:让 Windows 直接从 Ceph RBD 镜像启动并运行,中间**没有 iSCSI、没有网关**,客户端从头到尾说 Ceph 原生协议。
 
-**当前状态:第二阶段已能在 QEMU 里对真实的 Ceph v20.2.5 工作;Windows 还不能从它启动。** 核心用 cephx 通过 msgr2(crc 与 secure 模式,AES-GCM)登录,跟随 OSDMap,用 CRUSH 定位对象,读写 RBD format 2 镜像,在实验集群上与 Linux 内核客户端(krbd)逐字节一致(第一阶段)。iPXE 驱动(第二阶段)不经任何网关,直接从 RBD 启动 Linux 镜像 (以及业主的 WinPE 镜像,到 WinPE 启动完成为止),UEFI(OVMF)与传统 BIOS(SeaBIOS)都行,可经 PXE、iPXE U 盘镜像和 iPXE 光盘,并发布交接表,Linux 客户机能读到并逐字段核对。还没有在真机上跑过。Windows 驱动(后续阶段)还没写,所以还没有能部署的东西。如果你喜欢啃硬骨头,愿意利用业余时间一起把它做出来,请接着往下读。
+**当前状态:第三阶段 A 部分已能在一次性的 WinPE 客户机(QEMU)里工作,第二阶段在 QEMU 里工作,都是对真实的 Ceph v20.2.5;Windows 还不能从它启动。** 核心用 cephx 通过 msgr2(crc 与 secure 模式,AES-GCM)登录,跟随 OSDMap,用 CRUSH 定位对象,读写 RBD format 2 镜像,在实验集群上与 Linux 内核客户端(krbd)逐字节一致(第一阶段)。iPXE 驱动(第二阶段)不经任何网关,直接从 RBD 启动 Linux 镜像 (以及业主的 WinPE 镜像,到 WinPE 启动完成为止),UEFI(OVMF)与传统 BIOS(SeaBIOS)都行,可经 PXE、iPXE U 盘镜像和 iPXE 光盘,并发布交接表,Linux 客户机能读到并逐字段核对。Windows 驱动(`windows/`,第三阶段 A 部分)能在测试签名的 WinPE 客户机里加载,从注册表读配置,经 WSK 用同一个核心打开 RBD 镜像,并把它显示成一块磁盘:上面的 NTFS 卷 `chkdsk` 通过,集群停顿时没有 I/O 错误;4096 字节块、flush 与 unmap、性能和 Driver Verifier(B 部分)还没做,它也还不是启动期磁盘(第四阶段)。没有在真机上跑过,仓库也不提供签名的二进制,所以还没有能部署的东西。如果你喜欢啃硬骨头,愿意利用业余时间一起把它做出来,请接着往下读。
 
 ### 为什么做
 
@@ -233,7 +234,7 @@ UEFI 固件不做任何修改。`ExitBootServices` 之后 iPXE 的块设备和�
 
 ### 状态
 
-第一阶段在 Linux 测试宿主里已经能用:msgr2(crc 与 secure 模式)、cephx、OSDMap 与 CRUSH、OSD 对象读写、RBD format 2 镜像读写,在实验集群上与 krbd 逐字节对比;第一阶段的长时间退出测试结果还在出(见路线图)。第二阶段在 QEMU 里已经能用:iPXE `rbd://` 驱动(`ipxe/`)在 OVMF 与 SeaBIOS 下从 RBD 启动 Linux (以及业主的 WinPE 镜像,到 WinPE 启动完成为止),复核、测量和未决问题见 [docs/design/ipxe-driver.md](docs/design/ipxe-driver.md)(第 18 节)。Windows 驱动是后续阶段:现在还没有任何东西能从 RBD 启动 Windows。分阶段计划、各里程碑状态和证据见 [docs/ROADMAP.md](docs/ROADMAP.md),交接表(第 1 版)见 [docs/design/handoff-table.md](docs/design/handoff-table.md)。
+第一阶段在 Linux 测试宿主里已经能用:msgr2(crc 与 secure 模式)、cephx、OSDMap 与 CRUSH、OSD 对象读写、RBD format 2 镜像读写,在实验集群上与 krbd 逐字节对比;第一阶段的长时间退出测试结果还在出(见路线图)。第二阶段在 QEMU 里已经能用:iPXE `rbd://` 驱动(`ipxe/`)在 OVMF 与 SeaBIOS 下从 RBD 启动 Linux (以及业主的 WinPE 镜像,到 WinPE 启动完成为止),复核、测量和未决问题见 [docs/design/ipxe-driver.md](docs/design/ipxe-driver.md)(第 18 节)。第三阶段 A 部分(路线图里程碑 1 到 3)能在一次性的 WinPE 客户机里工作:分叉的 storport 驱动 `windows/driver`,带核心和 WSK 传输层,由注册表配置挂载,见 [docs/design/windows-driver.md](docs/design/windows-driver.md)(第 24 节:实机测试,最后一次完整运行 11 项全过)和 `harness/lab/p3/results/`;B 部分(4096 字节块、`diskspd` / `fio` 校验、flush 与 unmap、对比 `rbd-wnbd` 的性能、Driver Verifier)和启动期(第四阶段)还没做:现在还没有任何东西能从 RBD 启动 Windows。分阶段计划、各里程碑状态和证据见 [docs/ROADMAP.md](docs/ROADMAP.md),交接表(第 1 版)见 [docs/design/handoff-table.md](docs/design/handoff-table.md)。
 
 目前对照固定版本的源码已经核实的内容:
 
@@ -299,10 +300,11 @@ winrbd/
     design/
       ipxe-driver.md    iPXE 驱动:设计、说明、复核
       handoff-table.md  v1:ACPI 交接表
+      windows-driver.md Windows 驱动:设计、实机测试、复核
   core/                 可移植 C 核心(MIT)
-  harness/              Linux 测试台、实验集群脚本、第 2 阶段 QEMU 矩阵
+  harness/              Linux 测试台、实验集群脚本、第 2 阶段 QEMU 矩阵、第 3 阶段 WinPE 冒烟测试
   ipxe/                 iPXE rbd:// SAN 驱动(补丁、粘合层、测试、构建脚本)
-  windows/              计划中:Windows 启动期驱动
+  windows/              Windows storport 驱动(数据盘已能在 WinPE 里工作;启动期是第四阶段)、构建与测试工具
   third_party/
     ipxe/               git 子模块,固定版本的参考
     wnbd/               git 子模块,固定版本的参考

@@ -1,0 +1,166 @@
+WINRBD-WINPE-OK
+WRB-SMOKE harness START
+WRB-SMOKE selftest PASS sha256 vectors, pattern, number and range parsing
+WRB-RC selftest 0 
+WRB-SMOKE find-none INFO adapter_nodes=0
+WRB-SMOKE find-none INFO scsiport=0 bus=0 target=0 lun=0 vendor="QEMU" product="HARDDISK" claimed=1
+WRB-SMOKE find-none INFO scsiport=0 bus=1 target=0 lun=0 vendor="QEMU" product="HARDDISK" claimed=1
+WRB-SMOKE find-none FAIL no disk with INQUIRY vendor WINRBD among PhysicalDrive0..63 (and no adapter node root\winrbd: the driver is not installed)
+WRB-RC find-none 1 
+WRB-SMOKE info INFO disk=1 vendor="QEMU" product="QEMU HARDDISK" revision="2.5+" serial="SMOKE0001" bus=SATA(11)
+WRB-SMOKE info INFO length_bytes=67108864
+WRB-SMOKE info INFO geometry bytes_per_sector=512 sectors_per_track=63 tracks_per_cylinder=255 cylinders=8 media_type=12 disk_size=67108864
+WRB-SMOKE info INFO alignment logical_sector=512 physical_sector=512 sector_alignment_offset=0
+WRB-SMOKE info INFO adapter max_transfer=131072 max_physical_pages=33 alignment_mask=1 bus=SATA(11) srb_type=1
+WRB-SMOKE info INFO identifier code_set=2 type=1 association=0 size=68 value="     ATAQEMU HARDDISK"
+WRB-SMOKE info INFO attributes offline=0 read_only=0
+WRB-SMOKE info INFO layout style=MBR partitions=0 signature=0x00000000
+WRB-SMOKE info PASS disk=1 size=67108864 sector=512 serial="SMOKE0001"
+WRB-RC info 0 
+WRB-SMOKE info-badexpect INFO disk=1 vendor="QEMU" product="QEMU HARDDISK" revision="2.5+" serial="SMOKE0001" bus=SATA(11)
+WRB-SMOKE info-badexpect INFO length_bytes=67108864
+WRB-SMOKE info-badexpect INFO geometry bytes_per_sector=512 sectors_per_track=63 tracks_per_cylinder=255 cylinders=8 media_type=12 disk_size=67108864
+WRB-SMOKE info-badexpect INFO alignment logical_sector=512 physical_sector=512 sector_alignment_offset=0
+WRB-SMOKE info-badexpect INFO adapter max_transfer=131072 max_physical_pages=33 alignment_mask=1 bus=SATA(11) srb_type=1
+WRB-SMOKE info-badexpect INFO identifier code_set=2 type=1 association=0 size=68 value="     ATAQEMU HARDDISK"
+WRB-SMOKE info-badexpect INFO attributes offline=0 read_only=0
+WRB-SMOKE info-badexpect INFO layout style=MBR partitions=0 signature=0x00000000
+WRB-SMOKE info-badexpect INFO mismatch size=67108864 expected=66060288
+WRB-SMOKE info-badexpect FAIL disk=1 does not look right (1 problem)
+WRB-RC info-badexpect 1 
+WRB-SMOKE scsi INFO tur status=0x00 ready=1
+WRB-SMOKE scsi INFO inquiry peripheral_qualifier=0 type=0x00 vendor="QEMU" product="HARDDISK" version=0
+WRB-SMOKE scsi INFO vpd80 serial="SMOKE0001"
+WRB-SMOKE scsi INFO vpd83 code_set=2 association=0 type=1 length=68 value="     ATAQEMU HARDDISK"
+WRB-SMOKE scsi INFO readcap16 last_lba=131071 block_length=512 size=67108864 lbpme=1 lbprz=0
+WRB-SMOKE scsi PASS disk=1 ready=1
+WRB-RC scsi 0 
+WRB-SMOKE scsi-notready INFO tur status=0x00 ready=1
+WRB-SMOKE scsi-notready INFO inquiry peripheral_qualifier=0 type=0x00 vendor="QEMU" product="HARDDISK" version=0
+WRB-SMOKE scsi-notready INFO vpd80 serial="SMOKE0001"
+WRB-SMOKE scsi-notready INFO vpd83 code_set=2 association=0 type=1 length=68 value="     ATAQEMU HARDDISK"
+WRB-SMOKE scsi-notready INFO readcap16 last_lba=131071 block_length=512 size=67108864 lbpme=1 lbprz=0
+WRB-SMOKE scsi-notready INFO mismatch the disk is ready, NOT READY was expected
+WRB-SMOKE scsi-notready FAIL disk=1: 1 problem
+WRB-RC scsi-notready 1 
+WRB-SMOKE online INFO attributes offline=0 read_only=0
+WRB-SMOKE online PASS disk=1 online and writable
+WRB-RC online 0 
+WRB-SMOKE hash0 INFO hash disk=1 length=67108864 sector=512 ranges=4 io=2097664
+WRB-SMOKE hash0 INFO range 0 off=0 len=512 sha256=01ee796b5e698719e1e290173e824988bb994b4f5ead59f387e0d514fae394e4 ms=0
+WRB-SMOKE hash0 INFO range 1 off=4193792 len=2097664 sha256=e92fcdd5a06585ebce9e215810bf62aa0d7a9fd6fccda631c351ccbe897a8186 ms=94
+WRB-SMOKE hash0 INFO range 2 off=10485760 len=1048576 sha256=30e14955ebf1352266dc2ff8067e68104607e750abb9d3b36582b8af909fcb58 ms=15
+WRB-SMOKE hash0 INFO range 3 off=67107840 len=1024 sha256=5f70bf18a086007016e948b04aed3b82103a36bea41755b6cddfaf10ace3c6ef ms=0
+WRB-SMOKE hash0 PASS hash: 4 ranges
+WRB-RC hash0 0 
+WRB-SMOKE fill1 INFO fill disk=1 length=67108864 sector=512 ranges=4 io=2097664
+WRB-SMOKE fill1 INFO range 0 off=0 len=512 sha256=c958b23ef3d4e34f5f8e72d22a707ee068ab201cee21ddcaaeea3680025293b4 match=seed:77 ms=32
+WRB-SMOKE fill1 INFO range 1 off=4193792 len=2097664 sha256=cc987623031708cd9d55d82c744cbea666653684901c3e23b98504cad948e98a match=seed:77 ms=203
+WRB-SMOKE fill1 INFO range 2 off=10485760 len=1048576 sha256=7f60d2f6d0be3a566c44c17204e60907774d9a25090c24ba4b48990187e2e8ff match=seed:77 ms=94
+WRB-SMOKE fill1 INFO range 3 off=67107840 len=1024 sha256=0742c87ace05514938793f9fa69699f174b690ca7874bda3445d5854041bc094 match=seed:77 ms=32
+WRB-SMOKE fill1 PASS fill: 4 ranges
+WRB-RC fill1 0 
+WRB-SMOKE verify1 INFO verify disk=1 length=67108864 sector=512 ranges=4 io=131072
+WRB-SMOKE verify1 INFO range 0 off=0 len=512 sha256=c958b23ef3d4e34f5f8e72d22a707ee068ab201cee21ddcaaeea3680025293b4 match=seed:77 ms=0
+WRB-SMOKE verify1 INFO range 1 off=4193792 len=2097664 sha256=cc987623031708cd9d55d82c744cbea666653684901c3e23b98504cad948e98a match=seed:77 ms=516
+WRB-SMOKE verify1 INFO range 2 off=10485760 len=1048576 sha256=7f60d2f6d0be3a566c44c17204e60907774d9a25090c24ba4b48990187e2e8ff match=seed:77 ms=78
+WRB-SMOKE verify1 INFO range 3 off=67107840 len=1024 sha256=0742c87ace05514938793f9fa69699f174b690ca7874bda3445d5854041bc094 match=seed:77 ms=16
+WRB-SMOKE verify1 PASS verify: 4 ranges
+WRB-RC verify1 0 
+WRB-SMOKE verify-wrongseed INFO verify disk=1 length=67108864 sector=512 ranges=1 io=1048576
+WRB-SMOKE verify-wrongseed INFO range 0 off=4193792 len=2097664 sha256=cc987623031708cd9d55d82c744cbea666653684901c3e23b98504cad948e98a MISMATCH first_bad_offset=4193792
+WRB-SMOKE verify-wrongseed FAIL verify: a range did not match
+WRB-RC verify-wrongseed 1 
+WRB-SMOKE hash1 INFO hash disk=1 length=67108864 sector=512 ranges=4 io=1048576
+WRB-SMOKE hash1 INFO range 0 off=0 len=512 sha256=c958b23ef3d4e34f5f8e72d22a707ee068ab201cee21ddcaaeea3680025293b4 ms=0
+WRB-SMOKE hash1 INFO range 1 off=4193792 len=2097664 sha256=cc987623031708cd9d55d82c744cbea666653684901c3e23b98504cad948e98a ms=47
+WRB-SMOKE hash1 INFO range 2 off=10485760 len=1048576 sha256=7f60d2f6d0be3a566c44c17204e60907774d9a25090c24ba4b48990187e2e8ff ms=32
+WRB-SMOKE hash1 INFO range 3 off=67107840 len=1024 sha256=0742c87ace05514938793f9fa69699f174b690ca7874bda3445d5854041bc094 ms=15
+WRB-SMOKE hash1 PASS hash: 4 ranges
+WRB-RC hash1 0 
+WRB-SMOKE fill2 INFO fill disk=1 length=67108864 sector=512 ranges=2 io=65536
+WRB-SMOKE fill2 INFO range 0 off=12582400 len=3146752 sha256=016a7b1a011a180da72aba19f622e4fa79f73c9acc0b28c1e74751485f114f1e match=seed:5 ms=922
+WRB-SMOKE fill2 INFO range 1 off=20971520 len=65536 sha256=eeb82719cb50601dcffeb63f52dee958ef67526e68cd284233ec279393eb1feb match=seed:5 ms=16
+WRB-SMOKE fill2 PASS fill: 2 ranges
+WRB-RC fill2 0 
+WRB-SMOKE hash2 INFO hash disk=1 length=67108864 sector=512 ranges=2 io=1048576
+WRB-SMOKE hash2 INFO range 0 off=12582400 len=3146752 sha256=016a7b1a011a180da72aba19f622e4fa79f73c9acc0b28c1e74751485f114f1e ms=63
+WRB-SMOKE hash2 INFO range 1 off=20971520 len=65536 sha256=eeb82719cb50601dcffeb63f52dee958ef67526e68cd284233ec279393eb1feb ms=0
+WRB-SMOKE hash2 PASS hash: 2 ranges
+WRB-RC hash2 0 
+WRB-SMOKE neg-unaligned FAIL range 0 (off=0 len=100) is not a multiple of the sector size 512
+WRB-RC neg-unaligned 2 
+WRB-SMOKE neg-pastend FAIL range 0 (off=66060288 len=2097152) is past the end of the disk (67108864 bytes)
+WRB-RC neg-pastend 2 
+WRB-SMOKE neg-nodisk FAIL no disk with INQUIRY vendor * (run find)
+WRB-RC neg-nodisk 1 
+WRB-SMOKE neg-anyvendor-nodisk FAIL --vendor * is accepted only together with --disk N
+WRB-RC neg-anyvendor-nodisk 2 
+WRB-SMOKE neg-write-nodisk FAIL a command that writes needs --disk N when --vendor is not WINRBD (the first matching disk could be any disk)
+WRB-RC neg-write-nodisk 2 
+WRB-SMOKE neg-online-nodisk FAIL a command that writes needs --disk N when --vendor is not WINRBD (the first matching disk could be any disk)
+WRB-RC neg-online-nodisk 2 
+WRB-SMOKE neg-find-anyvendor FAIL --vendor * is accepted only together with --disk N
+WRB-RC neg-find-anyvendor 2 
+WRB-SMOKE filegen PASS file=X:\t.bin size=5242883 seed=9 sha256=2e84a17a6f3d0d732275073501fba86d57ab5f63cfd5021a920e7772b2496a5e ms=516
+WRB-RC filegen 0 
+WRB-SMOKE filecheck PASS file=X:\t.bin size=5242883 seed=9 sha256=2e84a17a6f3d0d732275073501fba86d57ab5f63cfd5021a920e7772b2496a5e read=unbuffered ms=94
+WRB-RC filecheck 0 
+WRB-SMOKE filecheck-cached PASS file=X:\t.bin size=5242883 seed=9 sha256=2e84a17a6f3d0d732275073501fba86d57ab5f63cfd5021a920e7772b2496a5e read=cached ms=672
+WRB-RC filecheck-cached 0 
+WRB-SMOKE filecheck-wrongseed FAIL file=X:\t.bin differs from seed 10 at offset 0 (size=5242883 sha256=2e84a17a6f3d0d732275073501fba86d57ab5f63cfd5021a920e7772b2496a5e)
+WRB-RC filecheck-wrongseed 1 
+WRB-SMOKE filecheck-wrongsize FAIL file=X:\t.bin has 5242883 bytes, expected 5242880 (sha256=2e84a17a6f3d0d732275073501fba86d57ab5f63cfd5021a920e7772b2496a5e)
+WRB-RC filecheck-wrongsize 1 
+WRB-SMOKE filegen-b PASS file=X:\u.bin size=5242883 seed=9 sha256=2e84a17a6f3d0d732275073501fba86d57ab5f63cfd5021a920e7772b2496a5e ms=531
+WRB-RC filegen-b 0 
+WRB-SMOKE cmp-same PASS the files are identical: size=5242883 sha256=2e84a17a6f3d0d732275073501fba86d57ab5f63cfd5021a920e7772b2496a5e
+WRB-RC cmp-same 0 
+WRB-SMOKE filegen-c PASS file=X:\v.bin size=5242883 seed=11 sha256=67e597d94f94b9e036a76d99ba2a8a86339c76dadb286edb32d7527b7135b703 ms=766
+WRB-RC filegen-c 0 
+WRB-SMOKE cmp-diff FAIL the files differ at offset 0 (a: size=5242883 sha256=2e84a17a6f3d0d732275073501fba86d57ab5f63cfd5021a920e7772b2496a5e, b: size=5242883 sha256=67e597d94f94b9e036a76d99ba2a8a86339c76dadb286edb32d7527b7135b703)
+WRB-RC cmp-diff 1 
+WRB-SMOKE filegen-short PASS file=X:\w.bin size=1048576 seed=9 sha256=91aed0f610139a9b700a64aa35b731968dd2f9e583df26a5217e1a3f35615570 ms=109
+WRB-RC filegen-short 0 
+WRB-SMOKE cmp-short FAIL the files differ at offset 1048576 (a: size=5242883 sha256=2e84a17a6f3d0d732275073501fba86d57ab5f63cfd5021a920e7772b2496a5e, b: size=1048576 sha256=91aed0f610139a9b700a64aa35b731968dd2f9e583df26a5217e1a3f35615570)
+WRB-RC cmp-short 1 
+WRB-SMOKE filegen-empty PASS file=X:\e.bin size=0 seed=9 sha256=e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855 ms=0
+WRB-RC filegen-empty 0 
+WRB-SMOKE filecheck-empty-none FAIL file=X:\e.bin is empty (give --size 0 when that is what is expected)
+WRB-RC filecheck-empty-none 1 
+WRB-SMOKE filecheck-empty-size0 PASS file=X:\e.bin size=0 seed=9 sha256=e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855 read=unbuffered ms=0
+WRB-RC filecheck-empty-size0 0 
+WRB-SMOKE sha256 PASS size=5242883 sha256=2e84a17a6f3d0d732275073501fba86d57ab5f63cfd5021a920e7772b2496a5e
+WRB-RC sha256 0 
+WRB-SMOKE sha256-cached PASS size=5242883 sha256=2e84a17a6f3d0d732275073501fba86d57ab5f63cfd5021a920e7772b2496a5e
+WRB-RC sha256-cached 0 
+WRB-RC badarg 2 
+WRB-SMOKE find-vendor-any PASS disk=1 count=1 device=\\.\PhysicalDrive1
+WRB-RC find-vendor-any 0 
+WRB-SMOKE find-vendor-qemu PASS disk=0 count=2 device=\\.\PhysicalDrive0
+WRB-RC find-vendor-qemu 0 
+WRB-SMOKE find-vendor-none INFO adapter_nodes=0
+WRB-SMOKE find-vendor-none INFO scsiport=0 bus=0 target=0 lun=0 vendor="QEMU" product="HARDDISK" claimed=1
+WRB-SMOKE find-vendor-none INFO scsiport=0 bus=1 target=0 lun=0 vendor="QEMU" product="HARDDISK" claimed=1
+WRB-SMOKE find-vendor-none FAIL no disk with INQUIRY vendor NOPE among PhysicalDrive0..63 (and no adapter node root\winrbd: the driver is not installed)
+WRB-RC find-vendor-none 1 
+WRB-SMOKE scsi-expect INFO tur status=0x00 ready=1
+WRB-SMOKE scsi-expect INFO inquiry peripheral_qualifier=0 type=0x00 vendor="QEMU" product="HARDDISK" version=0
+WRB-SMOKE scsi-expect INFO vpd80 serial="SMOKE0001"
+WRB-SMOKE scsi-expect INFO vpd83 code_set=2 association=0 type=1 length=68 value="     ATAQEMU HARDDISK"
+WRB-SMOKE scsi-expect INFO readcap16 last_lba=131071 block_length=512 size=67108864 lbpme=1 lbprz=0
+WRB-SMOKE scsi-expect PASS disk=1 ready=1
+WRB-RC scsi-expect 0 
+WRB-SMOKE scsi-badserial INFO tur status=0x00 ready=1
+WRB-SMOKE scsi-badserial INFO inquiry peripheral_qualifier=0 type=0x00 vendor="QEMU" product="HARDDISK" version=0
+WRB-SMOKE scsi-badserial INFO vpd80 serial="SMOKE0001"
+WRB-SMOKE scsi-badserial INFO vpd83 code_set=2 association=0 type=1 length=68 value="     ATAQEMU HARDDISK"
+WRB-SMOKE scsi-badserial INFO readcap16 last_lba=131071 block_length=512 size=67108864 lbpme=1 lbprz=0
+WRB-SMOKE scsi-badserial INFO mismatch serial="SMOKE0001" expected="NOPE"
+WRB-SMOKE scsi-badserial FAIL disk=1: 1 problem
+WRB-RC scsi-badserial 1 
+WRB-SMOKE neg-io-unaligned FAIL --io must be a multiple of the sector size 512
+WRB-RC neg-io-unaligned 2 
+WRB-RC logfile 0 
+WRB-SMOKE logfile PASS sha256 vectors, pattern, number and range parsing
+WRB-SMOKE harness DONE

@@ -59,6 +59,16 @@ int memcmp(const void *, const void *, size_t);
 #define WR_UNUSED
 #endif
 
+/* The log macro tests a compile-time constant on purpose (WR_LOG_MAX_LEVEL): MSVC warns about that at /W4 (C4127). These two brackets
+ * silence exactly that warning around the test; they expand to nothing on every other compiler. */
+#if defined(_MSC_VER)
+#define WR_CONSTCOND_BEGIN __pragma(warning(push)) __pragma(warning(disable : 4127))
+#define WR_CONSTCOND_END __pragma(warning(pop))
+#else
+#define WR_CONSTCOND_BEGIN
+#define WR_CONSTCOND_END
+#endif
+
 /* C99 has no _Static_assert. File-scope use only. name must be a unique identifier. */
 #define WR_STATIC_ASSERT(cond, name) typedef char wr_static_assert_##name[(cond) ? 1 : -1]
 

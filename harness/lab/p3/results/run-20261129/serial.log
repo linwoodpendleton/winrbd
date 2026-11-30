@@ -1,0 +1,496 @@
+[2J[01;01H[=3h[2J[01;01HBdsDxe: loading Boot0001 "UEFI QEMU HARDDISK QM00001 " from PciRoot(0x0)/Pci(0x1F,0x2)/Sata(0x0,0xFFFF,0x0)
+BdsDxe: starting Boot0001 "UEFI QEMU HARDDISK QM00001 " from PciRoot(0x0)/Pci(0x1F,0x2)/Sata(0x0,0xFFFF,0x0)
+WINRBD-WINPE-OK
+WRB-SMOKE harness START plan=992cad244c1d 
+
+Windows IP Configuration
+
+   Host Name . . . . . . . . . . . . : minint-pdsealk
+   Primary Dns Suffix  . . . . . . . : 
+   Node Type . . . . . . . . . . . . : Hybrid
+   IP Routing Enabled. . . . . . . . : No
+   WINS Proxy Enabled. . . . . . . . : No
+
+Ethernet adapter Ethernet:
+
+   Connection-specific DNS Suffix  . : 
+   Description . . . . . . . . . . . : Intel(R) 82574L Gigabit Network Connection
+   Physical Address. . . . . . . . . : 52-54-00-77-12-21
+   DHCP Enabled. . . . . . . . . . . : No
+   Autoconfiguration Enabled . . . . : Yes
+   Link-local IPv6 Address . . . . . : fe80::5630:14f1:ebcd:42f4%3(Preferred) 
+   IPv4 Address. . . . . . . . . . . : 10.77.0.21(Preferred) 
+   Subnet Mask . . . . . . . . . . . : 255.255.255.0
+   Default Gateway . . . . . . . . . : 
+   DHCPv6 IAID . . . . . . . . . . . : 55727104
+   DHCPv6 Client DUID. . . . . . . . : 00-01-00-01-32-9E-D0-25-52-54-00-77-12-21
+   DNS Servers . . . . . . . . . . . : fec0:0:0:ffff::1%1
+                                       fec0:0:0:ffff::2%1
+                                       fec0:0:0:ffff::3%1
+   NetBIOS over Tcpip. . . . . . . . : Enabled
+WRB-SMOKE T4-net PASS interface up with 10.77.0.21 
+
+Pinging 10.77.0.10 with 32 bytes of data:
+Reply from 10.77.0.10: bytes=32 time=2ms TTL=64
+Reply from 10.77.0.10: bytes=32 time=2ms TTL=64
+Reply from 10.77.0.10: bytes=32 time=1ms TTL=64
+
+Ping statistics for 10.77.0.10:
+    Packets: Sent = 3, Received = 3, Lost = 0 (0% loss),
+Approximate round trip times in milli-seconds:
+    Minimum = 1ms, Maximum = 2ms, Average = 1ms
+WRB-SMOKE T4-ping INFO monitor 10.77.0.10 ping exit code 0 
+The boot configuration data store could not be opened.
+The volume for a file has been externally altered so that the opened file is no longer valid.
+
+HKEY_LOCAL_MACHINE\SYSTEM\CurrentControlSet\Control
+    SystemStartOptions    REG_SZ     TESTSIGNING  MININT  FVEBOOT=2666496  NOVGA RDIMAGEOFFSET=8192 RDIMAGELENGTH=3161088 RDPATH=MULTI(0)DISK(0)RDISK(0)PARTITION(2)\SOURCES\BOOT.WIM
+
+WRB-SMOKE T4-bcd PASS testsigning is set in the BCD 
+Device node created. Install is complete when drivers are installed...
+Updating drivers for root\winrbd from X:\Windows\System32\winrbd\winrbd.inf.
+Drivers installed successfully.
+WRB-RC T4-install 0 
+WRB-SMOKE T4-install PASS devcon install rc=0 
+ROOT\SCSIADAPTER\0000
+    Name: winrbd RBD Virtual Adapter
+    Driver is running.
+1 matching device(s) found.
+WRB-SMOKE T4-load PASS the adapter is running 
+WRB-SMOKE T5-find INFO adapter instance=ROOT\SCSIADAPTER\0000 started=1 problem=0 status=0x0180200b
+WRB-SMOKE T5-find PASS disk=1 count=1 device=\\.\PhysicalDrive1
+WRB-RC T5-find 0 
+WRB-SMOKE T5-disk INFO winrbd disk number is 1 
+WRB-SMOKE T5-info INFO disk=1 vendor="WINRBD" product="RBD DISK" revision="0.1" serial="3ea765a300b7f" bus=SAS(10)
+WRB-SMOKE T5-info INFO length_bytes=1073741824
+WRB-SMOKE T5-info INFO geometry bytes_per_sector=512 sectors_per_track=63 tracks_per_cylinder=255 cylinders=130 media_type=12 disk_size=1073741824
+WRB-SMOKE T5-info INFO alignment logical_sector=512 physical_sector=512 sector_alignment_offset=0
+WRB-SMOKE T5-info INFO adapter max_transfer=1048576 max_physical_pages=4294967295 alignment_mask=0 bus=SAS(10) srb_type=1
+WRB-SMOKE T5-info INFO identifier code_set=2 type=1 association=0 size=23 value="WINRBD  2/3ea765a300b7f"
+WRB-SMOKE T5-info INFO attributes offline=0 read_only=0
+WRB-SMOKE T5-info INFO layout style=MBR partitions=0 signature=0x00000000
+WRB-SMOKE T5-info PASS disk=1 size=1073741824 sector=512 serial="3ea765a300b7f"
+WRB-RC T5-info 0 
+WRB-SMOKE T5-scsi INFO tur status=0x00 ready=1
+WRB-SMOKE T5-scsi INFO inquiry peripheral_qualifier=0 type=0x00 vendor="WINRBD" product="RBD DISK" version=6
+WRB-SMOKE T5-scsi INFO vpd80 serial="3ea765a300b7f"
+WRB-SMOKE T5-scsi INFO vpd83 code_set=2 association=0 type=1 length=23 value="WINRBD  2/3ea765a300b7f"
+WRB-SMOKE T5-scsi INFO readcap16 last_lba=2097151 block_length=512 size=1073741824 lbpme=1 lbprz=1
+WRB-SMOKE T5-scsi PASS disk=1 ready=1
+WRB-RC T5-scsi 0 
+WRB-RC dp-list 0 
+
+Microsoft DiskPart version 10.0.26100.1
+
+Copyright (C) Microsoft Corporation.
+On computer: MININT-PDSEALK
+
+  Disk ###  Status         Size     Free     Dyn  Gpt
+  --------  -------------  -------  -------  ---  ---
+  Disk 0    Online         1024 MB      0 B        *
+  Disk 1    Online         1024 MB  1024 MB         
+
+Disk 1 is now the selected disk.
+
+WINRBD RBD DISK SCSI Disk Device
+Disk ID: 00000000
+Type   : SAS
+Status : Online
+Path   : 0
+Target : 0
+LUN ID : 0
+Location Path : UNAVAILABLE
+Current Read-only State : No
+Read-only  : No
+Boot Disk  : No
+Pagefile Disk  : No
+Hibernation File Disk  : No
+Crashdump Disk  : No
+Clustered Disk  : No
+
+There are no volumes.
+WRB-SMOKE T5-diskpart INFO diskpart list disk and detail disk are above 
+WRB-SMOKE T6-online INFO attributes offline=0 read_only=0
+WRB-SMOKE T6-online PASS disk=1 online and writable
+WRB-RC T6-online 0 
+WRB-SMOKE T6-verify INFO verify disk=1 length=1073741824 sector=512 ranges=6 io=4195328
+WRB-SMOKE T6-verify INFO range 0 off=4193792 len=1024 sha256=0eb084030345b43b2606a2f13dc3296d17614c69bdbc14673f9d671bce416862 match=seed:7001 ms=16
+WRB-SMOKE T6-verify INFO range 1 off=20971520 len=512 sha256=dc9383e6283b0c593cf0c2744219263f58fa3a8967ae3fd5447d05c9c77bf555 match=seed:7001 ms=15
+WRB-SMOKE T6-verify INFO range 2 off=29359616 len=2097664 sha256=a78bbd86f3349424c762fd91ff87ee8f2ce09d6997c2a8340061777ad1507bea match=seed:7001 ms=250
+WRB-SMOKE T6-verify INFO range 3 off=41942528 len=4195328 sha256=9afe1f44b7323bdfde70615eb9f44b2766f5632030c0c65202c5b6ade34a16d8 match=seed:7001 ms=266
+WRB-SMOKE T6-verify INFO range 4 off=67112960 len=65536 sha256=d92601a3bb61a1dcaaf3a3062012af8c565e40c991349dc52c0e4578ea2e36d2 match=seed:7001 ms=15
+WRB-SMOKE T6-verify INFO range 5 off=314572288 len=1049600 sha256=903c4ed9ab14c7ce6123d764b64658d1ee660852e159ac60c8b07fc84b28ad11 match=seed:7001 ms=78
+WRB-SMOKE T6-verify PASS verify: 6 ranges
+WRB-RC T6-verify 0 
+WRB-SMOKE T6-fill INFO fill disk=1 length=1073741824 sector=512 ranges=5 io=4195328
+WRB-SMOKE T6-fill INFO range 0 off=734002688 len=2098176 sha256=dcb3443f6c009965f75995b15dfa90db185246f9880df5ca1a9771cc10aa9256 match=seed:7002 ms=844
+WRB-SMOKE T6-fill INFO range 1 off=796917760 len=1048576 sha256=3c3e701babbb54a98606d871635198bcb05b2831087004f74b1046023c929358 match=seed:7002 ms=344
+WRB-SMOKE T6-fill INFO range 2 off=838860288 len=4195328 sha256=01a6de8e26f2962828eaa63d3753de32fd0075937e89a4d3f0017d3209429ea5 match=seed:7002 ms=1391
+WRB-SMOKE T6-fill INFO range 3 off=943718400 len=512 sha256=fcc3c82b89ec98a0465d3379f48626f564f60832774c35b9d9a67a259a7f009c match=seed:7002 ms=16
+WRB-SMOKE T6-fill INFO range 4 off=1006631936 len=65536 sha256=b5e186f377a5bfa0a44618a7d0f9ef1af75bd5db9c023b20127f5aa54d334267 match=seed:7002 ms=47
+WRB-SMOKE T6-fill PASS fill: 5 ranges
+WRB-RC T6-fill 0 
+WRB-SMOKE T6-hash INFO hash disk=1 length=1073741824 sector=512 ranges=5 io=1048576
+WRB-SMOKE T6-hash INFO range 0 off=734002688 len=2098176 sha256=dcb3443f6c009965f75995b15dfa90db185246f9880df5ca1a9771cc10aa9256 ms=157
+WRB-SMOKE T6-hash INFO range 1 off=796917760 len=1048576 sha256=3c3e701babbb54a98606d871635198bcb05b2831087004f74b1046023c929358 ms=47
+WRB-SMOKE T6-hash INFO range 2 off=838860288 len=4195328 sha256=01a6de8e26f2962828eaa63d3753de32fd0075937e89a4d3f0017d3209429ea5 ms=203
+WRB-SMOKE T6-hash INFO range 3 off=943718400 len=512 sha256=fcc3c82b89ec98a0465d3379f48626f564f60832774c35b9d9a67a259a7f009c ms=0
+WRB-SMOKE T6-hash INFO range 4 off=1006631936 len=65536 sha256=b5e186f377a5bfa0a44618a7d0f9ef1af75bd5db9c023b20127f5aa54d334267 ms=16
+WRB-SMOKE T6-hash PASS hash: 5 ranges
+WRB-RC T6-hash 0 
+WRB-SMOKE T6-reverify INFO verify disk=1 length=1073741824 sector=512 ranges=5 io=65536
+WRB-SMOKE T6-reverify INFO range 0 off=734002688 len=2098176 sha256=dcb3443f6c009965f75995b15dfa90db185246f9880df5ca1a9771cc10aa9256 match=seed:7002 ms=250
+WRB-SMOKE T6-reverify INFO range 1 off=796917760 len=1048576 sha256=3c3e701babbb54a98606d871635198bcb05b2831087004f74b1046023c929358 match=seed:7002 ms=109
+WRB-SMOKE T6-reverify INFO range 2 off=838860288 len=4195328 sha256=01a6de8e26f2962828eaa63d3753de32fd0075937e89a4d3f0017d3209429ea5 match=seed:7002 ms=687
+WRB-SMOKE T6-reverify INFO range 3 off=943718400 len=512 sha256=fcc3c82b89ec98a0465d3379f48626f564f60832774c35b9d9a67a259a7f009c match=seed:7002 ms=0
+WRB-SMOKE T6-reverify INFO range 4 off=1006631936 len=65536 sha256=b5e186f377a5bfa0a44618a7d0f9ef1af75bd5db9c023b20127f5aa54d334267 match=seed:7002 ms=16
+WRB-SMOKE T6-reverify PASS verify: 5 ranges
+WRB-RC T6-reverify 0 
+WRB-SMOKE T6-done INFO raw ranges written; the host may read them now 
+WRB-RC dp-fs 0 
+
+Microsoft DiskPart version 10.0.26100.1
+
+Copyright (C) Microsoft Corporation.
+On computer: MININT-PDSEALK
+
+Disk 1 is now the selected disk.
+
+Virtual Disk Service error:
+This disk is already online. 
+
+
+Disk attributes cleared successfully.
+
+DiskPart succeeded in cleaning the disk.
+
+DiskPart successfully converted the selected disk to GPT format.
+
+DiskPart succeeded in creating the specified partition.
+
+    0 percent completed    0 percent completed    0 percent completed    0 percent completed    0 percent completed    0 percent completed    0 percent completed    0 percent completed    0 percent completed    0 percent completed    0 percent completed    0 percent completed  100 percent completed
+
+DiskPart successfully formatted the volume.
+
+DiskPart successfully assigned the drive letter or mount point.
+
+  Volume ###  Ltr  Label        Fs     Type        Size     Status     Info
+  ----------  ---  -----------  -----  ----------  -------  ---------  --------
+  Volume 0         WINPE        FAT32  Partition   1007 MB  Healthy    Hidden  
+* Volume 1     R   RBD          NTFS   Partition    512 MB  Healthy            
+WRB-SMOKE T7-format PASS volume R: is there 
+WRB-SMOKE T7-filegen PASS file=R:\f64.bin size=67108864 seed=7003 sha256=426b4fc9f109b0c855c8422933c31e13f67a7e9172a8b8d9fbcf757c38b218bb ms=22234
+WRB-RC T7-filegen 0 
+WRB-SMOKE T7-filecheck PASS file=R:\f64.bin size=67108864 seed=7003 sha256=426b4fc9f109b0c855c8422933c31e13f67a7e9172a8b8d9fbcf757c38b218bb read=unbuffered ms=5297
+WRB-RC T7-filecheck 0 
+The type of the file system is NTFS.
+Class not registered
+
+Volume label is RBD.
+
+WARNING!  /F parameter not specified.
+Running CHKDSK in read-only mode.
+
+Stage 1: Examining basic file system structure ...
+Progress: 0 of 256 done; Stage:  0%; Total:  4%; ETA:   0:00:02    Progress: 256 of 256 done; Stage: 100%; Total: 13%; ETA:   0:00:02 .                                                                                                                                                                                  256 file records processed.                                                        
+File verification completed.
+ Phase duration (File record verification): 119.06 milliseconds.
+Progress: 0 of 0 done; Stage: 99%; Total: 34%; ETA:   0:00:02 ..                                                                                                                                                                                 0 large file records processed.                                   
+ Phase duration (Orphan file record recovery): 2.72 milliseconds.
+Progress: 0 of 0 done; Stage: 99%; Total: 34%; ETA:   0:00:02 ...                                                                                                                                                                                0 bad file records processed.                                     
+ Phase duration (Bad file record checking): 2.39 milliseconds.
+
+Stage 2: Examining file name linkage ...
+Progress: 259 of 276 done; Stage: 93%; Total: 59%; ETA:   0:00:01    Progress: 276 of 276 done; Stage: 100%; Total: 61%; ETA:   0:00:01 .                                                                                                                                                                                  276 index entries processed.                                                       
+Index verification completed.
+ Phase duration (Index verification): 53.71 milliseconds.
+Progress: 0 of 0 done; Stage: 99%; Total: 61%; ETA:   0:00:01 ..                                                                                                                                                                                 0 unindexed files scanned.                                        
+ Phase duration (Orphan reconnection): 2.02 milliseconds.
+Progress: 0 of 0 done; Stage: 99%; Total: 61%; ETA:   0:00:01 ...                                                                                                                                                                                0 unindexed files recovered to lost and found.                    
+ Phase duration (Orphan recovery to lost and found): 1.62 milliseconds.
+Progress: 0 of 0 done; Stage: 99%; Total: 61%; ETA:   0:00:01                                                                                                                                                                                    0 reparse records processed.                                      
+Progress: 0 of 0 done; Stage: 99%; Total: 61%; ETA:   0:00:01 .                                                                                                                                                                                  0 reparse records processed.                                      
+ Phase duration (Reparse point and Object ID verification): 5.06 milliseconds.
+
+Stage 3: Examining security descriptors ...
+Security descriptor verification completed.
+ Phase duration (Security descriptor verification): 24.32 milliseconds.
+Progress: 0 of 0 done; Stage: 100%; Total: 99%; ETA:   0:00:00 ..                                                                                                                                                                                 10 data files processed.                                           
+ Phase duration (Data attribute verification): 17.97 milliseconds.
+
+Windows has scanned the file system and found no problems.
+No further action is required.
+
+    524287 KB total disk space.
+     70720 KB in 6 files.
+        72 KB in 12 indexes.
+         0 KB in bad sectors.
+      4927 KB in use by the system.
+      4240 KB occupied by the log file.
+    448568 KB available on disk.
+
+      4096 bytes in each allocation unit.
+    131071 total allocation units on disk.
+    112142 allocation units available on disk.
+Total duration: 231.67 milliseconds (231 ms).
+Unable to obtain a handle to the event log.
+WRB-RC T7-chkdsk 0 
+WRB-SMOKE T7-chkdsk PASS chkdsk found no errors 
+WRB-SMOKE T7-done INFO file system written; the host may count the cluster sessions now 
+WRB-RC dp-off 0 
+
+Microsoft DiskPart version 10.0.26100.1
+
+Copyright (C) Microsoft Corporation.
+On computer: MININT-PDSEALK
+
+Disk 1 is now the selected disk.
+
+DiskPart successfully offlined the selected disk.
+WRB-SMOKE T8-offline INFO disk offline 
+ROOT\SCSIADAPTER\0000                                       : Removed
+1 device(s) were removed.
+WRB-RC T8-remove 0 
+WRB-SMOKE T8-remove PASS devcon remove rc=0 
+WRB-SMOKE T8-gone INFO adapter_nodes=0
+WRB-SMOKE T8-gone INFO scsiport=0 bus=0 target=0 lun=0 vendor="QEMU" product="HARDDISK" claimed=1
+WRB-SMOKE T8-gone FAIL no disk with INQUIRY vendor WINRBD among PhysicalDrive0..63 (and no adapter node root\winrbd: the driver is not installed)
+WRB-RC T8-gone 1 
+WRB-SMOKE T8-removed INFO adapter removed; the host counts the cluster sessions in the next 20 seconds 
+Device node created. Install is complete when drivers are installed...
+Updating drivers for root\winrbd from X:\Windows\System32\winrbd\winrbd.inf.
+Drivers installed successfully.
+WRB-RC T8-reinstall 0 
+WRB-SMOKE T8-reinstall PASS devcon install rc=0 
+WRB-SMOKE T8-find INFO adapter instance=ROOT\SCSIADAPTER\0000 started=1 problem=0 status=0x0180200b
+WRB-SMOKE T8-find PASS disk=1 count=1 device=\\.\PhysicalDrive1
+WRB-RC T8-find 0 
+WRB-RC dp-back 0 
+
+Microsoft DiskPart version 10.0.26100.1
+
+Copyright (C) Microsoft Corporation.
+On computer: MININT-PDSEALK
+
+Disk 1 is now the selected disk.
+
+Virtual Disk Service error:
+This disk is already online. 
+
+
+Disk attributes cleared successfully.
+
+Partition 1 is now the selected partition.
+
+DiskPart successfully assigned the drive letter or mount point.
+
+  Volume ###  Ltr  Label        Fs     Type        Size     Status     Info
+  ----------  ---  -----------  -----  ----------  -------  ---------  --------
+  Volume 0         WINPE        FAT32  Partition   1007 MB  Healthy    Hidden  
+* Volume 1     R   RBD          NTFS   Partition    512 MB  Healthy            
+WRB-SMOKE T8-volume PASS volume R: is there 
+WRB-SMOKE T8-filecheck PASS file=R:\f64.bin size=67108864 seed=7003 sha256=426b4fc9f109b0c855c8422933c31e13f67a7e9172a8b8d9fbcf757c38b218bb read=unbuffered ms=5234
+WRB-RC T8-filecheck 0 
+WRB-SMOKE T9-loop INFO start iterations=40 
+WRB-SMOKE T9-w1 PASS file=R:\loop.bin size=8388608 seed=8001 sha256=7429e4f0e74c11b8d0335c5372c66f5b5e5f6a638b17935a06c5fc5016a7f5a4 ms=2875
+WRB-SMOKE T9-c1 PASS file=R:\loop.bin size=8388608 seed=8001 sha256=7429e4f0e74c11b8d0335c5372c66f5b5e5f6a638b17935a06c5fc5016a7f5a4 read=unbuffered ms=516
+WRB-SMOKE T9-w2 PASS file=R:\loop.bin size=8388608 seed=8002 sha256=bca932a05c192c13f54e226f72ee958d012498e51edfeda37041781cc8d9098f ms=2312
+WRB-SMOKE T9-c2 PASS file=R:\loop.bin size=8388608 seed=8002 sha256=bca932a05c192c13f54e226f72ee958d012498e51edfeda37041781cc8d9098f read=unbuffered ms=610
+WRB-SMOKE T9-w3 PASS file=R:\loop.bin size=8388608 seed=8003 sha256=9492dc67c58a20dddb29d0a2162528e7d95133f52d41b5b9d74610873c7cdbbe ms=2093
+WRB-SMOKE T9-c3 PASS file=R:\loop.bin size=8388608 seed=8003 sha256=9492dc67c58a20dddb29d0a2162528e7d95133f52d41b5b9d74610873c7cdbbe read=unbuffered ms=625
+WRB-SMOKE T9-w4 PASS file=R:\loop.bin size=8388608 seed=8004 sha256=aaa655de2617b3e068889e5f7e46d48808b2f0829e89c8905a520817b42a4f12 ms=2031
+WRB-SMOKE T9-c4 PASS file=R:\loop.bin size=8388608 seed=8004 sha256=aaa655de2617b3e068889e5f7e46d48808b2f0829e89c8905a520817b42a4f12 read=unbuffered ms=531
+WRB-SMOKE T9-w5 PASS file=R:\loop.bin size=8388608 seed=8005 sha256=c0bed4bd7bb0df04d991e51327a2428b0d877b44eefaefd9b9b16cc467ad5051 ms=2766
+WRB-SMOKE T9-c5 PASS file=R:\loop.bin size=8388608 seed=8005 sha256=c0bed4bd7bb0df04d991e51327a2428b0d877b44eefaefd9b9b16cc467ad5051 read=unbuffered ms=469
+WRB-SMOKE T9-w6 PASS file=R:\loop.bin size=8388608 seed=8006 sha256=6f1a533273a7aa4793576646ecb715eb266e087a1bcfc7f9d79499a1859145e6 ms=2265
+WRB-SMOKE T9-c6 PASS file=R:\loop.bin size=8388608 seed=8006 sha256=6f1a533273a7aa4793576646ecb715eb266e087a1bcfc7f9d79499a1859145e6 read=unbuffered ms=937
+WRB-SMOKE T9-w7 PASS file=R:\loop.bin size=8388608 seed=8007 sha256=cc1b74350ecc40b2b2a444af9a1e42561331e7749d11ae5c170f7a5960377730 ms=3437
+WRB-SMOKE T9-c7 PASS file=R:\loop.bin size=8388608 seed=8007 sha256=cc1b74350ecc40b2b2a444af9a1e42561331e7749d11ae5c170f7a5960377730 read=unbuffered ms=1047
+WRB-SMOKE T9-w8 PASS file=R:\loop.bin size=8388608 seed=8008 sha256=3becd17a5cf20b1e4198c6c9cca712519880bf1cc44dcb546110366ee7131a62 ms=4187
+WRB-SMOKE T9-c8 PASS file=R:\loop.bin size=8388608 seed=8008 sha256=3becd17a5cf20b1e4198c6c9cca712519880bf1cc44dcb546110366ee7131a62 read=unbuffered ms=609
+WRB-SMOKE T9-w9 PASS file=R:\loop.bin size=8388608 seed=8009 sha256=0f9a4124fb560841a96a9751cfefd965d7785f87f6a96c93748fdd092d6dae64 ms=3625
+WRB-SMOKE T9-c9 PASS file=R:\loop.bin size=8388608 seed=8009 sha256=0f9a4124fb560841a96a9751cfefd965d7785f87f6a96c93748fdd092d6dae64 read=unbuffered ms=968
+WRB-SMOKE T9-w10 PASS file=R:\loop.bin size=8388608 seed=8010 sha256=0ac2f33b30be82ec31dce4c3951b92813ab9a1d7366f1a9f11e85835d22124df ms=78047
+WRB-SMOKE T9-c10 PASS file=R:\loop.bin size=8388608 seed=8010 sha256=0ac2f33b30be82ec31dce4c3951b92813ab9a1d7366f1a9f11e85835d22124df read=unbuffered ms=703
+WRB-SMOKE T9-w11 PASS file=R:\loop.bin size=8388608 seed=8011 sha256=1b2153fe795a45fcb9b8b52f2db93cf32dc64f16bd57419ecec3f8195453cb61 ms=5844
+WRB-SMOKE T9-c11 PASS file=R:\loop.bin size=8388608 seed=8011 sha256=1b2153fe795a45fcb9b8b52f2db93cf32dc64f16bd57419ecec3f8195453cb61 read=unbuffered ms=797
+WRB-SMOKE T9-w12 PASS file=R:\loop.bin size=8388608 seed=8012 sha256=51cc36912c814c77d7c2aac3bfe9e7c2d0f022dbd468b1285642e973e9ed0b1d ms=4063
+WRB-SMOKE T9-c12 PASS file=R:\loop.bin size=8388608 seed=8012 sha256=51cc36912c814c77d7c2aac3bfe9e7c2d0f022dbd468b1285642e973e9ed0b1d read=unbuffered ms=734
+WRB-SMOKE T9-w13 PASS file=R:\loop.bin size=8388608 seed=8013 sha256=f1f29adb6c0699533741f9faf199c7d779a3e858606c3e59b5393c5e692232c7 ms=7313
+WRB-SMOKE T9-c13 PASS file=R:\loop.bin size=8388608 seed=8013 sha256=f1f29adb6c0699533741f9faf199c7d779a3e858606c3e59b5393c5e692232c7 read=unbuffered ms=546
+WRB-SMOKE T9-w14 PASS file=R:\loop.bin size=8388608 seed=8014 sha256=9bf90f494a0f7b864483b6da3988e4940b4043c9084254d33098be37a956b4d5 ms=3266
+WRB-SMOKE T9-c14 PASS file=R:\loop.bin size=8388608 seed=8014 sha256=9bf90f494a0f7b864483b6da3988e4940b4043c9084254d33098be37a956b4d5 read=unbuffered ms=547
+WRB-SMOKE T9-w15 PASS file=R:\loop.bin size=8388608 seed=8015 sha256=018dc566870c6405f39ae4f11c761a313f55ec7b42620c6b3ffddd6042945932 ms=2391
+WRB-SMOKE T9-c15 PASS file=R:\loop.bin size=8388608 seed=8015 sha256=018dc566870c6405f39ae4f11c761a313f55ec7b42620c6b3ffddd6042945932 read=unbuffered ms=515
+WRB-SMOKE T9-w16 PASS file=R:\loop.bin size=8388608 seed=8016 sha256=5b46713aa98962e8a7c14544cdcad20ec4df9129f482e1420b91a6a473c2409f ms=2469
+WRB-SMOKE T9-c16 PASS file=R:\loop.bin size=8388608 seed=8016 sha256=5b46713aa98962e8a7c14544cdcad20ec4df9129f482e1420b91a6a473c2409f read=unbuffered ms=734
+WRB-SMOKE T9-w17 PASS file=R:\loop.bin size=8388608 seed=8017 sha256=f6da2822d4576e7e5470fc6801ebb9fc7872fa1af29b1626371f8de467c80e2a ms=2234
+WRB-SMOKE T9-c17 PASS file=R:\loop.bin size=8388608 seed=8017 sha256=f6da2822d4576e7e5470fc6801ebb9fc7872fa1af29b1626371f8de467c80e2a read=unbuffered ms=516
+WRB-SMOKE T9-w18 PASS file=R:\loop.bin size=8388608 seed=8018 sha256=71e39f7b6c956e1bb67e8892852be372b423fbd773bb308e6e29eecdd42cded1 ms=2484
+WRB-SMOKE T9-c18 PASS file=R:\loop.bin size=8388608 seed=8018 sha256=71e39f7b6c956e1bb67e8892852be372b423fbd773bb308e6e29eecdd42cded1 read=unbuffered ms=453
+WRB-SMOKE T9-w19 PASS file=R:\loop.bin size=8388608 seed=8019 sha256=07148392df8425e4170dfcd3b4ff8e0443e9f1bb585597ac4f6d8efa4aa23fa1 ms=2203
+WRB-SMOKE T9-c19 PASS file=R:\loop.bin size=8388608 seed=8019 sha256=07148392df8425e4170dfcd3b4ff8e0443e9f1bb585597ac4f6d8efa4aa23fa1 read=unbuffered ms=438
+WRB-SMOKE T9-w20 PASS file=R:\loop.bin size=8388608 seed=8020 sha256=396793f35152cc90e5538e996af72439cfc3225650d3704c08d629e4f0fcd39c ms=2188
+WRB-SMOKE T9-c20 PASS file=R:\loop.bin size=8388608 seed=8020 sha256=396793f35152cc90e5538e996af72439cfc3225650d3704c08d629e4f0fcd39c read=unbuffered ms=735
+WRB-SMOKE T9-w21 PASS file=R:\loop.bin size=8388608 seed=8021 sha256=86ccfba8e96359b322673fd5930f1a7fc9b582caedbb17279229a9af6a17cbf3 ms=2422
+WRB-SMOKE T9-c21 PASS file=R:\loop.bin size=8388608 seed=8021 sha256=86ccfba8e96359b322673fd5930f1a7fc9b582caedbb17279229a9af6a17cbf3 read=unbuffered ms=562
+WRB-SMOKE T9-w22 PASS file=R:\loop.bin size=8388608 seed=8022 sha256=be23527b008fd7462e3a0b1f33c9d940081a7a621e395016fb5f901e15f7cc2f ms=2906
+WRB-SMOKE T9-c22 PASS file=R:\loop.bin size=8388608 seed=8022 sha256=be23527b008fd7462e3a0b1f33c9d940081a7a621e395016fb5f901e15f7cc2f read=unbuffered ms=500
+WRB-SMOKE T9-w23 PASS file=R:\loop.bin size=8388608 seed=8023 sha256=5ca80e9faa63eaa3d18bce9c127efb352457e83a5cef89ecf84e879cf4b91b44 ms=2781
+WRB-SMOKE T9-c23 PASS file=R:\loop.bin size=8388608 seed=8023 sha256=5ca80e9faa63eaa3d18bce9c127efb352457e83a5cef89ecf84e879cf4b91b44 read=unbuffered ms=469
+WRB-SMOKE T9-w24 PASS file=R:\loop.bin size=8388608 seed=8024 sha256=06acbe3c03c3389d68fa66c719e244f80ecf7814ec77e3aede2b979997598432 ms=3203
+WRB-SMOKE T9-c24 PASS file=R:\loop.bin size=8388608 seed=8024 sha256=06acbe3c03c3389d68fa66c719e244f80ecf7814ec77e3aede2b979997598432 read=unbuffered ms=500
+WRB-SMOKE T9-w25 PASS file=R:\loop.bin size=8388608 seed=8025 sha256=942e1a55d3eba2d864d53312c579fc203e1de445c02bc7337ab716710d19b611 ms=5046
+WRB-SMOKE T9-c25 PASS file=R:\loop.bin size=8388608 seed=8025 sha256=942e1a55d3eba2d864d53312c579fc203e1de445c02bc7337ab716710d19b611 read=unbuffered ms=531
+WRB-SMOKE T9-w26 PASS file=R:\loop.bin size=8388608 seed=8026 sha256=ba8c06537794a67aee1653fa7b5d87171f96df3dbb8348214645de8d78ec2127 ms=5859
+WRB-SMOKE T9-c26 PASS file=R:\loop.bin size=8388608 seed=8026 sha256=ba8c06537794a67aee1653fa7b5d87171f96df3dbb8348214645de8d78ec2127 read=unbuffered ms=469
+WRB-SMOKE T9-w27 PASS file=R:\loop.bin size=8388608 seed=8027 sha256=5260b581f012cec131814c50106fb741de371c8dc19178231c77035d75068b03 ms=4782
+WRB-SMOKE T9-c27 PASS file=R:\loop.bin size=8388608 seed=8027 sha256=5260b581f012cec131814c50106fb741de371c8dc19178231c77035d75068b03 read=unbuffered ms=484
+WRB-SMOKE T9-w28 PASS file=R:\loop.bin size=8388608 seed=8028 sha256=c8fe65c31298d0d619260337dd7734d968bfa042e38f54517960e6681509e9ed ms=2531
+WRB-SMOKE T9-c28 PASS file=R:\loop.bin size=8388608 seed=8028 sha256=c8fe65c31298d0d619260337dd7734d968bfa042e38f54517960e6681509e9ed read=unbuffered ms=437
+WRB-SMOKE T9-w29 PASS file=R:\loop.bin size=8388608 seed=8029 sha256=f43881f41bf39cfe0d1dfd63dbe75569e9a558b61ee9f54d2fcb8b56495b01d6 ms=2610
+WRB-SMOKE T9-c29 PASS file=R:\loop.bin size=8388608 seed=8029 sha256=f43881f41bf39cfe0d1dfd63dbe75569e9a558b61ee9f54d2fcb8b56495b01d6 read=unbuffered ms=562
+WRB-SMOKE T9-w30 PASS file=R:\loop.bin size=8388608 seed=8030 sha256=3b99dc273b6c0ee9dc209f204af4b06679959f7b349de7e8c599a3e2e533483a ms=2375
+WRB-SMOKE T9-c30 PASS file=R:\loop.bin size=8388608 seed=8030 sha256=3b99dc273b6c0ee9dc209f204af4b06679959f7b349de7e8c599a3e2e533483a read=unbuffered ms=532
+WRB-SMOKE T9-w31 PASS file=R:\loop.bin size=8388608 seed=8031 sha256=76749c1de20ad8548cb67e2e93df29c4fc01a2850a25cb8f20610c47a5012417 ms=2328
+WRB-SMOKE T9-c31 PASS file=R:\loop.bin size=8388608 seed=8031 sha256=76749c1de20ad8548cb67e2e93df29c4fc01a2850a25cb8f20610c47a5012417 read=unbuffered ms=531
+WRB-SMOKE T9-w32 PASS file=R:\loop.bin size=8388608 seed=8032 sha256=d1007dc622b5cfb9de1ba8fd4eecaa204c1d9e2cd5850e3718c235218a476e49 ms=2281
+WRB-SMOKE T9-c32 PASS file=R:\loop.bin size=8388608 seed=8032 sha256=d1007dc622b5cfb9de1ba8fd4eecaa204c1d9e2cd5850e3718c235218a476e49 read=unbuffered ms=484
+WRB-SMOKE T9-w33 PASS file=R:\loop.bin size=8388608 seed=8033 sha256=ea90751e470d570e88ec7cb719a22047ee19bcee486dcb6344dabbde4c4d6627 ms=2609
+WRB-SMOKE T9-c33 PASS file=R:\loop.bin size=8388608 seed=8033 sha256=ea90751e470d570e88ec7cb719a22047ee19bcee486dcb6344dabbde4c4d6627 read=unbuffered ms=656
+WRB-SMOKE T9-w34 PASS file=R:\loop.bin size=8388608 seed=8034 sha256=269bb8d20d92af4de6d025f2ccfcd69aa680df08b8d439e3e77393fde5eb4700 ms=2562
+WRB-SMOKE T9-c34 PASS file=R:\loop.bin size=8388608 seed=8034 sha256=269bb8d20d92af4de6d025f2ccfcd69aa680df08b8d439e3e77393fde5eb4700 read=unbuffered ms=469
+WRB-SMOKE T9-w35 PASS file=R:\loop.bin size=8388608 seed=8035 sha256=1a9eb668cd3c3e294cecedda3fc291a2f04c74b6d345fe41e010d4d30a907bc1 ms=2172
+WRB-SMOKE T9-c35 PASS file=R:\loop.bin size=8388608 seed=8035 sha256=1a9eb668cd3c3e294cecedda3fc291a2f04c74b6d345fe41e010d4d30a907bc1 read=unbuffered ms=468
+WRB-SMOKE T9-w36 PASS file=R:\loop.bin size=8388608 seed=8036 sha256=eed91341fb623413b82fb44f737d24d239218b95060b38a5e3b2ee74d0a00e96 ms=2391
+WRB-SMOKE T9-c36 PASS file=R:\loop.bin size=8388608 seed=8036 sha256=eed91341fb623413b82fb44f737d24d239218b95060b38a5e3b2ee74d0a00e96 read=unbuffered ms=406
+WRB-SMOKE T9-w37 PASS file=R:\loop.bin size=8388608 seed=8037 sha256=f00d290726fbe0ce11397da26c1765d0257288eea1eea3cce6dda6525736db4b ms=2485
+WRB-SMOKE T9-c37 PASS file=R:\loop.bin size=8388608 seed=8037 sha256=f00d290726fbe0ce11397da26c1765d0257288eea1eea3cce6dda6525736db4b read=unbuffered ms=438
+WRB-SMOKE T9-w38 PASS file=R:\loop.bin size=8388608 seed=8038 sha256=9dc82bbccc7d1940f65024abb6a4e46cec481bcb98882f31cc60db3d1ae75b6b ms=2437
+WRB-SMOKE T9-c38 PASS file=R:\loop.bin size=8388608 seed=8038 sha256=9dc82bbccc7d1940f65024abb6a4e46cec481bcb98882f31cc60db3d1ae75b6b read=unbuffered ms=453
+WRB-SMOKE T9-w39 PASS file=R:\loop.bin size=8388608 seed=8039 sha256=3d19e93f72aaac7858e8bb302917cc9b1edc50d748cc03b3a1436bfda6c6b053 ms=4031
+WRB-SMOKE T9-c39 PASS file=R:\loop.bin size=8388608 seed=8039 sha256=3d19e93f72aaac7858e8bb302917cc9b1edc50d748cc03b3a1436bfda6c6b053 read=unbuffered ms=796
+WRB-SMOKE T9-w40 PASS file=R:\loop.bin size=8388608 seed=8040 sha256=59fe25593af83c52ba9df3f55137ed1edebb6a147b55f89ae8e486aeb4f14bd4 ms=3546
+WRB-SMOKE T9-c40 PASS file=R:\loop.bin size=8388608 seed=8040 sha256=59fe25593af83c52ba9df3f55137ed1edebb6a147b55f89ae8e486aeb4f14bd4 read=unbuffered ms=735
+WRB-SMOKE T9-loop-end INFO end 
+WRB-SMOKE T9-intact PASS file=R:\f64.bin size=67108864 seed=7003 sha256=426b4fc9f109b0c855c8422933c31e13f67a7e9172a8b8d9fbcf757c38b218bb read=unbuffered ms=6657
+WRB-RC T9-intact 0 
+WRB-RC dp-off2 0 
+
+Microsoft DiskPart version 10.0.26100.1
+
+Copyright (C) Microsoft Corporation.
+On computer: MININT-PDSEALK
+
+Disk 1 is now the selected disk.
+
+DiskPart successfully offlined the selected disk.
+ROOT\SCSIADAPTER\0000                                       : Removed
+1 device(s) were removed.
+WRB-RC T10-badpool-rm 0 
+WRB-SMOKE T10-badpool-rm PASS devcon remove rc=0 
+Device node created. Install is complete when drivers are installed...
+Updating drivers for root\winrbd from X:\Windows\System32\winrbd\winrbd.inf.
+Drivers installed successfully.
+WRB-RC T10-badpool-in 0 
+WRB-SMOKE T10-badpool-in PASS devcon install rc=0 
+WRB-SMOKE T10-badpool-nodisk INFO adapter instance=ROOT\SCSIADAPTER\0000 started=1 problem=0 status=0x0180200b
+WRB-SMOKE T10-badpool-nodisk INFO adapter_nodes=1
+WRB-SMOKE T10-badpool-nodisk INFO scsiport=0 bus=0 target=0 lun=0 vendor="QEMU" product="HARDDISK" claimed=1
+WRB-SMOKE T10-badpool-nodisk INFO scsiport=1 luns=0
+WRB-SMOKE T10-badpool-nodisk FAIL no disk with INQUIRY vendor WINRBD among PhysicalDrive0..63
+WRB-RC T10-badpool-nodisk 1 
+ROOT\SCSIADAPTER\0000                                       : Removed
+1 device(s) were removed.
+WRB-RC T10-badpool-rm2 0 
+WRB-SMOKE T10-badpool-rm2 PASS devcon remove rc=0 
+Device node created. Install is complete when drivers are installed...
+Updating drivers for root\winrbd from X:\Windows\System32\winrbd\winrbd.inf.
+Drivers installed successfully.
+WRB-RC T10-badpool-back 0 
+WRB-SMOKE T10-badpool-back PASS devcon install rc=0 
+WRB-SMOKE T10-badpool-disk INFO adapter instance=ROOT\SCSIADAPTER\0000 started=1 problem=0 status=0x0180200b
+WRB-SMOKE T10-badpool-disk PASS disk=1 count=1 device=\\.\PhysicalDrive1
+WRB-RC T10-badpool-disk 0 
+ROOT\SCSIADAPTER\0000                                       : Removed
+1 device(s) were removed.
+WRB-RC T10-badmon-rm 0 
+WRB-SMOKE T10-badmon-rm PASS devcon remove rc=0 
+Device node created. Install is complete when drivers are installed...
+Updating drivers for root\winrbd from X:\Windows\System32\winrbd\winrbd.inf.
+Drivers installed successfully.
+WRB-RC T10-badmon-in 0 
+WRB-SMOKE T10-badmon-in PASS devcon install rc=0 
+WRB-SMOKE T10-badmon-nodisk INFO adapter instance=ROOT\SCSIADAPTER\0000 started=1 problem=0 status=0x0180200b
+WRB-SMOKE T10-badmon-nodisk INFO adapter_nodes=1
+WRB-SMOKE T10-badmon-nodisk INFO scsiport=0 bus=0 target=0 lun=0 vendor="QEMU" product="HARDDISK" claimed=1
+WRB-SMOKE T10-badmon-nodisk INFO scsiport=1 luns=0
+WRB-SMOKE T10-badmon-nodisk FAIL no disk with INQUIRY vendor WINRBD among PhysicalDrive0..63
+WRB-RC T10-badmon-nodisk 1 
+ROOT\SCSIADAPTER\0000                                       : Removed
+1 device(s) were removed.
+WRB-RC T10-badmon-rm2 0 
+WRB-SMOKE T10-badmon-rm2 PASS devcon remove rc=0 
+Device node created. Install is complete when drivers are installed...
+Updating drivers for root\winrbd from X:\Windows\System32\winrbd\winrbd.inf.
+Drivers installed successfully.
+WRB-RC T10-badmon-back 0 
+WRB-SMOKE T10-badmon-back PASS devcon install rc=0 
+WRB-SMOKE T10-badmon-disk INFO adapter instance=ROOT\SCSIADAPTER\0000 started=1 problem=0 status=0x0180200b
+WRB-SMOKE T10-badmon-disk PASS disk=1 count=1 device=\\.\PhysicalDrive1
+WRB-RC T10-badmon-disk 0 
+ROOT\SCSIADAPTER\0000                                       : Removed
+1 device(s) were removed.
+WRB-RC T10-badblock-rm 0 
+WRB-SMOKE T10-badblock-rm PASS devcon remove rc=0 
+Device node created. Install is complete when drivers are installed...
+Updating drivers for root\winrbd from X:\Windows\System32\winrbd\winrbd.inf.
+Drivers installed successfully.
+WRB-RC T10-badblock-in 0 
+WRB-SMOKE T10-badblock-in PASS devcon install rc=0 
+WRB-SMOKE T10-badblock-nodisk INFO adapter instance=ROOT\SCSIADAPTER\0000 started=1 problem=0 status=0x0180200b
+WRB-SMOKE T10-badblock-nodisk INFO adapter_nodes=1
+WRB-SMOKE T10-badblock-nodisk INFO scsiport=0 bus=0 target=0 lun=0 vendor="QEMU" product="HARDDISK" claimed=1
+WRB-SMOKE T10-badblock-nodisk INFO scsiport=1 luns=0
+WRB-SMOKE T10-badblock-nodisk FAIL no disk with INQUIRY vendor WINRBD among PhysicalDrive0..63
+WRB-RC T10-badblock-nodisk 1 
+ROOT\SCSIADAPTER\0000                                       : Removed
+1 device(s) were removed.
+WRB-RC T10-badblock-rm2 0 
+WRB-SMOKE T10-badblock-rm2 PASS devcon remove rc=0 
+Device node created. Install is complete when drivers are installed...
+Updating drivers for root\winrbd from X:\Windows\System32\winrbd\winrbd.inf.
+Drivers installed successfully.
+WRB-RC T10-badblock-back 0 
+WRB-SMOKE T10-badblock-back PASS devcon install rc=0 
+WRB-SMOKE T10-badblock-disk INFO adapter instance=ROOT\SCSIADAPTER\0000 started=1 problem=0 status=0x0180200b
+WRB-SMOKE T10-badblock-disk PASS disk=1 count=1 device=\\.\PhysicalDrive1
+WRB-RC T10-badblock-disk 0 
+ROOT\SCSIADAPTER\0000                                       : Removed
+1 device(s) were removed.
+WRB-RC T10-badkey-rm 0 
+WRB-SMOKE T10-badkey-rm PASS devcon remove rc=0 
+Device node created. Install is complete when drivers are installed...
+Updating drivers for root\winrbd from X:\Windows\System32\winrbd\winrbd.inf.
+Drivers installed successfully.
+WRB-RC T10-badkey-in 0 
+WRB-SMOKE T10-badkey-in PASS devcon install rc=0 
+WRB-SMOKE T10-badkey-nodisk INFO adapter instance=ROOT\SCSIADAPTER\0000 started=1 problem=0 status=0x0180200b
+WRB-SMOKE T10-badkey-nodisk INFO adapter_nodes=1
+WRB-SMOKE T10-badkey-nodisk INFO scsiport=0 bus=0 target=0 lun=0 vendor="QEMU" product="HARDDISK" claimed=1
+WRB-SMOKE T10-badkey-nodisk INFO scsiport=1 luns=0
+WRB-SMOKE T10-badkey-nodisk FAIL no disk with INQUIRY vendor WINRBD among PhysicalDrive0..63
+WRB-RC T10-badkey-nodisk 1 
+ROOT\SCSIADAPTER\0000                                       : Removed
+1 device(s) were removed.
+WRB-RC T10-badkey-rm2 0 
+WRB-SMOKE T10-badkey-rm2 PASS devcon remove rc=0 
+Device node created. Install is complete when drivers are installed...
+Updating drivers for root\winrbd from X:\Windows\System32\winrbd\winrbd.inf.
+Drivers installed successfully.
+WRB-RC T10-badkey-back 0 
+WRB-SMOKE T10-badkey-back PASS devcon install rc=0 
+WRB-SMOKE T10-badkey-disk INFO adapter instance=ROOT\SCSIADAPTER\0000 started=1 problem=0 status=0x0180200b
+WRB-SMOKE T10-badkey-disk PASS disk=1 count=1 device=\\.\PhysicalDrive1
+WRB-RC T10-badkey-disk 0 
+WRB-SMOKE DONE INFO the guest script ended 

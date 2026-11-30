@@ -18,6 +18,8 @@ component in the Build Tools install.
 
 Binaries produced this way are **unsigned**. See "Signing" at the end.
 
+CI: `.github/workflows/windows-driver.yml` builds the driver the same way on a GitHub-hosted Windows runner (Release and Debug, and the must-fix Code Analysis on both). It was written against this procedure on the build host and has not yet been run on a hosted runner; the runner's MSVC is newer than the 14.43 the zero-warning results below were measured with.
+
 ## What was verified
 
 | Item | Value |
@@ -106,6 +108,14 @@ unzip -p pkg.nupkg .signature.p7s > sig.p7s
 openssl cms -verify -noverify -inform DER -in sig.p7s -binary -out /dev/null -certsout certs.pem
 openssl crl2pkcs7 -nocrl -certfile certs.pem | openssl pkcs7 -print_certs -noout
 ```
+
+`restore-wdk.ps1` (this directory) does the download, the hash check and the restore in one step:
+
+```
+powershell -NoProfile -ExecutionPolicy Bypass -File restore-wdk.ps1 -Out D:\wb\packages [-NuGet C:\tools\nuget.exe] [-Feed D:\wb\nuget-local]
+```
+
+It fetches the three packages from `api.nuget.org`, compares each with the SHA-256 listed above (a package that does not match is deleted and the script stops) and runs `nuget install` from the local feed. Changing the version is a deliberate edit of that script and of this README. It is also what `.github/workflows/windows-driver.yml` runs.
 
 If the build machine has a slow internet connection, download the three files
 elsewhere, copy them into a local feed directory, and restore from there:
@@ -215,29 +225,43 @@ Expect: `8664 machine (x64)`, `20B magic # (PE32+)`, `1 subsystem (Native)`,
 entry point `GsDriverEntry`, and `storport.sys` in the imports. `powershell
 Get-AuthenticodeSignature` reports `NotSigned`.
 
-## 6. For winrbd's own driver
+## 6. winrbd's own driver
 
-Use the same three imports in the new driver project (and the same
-`ConfigurationType=Driver`, `DriverType=WDM`, `TargetVersion=Windows10`
-properties WNBD uses). Pin `WinrbdWdkVersion` explicitly in the project so a
-future package update is a deliberate change, and check the new project for
-the notes below.
+`windows/driver/winrbd.vcxproj` is built with the same three imports and the same `ConfigurationType=Driver`, `DriverType=WDM`, `TargetVersion=Windows10` properties WNBD uses. By default it finds the sheets in `windows/build/msbuild/` (so a copy of the repository builds as it is) and `WinrbdPackages` on the command line; pin `WinrbdWdkVersion` in the project if a package update must be a deliberate change. `build-driver.cmd` wraps it:
+
+```
+build-driver.cmd <Release|Debug> <source-root> [packages-dir] [analyze|recommended]
+```
+
+It looks for `VsDevCmd.bat` in `%WRB_VSDEVCMD%`, then in the Build Tools path of section 1, then in the newest Visual Studio that `vswhere` reports (a hosted CI runner has Enterprise, not Build Tools).
+
+`<source-root>` is a copy of the repository (it holds `core\` and `windows\`; never build inside the git checkout or a submodule). The output is `<source-root>\windows\driver\out\<Config>\winrbd.sys` (unsigned), `winrbd.inf`, `winrbd\winrbd.cat` (unsigned) and `pdb\winrbd.pdb`. The project compiles `core/` into the driver from `core/sources.txt` at `/W4 /WX` under `/kernel`.
+
+What building the driver (as opposed to WNBD) showed, in addition to the notes of section 3:
+
+- **`<stdint.h>`.** The MSVC header pulls in `<vcruntime.h>`, which redefines macros of the WDK's `km\crt\crtdefs.h` (an error at `/WX`); the user-mode and kernel C headers do not mix. The project puts `windows/driver/src/km` first in the include path: it has a `stdint.h` with only the types and limits the core uses (and a `WR_HOST_CONFIG_HEADER` that maps the memory primitives to the kernel's `memcpy` family). Do not "fix" it by adding the MSVC include directory.
+- **Code Analysis for Drivers.** The NuGet sheets run `cl /analyze` with the C++ engine (`EspXEngine.dll`) and the rule set you give (`DriverMustFixRules.ruleset`, `DriverRecommendedRules.ruleset` are in the WDK package under `CodeAnalysis\`), but **do not add the WDK's own plugin** (`bin\<version>d\DRIVERS.dll`): without it no driver rule runs (the first run reported nothing the plugin finds, for example `PAGED_CODE` in a function that is not in a paged segment). `winrbd.vcxproj` adds `/analyze:plugin` when `RunCodeAnalysis=true`. Static Driver Verifier needs the full WDK and is not part of this setup.
+- **Libraries.** `$(DDK_LIB_PATH)` must have its trailing backslash (the sheets provide it); `netio.lib` carries `WskRegister` and friends, `cng.lib` `BCryptGenRandom` in kernel mode, `storport.lib` the port driver, `libcntpr.lib` the string and memory helpers.
+- **`HW_INITIALIZATION_DATA.HwFindAdapter` is a `PVOID`** and a virtual miniport's `HwFindAdapter` has seven parameters (`VIRTUAL_HW_FIND_ADAPTER`): a `#pragma warning(suppress : 4152)` and a cast, as WNBD does.
 
 Known quirks of the shim:
 
-- Only `x64` is wired up (`WDK.x64.*` sheets, `Microsoft.Windows.WDK.x64`).
-  ARM64 would need the ARM64 WDK package and the matching sheets.
-- The `Analyze` configuration (static driver verifier) is untouched and not
-  verified here.
-- If msbuild reports `MSB4011` about a sheet imported twice, remove the
-  duplicate import from the shim rather than editing the WDK package.
+- Only `x64` is wired up (`WDK.x64.*` sheets, `Microsoft.Windows.WDK.x64`). ARM64 would need the ARM64 WDK package and the matching sheets.
+- The `Analyze` configuration of WNBD (static driver verifier) is untouched and not verified here; winrbd has no such configuration.
+- If msbuild reports `MSB4011` about a sheet imported twice, remove the duplicate import from the shim rather than editing the WDK package.
+- The test-signing and driver-store side effects of a build are off: `SignMode=Off` (section 3). The build creates no certificate. `winrbd.cat` is generated by `Inf2Cat` and is **unsigned**.
+
+**A lab-only build with the log lines on a serial port.** `set WrbLabSerial=true` (or `/p:WrbLabSerial=true`) before `build-driver.cmd` adds `src\wrb_lab_serial.c` and `WRB_LAB_SERIAL_LOG`: every `WRB_LOG_*` line is then also written, byte by byte with a bounded wait, to the 16550 at I/O port `0x2F8` (COM2 of a QEMU q35 guest), so a WinPE test guest without a kernel debugger can show them (`harness/lab/p3`, `P3_LAB_SERIAL=1`). The default build has none of this (the same 317,440-byte Release as before), the file is not in the project unless the property is `true`, and the lines are the same literal formats with numeric arguments, so no key and no configuration value reaches this sink either. Never ship such a build; never run it on a physical machine, where port `0x2F8` may be something else.
+
+`check-driver-sources.sh` (this directory) is the mechanical check of the rules the compiler cannot enforce (no pageable code, no allocation outside attach time, no secret in a log call, SPDX and WNBD notices): run it before committing a change under `windows/driver/`.
 
 ## Signing
 
 The binaries from this procedure are **unsigned**: no test certificate, no
 production certificate. Setting up test signing (enabling test-signing mode on
 a test machine, creating or choosing a test certificate, signing, installing)
-is out of scope here; the project's signing policy is in the top-level
+is out of scope here; what was done in a throwaway WinPE guest, step by step, is in
+[`../README.md`](../README.md) ("Test-sign and run") and `harness/lab/p3/`. The project's signing policy is in the top-level
 [README.md](../../README.md#signing-policy): development uses test-signing
 with Secure Boot off, and the project ships no production-signed binaries.
 Never use a certificate you would not hand to the public for test signing.

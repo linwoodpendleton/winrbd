@@ -155,7 +155,7 @@ wr_status wri_client_layout(const wr_config *cfg, wri_layout *lay)
 {
 	take t;
 	parts p;
-	size_t cxn = 0, monn = 0, stride, mapa = 0, mapb = 0, osda = 0, osdb = 0;
+	size_t cxn = 0, monn = 0, stride = 0, mapa = 0, mapb = 0, osda = 0, osdb = 0;
 	wr_status st;
 
 	if (lay == NULL)

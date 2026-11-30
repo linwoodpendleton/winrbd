@@ -20,7 +20,7 @@ static wr_status ctl_stride(const wr_config *cfg, size_t *stride)
 
 wr_status wri_rbd_mem(const wr_config *cfg, size_t *arena_bytes)
 {
-	size_t used = 0, stride = 0, n;
+	size_t used = 0, stride = 0, n = 0;
 	wr_status st;
 
 	if (cfg == NULL || arena_bytes == NULL)
