@@ -25,6 +25,20 @@ static int in_block(wr_status st, int first, int last)
 	return st <= -first && st >= -last;
 }
 
+int WrbStatusAuthClass(wr_status st)
+{
+	if (in_block(st, 80, 87)) {
+		return WRB_AUTH_CREDENTIALS;
+	}
+	if (st == WR_E_M2_SIGNATURE) {
+		return WRB_AUTH_SERVER_PROOF; /* not "the cluster rejected your key": the proof the server gave did not check out */
+	}
+	if (st == WR_E_M2_BAD_METHOD || st == WR_E_M2_MODE) {
+		return WRB_AUTH_MODE;
+	}
+	return WRB_AUTH_NONE;
+}
+
 void WrbMapStatus(wr_status st, int is_write, uint64_t lba, WRB_STATUS_MAP *out)
 {
 	int with_lba = 0; /* the row carries the first LBA of the request in INFORMATION */

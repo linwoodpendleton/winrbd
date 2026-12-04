@@ -1,0 +1,15 @@
+# the flush-barrier data (32 writes of 1 MiB, 629145600 and up): Windows' expected hash of each against the cluster read three ways (last 5 of 32 rows shown)
+657457152:1048576          8bb90f46  8bb90f46  8bb90f46  8bb90f46  8bb90f46  EQUAL
+658505728:1048576          af77eb2a  af77eb2a  af77eb2a  af77eb2a  af77eb2a  EQUAL
+659554304:1048576          a5c21214  a5c21214  a5c21214  a5c21214  a5c21214  EQUAL
+660602880:1048576          bc56a880  bc56a880  bc56a880  bc56a880  bc56a880  EQUAL
+661651456:1048576          f954ac8b  f954ac8b  f954ac8b  f954ac8b  f954ac8b  EQUAL
+P3B-LAB compare PASS 32 range(s) of wrtest-p3b-e4cap: Windows, the core, krbd, rbd export give one SHA-256
+# A and C, the ranges written next to the discarded one (seeds 77 and 79):
+536870912:1048576          b1c771ea  b1c771ea  b1c771ea  b1c771ea  b1c771ea  EQUAL
+552599552:1048576          c206d583  c206d583  c206d583  c206d583  c206d583  EQUAL
+P3B-LAB compare PASS 2 range(s) of wrtest-p3b-e4cap: Windows, the core, krbd, rbd export and the pattern give one SHA-256
+# B, the 14 MiB discarded by one UNMAP (offset 537919488), read through the core by oracle.sh zeros:
+537919488:14680064 zero
+# rbd du of the image afterwards: 4294967296 provisioned, 41943040 used (the 8 objects of the barrier data + the 2 objects that hold A and C = 10 x 4 MiB;
+# the 2 whole objects inside B are gone)

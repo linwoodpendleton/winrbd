@@ -183,11 +183,11 @@ static void test_refused_ticket(void)
 	t0 = W.e.x.now.mono_ms;
 	WRT_CHECK_STATUS(WR_OK, wri_osd_sess_acquire(&W.t, 0, &a, &s));
 	(void)w_pump(&W);
-	/* AUTH_BAD_METHOD -13 after the round trip: the status and the server's masks reach the request layer as the cause of the stall */
+	/* AUTH_BAD_METHOD -13 after the round trip (an authentication refusal: WR_E_AUTH_DENIED): the status and the server's masks reach the request layer as the cause of the stall */
 	WRT_CHECK(W.t.s[s].state == WRI_OS_COOLDOWN && W.r.n_lost == 1u);
-	WRT_CHECK(W.r.lost[0].st == WR_E_M2_BAD_METHOD);
+	WRT_CHECK(W.r.lost[0].st == WR_E_AUTH_DENIED);
 	WRT_CHECK(W.r.lost[0].a0 == (1ull << 2)); /* the methods the OSD allows: cephx only */
-	WRT_CHECK(W.t.s[s].err.status == WR_E_M2_BAD_METHOD && W.t.s[s].err.peer_result == -13);
+	WRT_CHECK(W.t.s[s].err.status == WR_E_AUTH_DENIED && W.t.s[s].err.peer_result == -13);
 	WRT_CHECK(W.t.s[s].fail_streak == 1u && W.t.s[s].cooldown_until_ms == t0 + 2000u);
 	WRT_CHECK(sim_osd_n_requests(W.osd[0]) == 0u); /* no MOSDOp was ever sent */
 	/* the operation waits: no new attempt until the cool-down has passed, then one per cool-down, growing */

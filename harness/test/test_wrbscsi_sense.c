@@ -212,8 +212,51 @@ static void test_only_zero_succeeds(void)
 	}
 }
 
+/* What the log says about a failed open (WrbStatusAuthClass, design 10): the credentials of the cluster, the offered mode, or nothing about authentication. */
+static void test_auth_class(void)
+{
+	int32_t st;
+
+	/* every cephx status, which includes the refusal of an AUTH_BAD_METHOD with -EACCES (WR_E_AUTH_DENIED since O11) */
+	WRT_CHECK_U64(WrbStatusAuthClass(WR_E_AUTH_DENIED), WRB_AUTH_CREDENTIALS);
+	WRT_CHECK_U64(WrbStatusAuthClass(WR_E_AUTH_DECRYPT), WRB_AUTH_CREDENTIALS);
+	WRT_CHECK_U64(WrbStatusAuthClass(WR_E_AUTH_PROTO), WRB_AUTH_CREDENTIALS);
+	WRT_CHECK_U64(WrbStatusAuthClass(WR_E_AUTH_GID0), WRB_AUTH_CREDENTIALS);
+	WRT_CHECK_U64(WrbStatusAuthClass(WR_E_AUTH_TICKET_TOOBIG), WRB_AUTH_CREDENTIALS);
+	WRT_CHECK_U64(WrbStatusAuthClass(WR_E_AUTH_TICKET_EXPIRED), WRB_AUTH_CREDENTIALS);
+	WRT_CHECK_U64(WrbStatusAuthClass(WR_E_AUTH_KEY_TYPE), WRB_AUTH_CREDENTIALS);
+	WRT_CHECK_U64(WrbStatusAuthClass(WR_E_AUTH_RESULT), WRB_AUTH_CREDENTIALS);
+	/* the server's own signature that did not verify: a wrong key seen from the other side, but also what an impostor looks like: its own sentence */
+	WRT_CHECK_U64(WrbStatusAuthClass(WR_E_M2_SIGNATURE), WRB_AUTH_SERVER_PROOF);
+	/* a refused method or mode is not a wrong key */
+	WRT_CHECK_U64(WrbStatusAuthClass(WR_E_M2_BAD_METHOD), WRB_AUTH_MODE);
+	WRT_CHECK_U64(WrbStatusAuthClass(WR_E_M2_MODE), WRB_AUTH_MODE);
+	/* everything else says nothing about authentication: success, the network, the monitor, the image, a number nobody defined */
+	WRT_CHECK_U64(WrbStatusAuthClass(WR_OK), WRB_AUTH_NONE);
+	WRT_CHECK_U64(WrbStatusAuthClass(WR_E_NET_CONNECT), WRB_AUTH_NONE);
+	WRT_CHECK_U64(WrbStatusAuthClass(WR_E_MON_UNREACHABLE), WRB_AUTH_NONE);
+	WRT_CHECK_U64(WrbStatusAuthClass(WR_E_POOL_NOT_FOUND), WRB_AUTH_NONE);
+	WRT_CHECK_U64(WrbStatusAuthClass(WR_E_RBD_NOT_FOUND), WRB_AUTH_NONE);
+	WRT_CHECK_U64(WrbStatusAuthClass(WR_E_OSD_PERM), WRB_AUTH_NONE); /* an OSD that refuses an operation: the session was authenticated */
+	WRT_CHECK_U64(WrbStatusAuthClass(WR_E_M2_FRAME_CRC), WRB_AUTH_NONE);
+	/* only the cephx block, the signature and the two mode statuses: nothing else in a wide sweep */
+	for (st = -3000; st <= 3000; st++) {
+		int want = WRB_AUTH_NONE;
+
+		if (st <= -80 && st >= -87) {
+			want = WRB_AUTH_CREDENTIALS;
+		} else if (st == WR_E_M2_SIGNATURE) {
+			want = WRB_AUTH_SERVER_PROOF;
+		} else if (st == WR_E_M2_BAD_METHOD || st == WR_E_M2_MODE) {
+			want = WRB_AUTH_MODE;
+		}
+		WRT_CHECK_U64(WrbStatusAuthClass(st), want);
+	}
+}
+
 int main(void)
 {
+	test_auth_class();
 	test_rows();
 	test_default_arm();
 	test_every_status();

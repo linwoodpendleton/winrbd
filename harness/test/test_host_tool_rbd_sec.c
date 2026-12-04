@@ -13,6 +13,7 @@
  *   compare        the image compared with a file of its bytes (an `rbd export`): equal, and a flipped byte is a difference (exit 1) that --require-mode does not mask
  *   require-mode   the assertion over the policies: --mode crc / secure / stock / secure-first / crc-first / --mode-osd against servers that allow both: exit 0 when every connection ended
  *                  in the required mode, exit 3 (with the counts in "result require_mode ok=0") when one ended in the other, and when none connected at all
+ *   wrong key      a key the cluster does not know: AUTH_FAILED with WR_E_AUTH_DENIED and peer_result -13, the words of the refusal on the line, nothing connected, no key text
  *   server lists   servers that allow secure only against the default offer: the open is refused, the event names the allowed modes (0x4 = secure), exit 3; --mode secure works; a
  *                  secure-only OSD with a crc monitor works with --mode crc --mode-osd secure and is then neither "all secure" nor "all crc"
  *   shell          a shell on one open secure image: commands, the worst code as exit status, the stats line at the end
@@ -977,6 +978,33 @@ static void test_server_lists(void)
 	check_out_clean(OUT);
 }
 
+/* A key the cluster does not know: the monitor answers AUTH_BAD_METHOD with -13, which the core reports as WR_E_AUTH_DENIED (a mode refusal is -95 and
+ * WR_E_M2_BAD_METHOD, above). The tool prints the words of the frame for both statuses, so the wrong-key line carries what the server allows and the method
+ * offered, as the stand-in line of harness/lab/secure-live.sh (--selftest) says it does; the key itself is nowhere in the output. */
+static void test_wrong_key(void)
+{
+	char wrong_b64[128], wrong[sizeof(g_kr)], saved[sizeof(g_kr)];
+	int rc;
+
+	snprintf(wrong, sizeof(wrong), "%s/wrong.keyring", g_dir);
+	write_keyring(wrong, WR_KEY_TYPE_AES256K, 77, wrong_b64); /* the same type, other bytes */
+	snprintf(saved, sizeof(saved), "%s", g_kr);
+	snprintf(g_kr, sizeof(g_kr), "%s", wrong);
+	rc = tool(OUT, sizeof(OUT), "img", NULL, "--timeout 4000 info", 60);
+	snprintf(g_kr, sizeof(g_kr), "%s", saved);
+	WRT_CHECK(rc != 0);
+	WRT_CHECK(has(OUT, "event AUTH_FAILED status=WR_E_AUTH_DENIED"));
+	WRT_CHECK(has(OUT, "peer_result=-13"));
+	WRT_CHECK(!has(OUT, "status=WR_E_M2_BAD_METHOD")); /* the mode refusal is a different line */
+	WRT_CHECK(has(OUT, "allowed_modes=0x") && has(OUT, " allowed_methods=0x4 offered_method=2"));
+	WRT_CHECK(has(OUT, " result open ok=0 "));
+	WRT_CHECK_U64(field_u(OUT, " conns_secure="), 0);
+	WRT_CHECK_U64(field_u(OUT, " conns_crc="), 0);
+	WRT_CHECK(!has(OUT, wrong_b64) && !has(OUT, g_b64));
+	WRT_CHECK(no_secret_hex(OUT));
+	(void)unlink(wrong);
+}
+
 static void test_shell(void)
 {
 	int rc;
@@ -1116,6 +1144,7 @@ int main(void)
 	RUN(test_compare());
 	RUN(test_require_mode());
 	RUN(test_server_lists());
+	RUN(test_wrong_key());
 	RUN(test_shell());
 	RUN(test_restarts());
 	RUN(test_tag_failure());

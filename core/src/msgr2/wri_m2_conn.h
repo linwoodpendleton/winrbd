@@ -301,10 +301,11 @@ WR_MUST_CHECK wr_status wri_m2_conn_send_keepalive(const wri_ctx *x, wri_m2_conn
 uint64_t wri_m2_conn_deadline(const wri_m2_conn *c);
 
 /*
- * errinfo encoding of WR_E_M2_BAD_METHOD (AUTH_BAD_METHOD, msgr2.md 3.2): peer_result = the server's
- * result (negative errno), a0 = bit mask of its allowed methods (bit v for method v < 64), a1 = bit
- * mask of its allowed connection modes, a2 = the method we offered. Other statuses: a0 / a1 / a2 as
- * the `what` string says.
+ * errinfo encoding of AUTH_BAD_METHOD (msgr2.md 3.2): peer_result = the server's result (negative errno),
+ * a0 = bit mask of its allowed methods (bit v for method v < 64), a1 = bit mask of its allowed connection
+ * modes, a2 = the method we offered. The status depends on the result: -13 (EACCES: wrong key, unknown
+ * user, missing capabilities) is WR_E_AUTH_DENIED, any other result (-95 for a refused mode) is
+ * WR_E_M2_BAD_METHOD; both carry the same errinfo. Other statuses: a0 / a1 / a2 as the `what` string says.
  */
 
 /* ---- internal to the m2-conn sources (wri_m2_conn*.c); no other module calls these --------------- */

@@ -74,6 +74,22 @@ _Use_decl_annotations_ VOID WrbEngSetState(WRB_ENGINE *Eng, WRB_ENGINE_STATE New
 	} else {
 		WRB_LOG_INFO("engine state %lu -> %lu, core status %d (%s)\n", (ULONG)Old, (ULONG)New, Why, wr_status_name(Why));
 	}
+	if (New == WRB_ES_FAILED) {
+		/* The core's status name is exact but does not say what to do: for a cephx refusal the log says it in words (literals only, wrb_log.h). */
+		switch (WrbStatusAuthClass(Why)) {
+		case WRB_AUTH_CREDENTIALS:
+			WRB_LOG_ERROR("authentication failed: the cluster rejected the key or the capabilities of the configured user\n");
+			break;
+		case WRB_AUTH_MODE:
+			WRB_LOG_ERROR("authentication failed: the cluster refused the offered connection mode (MsgrMode)\n");
+			break;
+		case WRB_AUTH_SERVER_PROOF:
+			WRB_LOG_ERROR("authentication failed: the server's signature did not verify (the configured key is wrong, or the peer is not the cluster)\n");
+			break;
+		default:
+			break;
+		}
+	}
 	if (New == WRB_ES_READY || New == WRB_ES_FAILED) {
 		(VOID)KeSetEvent(&Eng->AttachDone, IO_NO_INCREMENT, FALSE);
 	}

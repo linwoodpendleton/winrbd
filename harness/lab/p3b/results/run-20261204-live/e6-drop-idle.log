@@ -1,0 +1,31 @@
+Drivers installed successfully.
+WRB-SMOKE dr2-find PASS disk=1 count=1 device=\\.\PhysicalDrive1
+WRB-SMOKE dr2-read PASS hash: 1 range
+DROP rule on at 14:08:39
+new connection to 10.77.0.10:3300 succeeded=False
+detach at 14:10:11
+P3B-LAB detach INFO devcon: ROOT\SCSIADAPTER\0001                                       : Removed
+P3B-LAB detach INFO devcon: 1 device(s) were removed.
+P3B-LAB detach INFO took 16.8 s, disk gone=True
+P3B-LAB detach PASS
+
+        STATE              : 1  STOPPED
+devcon_status=$(C:\lab\p3b\bin\devcon.exe status root\winrbd) : The term
+'devcon_status=$(C:\lab\p3b\bin\devcon.exe status root\winrbd)' is not recognized as the name of
+a cmdlet, function, script file, or operable program. Check the spelling of the name, or if a
+path was included, verify that the path is correct and try again.
+At line:1 char:119
++ ... ring STATE; devcon_status=$(C:\lab\p3b\bin\devcon.exe status root\win ...
++                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : ObjectNotFound: (devcon_status=$...us root\winrbd):String) [], Comm
+
+   andNotFoundException
+    + FullyQualifiedErrorId : CommandNotFoundException
+
+rule off at 14:10:43
+
+>     MODULE: winrbd.sys (load: 1 / unload: 1)
+
+--- driver log
+winrbd: engine state 2 -> 3, core status -25 (WR_E_NET_CLOSED)
+winrbd: engine state 3 -> 5, core status 0 (WR_OK)

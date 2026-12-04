@@ -1,0 +1,56 @@
+P3B-LAB info INFO disk 1 'WINRBD RBD DISK' size 1073741824 bytes, logical sector 4096, physical sector 4096, partition style RAW, offline=False, readonly=False, bus SAS, serial 42f83478127c3
+P3B-LAB info INFO physical: media SSD, logical 4096, physical 4096, spindle 0, health Healthy
+P3B-LAB info PASS
+WRB-SMOKE raw-info INFO disk=1 vendor="WINRBD" product="RBD DISK" revision="0.1" serial="42f83478127c3" bus=SAS(10)
+WRB-SMOKE raw-info INFO length_bytes=1073741824
+WRB-SMOKE raw-info INFO geometry bytes_per_sector=4096 sectors_per_track=63 tracks_per_cylinder=255 cylinders=16 media_type=12 disk_size=1073741824
+WRB-SMOKE raw-info INFO alignment logical_sector=4096 physical_sector=4096 sector_alignment_offset=0
+WRB-SMOKE raw-info INFO adapter max_transfer=1048576 max_physical_pages=4294967295 alignment_mask=0 bus=SAS(10) srb_type=1
+WRB-SMOKE raw-info INFO identifier code_set=2 type=1 association=0 size=23 value="WINRBD  2/42f83478127c3"
+WRB-SMOKE raw-info INFO attributes offline=0 read_only=0
+WRB-SMOKE raw-info INFO layout style=MBR partitions=0 signature=0x00000000
+WRB-SMOKE raw-info PASS disk=1 size=1073741824 sector=4096 serial="42f83478127c3"
+WRB-SMOKE raw-scsi INFO tur status=0x00 ready=1
+WRB-SMOKE raw-scsi INFO inquiry peripheral_qualifier=0 type=0x00 vendor="WINRBD" product="RBD DISK" version=6
+WRB-SMOKE raw-scsi INFO vpd80 serial="42f83478127c3"
+WRB-SMOKE raw-scsi INFO vpd83 code_set=2 association=0 type=1 length=23 value="WINRBD  2/42f83478127c3"
+WRB-SMOKE raw-scsi INFO readcap16 last_lba=262143 block_length=4096 size=1073741824 lbpme=1 lbprz=1
+WRB-SMOKE raw-scsi PASS disk=1 ready=1
+WRB-SMOKE raw-online INFO attributes offline=0 read_only=0
+WRB-SMOKE raw-online PASS disk=1 online and writable
+WRB-SMOKE raw-fill-single INFO fill disk=1 length=1073741824 sector=4096 ranges=5 io=4202496
+WRB-SMOKE raw-fill-single INFO range 0 off=0 len=4096 sha256=f9e965565d4d7f06abf9f2396e511c0c639b4d57890fcf544677d1f3f5f9b582 match=seed:4661 ms=31
+WRB-SMOKE raw-fill-single INFO range 1 off=4190208 len=8192 sha256=ea2f9eac27d25fa1b8bf66393fbab79a19b6f0488a83414b3ab9432ecd4513b6 match=seed:4661 ms=16
+WRB-SMOKE raw-fill-single INFO range 2 off=8384512 len=12288 sha256=4d989c054ab5c2925c7bb422f30dd25fcc5f12bd3d52e49fb956182a29b60631 match=seed:4661 ms=109
+WRB-SMOKE raw-fill-single INFO range 3 off=12578816 len=4202496 sha256=839338f867d3d8d32e58fec8ffef7e487a6bd3e60d1bc9a3f9675758b1e2aefe match=seed:4661 ms=594
+WRB-SMOKE raw-fill-single INFO range 4 off=104861696 len=2101248 sha256=5463608eecbd3fb5dbd52d0633f79b59288513c71d75198c5a7137559d933d2e match=seed:4661 ms=250
+WRB-SMOKE raw-fill-single PASS fill: 5 ranges
+WRB-SMOKE raw-hash-single INFO hash disk=1 length=1073741824 sector=4096 ranges=5 io=4202496
+WRB-SMOKE raw-hash-single INFO range 0 off=0 len=4096 sha256=f9e965565d4d7f06abf9f2396e511c0c639b4d57890fcf544677d1f3f5f9b582 ms=0
+WRB-SMOKE raw-hash-single INFO range 1 off=4190208 len=8192 sha256=ea2f9eac27d25fa1b8bf66393fbab79a19b6f0488a83414b3ab9432ecd4513b6 ms=15
+WRB-SMOKE raw-hash-single INFO range 2 off=8384512 len=12288 sha256=4d989c054ab5c2925c7bb422f30dd25fcc5f12bd3d52e49fb956182a29b60631 ms=0
+WRB-SMOKE raw-hash-single INFO range 3 off=12578816 len=4202496 sha256=839338f867d3d8d32e58fec8ffef7e487a6bd3e60d1bc9a3f9675758b1e2aefe ms=172
+WRB-SMOKE raw-hash-single INFO range 4 off=104861696 len=2101248 sha256=5463608eecbd3fb5dbd52d0633f79b59288513c71d75198c5a7137559d933d2e ms=125
+WRB-SMOKE raw-hash-single PASS hash: 5 ranges
+WRB-SMOKE raw-verify-single INFO verify disk=1 length=1073741824 sector=4096 ranges=5 io=4202496
+WRB-SMOKE raw-verify-single INFO range 0 off=0 len=4096 sha256=f9e965565d4d7f06abf9f2396e511c0c639b4d57890fcf544677d1f3f5f9b582 match=seed:4661 ms=0
+WRB-SMOKE raw-verify-single INFO range 1 off=4190208 len=8192 sha256=ea2f9eac27d25fa1b8bf66393fbab79a19b6f0488a83414b3ab9432ecd4513b6 match=seed:4661 ms=15
+WRB-SMOKE raw-verify-single INFO range 2 off=8384512 len=12288 sha256=4d989c054ab5c2925c7bb422f30dd25fcc5f12bd3d52e49fb956182a29b60631 match=seed:4661 ms=0
+WRB-SMOKE raw-verify-single INFO range 3 off=12578816 len=4202496 sha256=839338f867d3d8d32e58fec8ffef7e487a6bd3e60d1bc9a3f9675758b1e2aefe match=seed:4661 ms=266
+WRB-SMOKE raw-verify-single INFO range 4 off=104861696 len=2101248 sha256=5463608eecbd3fb5dbd52d0633f79b59288513c71d75198c5a7137559d933d2e match=seed:4661 ms=156
+WRB-SMOKE raw-verify-single PASS verify: 5 ranges
+WRB-SMOKE raw-hash-64k INFO hash disk=1 length=1073741824 sector=4096 ranges=5 io=65536
+WRB-SMOKE raw-hash-64k INFO range 0 off=0 len=4096 sha256=f9e965565d4d7f06abf9f2396e511c0c639b4d57890fcf544677d1f3f5f9b582 ms=16
+WRB-SMOKE raw-hash-64k INFO range 1 off=4190208 len=8192 sha256=ea2f9eac27d25fa1b8bf66393fbab79a19b6f0488a83414b3ab9432ecd4513b6 ms=0
+WRB-SMOKE raw-hash-64k INFO range 2 off=8384512 len=12288 sha256=4d989c054ab5c2925c7bb422f30dd25fcc5f12bd3d52e49fb956182a29b60631 ms=15
+WRB-SMOKE raw-hash-64k INFO range 3 off=12578816 len=4202496 sha256=839338f867d3d8d32e58fec8ffef7e487a6bd3e60d1bc9a3f9675758b1e2aefe ms=516
+WRB-SMOKE raw-hash-64k INFO range 4 off=104861696 len=2101248 sha256=5463608eecbd3fb5dbd52d0633f79b59288513c71d75198c5a7137559d933d2e ms=234
+WRB-SMOKE raw-hash-64k PASS hash: 5 ranges
+WRB-SMOKE raw-verify-64k INFO verify disk=1 length=1073741824 sector=4096 ranges=5 io=65536
+WRB-SMOKE raw-verify-64k INFO range 0 off=0 len=4096 sha256=f9e965565d4d7f06abf9f2396e511c0c639b4d57890fcf544677d1f3f5f9b582 match=seed:4661 ms=0
+WRB-SMOKE raw-verify-64k INFO range 1 off=4190208 len=8192 sha256=ea2f9eac27d25fa1b8bf66393fbab79a19b6f0488a83414b3ab9432ecd4513b6 match=seed:4661 ms=0
+WRB-SMOKE raw-verify-64k INFO range 2 off=8384512 len=12288 sha256=4d989c054ab5c2925c7bb422f30dd25fcc5f12bd3d52e49fb956182a29b60631 match=seed:4661 ms=16
+WRB-SMOKE raw-verify-64k INFO range 3 off=12578816 len=4202496 sha256=839338f867d3d8d32e58fec8ffef7e487a6bd3e60d1bc9a3f9675758b1e2aefe match=seed:4661 ms=516
+WRB-SMOKE raw-verify-64k INFO range 4 off=104861696 len=2101248 sha256=5463608eecbd3fb5dbd52d0633f79b59288513c71d75198c5a7137559d933d2e match=seed:4661 ms=281
+WRB-SMOKE raw-verify-64k PASS verify: 5 ranges
+P3B-LAB raw PASS

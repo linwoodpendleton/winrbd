@@ -1,0 +1,29 @@
+P3B-LAB format INFO partition offset 16777216 (multiple of 1 MiB: True), size 1056899072
+P3B-LAB sectorinfo INFO LogicalBytesPerSector :                                 4096
+P3B-LAB sectorinfo INFO PhysicalBytesPerSectorForAtomicity :                    4096
+P3B-LAB sectorinfo INFO PhysicalBytesPerSectorForPerformance :                  4096
+P3B-LAB sectorinfo INFO FileSystemEffectivePhysicalBytesPerSectorForAtomicity : 4096
+P3B-LAB sectorinfo INFO Device Alignment :                                      Aligned (0x000)
+P3B-LAB sectorinfo INFO Partition alignment on device :                         Aligned (0x000)
+P3B-LAB sectorinfo INFO No Seek Penalty
+P3B-LAB sectorinfo INFO Trim Supported
+P3B-LAB sectorinfo INFO Not DAX capable
+P3B-LAB sectorinfo INFO Is Thinly-Provisioned, SlabSize :                       4,194,304 bytes (4.0 MB)
+P3B-LAB ntfsinfo INFO Bytes Per Sector  :                4096
+P3B-LAB ntfsinfo INFO Bytes Per Physical Sector :        4096
+P3B-LAB ntfsinfo INFO Bytes Per Cluster :                4096  (4 KB)
+P3B-LAB ntfsinfo INFO Bytes Per FileRecord Segment    :  1024
+P3B-LAB format PASS
+WRB-SMOKE e3-filegen PASS file=R:\src.bin size=201326592 seed=7 sha256=da5b0efc258bf90c31bdf11edf0cb4ed082df4848a3df9889bc40b03b8d3aeb9 ms=16375
+P3B-LAB e3 INFO filegen 192 MiB took 16.5 s
+P3B-LAB e3 INFO Copy-Item 192 MiB took 0.4 s
+WRB-SMOKE e3-check-src PASS file=R:\src.bin size=201326592 seed=7 sha256=da5b0efc258bf90c31bdf11edf0cb4ed082df4848a3df9889bc40b03b8d3aeb9 read=unbuffered ms=12484
+WRB-SMOKE e3-check-copy PASS file=R:\copy.bin size=201326592 seed=7 sha256=da5b0efc258bf90c31bdf11edf0cb4ed082df4848a3df9889bc40b03b8d3aeb9 read=unbuffered ms=13859
+WRB-SMOKE e3-cmp PASS the files are identical: size=201326592 sha256=da5b0efc258bf90c31bdf11edf0cb4ed082df4848a3df9889bc40b03b8d3aeb9
+WRB-SMOKE e3-sha-src PASS size=201326592 sha256=da5b0efc258bf90c31bdf11edf0cb4ed082df4848a3df9889bc40b03b8d3aeb9
+WRB-SMOKE e3-sha-copy PASS size=201326592 sha256=da5b0efc258bf90c31bdf11edf0cb4ed082df4848a3df9889bc40b03b8d3aeb9
+P3B-LAB chkdsk INFO Windows has scanned the file system and found no problems.
+P3B-LAB chkdsk PASS exit 0
+P3B-LAB chkdsk INFO Windows has scanned the file system and found no problems.
+P3B-LAB chkdsk PASS exit 0
+P3B-LAB e3 PASS (make)

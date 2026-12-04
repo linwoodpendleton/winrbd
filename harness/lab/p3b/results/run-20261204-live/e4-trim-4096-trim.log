@@ -1,0 +1,29 @@
+P3B-LAB e4trim INFO NTFS DisableDeleteNotify = 0  (Allows TRIM operations to be sent to the storage device) | ReFS DisableDeleteNotify = 0  (Allows TRIM operations to be sent to the storage device)
+P3B-LAB e4trim INFO optimize: Invoking retrim on p3b (R:)...
+P3B-LAB e4trim INFO optimize: Retrim:  0% complete...
+P3B-LAB e4trim INFO optimize: Retrim:  100% complete.
+P3B-LAB e4trim INFO optimize:
+Post Defragmentation Report:
+P3B-LAB e4trim INFO optimize:
+	Volume Information:
+P3B-LAB e4trim INFO optimize: 		Volume size                 = 1007.93 MB
+P3B-LAB e4trim INFO optimize: 		Cluster size                = 4 KB
+P3B-LAB e4trim INFO optimize: 		Used space                  = 78.58 MB
+P3B-LAB e4trim INFO optimize: 		Free space                  = 929.34 MB
+P3B-LAB e4trim INFO optimize:
+	Allocation Units:
+P3B-LAB e4trim INFO optimize: 		Slab count                  = 252
+P3B-LAB e4trim INFO optimize: 		Slab size                   = 4 MB
+P3B-LAB e4trim INFO optimize: 		Slab alignment              = 0 bytes
+P3B-LAB e4trim INFO optimize: 		In-use slabs                = 22
+P3B-LAB e4trim INFO optimize:
+	Retrim:
+P3B-LAB e4trim INFO optimize: 		Backed allocations          = 252
+P3B-LAB e4trim INFO optimize: 		Allocations trimmed         = 229
+P3B-LAB e4trim INFO optimize: 		Total space trimmed         = 916.00 MB
+P3B-LAB e4trim INFO Optimize-Volume -ReTrim took 6.7 s
+WRB-SMOKE e4trim-keep-check PASS file=R:\keep.bin size=67108864 seed=9 sha256=fabb3e5e2aa250bae657422405aa17fd9c388c65449e3dd1ee66af5d6d4bf327 read=unbuffered ms=4516
+WRB-SMOKE e4trim-keep-sha PASS size=67108864 sha256=fabb3e5e2aa250bae657422405aa17fd9c388c65449e3dd1ee66af5d6d4bf327
+P3B-LAB chkdsk INFO Windows has scanned the file system and found no problems.
+P3B-LAB chkdsk PASS exit 0
+P3B-LAB e4trim PASS (trim)

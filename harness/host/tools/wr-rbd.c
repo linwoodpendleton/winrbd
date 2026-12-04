@@ -47,7 +47,7 @@
  *   The stats line ends with conns_secure= conns_crc= (connections that reached READY in each mode), sec_failures= (secure connections that
  *   ended on a secret, nonce or tag failure), accel= (--accel given), gcm=host|portable (host = the hook's key objects were really used by at
  *   least one connection) and gcm_ops= (the hook's update calls). A refused offer (the server allows none of the modes) shows on the event
- *   and open lines as status=M2_BAD_METHOD with allowed_modes= (bit v = mode v: 1 crc, 2 secure), allowed_methods= and offered_method=.
+ *   and open lines as status=M2_BAD_METHOD (a refused mode) or status=AUTH_DENIED (a refused key or user, the server's result -13) with allowed_modes= (bit v = mode v: 1 crc, 2 secure), allowed_methods= and offered_method=.
  *
  * Output (stdout, "@<ms since start> <kind> <key=value ...>"): event, image, result, stats, mismatch / error lines.
  * Diagnostics go to stderr. The key is read from the keyring file, handed to the core and wiped; it is never printed.
@@ -373,10 +373,12 @@ static uint64_t since(const tool *t)
 }
 
 /* The words of a refused offer (AUTH_BAD_METHOD): what the server allows, from the errinfo (wri_m2_conn.h): a0 = allowed methods, a1 = allowed
- * connection modes (bit v for mode v: 1 crc, 2 secure), a2 = the method we offered; peer_result is the server's result. Nothing for any other status. */
+ * connection modes (bit v for mode v: 1 crc, 2 secure), a2 = the method we offered; peer_result is the server's result. The core reports the frame as
+ * WR_E_AUTH_DENIED when the result is -13 (wrong key, unknown user, missing capabilities) and as WR_E_M2_BAD_METHOD for any other result (-95 for a refused
+ * mode); both carry the same errinfo, so both print the words. Nothing for any other status. */
 static void print_refusal(const wr_errinfo *e)
 {
-	if (e->status == WR_E_M2_BAD_METHOD)
+	if (e->status == WR_E_M2_BAD_METHOD || e->status == WR_E_AUTH_DENIED)
 		printf(" allowed_modes=0x%llx allowed_methods=0x%llx offered_method=%llu", (unsigned long long)e->a1, (unsigned long long)e->a0,
 		       (unsigned long long)e->a2);
 }

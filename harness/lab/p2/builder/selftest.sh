@@ -211,7 +211,16 @@ calls=$t/guest-calls
 ! grep -q 'bash -s' "$calls" && ok "no \"bash -s\" anywhere" || bad "bash -s used"
 
 echo "== the command line the box runs"
-if command -v git >/dev/null 2>&1 && [ -e "$here/../../../../third_party/ipxe/.git" ] && command -v rsync >/dev/null 2>&1; then
+# These cases stage a real copy of the pinned iPXE checkout, so they need the git data of the third_party/ipxe submodule, not just its files. A tree that was
+# copied without its .git (the CI26 guest, a tarball, `rsync --exclude=/.git`) still has the submodule's `.git` FILE (a pointer to ../../.git/modules/...), which
+# exists and points nowhere: asking git is the only test that says whether it works. Without it the cases are SKIPPED, with the reason, never failed.
+ipxe_git_ok=0
+if command -v git >/dev/null 2>&1 && command -v rsync >/dev/null 2>&1 && [ -e "$here/../../../../third_party/ipxe/.git" ] &&
+	git -C "$here/../../../../third_party/ipxe" rev-parse --is-inside-work-tree >/dev/null 2>&1 &&
+	git -C "$here/../../../../third_party/ipxe" rev-parse --verify -q HEAD >/dev/null 2>&1; then
+	ipxe_git_ok=1
+fi
+if [ "$ipxe_git_ok" = 1 ]; then
 	mkdir -p "$t/bin"
 	log=$t/ssh-log
 	: >"$log"
@@ -254,7 +263,7 @@ EOF
 	set -e
 	[ "$rc" = 3 ] && [ ! -d "$t/theirs/stage" ] && ok "staging refuses a foreign directory on the box (exit 3, nothing made)" || bad "staging into a foreign directory: rc $rc"
 else
-	skip "remote command cases (need git, rsync and the third_party/ipxe checkout)"
+	skip "remote command cases (6 checks): they need git, rsync and the third_party/ipxe submodule WITH its git data; this tree has none of it (copied without .git, or git/rsync missing)"
 fi
 
 echo "== build-harness.sh arguments"

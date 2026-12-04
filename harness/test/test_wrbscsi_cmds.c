@@ -277,11 +277,18 @@ static void test_vpd(void)
 	run_ready(cdb, 6, &d, &o, r);
 	WRT_CHECK(r[6] == 0x04 && r[7] == 0x00); /* 4 MiB / 4096 = 1024 */
 	WRT_CHECK(r[10] == 0x01 && r[11] == 0x00); /* 1 MiB / 4096 = 256 */
-	/* an object size above the 16-bit field is "not reported" (0), and a disk above 2^32 blocks saturates */
+	/* an object size above the 16-bit field is "not reported" (0); the unmap count is 256 objects (64 MiB objects: 2^25 blocks), not the disk of more than 2^32 blocks */
 	d = mk_disk(512, 0x300000000ull);
 	d.object_size = 64u * 1024u * 1024u;
 	run_ready(cdb, 6, &d, &o, r);
 	WRT_CHECK(r[6] == 0 && r[7] == 0);
+	WRT_CHECK(r[20] == 0x02 && r[21] == 0 && r[22] == 0 && r[23] == 0);
+	/* a disk smaller than 256 objects: the count is the disk (the first block-limits check above: 2048 blocks) */
+	/* an object so large that 256 of them are above 2^32 blocks saturates the 32-bit field */
+	d.object_size = 0x80000000u;
+	d.block_size = 1u; /* only to reach the saturation: the field is in blocks */
+	d.max_transfer = 1u;
+	run_ready(cdb, 6, &d, &o, r);
 	WRT_CHECK(r[20] == 0xFF && r[21] == 0xFF && r[22] == 0xFF && r[23] == 0xFF);
 	/* no unmap: the unmap fields are zero, the block limits stay */
 	d = mk_disk(512, 2048);

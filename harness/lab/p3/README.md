@@ -88,7 +88,7 @@ Five things the runs showed that are worth knowing when you read a later one:
 * **The driver ends a connection with a TCP reset, not a FIN** (`tcp-fin-rst.txt`): `WskCloseSocket` on a connected socket. It is immediate and harmless to an OSD; a `WskDisconnect` first would be the polite form (design 24.2).
 * **T9 on a loaded machine.** One run had a write step of 432 s: the lab VM itself was starved and the cluster did not serve the first object for minutes; Windows retries the requests the driver fails at `IoTimeoutMs` with the retryable status. T9 now measures the cluster's own outage (`rados stat` in the lab VM) and calls a slow step that follows it **SKIP, inconclusive**. In the worst case of this work the lab VM stopped answering ssh for 20 minutes (soft lockups in its console, four vCPUs at their nice-19 share on a host with a load average of 90); a run that meets that is aborted and cleaned up, not judged.
 * **Windows trims some of the T0 ranges inside the new volume** (`T7-linux-trim`, informational).
-* **The wrong-key log line says `WR_E_M2_BAD_METHOD`** (`driver.log`): the core's status for a cephx refusal, which does not say "key" (design 24.2).
+* **The wrong-key log line said `WR_E_M2_BAD_METHOD`** in these runs (`driver.log`): the core's status then for a cephx refusal, which does not say "key" (design 24.2). Since part B it is `WR_E_AUTH_DENIED` and the driver adds a sentence (design 26.5); the recorded runs were not repeated.
 
 ## Secrets and what is deleted
 

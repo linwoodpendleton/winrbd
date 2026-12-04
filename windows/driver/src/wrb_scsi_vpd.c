@@ -238,7 +238,7 @@ static uint32_t vpd_block_limits(const WRB_SCSI_DISK *disk, uint8_t *out, size_t
 {
 	uint32_t bs = disk->block_size != 0 ? disk->block_size : 512u;
 	uint32_t max_blocks = disk->max_transfer / bs;
-	uint32_t gran = disk->object_size / bs;
+	uint32_t gran = WrbScsiObjectBytes(disk) / bs; /* the same object the unmap cap counts in */
 
 	if (cap < 64u) {
 		return 0;
@@ -250,7 +250,7 @@ static uint32_t vpd_block_limits(const WRB_SCSI_DISK *disk, uint8_t *out, size_t
 	put16(out + 6, gran > 0xFFFFu ? 0u : gran); /* optimal transfer length granularity: the object size */
 	put32(out + 8, max_blocks);                 /* maximum transfer length */
 	if (disk->unmap_supported) {
-		put32(out + 20, disk->block_count > 0xFFFFFFFFu ? 0xFFFFFFFFu : (uint32_t)disk->block_count); /* max unmap LBA count: the disk */
+		put32(out + 20, (uint32_t)WrbScsiUnmapMaxBlocks(disk)); /* max unmap LBA count: WRB_UNMAP_MAX_OBJECTS objects, at most the disk (design 7.6) */
 		put32(out + 24, 1u);                    /* max unmap block descriptor count: one (the driver refuses more) */
 		put32(out + 28, gran);                  /* optimal unmap granularity: the object size */
 	}

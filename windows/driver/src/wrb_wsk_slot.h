@@ -14,6 +14,12 @@
  *                       +--deadline / core CLOSE / policy refusal -----------------------+
  *   CLOSING --close deadline passed with an IRP still pending--> QUARANTINED (terminal: the slot's memory must outlive the IRP)
  *
+ * A polite close (detach, design 5.6) is the same CLOSING state with one more step in front of the close: WskDisconnect (our FIN), then
+ * receives that are thrown away until the peer's own end arrives (or an error), at most WRB_SLOT_POLITE_MS, then the close as usual (a disconnect
+ * that is still pending at that point is cancelled first). A
+ * socket closed after both ends said goodbye leaves with a FIN exchange; one that is closed at once leaves with a reset. Every other
+ * close (the core's CLOSE action, an error, an EOF) stays immediate.
+ *
  * "quiet" = no IRP of the slot is posted and there is no socket. Only then does the shim tell the core wr_conn_closed(), because that
  * call frees the core's slot and the core may reuse the same slot index (with a new generation) at once; the shim's buffers, IRPs and
  * socket must be free by then. The core is owed wr_conn_closed for every CONNECT it handed out (wri_client.h), including those that
@@ -32,6 +38,7 @@
 
 #define WRB_SLOT_CONNECT_DEFAULT_MS 30000u /* a CONNECT that carries no timeout still gets one: nothing in the shim waits for ever */
 #define WRB_SLOT_CLOSE_DEADLINE_MS 5000u   /* a close that has not finished by then is a driver fault (design 5.3) */
+#define WRB_SLOT_POLITE_MS 1000u           /* a polite close (disconnect and wait for the peer's end) gives up after this long and closes anyway (design 5.6) */
 #define WRB_SLOT_MAX_IOV 8u                /* gather elements asked of wr_conn_tx_peek */
 #define WRB_SLOT_ALLOW_MAX 8u              /* addresses the loopback exception can name (the configured monitors) */
 
@@ -113,7 +120,8 @@ typedef enum WRB_SLOT_STATE {
 #define WRB_K_SEND 0x2u
 #define WRB_K_RECV 0x4u
 #define WRB_K_CLOSE 0x8u
-#define WRB_K_ALL 0xFu
+#define WRB_K_DISC 0x10u  /* WskDisconnect (polite close only) */
+#define WRB_K_ALL 0x1Fu
 
 typedef struct WRB_SLOT_SM {
 	uint32_t State;       /* WRB_SLOT_STATE */
@@ -125,8 +133,14 @@ typedef struct WRB_SLOT_SM {
 	uint8_t ClosePosted;  /* the close IRP was posted for the current socket */
 	uint8_t CancelPosted; /* IoCancelIrp was called on the connect IRP */
 	uint8_t Fault;        /* the provider broke its contract (byte count above what was posted): reported, then closed */
-	uint8_t Pad[3];
+	uint8_t Polite;       /* CLOSING a connected socket politely: disconnect and drain before the close (cleared when it is over or has failed) */
+	uint8_t DiscPosted;   /* the disconnect IRP was posted for the current socket */
+	uint8_t DiscDone;     /* ... and its completion was consumed */
+	uint8_t PeerEof;      /* the peer's end arrived while draining (a receive of zero bytes, or an error): the connection is over */
+	uint8_t DiscCancelPosted; /* IoCancelIrp was called on the disconnect IRP (the polite phase ended with it still pending) */
+	uint8_t Pad[2];
 	uint64_t DeadlineMs;  /* CONNECTING: connect deadline; CLOSING: close deadline; else WR_DEADLINE_NONE */
+	uint64_t PoliteUntilMs; /* CLOSING and Polite: when the polite phase ends (WR_DEADLINE_NONE otherwise) */
 
 	uint32_t RxSize;      /* staging buffer size */
 	uint32_t RxPosted;    /* length of the receive in flight */
@@ -144,7 +158,10 @@ typedef enum WRB_SLOT_CMD {
 	WRB_SC_NONE = 0,
 	WRB_SC_CANCEL_CONNECT = 1, /* IoCancelIrp(connect IRP), then WrbSlotCancelPosted */
 	WRB_SC_POST_CLOSE = 2,     /* WskCloseSocket, then WrbSlotPosted(WRB_K_CLOSE) */
-	WRB_SC_REPORT = 3          /* the slot is quiet: wr_conn_closed(id, Err), then WrbSlotReported */
+	WRB_SC_REPORT = 3,         /* the slot is quiet: wr_conn_closed(id, Err), then WrbSlotReported */
+	WRB_SC_POST_DISCONNECT = 4, /* polite close: WskDisconnect (graceful, no data), then WrbSlotPosted(WRB_K_DISC) */
+	WRB_SC_POST_DRAIN = 5,     /* polite close: post a receive over the staging buffer (WrbSlotRecvPosted); its bytes are thrown away */
+	WRB_SC_CANCEL_DISC = 6     /* the polite phase ended with the disconnect IRP still pending: IoCancelIrp(disconnect IRP), then WrbSlotCancelDiscPosted; the close follows */
 } WRB_SLOT_CMD;
 
 void WrbSlotInit(WRB_SLOT_SM *s, uint32_t rx_size, uint32_t tx_size);
@@ -155,12 +172,27 @@ int WrbSlotBegin(WRB_SLOT_SM *s, wr_conn_id id, uint64_t now_ms, uint32_t timeou
 /* Record that an IRP of this kind was posted / that IoCancelIrp was called. */
 void WrbSlotPosted(WRB_SLOT_SM *s, uint32_t kind);
 void WrbSlotCancelPosted(WRB_SLOT_SM *s);
+void WrbSlotCancelDiscPosted(WRB_SLOT_SM *s);
 
 /*
  * Start closing (CONNECTING or UP -> CLOSING): the first reason wins (`err` = errno, 0 = orderly), the close deadline starts. Returns 1 when
  * the state changed, 0 when the slot was already CLOSING / QUARANTINED / FREE (the call then changes nothing, in particular not the reason).
  */
 int WrbSlotBeginClose(WRB_SLOT_SM *s, int32_t err, uint64_t now_ms);
+
+/*
+ * The polite form of WrbSlotBeginClose, for a detach (design 5.6): a connected slot (UP) starts a polite close that lasts at most polite_ms,
+ * then closes as usual; a slot in any other state (CONNECTING: a cancel, not a goodbye) behaves exactly as WrbSlotBeginClose. The hard close
+ * deadline is polite_ms + WRB_SLOT_CLOSE_DEADLINE_MS. Returns 1 when the state changed, 0 otherwise.
+ */
+int WrbSlotBeginClosePolite(WRB_SLOT_SM *s, int32_t err, uint64_t now_ms, uint32_t polite_ms);
+/* The disconnect IRP completed (any status; a failure ends the polite phase: the close follows at once). */
+void WrbSlotDiscDone(WRB_SLOT_SM *s, int32_t ntstatus);
+/*
+ * Posting the close ends the polite phase for good (Polite and PoliteUntilMs are cleared by WrbSlotPosted(WRB_K_CLOSE)): the slot no longer wakes for a
+ * polite deadline that has no meaning once the close is out. A disconnect IRP that is still pending when the phase ends is cancelled first
+ * (WRB_SC_CANCEL_DISC precedes WRB_SC_POST_CLOSE), so that the close never goes out with that IRP left to the provider's goodwill.
+ */
 
 typedef enum WRB_CONNECT_RESULT {
 	WRB_CR_UP = 0,         /* connected: tell the core, post the first receive */
@@ -202,7 +234,8 @@ void WrbSlotReported(WRB_SLOT_SM *s);
 typedef enum WRB_DEADLINE_RESULT {
 	WRB_DL_NONE = 0,
 	WRB_DL_CONNECT_TIMEOUT = 1, /* CONNECTING past its deadline: the slot began closing with ETIMEDOUT (a cancel of the connect IRP follows) */
-	WRB_DL_CLOSE_STUCK = 2      /* CLOSING past its deadline and not quiet: the slot is QUARANTINED */
+	WRB_DL_CLOSE_STUCK = 2,     /* CLOSING past its deadline and not quiet: the slot is QUARANTINED */
+	WRB_DL_POLITE_OVER = 3      /* a polite close ran out of time: it is no longer polite, the close follows (WRB_SC_POST_CLOSE) */
 } WRB_DEADLINE_RESULT;
 
 WRB_DEADLINE_RESULT WrbSlotDeadline(WRB_SLOT_SM *s, uint64_t now_ms);

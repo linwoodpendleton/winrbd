@@ -668,7 +668,7 @@ static void test_wrong_key(unsigned key_type)
 	WRT_CHECK_U64(count_ev(s, WR_EV_CLUSTER_UNREACHABLE), 0);
 	WRT_CHECK(s->sim->n_denied >= 4u);
 	WRT_CHECK(s->n_opens <= 12u); /* about 0, 0.5, 1.5, 3.5, 7.5, 15.5, 30.5, 45.5 s (less the jitter): back-off, no tight loop */
-	WRT_CHECK_STATUS(WR_E_M2_BAD_METHOD, last_ev(s, WR_EV_AUTH_FAILED)->err.status);
+	WRT_CHECK_STATUS(WR_E_AUTH_DENIED, last_ev(s, WR_EV_AUTH_FAILED)->err.status); /* AUTH_BAD_METHOD with -EACCES: the credentials are refused */
 	WRT_CHECK_U64(last_ev(s, WR_EV_AUTH_FAILED)->err.peer_result, (uint64_t)(int64_t)-13);
 	WRT_CHECK_U64(s->cx.global_id, 0);
 	opens_a = s->n_opens;

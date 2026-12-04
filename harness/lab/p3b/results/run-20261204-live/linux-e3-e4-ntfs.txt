@@ -1,0 +1,6 @@
+# NTFS files read out of the cluster with ntfscat (no mount) through a read-only loop device at the partition's offset (16777216: the kernel client reads
+# the 4096-byte-sector GPT with 512-byte sectors and sees no partition), against what Windows hashed:
+src.bin   da5b0efc258bf90c31bdf11edf0cb4ed082df4848a3df9889bc40b03b8d3aeb9   (Windows: rbdsmoke sha256 and filecheck, e3-4096-make.log)
+copy.bin  da5b0efc258bf90c31bdf11edf0cb4ed082df4848a3df9889bc40b03b8d3aeb9
+keep.bin  fabb3e5e2aa250bae657422405aa17fd9c388c65449e3dd1ee66af5d6d4bf327   (after the re-trim; Windows: e4-trim-4096-trim.log)
+# rbd du of the 1 GiB image: used 515899392 bytes before the delete + ReTrim (2 x 192 MiB + 64 MiB + NTFS), 117440512 after

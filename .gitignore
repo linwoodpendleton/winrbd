@@ -100,6 +100,7 @@ Thumbs.db
 
 # Local lab configuration (harness/lab)
 harness/lab/lab.conf
+harness/lab/p3b/p3b.env
 
 # Ceph run-time data fetched by harness/tools/fetch-ceph-ref.sh (Ceph's files, never part of this repository)
 harness/.ceph-ref/
@@ -119,6 +120,10 @@ harness/.ceph-ref/
 # the lab-serial build (driver.log) are what the verdict tables were made from. They carry no key (a hash prefix at most); the screenshots
 # and the other result files were never ignored.
 !/harness/lab/p3/results/**/*.log
+
+# The Phase 3 part B evidence (the full Windows guest runs of harness/lab/p3b) is committed on the same terms: the guest's serial or
+# agent logs and the driver's log lines are what its verdict tables are made from, and they carry no key (a hash prefix at most). The screenshots and the other result files were never ignored.
+!/harness/lab/p3b/results/**/*.log
 
 # Python bytecode
 __pycache__/

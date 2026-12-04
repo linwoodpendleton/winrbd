@@ -1,0 +1,14 @@
+STAMP 13:27:25
+WRB-SMOKE attach-find INFO scsiport=0 bus=0 target=0 lun=0 vendor="QEMU" product="HARDDISK" claimed=1
+WRB-SMOKE attach-find INFO scsiport=1 luns=0
+WRB-SMOKE attach-find INFO scsiport=2 luns=0
+WRB-SMOKE attach-find INFO scsiport=3 luns=0
+WRB-SMOKE attach-find FAIL no disk with INQUIRY vendor WINRBD among PhysicalDrive0..63
+P3B-LAB attach FAIL no WINRBD disk within 50 s (an adapter that started with no disk is how every configuration error looks: read the log)
+--- driver log
+winrbd: engine state 0 -> 1, core status 0 (WR_OK)
+winrbd: engine state 1 -> 2, core status 0 (WR_OK)
+winrbd: engine state 2 -> 5, core status 0 (WR_OK)
+winrbd: engine state 0 -> 1, core status 0 (WR_OK)
+winrbd: engine state 1 -> 4, core status -80 (WR_E_AUTH_DENIED)
+winrbd: authentication failed: the cluster rejected the key or the capabilities of the configured user

@@ -29,6 +29,11 @@
 
 #include "winrbd/wr_err.h"
 
+/* One UNMAP command may name at most this many RBD objects' worth of blocks (design 7.6): a discard becomes one object operation per object, so the
+ * bound is what keeps one command inside the I/O timeout. The block-limits page advertises it as MAXIMUM UNMAP LBA COUNT and the decoder enforces it. */
+#define WRB_UNMAP_MAX_OBJECTS 256u
+#define WRB_UNMAP_DEFAULT_OBJECT_BYTES (4u * 1024u * 1024u) /* the object size assumed when the disk information has none */
+
 /* The largest answer to a command that returns data: VPD 0x83 is the longest (8 + 1 + 20 + 1 + 63 + 1 + 32 + 4 header bytes). */
 #define WRB_SCSI_RESP_MAX 256u
 
@@ -189,6 +194,12 @@ void WrbScsiSrbCode(WRB_SCSI_OUT *out, uint32_t srb_code);
 int WrbScsiIsIoOp(uint8_t op);
 void WrbScsiDecodeIo(const WRB_SCSI_IN *in, const WRB_SCSI_DISK *disk, WRB_SCSI_OUT *out);
 
+/* MAXIMUM UNMAP LBA COUNT: WRB_UNMAP_MAX_OBJECTS objects, in blocks, at most the disk and at most 0xFFFFFFFF (the field is 32 bits), at least 1. Pure. */
+uint64_t WrbScsiUnmapMaxBlocks(const WRB_SCSI_DISK *disk);
+/* The object size the unmap cap and the block-limits page both count in: the disk's, or WRB_UNMAP_DEFAULT_OBJECT_BYTES when it is 0 (a published disk always has a
+ * power of two here: WrbEngCalcGeometry refuses the rest; the default only keeps a hand-made WRB_SCSI_DISK consistent). Pure. */
+uint32_t WrbScsiObjectBytes(const WRB_SCSI_DISK *disk);
+
 /* The CDB size of an opcode's group (SPC-4 4.2.5): 6, 10, 12 or 16, 0 for a group this driver does not know. */
 uint32_t WrbScsiCdbSize(uint8_t op);
 
@@ -207,6 +218,13 @@ typedef struct WRB_STATUS_MAP {
 	uint8_t info_valid;      /* the INFORMATION field carries the first LBA of the request */
 	uint32_t info;
 } WRB_STATUS_MAP;
+
+/* What a failed open or a failed session says about the credentials, so the log can say it in words (design 10): WRB_AUTH_NONE for any other status. */
+#define WRB_AUTH_NONE 0
+#define WRB_AUTH_CREDENTIALS 1 /* the cluster refused the cephx user, its key or its capabilities (WR_E_AUTH_*) */
+#define WRB_AUTH_MODE 2        /* the cluster refused the offered connection mode or method (WR_E_M2_BAD_METHOD, WR_E_M2_MODE) */
+#define WRB_AUTH_SERVER_PROOF 3 /* the server's AUTH_SIGNATURE did not verify (WR_E_M2_SIGNATURE): the wrong key, but also what a peer that is not the cluster looks like */
+int WrbStatusAuthClass(wr_status st);
 
 /* is_write: the request was a write, flush, discard or write-zeroes (medium errors say "write error" then, 0C:00); lba: the first LBA of the
  * request. Any status the table has not listed, and every positive number, is a HARDWARE ERROR 44:00 (the default arm of design 10). */

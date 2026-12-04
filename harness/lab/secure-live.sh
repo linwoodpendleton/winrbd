@@ -736,7 +736,7 @@ wire_check() {
 
 # wrongkey_check <image>: the same user with a secret the cluster does not know (made from the real keyring's header with random bytes: the real secret
 # is neither read nor printed) is refused in secure mode and in crc mode, quickly, without a single connection reaching READY and without data. The
-# peer answers AUTH_BAD_METHOD with -EACCES here, which is not a mode refusal; only the outcome is checked, not the words of the log.
+# peer answers AUTH_BAD_METHOD with -EACCES here, which the client reports as WR_E_AUTH_DENIED (not a mode refusal); only the outcome is checked, not the words of the log.
 wrongkey_check() {
     local img=$1 wk="$WORK/keys/wrong.$CUR_USER.keyring" saved=$CUR_KR L=$KLABEL m cs cc t0
     mkdir -p "$WORK/keys"; chmod 700 "$WORK/keys"
@@ -1439,9 +1439,9 @@ def tool(name, a):
         print("%s: --accel: this build or CPU has no AES-NI / PCLMULQDQ GCM hook: refused" % name, file=sys.stderr)
         return 2
     if "wrong." in o.get("keyring", ""):   # a secret the cluster does not know: the peer answers AUTH_BAD_METHOD with -EACCES (13), nothing connects
-        print("@5 event AUTH_FAILED status=WR_E_M2_BAD_METHOD module=3 peer_result=-13 what=\"server refused the authentication method or mode\" allowed_modes=0x6 allowed_methods=0x4 offered_method=2")
+        print("@5 event AUTH_FAILED status=WR_E_AUTH_DENIED module=3 peer_result=-13 what=\"server denied the credentials: wrong key, unknown user or missing capabilities\" allowed_modes=0x6 allowed_methods=0x4 offered_method=2")
         if name == "wr-monprobe":
-            print("@8000 result active=0 timeout last_error=WR_E_M2_BAD_METHOD")
+            print("@8000 result active=0 timeout last_error=WR_E_AUTH_DENIED")
         else:
             print("@8000 result open ok=0 state=FAILED status=WR_E_TIMEOUT peer_result=0")
         print("@8001 stats conns_secure=0 conns_crc=0 sec_failures=0 accel=0 gcm=portable gcm_ops=0")

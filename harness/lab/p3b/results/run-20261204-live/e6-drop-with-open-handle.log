@@ -1,0 +1,47 @@
+1 device(s) restarted.
+WRB-SMOKE dr-find PASS disk=1 count=1 device=\\.\PhysicalDrive1
+WRB-SMOKE dr-online PASS disk=1 online and writable
+DROP rule on at 13:41:44
+
+Name    Enabled
+----    -------
+Domain     True
+Private    True
+Public     True
+
+DisplayName Enabled Action Direction
+----------- ------- ------ ---------
+p3b-drop       True  Block  Outbound
+
+detach at 13:42:18, the writes are stalled:
+2026-12-04T13:42:20.2197864+00:00
+P3B-LAB detach INFO devcon: ROOT\SCSIADAPTER\0001                                       : Removed on reboot
+P3B-LAB detach INFO devcon: The 1 device(s) are ready to be removed. To remove the devices, reboot the system.
+P3B-LAB detach INFO took 1,087.9 s, disk gone=False
+P3B-LAB detach FAIL the disk is still there after 60 s
+2026-12-04T14:00:29.0981274+00:00
+
+        STATE              : 4  RUNNING
+
+rule off at 14:00:29
+
+--- driver log
+winrbd: engine state 2 -> 3, core status -25 (WR_E_NET_CLOSED)
+--- guest diskspd
+diskspd.exe : Warning: thread 0 transferred 0 bytes instead of 65536 bytes
+    + CategoryInfo          : NotSpecified: (Warning: thread... of 65536 bytes:String) [], Remote    Exception
+    + FullyQualifiedErrorId : NativeCommandError
+      max file size: 256MiB
+total:         317325312 |         4842 |       4.32 |      69.17 |   21.525 |     9.457
+total:                 0 |            0 |       0.00 |       0.00 |    0.000 |       N/A
+
+>     MODULE: winrbd.sys (load: 7 / unload: 6)
+
+        Pool Allocation Statistics: ( NonPaged / Paged )
+
+          Current Pool Allocations:  (      171 /        0 )
+          Current Pool Bytes:        ( 42468662 /        0 )
+          Peak Pool Allocations:     (      172 /        0 )
+          Peak Pool Bytes:           ( 42469546 /        0 )
+          Contiguous Memory Bytes:              0
+

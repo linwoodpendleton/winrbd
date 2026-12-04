@@ -81,8 +81,8 @@ static const hs_case cases[] = {
 	{"bad preamble crc (HELLO)", set_crc_hello, WR_E_M2_FRAME_CRC},
 	{"bad segment 0 crc (REPLY_MORE)", set_crc_seg0, WR_E_M2_FRAME_CRC},
 	{"HELLO type mismatch", set_hello_osd, WR_E_M2_HELLO},
-	{"AUTH_BAD_METHOD after the cephx rounds", set_bad_method, WR_E_M2_BAD_METHOD},
-	{"AUTH_BAD_METHOD, mode not allowed", set_mode_refused, WR_E_M2_BAD_METHOD},
+	{"AUTH_BAD_METHOD (-13) after the cephx rounds: the credentials are refused", set_bad_method, WR_E_AUTH_DENIED},
+	{"AUTH_BAD_METHOD (-95), mode not allowed", set_mode_refused, WR_E_M2_BAD_METHOD},
 	{"AUTH_DONE in secure mode", set_done_secure, WR_E_M2_MODE},
 	{"bad server signature", set_bad_sig, WR_E_M2_SIGNATURE},
 	{"IDENT_MISSING_FEATURES", set_missing, WR_E_M2_MISSING_FEATURES},
@@ -123,7 +123,7 @@ static void test_rejections(void)
 				fprintf(stderr, "case \"%s\"\n", cases[i].name);
 			rig_check_failed(&r, cases[i].want);
 		}
-		if (cases[i].want == WR_E_M2_BAD_METHOD) {
+		if (cases[i].setup == set_bad_method || cases[i].setup == set_mode_refused) { /* AUTH_BAD_METHOD, whatever status the result turns it into */
 			WRT_CHECK_U64(r.c.err.peer_result < 0, 1);
 			WRT_CHECK_U64(r.up.closed_err.peer_result, r.c.err.peer_result);
 			WRT_CHECK_U64(r.c.err.a2, 2); /* the method we offered */
@@ -145,7 +145,7 @@ static void test_reject_details(void)
 	r.scfg.n_methods = 1, r.scfg.methods[0] = 2;
 	rig_start(&r);
 	rig_pump(&r);
-	rig_check_failed(&r, WR_E_M2_BAD_METHOD);
+	rig_check_failed(&r, WR_E_AUTH_DENIED); /* -EACCES: an authentication refusal, not "the method was refused" */
 	WRT_CHECK_U64((int64_t)r.c.err.peer_result, -13);
 	WRT_CHECK_U64(r.c.err.a0, 1u << 2);               /* allowed methods {2} */
 	WRT_CHECK_U64(r.c.err.a1, (1u << 1) | (1u << 2)); /* allowed modes {crc, secure} */
@@ -165,6 +165,25 @@ static void test_reject_details(void)
 	WRT_CHECK_U64(r.c.err.a1, 1u << 2); /* allowed modes {secure} */
 	WRT_CHECK_U64((int64_t)r.c.err.peer_result, -95);
 	rig_free(&r);
+
+	/* only -EACCES is an authentication refusal; any other result keeps the status of a refused method or mode (the errinfo is the same) */
+	{
+		static const int results[] = {-1, -2, -22, -95, -110, -13};
+		size_t k;
+
+		for (k = 0; k < sizeof(results) / sizeof(results[0]); k++) {
+			rig_init(&r);
+			r.script.fail_result = results[k];
+			rig_start(&r);
+			rig_pump(&r);
+			rig_check_failed(&r, results[k] == -13 ? WR_E_AUTH_DENIED : WR_E_M2_BAD_METHOD);
+			WRT_CHECK_U64((int64_t)r.c.err.peer_result, results[k]);
+			WRT_CHECK_U64(r.c.err.a2, 2);
+			WRT_CHECK(r.c.err.what != NULL);
+			WRT_CHECK_U64(r.up.closed_err.status, results[k] == -13 ? WR_E_AUTH_DENIED : WR_E_M2_BAD_METHOD);
+			rig_free(&r);
+		}
+	}
 
 	/* secure-mode AUTH_DONE: auth->done is never told about it, no signature goes out */
 	rig_init(&r);

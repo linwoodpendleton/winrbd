@@ -1,0 +1,56 @@
+P3B-LAB info INFO disk 1 'WINRBD RBD DISK' size 1073741824 bytes, logical sector 512, physical sector 512, partition style RAW, offline=False, readonly=False, bus SAS, serial 42ee21e115e21
+P3B-LAB info INFO physical: media SSD, logical 512, physical 512, spindle 0, health Healthy
+P3B-LAB info PASS
+WRB-SMOKE raw-info INFO disk=1 vendor="WINRBD" product="RBD DISK" revision="0.1" serial="42ee21e115e21" bus=SAS(10)
+WRB-SMOKE raw-info INFO length_bytes=1073741824
+WRB-SMOKE raw-info INFO geometry bytes_per_sector=512 sectors_per_track=63 tracks_per_cylinder=255 cylinders=130 media_type=12 disk_size=1073741824
+WRB-SMOKE raw-info INFO alignment logical_sector=512 physical_sector=512 sector_alignment_offset=0
+WRB-SMOKE raw-info INFO adapter max_transfer=1048576 max_physical_pages=4294967295 alignment_mask=0 bus=SAS(10) srb_type=1
+WRB-SMOKE raw-info INFO identifier code_set=2 type=1 association=0 size=23 value="WINRBD  2/42ee21e115e21"
+WRB-SMOKE raw-info INFO attributes offline=0 read_only=0
+WRB-SMOKE raw-info INFO layout style=MBR partitions=0 signature=0x00000000
+WRB-SMOKE raw-info PASS disk=1 size=1073741824 sector=512 serial="42ee21e115e21"
+WRB-SMOKE raw-scsi INFO tur status=0x00 ready=1
+WRB-SMOKE raw-scsi INFO inquiry peripheral_qualifier=0 type=0x00 vendor="WINRBD" product="RBD DISK" version=6
+WRB-SMOKE raw-scsi INFO vpd80 serial="42ee21e115e21"
+WRB-SMOKE raw-scsi INFO vpd83 code_set=2 association=0 type=1 length=23 value="WINRBD  2/42ee21e115e21"
+WRB-SMOKE raw-scsi INFO readcap16 last_lba=2097151 block_length=512 size=1073741824 lbpme=1 lbprz=1
+WRB-SMOKE raw-scsi PASS disk=1 ready=1
+WRB-SMOKE raw-online INFO attributes offline=0 read_only=0
+WRB-SMOKE raw-online PASS disk=1 online and writable
+WRB-SMOKE raw-fill-single INFO fill disk=1 length=1073741824 sector=512 ranges=5 io=4195328
+WRB-SMOKE raw-fill-single INFO range 0 off=0 len=512 sha256=f0824cb62b8833dd94a06786583947622dba3ca895b3077695c83cd753ca1cf3 match=seed:4660 ms=31
+WRB-SMOKE raw-fill-single INFO range 1 off=4193792 len=1024 sha256=8f5fc480e818111bab7875db41be988a09fc940bc885c797d9d7cc0c1be9b710 match=seed:4660 ms=16
+WRB-SMOKE raw-fill-single INFO range 2 off=8387584 len=3072 sha256=ec7c621fc01b2ad81a65b97afec6e70273785130d9347a7a41b31e8991ce64c5 match=seed:4660 ms=47
+WRB-SMOKE raw-fill-single INFO range 3 off=12582400 len=4195328 sha256=e007b1b962ebe50bd445fd6af30e04fb1bf6e40ecbd5055b58a2d9ee12c3a057 match=seed:4660 ms=906
+WRB-SMOKE raw-fill-single INFO range 4 off=104858112 len=2097664 sha256=e44647b85adaf11d1cc1c2663d6bb2c98b325c3f21576698559430f703d2d0bf match=seed:4660 ms=406
+WRB-SMOKE raw-fill-single PASS fill: 5 ranges
+WRB-SMOKE raw-hash-single INFO hash disk=1 length=1073741824 sector=512 ranges=5 io=4195328
+WRB-SMOKE raw-hash-single INFO range 0 off=0 len=512 sha256=f0824cb62b8833dd94a06786583947622dba3ca895b3077695c83cd753ca1cf3 ms=0
+WRB-SMOKE raw-hash-single INFO range 1 off=4193792 len=1024 sha256=8f5fc480e818111bab7875db41be988a09fc940bc885c797d9d7cc0c1be9b710 ms=16
+WRB-SMOKE raw-hash-single INFO range 2 off=8387584 len=3072 sha256=ec7c621fc01b2ad81a65b97afec6e70273785130d9347a7a41b31e8991ce64c5 ms=0
+WRB-SMOKE raw-hash-single INFO range 3 off=12582400 len=4195328 sha256=e007b1b962ebe50bd445fd6af30e04fb1bf6e40ecbd5055b58a2d9ee12c3a057 ms=250
+WRB-SMOKE raw-hash-single INFO range 4 off=104858112 len=2097664 sha256=e44647b85adaf11d1cc1c2663d6bb2c98b325c3f21576698559430f703d2d0bf ms=125
+WRB-SMOKE raw-hash-single PASS hash: 5 ranges
+WRB-SMOKE raw-verify-single INFO verify disk=1 length=1073741824 sector=512 ranges=5 io=4195328
+WRB-SMOKE raw-verify-single INFO range 0 off=0 len=512 sha256=f0824cb62b8833dd94a06786583947622dba3ca895b3077695c83cd753ca1cf3 match=seed:4660 ms=16
+WRB-SMOKE raw-verify-single INFO range 1 off=4193792 len=1024 sha256=8f5fc480e818111bab7875db41be988a09fc940bc885c797d9d7cc0c1be9b710 match=seed:4660 ms=0
+WRB-SMOKE raw-verify-single INFO range 2 off=8387584 len=3072 sha256=ec7c621fc01b2ad81a65b97afec6e70273785130d9347a7a41b31e8991ce64c5 match=seed:4660 ms=15
+WRB-SMOKE raw-verify-single INFO range 3 off=12582400 len=4195328 sha256=e007b1b962ebe50bd445fd6af30e04fb1bf6e40ecbd5055b58a2d9ee12c3a057 match=seed:4660 ms=328
+WRB-SMOKE raw-verify-single INFO range 4 off=104858112 len=2097664 sha256=e44647b85adaf11d1cc1c2663d6bb2c98b325c3f21576698559430f703d2d0bf match=seed:4660 ms=172
+WRB-SMOKE raw-verify-single PASS verify: 5 ranges
+WRB-SMOKE raw-hash-64k INFO hash disk=1 length=1073741824 sector=512 ranges=5 io=65536
+WRB-SMOKE raw-hash-64k INFO range 0 off=0 len=512 sha256=f0824cb62b8833dd94a06786583947622dba3ca895b3077695c83cd753ca1cf3 ms=16
+WRB-SMOKE raw-hash-64k INFO range 1 off=4193792 len=1024 sha256=8f5fc480e818111bab7875db41be988a09fc940bc885c797d9d7cc0c1be9b710 ms=0
+WRB-SMOKE raw-hash-64k INFO range 2 off=8387584 len=3072 sha256=ec7c621fc01b2ad81a65b97afec6e70273785130d9347a7a41b31e8991ce64c5 ms=0
+WRB-SMOKE raw-hash-64k INFO range 3 off=12582400 len=4195328 sha256=e007b1b962ebe50bd445fd6af30e04fb1bf6e40ecbd5055b58a2d9ee12c3a057 ms=797
+WRB-SMOKE raw-hash-64k INFO range 4 off=104858112 len=2097664 sha256=e44647b85adaf11d1cc1c2663d6bb2c98b325c3f21576698559430f703d2d0bf ms=359
+WRB-SMOKE raw-hash-64k PASS hash: 5 ranges
+WRB-SMOKE raw-verify-64k INFO verify disk=1 length=1073741824 sector=512 ranges=5 io=65536
+WRB-SMOKE raw-verify-64k INFO range 0 off=0 len=512 sha256=f0824cb62b8833dd94a06786583947622dba3ca895b3077695c83cd753ca1cf3 match=seed:4660 ms=0
+WRB-SMOKE raw-verify-64k INFO range 1 off=4193792 len=1024 sha256=8f5fc480e818111bab7875db41be988a09fc940bc885c797d9d7cc0c1be9b710 match=seed:4660 ms=15
+WRB-SMOKE raw-verify-64k INFO range 2 off=8387584 len=3072 sha256=ec7c621fc01b2ad81a65b97afec6e70273785130d9347a7a41b31e8991ce64c5 match=seed:4660 ms=0
+WRB-SMOKE raw-verify-64k INFO range 3 off=12582400 len=4195328 sha256=e007b1b962ebe50bd445fd6af30e04fb1bf6e40ecbd5055b58a2d9ee12c3a057 match=seed:4660 ms=797
+WRB-SMOKE raw-verify-64k INFO range 4 off=104858112 len=2097664 sha256=e44647b85adaf11d1cc1c2663d6bb2c98b325c3f21576698559430f703d2d0bf match=seed:4660 ms=485
+WRB-SMOKE raw-verify-64k PASS verify: 5 ranges
+P3B-LAB raw PASS

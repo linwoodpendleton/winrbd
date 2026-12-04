@@ -1,0 +1,26 @@
+updated caps for client.wrtest-p3b-e6w
+	caps osd = "profile rbd pool=winrbd"
+    winrbd: engine state 0 -> 1, core status 0 (WR_OK)
+    winrbd: engine state 1 -> 2, core status 0 (WR_OK)
+WRB-SMOKE rv3-online PASS disk=1 online and writable
+BLOCKLIST add at 13:38:58
+blocklisting 10.77.0.97:0/0 until 2026-12-04T13:39:41.696353+0000 (40 sec)
+10.77.0.10:0/2298543311 2026-12-05T10:26:19.794262+0000
+10.77.0.10:6801/3204240288 2026-12-05T03:44:00.579074+0000
+listed 25 entries
+blocklist ls at 13:39:46: 10.77.0.10:6801/3204240288 2026-12-05T03:44:00.579074+0000 listed 24 entries
+--- guest output (diskspd)
+    + FullyQualifiedErrorId : NativeCommandError
+total:         231145472 |       146873 |       2.00 |    1335.07 |    1.027 |     3.673
+total:                 0 |            0 |       0.00 |       0.00 |    0.000 |       N/A
+total:         231145472 |       146873 |       2.00 |    1335.07 |    1.027 |     3.673
+--- driver log
+winrbd: engine state 2 -> 4, core status -206 (WR_E_OSD_BLOCKLISTED)
+WRB-SMOKE rv3-after INFO tur status=0x02 sense=2/04/03 ready=0
+WRB-SMOKE rv3-after INFO inquiry peripheral_qualifier=0 type=0x00 vendor="WINRBD" product="RBD DISK" version=6
+WRB-SMOKE rv3-after INFO vpd80 serial="4303a8bd97faa"
+
+Number FriendlyName  OperationalStatus HealthStatus IsOffline
+------ ------------  ----------------- ------------ ---------
+     0 QEMU HARDDISK Online            Healthy          False
+

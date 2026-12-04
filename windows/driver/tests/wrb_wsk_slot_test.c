@@ -541,6 +541,149 @@ static void test_tx_stream(void)
 	CHECK(produced > 100000);
 }
 
+/* The polite close of a detach (design 5.6): our disconnect, a drain until the peer's end, then the close; and every way it can stop early. */
+static void connected(WRB_SLOT_SM *s, uint64_t now)
+{
+	WrbSlotInit(s, RX, TX);
+	CHECK(WrbSlotBegin(s, ID1, now, 1000) == 1);
+	WrbSlotPosted(s, WRB_K_CONNECT);
+	CHECK(WrbSlotConnectDone(s, 0, now) == WRB_CR_UP);
+	WrbSlotRecvPosted(s, RX); /* a receive is always pending on an UP socket */
+}
+
+static void test_polite(void)
+{
+	WRB_SLOT_SM s;
+
+	/* the whole goodbye: the pending receive is drained, FIN out, the peer's end seen, then the close */
+	connected(&s, 100);
+	CHECK(WrbSlotBeginClosePolite(&s, 0, 200, WRB_SLOT_POLITE_MS) == 1);
+	CHECK(s.State == WRB_SS_CLOSING && s.Polite && s.ErrSet && s.Err == 0);
+	CHECK(s.PoliteUntilMs == 200 + WRB_SLOT_POLITE_MS);
+	CHECK(s.DeadlineMs == 200 + WRB_SLOT_POLITE_MS + WRB_SLOT_CLOSE_DEADLINE_MS);
+	CHECK(WrbSlotWake(&s) == 200 + WRB_SLOT_POLITE_MS);        /* the earlier of the two */
+	CHECK(WrbSlotNextCmd(&s) == WRB_SC_POST_DISCONNECT);       /* no send in flight: the FIN goes first */
+	WrbSlotPosted(&s, WRB_K_DISC);
+	CHECK(s.DiscPosted && (s.Inflight & WRB_K_DISC) != 0u);
+	CHECK(WrbSlotNextCmd(&s) == WRB_SC_NONE);                  /* the old receive is still in flight: wait */
+	CHECK(WrbSlotRecvDone(&s, 0, 100, 210) == WRB_RR_IGNORED); /* data that arrived meanwhile is thrown away */
+	CHECK(!s.PeerEof && s.RxHave == 0u);
+	CHECK(WrbSlotNextCmd(&s) == WRB_SC_POST_DRAIN);
+	WrbSlotRecvPosted(&s, s.RxSize);
+	CHECK(WrbSlotNextCmd(&s) == WRB_SC_NONE);
+	WrbSlotDiscDone(&s, 0);
+	CHECK(s.DiscDone && s.Polite);
+	CHECK(WrbSlotNextCmd(&s) == WRB_SC_NONE);                  /* our end is done, the peer's is not */
+	CHECK(WrbSlotRecvDone(&s, 0, 0, 220) == WRB_RR_IGNORED);   /* zero bytes: the peer's FIN */
+	CHECK(s.PeerEof);
+	CHECK(WrbSlotNextCmd(&s) == WRB_SC_POST_CLOSE);
+	WrbSlotPosted(&s, WRB_K_CLOSE);
+	WrbSlotCloseDone(&s);
+	CHECK(WrbSlotNextCmd(&s) == WRB_SC_REPORT && s.Err == 0);
+	WrbSlotReported(&s);
+	CHECK(s.State == WRB_SS_FREE && !s.Polite && !s.DiscPosted && !s.DiscDone && !s.PeerEof && s.PoliteUntilMs == WR_DEADLINE_NONE);
+
+	/* a send in flight holds the FIN back until it is over (our bytes go out first) */
+	connected(&s, 0);
+	WrbSlotPosted(&s, WRB_K_SEND);
+	CHECK(WrbSlotBeginClosePolite(&s, 0, 10, 500) == 1);
+	CHECK(WrbSlotNextCmd(&s) == WRB_SC_NONE);
+	CHECK(WrbSlotSendDone(&s, 0, 1, 20) == WRB_SR_IGNORED);
+	CHECK(WrbSlotNextCmd(&s) == WRB_SC_POST_DISCONNECT);
+
+	/* the peer ends first: our FIN still goes out, then the close */
+	connected(&s, 0);
+	CHECK(WrbSlotBeginClosePolite(&s, 0, 10, 500) == 1);
+	CHECK(WrbSlotRecvDone(&s, 0, 0, 11) == WRB_RR_IGNORED && s.PeerEof);
+	CHECK(WrbSlotNextCmd(&s) == WRB_SC_POST_DISCONNECT);
+	WrbSlotPosted(&s, WRB_K_DISC);
+	CHECK(WrbSlotNextCmd(&s) == WRB_SC_NONE);
+	WrbSlotDiscDone(&s, 0);
+	CHECK(WrbSlotNextCmd(&s) == WRB_SC_POST_CLOSE);
+
+	/* a failed disconnect ends the politeness: close at once */
+	connected(&s, 0);
+	CHECK(WrbSlotBeginClosePolite(&s, 0, 10, 500) == 1);
+	WrbSlotPosted(&s, WRB_K_DISC);
+	WrbSlotDiscDone(&s, WRB_NTS_CONNECTION_RESET);
+	CHECK(!s.Polite && WrbSlotNextCmd(&s) == WRB_SC_POST_CLOSE);
+
+	/* a receive that fails while draining is the end of the connection too */
+	connected(&s, 0);
+	CHECK(WrbSlotBeginClosePolite(&s, 0, 10, 500) == 1);
+	WrbSlotPosted(&s, WRB_K_DISC);
+	WrbSlotDiscDone(&s, 0);
+	CHECK(WrbSlotRecvDone(&s, WRB_NTS_CONNECTION_RESET, 0, 12) == WRB_RR_IGNORED && s.PeerEof);
+	CHECK(WrbSlotNextCmd(&s) == WRB_SC_POST_CLOSE);
+
+	/* a peer that never answers: the polite phase is bounded, then the close goes out and cancels what is pending; the hard deadline is later */
+	connected(&s, 0);
+	CHECK(WrbSlotBeginClosePolite(&s, 0, 1000, 300) == 1);
+	WrbSlotPosted(&s, WRB_K_DISC);
+	CHECK(WrbSlotNextCmd(&s) == WRB_SC_NONE);
+	CHECK(WrbSlotDeadline(&s, 1299) == WRB_DL_NONE);
+	CHECK(WrbSlotDeadline(&s, 1300) == WRB_DL_POLITE_OVER && !s.Polite);
+	CHECK(WrbSlotNextCmd(&s) == WRB_SC_CANCEL_DISC);         /* the disconnect is still pending: it is cancelled before the close goes out */
+	CHECK(WrbSlotWake(&s) == 1000 + 300 + WRB_SLOT_CLOSE_DEADLINE_MS);
+	WrbSlotCancelDiscPosted(&s);
+	CHECK(s.DiscCancelPosted && (s.Inflight & WRB_K_DISC) != 0u); /* cancelled, not completed: still in flight until its completion is consumed */
+	CHECK(WrbSlotNextCmd(&s) == WRB_SC_POST_CLOSE);          /* the cancel is asked once */
+	WrbSlotPosted(&s, WRB_K_CLOSE);
+	CHECK(!s.Polite && s.PoliteUntilMs == WR_DEADLINE_NONE); /* no stale politeness once the close is out */
+	CHECK(WrbSlotDeadline(&s, 1300 + 1) == WRB_DL_NONE);     /* ... and no second POLITE_OVER while the close is in flight */
+	CHECK(WrbSlotNextCmd(&s) == WRB_SC_NONE); /* the disconnect and the receive IRPs are still to be consumed: not quiet */
+	WrbSlotCloseDone(&s);
+	WrbSlotDiscDone(&s, WRB_NTS_CANCELLED);
+	CHECK(WrbSlotRecvDone(&s, WRB_NTS_CANCELLED, 0, 1301) == WRB_RR_IGNORED);
+	CHECK(WrbSlotNextCmd(&s) == WRB_SC_REPORT);
+	WrbSlotReported(&s);
+
+	/* the polite phase ends with only the receive pending (the disconnect already completed): nothing to cancel, the close goes out at once */
+	connected(&s, 0);
+	CHECK(WrbSlotBeginClosePolite(&s, 0, 10, 100) == 1);
+	WrbSlotPosted(&s, WRB_K_DISC);
+	WrbSlotDiscDone(&s, 0);
+	CHECK(WrbSlotDeadline(&s, 110) == WRB_DL_POLITE_OVER);
+	CHECK(WrbSlotNextCmd(&s) == WRB_SC_POST_CLOSE);
+	/* the disconnect and the peer's end both seen: Polite and its deadline are cleared when the close is posted, so the wake-up is the close deadline */
+	connected(&s, 0);
+	CHECK(WrbSlotBeginClosePolite(&s, 0, 10, 100) == 1);
+	WrbSlotPosted(&s, WRB_K_DISC);
+	WrbSlotDiscDone(&s, 0);
+	CHECK(WrbSlotRecvDone(&s, 0, 0, 20) == WRB_RR_IGNORED && s.PeerEof);
+	CHECK(WrbSlotNextCmd(&s) == WRB_SC_POST_CLOSE);
+	WrbSlotPosted(&s, WRB_K_CLOSE);
+	CHECK(!s.Polite && s.PoliteUntilMs == WR_DEADLINE_NONE);
+	CHECK(WrbSlotWake(&s) == 10 + 100 + WRB_SLOT_CLOSE_DEADLINE_MS);
+	CHECK(WrbSlotDeadline(&s, 10 + 100) == WRB_DL_NONE);
+	CHECK(s.DiscCancelPosted == 0u);
+
+	/* the hard deadline still quarantines a close that never completes, polite or not */
+	connected(&s, 0);
+	CHECK(WrbSlotBeginClosePolite(&s, 0, 0, 100) == 1);
+	CHECK(WrbSlotDeadline(&s, 100) == WRB_DL_POLITE_OVER);
+	WrbSlotPosted(&s, WRB_K_CLOSE);
+	CHECK(WrbSlotDeadline(&s, 100 + WRB_SLOT_CLOSE_DEADLINE_MS - 1) == WRB_DL_NONE);
+	CHECK(WrbSlotDeadline(&s, 100 + WRB_SLOT_CLOSE_DEADLINE_MS) == WRB_DL_CLOSE_STUCK && s.State == WRB_SS_QUARANTINED);
+
+	/* a slot that is not connected is not greeted: CONNECTING gets the cancel of the ordinary close; FREE and CLOSING change nothing */
+	WrbSlotInit(&s, RX, TX);
+	CHECK(WrbSlotBeginClosePolite(&s, 0, 0, 500) == 0); /* FREE */
+	CHECK(WrbSlotBegin(&s, ID1, 0, 1000) == 1);
+	WrbSlotPosted(&s, WRB_K_CONNECT);
+	CHECK(WrbSlotBeginClosePolite(&s, 0, 5, 500) == 1 && !s.Polite);
+	CHECK(WrbSlotNextCmd(&s) == WRB_SC_CANCEL_CONNECT);
+	CHECK(s.DeadlineMs == 5 + WRB_SLOT_CLOSE_DEADLINE_MS);
+	connected(&s, 0);
+	CHECK(WrbSlotBeginClose(&s, WRB_ERR_ECONNRESET, 5) == 1);
+	CHECK(WrbSlotBeginClosePolite(&s, 0, 6, 500) == 0 && !s.Polite && s.Err == WRB_ERR_ECONNRESET); /* already closing: the first reason and the immediate close stay */
+	CHECK(WrbSlotNextCmd(&s) == WRB_SC_POST_CLOSE);
+	/* a zero wait is an ordinary close */
+	connected(&s, 0);
+	CHECK(WrbSlotBeginClosePolite(&s, 0, 6, 0) == 1 && !s.Polite);
+	CHECK(WrbSlotNextCmd(&s) == WRB_SC_POST_CLOSE);
+}
+
 /* Random events against the machine: invariants must hold in every reachable state. */
 static void check_invariants(const WRB_SLOT_SM *s)
 {
@@ -558,12 +701,30 @@ static void check_invariants(const WRB_SLOT_SM *s)
 	}
 	CHECK(s->RxHave >= s->RxOff && s->RxHave <= s->RxSize);
 	CHECK(s->TxLen <= s->TxSize && s->TxHead < s->TxSize);
+	if (s->Polite) { /* a polite close exists only on a closing slot, and the close waits for our goodbye and the peer's, unless it ran out of time */
+		CHECK(s->State == WRB_SS_CLOSING);
+		if (s->HaveSocket && !s->ClosePosted) {
+			CHECK((WrbSlotNextCmd(s) == WRB_SC_POST_CLOSE) == (s->DiscDone && s->PeerEof));
+		}
+	}
+	if (s->State != WRB_SS_CLOSING) {
+		CHECK(!s->Polite);
+	}
+	if ((s->Inflight & WRB_K_DISC) != 0u) {
+		CHECK(s->DiscPosted && !s->DiscDone);
+	}
+	if (s->DiscCancelPosted) {
+		CHECK(s->DiscPosted);
+	}
+	if (s->ClosePosted && s->DiscPosted && (s->Inflight & WRB_K_DISC) != 0u && !(s->DiscDone && s->PeerEof)) {
+		CHECK(s->DiscCancelPosted); /* the close never goes out over a pending disconnect that was not cancelled, unless the goodbye was complete (then it is not pending) */
+	}
 }
 
 static void test_random_machine(void)
 {
 	WRB_SLOT_SM s;
-	uint32_t i, reported = 0, begun = 0;
+	uint32_t i, reported = 0, begun = 0, polite = 0, polite_closed = 0, cancelled_disc = 0;
 	uint64_t now = 0;
 	static uint8_t ring[TX];
 	wr_iov iov;
@@ -572,7 +733,7 @@ static void test_random_machine(void)
 	WrbSlotInit(&s, RX, TX);
 	fill(blob, sizeof(blob), 9);
 	for (i = 0; i < 200000; i++) {
-		uint32_t op = rnd() % 14u;
+		uint32_t op = rnd() % 17u;
 		uint32_t len, off;
 
 		now += rnd() % 50u;
@@ -637,8 +798,25 @@ static void test_random_machine(void)
 			case WRB_SC_CANCEL_CONNECT:
 				WrbSlotCancelPosted(&s);
 				break;
+			case WRB_SC_CANCEL_DISC:
+				CHECK(!s.Polite && (s.Inflight & WRB_K_DISC) != 0u && !s.DiscCancelPosted && !s.ClosePosted);
+				WrbSlotCancelDiscPosted(&s);
+				cancelled_disc++;
+				break;
 			case WRB_SC_POST_CLOSE:
+				if (s.DiscDone && s.PeerEof) {
+					polite_closed++; /* the whole goodbye was seen before this close */
+				}
 				WrbSlotPosted(&s, WRB_K_CLOSE);
+				CHECK(!s.Polite && s.PoliteUntilMs == WR_DEADLINE_NONE); /* the close is out: no stale politeness */
+				break;
+			case WRB_SC_POST_DISCONNECT:
+				CHECK(s.Polite && !s.DiscPosted && (s.Inflight & WRB_K_SEND) == 0u);
+				WrbSlotPosted(&s, WRB_K_DISC);
+				break;
+			case WRB_SC_POST_DRAIN:
+				CHECK(s.Polite && s.DiscPosted && !s.PeerEof && (s.Inflight & WRB_K_RECV) == 0u);
+				WrbSlotRecvPosted(&s, s.RxSize);
 				break;
 			case WRB_SC_REPORT:
 				CHECK(s.Inflight == 0u && !s.HaveSocket);
@@ -654,9 +832,29 @@ static void test_random_machine(void)
 				WrbSlotCloseDone(&s);
 			}
 			break;
+		case 12:
+			if (WrbSlotBeginClosePolite(&s, 0, now, 1u + rnd() % 200u) && s.Polite) {
+				polite++;
+			}
+			break;
+		case 13:
+			if ((s.Inflight & WRB_K_DISC) != 0u) {
+				WrbSlotDiscDone(&s, rnd() % 4u ? 0 : WRB_NTS_CONNECTION_RESET);
+			}
+			break;
+		case 14:
+			if ((s.Inflight & WRB_K_RECV) != 0u && s.State == WRB_SS_CLOSING && s.Polite) { /* data, the peer's end, or a failure while draining */
+				uint32_t r = rnd() % 3u;
+
+				(void)WrbSlotRecvDone(&s, r == 2u ? WRB_NTS_CONNECTION_RESET : 0, r == 0u ? 1u + rnd() % RX : 0u, now);
+			}
+			break;
 		default:
 			/* the environment completes a leftover IRP of a closing slot (cancelled by the close) */
 			if (s.State == WRB_SS_CLOSING) {
+				if ((s.Inflight & WRB_K_DISC) != 0u) {
+					WrbSlotDiscDone(&s, WRB_NTS_CANCELLED);
+				}
 				if ((s.Inflight & WRB_K_RECV) != 0u) {
 					(void)WrbSlotRecvDone(&s, WRB_NTS_CANCELLED, 0, now);
 				}
@@ -672,6 +870,8 @@ static void test_random_machine(void)
 		}
 	}
 	CHECK(begun > 1000 && reported > 500);
+	CHECK(polite > 100 && polite_closed > 8); /* the walk reaches the polite close, and its whole goodbye, many times */
+	CHECK(cancelled_disc > 2);                /* ... and a polite phase that ran out with the disconnect still pending (rare in the walk, 4 of 180: the directed test is the proof) */
 }
 
 int main(void)
@@ -683,6 +883,7 @@ int main(void)
 	test_rx();
 	test_tx();
 	test_tx_stream();
+	test_polite();
 	test_random_machine();
 	printf("wrb_wsk_slot_test: %u checks, %u failed\n", g_checks, g_failed);
 	return g_failed == 0u ? 0 : 1;

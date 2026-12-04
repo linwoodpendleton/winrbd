@@ -3,7 +3,7 @@
  * wrb_wsk.c - the WSK transport shim: the core's sockets on Winsock Kernel (design section 5).
  *
  * Two halves. The driver-wide half (WskRegister, WskCaptureProviderNPI with a bounded wait, WskReleaseProviderNPI, WskDeregister) is
- * process state. The per-slot half is one WRB_WSK_SLOT per core connection slot: four preallocated IRPs (connect, send, receive, close),
+ * process state. The per-slot half is one WRB_WSK_SLOT per core connection slot: five preallocated IRPs (connect, send, receive, close, disconnect),
  * a receive staging buffer and a send ring with their MDLs built once. Every decision (what to do after a completion, when to cancel,
  * what to report to the core, how the ring moves, which errno) is made by the pure state machine in wrb_wsk_slot.c, which has a host
  * test; this file only executes those decisions with WSK calls.
@@ -151,7 +151,8 @@ _Use_decl_annotations_ VOID WrbWskShutdown(VOID)
 #define WRB_OP_SEND 1
 #define WRB_OP_RECV 2
 #define WRB_OP_CLOSE 3
-#define WRB_OP_COUNT 4
+#define WRB_OP_DISC 4
+#define WRB_OP_COUNT 5
 
 typedef struct WRB_WSK_OP {
 	struct WRB_WSK_SLOT *Slot;
@@ -202,13 +203,15 @@ static ULONG WrbWskOpIndex(ULONG Kind)
 		return WRB_OP_SEND;
 	case WRB_K_RECV:
 		return WRB_OP_RECV;
+	case WRB_K_DISC:
+		return WRB_OP_DISC;
 	default:
 		return WRB_OP_CLOSE;
 	}
 }
 
 /*
- * The completion routine of all four kinds (<= DISPATCH_LEVEL). The order is the contract of 5.2: result first, then the done bit
+ * The completion routine of all five kinds (<= DISPATCH_LEVEL). The order is the contract of 5.2: result first, then the done bit
  * (interlocked: a full barrier, so the engine that sees the bit sees the result), then the wake. The wake event is read BEFORE the bit
  * is published, and the routine is counted in WRB_WSK.Active from its first access to its last: the moment the bit is visible the
  * engine may consume it and run Destroy, but Destroy frees nothing (and returns the engine's event to the caller) until the count is
@@ -290,7 +293,7 @@ static NTSTATUS WrbWskBuildSlot(WRB_WSK *Wsk, ULONG Index)
 {
 	WRB_WSK_SLOT *Slot = &Wsk->Slot[Index];
 	ULONG i;
-	static const ULONG Kinds[WRB_OP_COUNT] = { WRB_K_CONNECT, WRB_K_SEND, WRB_K_RECV, WRB_K_CLOSE };
+	static const ULONG Kinds[WRB_OP_COUNT] = { WRB_K_CONNECT, WRB_K_SEND, WRB_K_RECV, WRB_K_CLOSE, WRB_K_DISC };
 
 	Slot->Owner = Wsk;
 	Slot->Index = Index;
@@ -406,6 +409,15 @@ static VOID WrbWskPostClose(WRB_WSK_SLOT *Slot)
 	(VOID)Dispatch->WskCloseSocket(Slot->Socket, Slot->Op[WRB_OP_CLOSE].Irp);
 }
 
+/* A polite close (design 5.6): our FIN, graceful, no data. The IRP is completed by WSK whatever the call returns. */
+static VOID WrbWskPostDisconnect(WRB_WSK_SLOT *Slot)
+{
+	PWSK_PROVIDER_CONNECTION_DISPATCH Dispatch = (PWSK_PROVIDER_CONNECTION_DISPATCH)Slot->Socket->Dispatch;
+
+	WrbWskArm(Slot, WRB_K_DISC);
+	(VOID)Dispatch->WskDisconnect(Slot->Socket, NULL, 0, Slot->Op[WRB_OP_DISC].Irp);
+}
+
 static VOID WrbWskPostRecv(WRB_WSK_SLOT *Slot, ULONG Length)
 {
 	PWSK_PROVIDER_CONNECTION_DISPATCH Dispatch = (PWSK_PROVIDER_CONNECTION_DISPATCH)Slot->Socket->Dispatch;
@@ -481,6 +493,13 @@ static BOOLEAN WrbWskReap(WRB_WSK_SLOT *Slot, wr_client *Client, ULONGLONG NowMs
 		}
 		Any = TRUE;
 	}
+	if ((Done & (LONG)WRB_K_DISC) != 0 && (Slot->Sm.Inflight & WRB_K_DISC) != 0) {
+		NTSTATUS Status = Slot->Op[WRB_OP_DISC].Status;
+
+		(VOID)InterlockedAnd(&Slot->DoneMask, ~(LONG)WRB_K_DISC);
+		WrbSlotDiscDone(&Slot->Sm, Status);
+		Any = TRUE;
+	}
 	if ((Done & (LONG)WRB_K_CLOSE) != 0 && (Slot->Sm.Inflight & WRB_K_CLOSE) != 0) {
 		(VOID)InterlockedAnd(&Slot->DoneMask, ~(LONG)WRB_K_CLOSE);
 		WrbSlotCloseDone(&Slot->Sm);
@@ -520,8 +539,21 @@ static BOOLEAN WrbWskStep(WRB_WSK *Wsk, WRB_WSK_SLOT *Slot, wr_client *Client, U
 			WrbSlotCancelPosted(&Slot->Sm);
 			Did = TRUE;
 			break;
+		case WRB_SC_CANCEL_DISC:
+			(VOID)IoCancelIrp(Slot->Op[WRB_OP_DISC].Irp); /* a completed IRP is not affected; its completion is consumed as usual */
+			WrbSlotCancelDiscPosted(&Slot->Sm);
+			Did = TRUE;
+			break;
 		case WRB_SC_POST_CLOSE:
 			WrbWskPostClose(Slot);
+			Did = TRUE;
+			break;
+		case WRB_SC_POST_DISCONNECT:
+			WrbWskPostDisconnect(Slot);
+			Did = TRUE;
+			break;
+		case WRB_SC_POST_DRAIN:
+			WrbWskPostRecv(Slot, Slot->Sm.RxSize); /* the staging buffer is empty while closing; what arrives is thrown away */
 			Did = TRUE;
 			break;
 		case WRB_SC_REPORT:
@@ -534,6 +566,9 @@ static BOOLEAN WrbWskStep(WRB_WSK *Wsk, WRB_WSK_SLOT *Slot, wr_client *Client, U
 		switch (WrbSlotDeadline(&Slot->Sm, NowMs)) {
 		case WRB_DL_CONNECT_TIMEOUT:
 			Did = TRUE; /* the cancel follows in the next iteration */
+			break;
+		case WRB_DL_POLITE_OVER:
+			Did = TRUE; /* the close follows in the next iteration; it cancels whatever of the goodbye is still pending */
 			break;
 		case WRB_DL_CLOSE_STUCK:
 			/* WSK did not complete its IRPs within the close deadline. Nothing of the slot can be freed (an IRP may still complete into it)
@@ -735,9 +770,11 @@ _Use_decl_annotations_ BOOLEAN WrbWskDestroy(WRB_WSK *Wsk)
 	/* From now on the completions signal the shim's own event: the engine's event may be freed as soon as this returns. */
 	(VOID)InterlockedExchangePointer((PVOID volatile *)&Wsk->Wake, &Wsk->Parking);
 
-	Deadline = WrbWskNowMs() + WRB_SLOT_CLOSE_DEADLINE_MS;
+	Deadline = WrbWskNowMs() + WRB_SLOT_POLITE_MS + WRB_SLOT_CLOSE_DEADLINE_MS;
 	for (i = 0; i < Wsk->Slots; i++) {
-		(VOID)WrbSlotBeginClose(&Wsk->Slot[i].Sm, WRB_ERR_NONE, WrbWskNowMs());
+		/* A detach says goodbye: every connected socket gets a graceful disconnect and a bounded wait for the peer's end before the close
+		 * (design 5.6); a socket that is not connected yet is cancelled as before. */
+		(VOID)WrbSlotBeginClosePolite(&Wsk->Slot[i].Sm, WRB_ERR_NONE, WrbWskNowMs(), WRB_SLOT_POLITE_MS);
 	}
 	for (;;) {
 		BOOLEAN AllQuiet = TRUE;

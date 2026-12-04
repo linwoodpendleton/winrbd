@@ -37,6 +37,7 @@ typedef struct WRB_ENG_DRAIN {
 	BOOLEAN CanSubmit;           /* READY or STALLED, image present, not paused */
 	BOOLEAN Blocked;             /* the core's request table is full, or the per-pass cap was reached: admit nothing more */
 	BOOLEAN More;                /* stopped early (cap): another pass is due at once */
+	WRB_ENG_ORDER Order;         /* the flush barrier of this drain: an earlier request stays in the backlog, so a FLUSH must not overtake it (wrb_engine_calc.h) */
 	ULONG Admitted;
 	ULONGLONG NowMs;
 	ULONGLONG KeepDeadlineMs;    /* set by WrbEngHandleIo when it asks to keep the context: when its IoTimeoutMs ends */
@@ -327,7 +328,7 @@ static BOOLEAN WrbEngHandleIo(WRB_ENGINE *Eng, WRB_IO *Io, WRB_ENG_DRAIN *D)
 		D->Blocked = TRUE; /* fairness: come back at once, after the thread looked at the events and the finished requests */
 		D->More = TRUE;
 	}
-	if (!D->CanSubmit || D->Blocked) {
+	if (!D->CanSubmit || D->Blocked || WrbEngOrderMustWait(&D->Order, Io->Kind)) {
 		return TRUE;
 	}
 
@@ -393,6 +394,7 @@ static VOID WrbEngDrainChain(WRB_ENGINE *Eng, WRB_IO *Chain, WRB_ENG_DRAIN *D)
 		Next = WrbIoNext(Io); /* before anything below can recycle Io: the free list reuses its link */
 		if (WrbEngHandleIo(Eng, Io, D)) {
 			WrbEngKeep(Eng, Io, D);
+			WrbEngOrderKept(&D->Order); /* everything after this one in arrival order: a FLUSH waits behind it (design 7.4) */
 		}
 	}
 }
@@ -408,6 +410,7 @@ static BOOLEAN WrbEngDrain(WRB_ENGINE *Eng, ULONGLONG NowMs)
 		return FALSE;
 	}
 	RtlZeroMemory(&D, sizeof(D));
+	WrbEngOrderInit(&D.Order);
 	D.State = Eng->State;
 	D.NowMs = NowMs;
 	D.CanSubmit = (BOOLEAN)((D.State == (LONG)WRB_ES_READY || D.State == (LONG)WRB_ES_STALLED) && Eng->Image != NULL &&

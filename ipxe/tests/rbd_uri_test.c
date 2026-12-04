@@ -2002,7 +2002,22 @@ static void rbd_test_uri_text ( void ) {
  */
 static void rbd_test_report ( void ) {
 
-	/* A refused login: the answer tells the key from the mode */
+	/* A refused login: the core says WR_E_AUTH_DENIED for the result -13 (a wrong key, an unknown user, missing capabilities) */
+	cap_start();
+	rbd_report_peer ( "open", WR_E_AUTH_DENIED, -13, 0 );
+	cap_stop();
+	ok ( cap_lines() == 1 );
+	ok ( cap_has ( "(WR_E_AUTH_DENIED; the cluster answered -13)" ) );
+	ok ( cap_has ( "check the key" ) );
+	ok ( ! cap_has ( "connection mode" ) );
+	/* an AUTH_DENIED that carries no answer is still a key problem, and never the mode */
+	cap_start();
+	rbd_report_peer ( "open", WR_E_AUTH_DENIED, -95, 0 );
+	cap_stop();
+	ok ( cap_lines() == 1 );
+	ok ( cap_has ( "check the key" ) );
+	ok ( ! cap_has ( "connection mode" ) );
+	/* A refused login from a core that did not tell the two apart (BAD_METHOD): the answer tells the key from the mode */
 	cap_start();
 	rbd_report_peer ( "open", WR_E_M2_BAD_METHOD, -13, 0 );
 	cap_stop();

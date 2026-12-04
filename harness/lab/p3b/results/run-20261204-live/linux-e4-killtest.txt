@@ -1,0 +1,8 @@
+# killtest.sh: scsi.ps1 barrier -Stream, 64 writes of 1 MiB at 700 MiB, the guest killed (QEMU, no shutdown) after 12 completions had been reported
+winrbd-w11 stopped
+completed (reported) before the kill: 13 of 64 writes; the SYNCHRONIZE CACHE had not completed
+746586112:1048576          9f28b8f0  9f28b8f0  9f28b8f0  9f28b8f0  9f28b8f0  EQUAL
+747634688:1048576          b88dd97e  b88dd97e  b88dd97e  b88dd97e  b88dd97e  EQUAL
+P3B-LAB compare PASS 13 range(s) of wrtest-p3b-e4cap: Windows, the core, krbd, rbd export give one SHA-256
+killtest: 13 done writes checked; 51 were in flight or not started at the kill
+# (the last two of the 13 rows are shown; the guest booted again from the same overlay afterwards and the adapter found its disk: rbdsmoke find PASS disk=1)

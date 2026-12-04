@@ -1,0 +1,24 @@
+	caps mon = "profile rbd"
+	caps osd = "allow r pool=winrbd"
+--- restart the adapter: a new session, with the read-only capability
+1 device(s) restarted.
+WRB-SMOKE rv2-find FAIL no disk with INQUIRY vendor WINRBD among PhysicalDrive0..63
+WRB-SMOKE rv2-online FAIL no disk with INQUIRY vendor WINRBD (run find)
+--- a read, then a write (rbdsmoke), then a write through the file system layer (diskpart-free: a raw WriteFile via diskspd)
+WRB-SMOKE rv2-read FAIL no disk with INQUIRY vendor WINRBD (run find)
+WRB-SMOKE rv2-write FAIL no disk with INQUIRY vendor WINRBD (run find)
+
+Error opening file: #1 [2]
+There has been an error during threads execution
+Error generating I/O requests
+WRB-SMOKE rv2-scsi FAIL no disk with INQUIRY vendor WINRBD (run find)
+
+--- driver log
+winrbd: engine state 2 -> 5, core status 0 (WR_OK)
+winrbd: engine state 0 -> 1, core status 0 (WR_OK)
+winrbd: engine state 1 -> 4, core status -203 (WR_E_OSD_PERM)
+
+Number FriendlyName  OperationalStatus HealthStatus IsOffline IsReadOnly
+------ ------------  ----------------- ------------ --------- ----------
+     0 QEMU HARDDISK Online            Healthy          False      False
+

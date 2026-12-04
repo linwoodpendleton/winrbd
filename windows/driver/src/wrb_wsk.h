@@ -8,7 +8,7 @@
  *
  * Socket slot i is the core's connection slot i (wr_conn_id & 0xffff) - 1: the core already bounds the number of connections
  * (Core.max_conns), and its ids carry a generation, so a late completion for a closed slot cannot be mistaken for the next
- * connection. Each slot owns preallocated, non-paged: four IRPs (connect, send, receive, close), a receive staging buffer and a
+ * connection. Each slot owns preallocated, non-paged: five IRPs (connect, send, receive, close, disconnect), a receive staging buffer and a
  * send ring, each with a prebuilt MDL. The shim copies received bytes into the core with wr_conn_rx_push() (the core's rx window
  * is not allowed to stay open across wr_client_run, which an asynchronous WskReceive would need) and copies transmit bytes out
  * of wr_conn_tx_peek() into the ring (the core may then consume them at once, exactly as a kernel socket buffer would).
@@ -19,7 +19,7 @@
  *   - The byte count of a completed WskReceive / WskSend is network-controlled data: it is checked against the length that was posted
  *     before it indexes a buffer or goes to the core (more than posted = a driver fault: close the socket). A send that completes with
  *     success and zero bytes counts as a failure, not as progress.
- *   - Every IRP of a slot (connect, send, receive, close) has completed, or was never posted, before the slot's memory is freed. When
+ *   - Every IRP of a slot (connect, send, receive, close, disconnect) has completed, or was never posted, before the slot's memory is freed. When
  *     that cannot be reached within the close deadline the slot is QUARANTINED: its memory is kept, WrbWskDestroy reports it, and the
  *     driver must not unload (the completion routine's code and the slot's memory must outlive the IRP).
  *   - A CONNECT address comes out of the core (bounds-checked, family and port set); the shim refuses an address that is unspecified,
@@ -67,7 +67,8 @@ _IRQL_requires_(PASSIVE_LEVEL) VOID WrbWskShutdown(VOID);
 /* Preallocate every slot (IRPs, MDLs, buffers). PASSIVE_LEVEL. Nothing is allocated afterwards. */
 _IRQL_requires_(PASSIVE_LEVEL) WR_MUST_CHECK NTSTATUS WrbWskCreate(_In_ const WRB_WSK_PARAMS *Params, _Outptr_ WRB_WSK **Out);
 
-/* Close every socket, wait for every IRP (bounded), free everything. PASSIVE_LEVEL. Returns FALSE when a slot had to be quarantined
+/* Close every socket, wait for every IRP (bounded), free everything. PASSIVE_LEVEL. A connected socket is ended politely first: WskDisconnect and a
+ * bounded wait (WRB_SLOT_POLITE_MS) for the peer's own end, then WskCloseSocket (design 5.6); every other close of the shim stays immediate (a reset). Returns FALSE when a slot had to be quarantined
  * (nothing of it was freed and the driver must pin itself in memory: DriverUnload is cleared, design 5.3); TRUE otherwise. */
 _IRQL_requires_(PASSIVE_LEVEL) WR_MUST_CHECK BOOLEAN WrbWskDestroy(_In_ WRB_WSK *Wsk);
 

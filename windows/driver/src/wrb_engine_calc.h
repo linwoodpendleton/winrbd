@@ -42,6 +42,44 @@ FORCEINLINE ULONG WrbEngCalcTotalMs(_In_ ULONG IoTimeoutMs, _In_ ULONG SrbSec)
 }
 
 /*
+ * The flush barrier of design 7.4: a SYNCHRONIZE CACHE, flush or shutdown completes when every write ACCEPTED before it (the order StartIo saw them in) has
+ * completed. The core's FLUSH waits for the writes submitted before it, so the engine must not submit a FLUSH while an earlier request of the same drain is
+ * still held back (it waits for a bounce slot: back-pressure): the FLUSH would then reach the core first and the barrier would not cover that write.
+ * Every other kind may overtake a held request (a request of another size class, a discard); only the barrier is ordered. TRUE = hold it behind them.
+ */
+FORCEINLINE BOOLEAN WrbEngFlushMustWait(_In_ ULONG Kind, _In_ BOOLEAN EarlierHeld)
+{
+	return (BOOLEAN)(Kind == (ULONG)WRB_IOK_FLUSH && EarlierHeld);
+}
+
+/*
+ * The state of that rule for ONE drain of the engine's queue (WrbEngDrain in wrb_engine_loop.c): the older backlog is walked first, then the new
+ * arrivals, each in arrival order, and every request that stays behind sets Held for everything after it. The loop does exactly three things with it
+ * and nothing else: WrbEngOrderInit once per drain, WrbEngOrderMustWait at the one gate of WrbEngHandleIo, WrbEngOrderKept after every request that was kept
+ * (for any reason: back-pressure, a busy core, a blocked or paused engine, the per-pass cap, a FLUSH that waits itself). Written as plain functions of
+ * plain values so that the host test can drive an arrival sequence through the same calls; the test also pins the three call sites in the loop's text
+ * (harness/test/test_win_engine_calc.c), so removing or moving one fails there.
+ */
+typedef struct WRB_ENG_ORDER {
+	BOOLEAN Held; /* an earlier request of this drain stays in the backlog */
+} WRB_ENG_ORDER;
+
+FORCEINLINE VOID WrbEngOrderInit(_Out_ WRB_ENG_ORDER *O)
+{
+	O->Held = FALSE;
+}
+
+FORCEINLINE BOOLEAN WrbEngOrderMustWait(_In_ const WRB_ENG_ORDER *O, _In_ ULONG Kind)
+{
+	return WrbEngFlushMustWait(Kind, O->Held);
+}
+
+FORCEINLINE VOID WrbEngOrderKept(_Inout_ WRB_ENG_ORDER *O)
+{
+	O->Held = TRUE;
+}
+
+/*
  * Everything the cluster told us about the image goes through here before it can become a SCSI answer (design 5.5, 7.3): the size must be at
  * least one block and a whole number of blocks (rounding down would cut the backup GPT off a disk that was partitioned with 512-byte
  * sectors, and a zero-block disk makes READ CAPACITY wrap), the object size a power of two. The transfer limit is clipped to what the

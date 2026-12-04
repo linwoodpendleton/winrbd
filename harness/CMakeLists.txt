@@ -875,6 +875,8 @@ if(EXISTS "${WR_WIN_DIR}/wrb_config.c" AND EXISTS "${WR_WIN_DIR}/wrb_profile.c")
     get_filename_component(_name "${_src}" NAME_WE)
     add_executable(${_name} "${_src}")
     target_link_libraries(${_name} PRIVATE wrb_host wr_core_internal wrt_support)
+    # where the driver sources are: win.engine_calc pins the call sites of the flush barrier in wrb_engine_loop.c (kernel-only code) by their text
+    target_compile_definitions(${_name} PRIVATE "WRB_DRIVER_SRC_DIR=\"${WR_WIN_DIR}\"")
     wr_apply_test_flags(${_name})
     string(REGEX REPLACE "^test_win_" "win." _ctest "${_name}")
     add_test(NAME ${_ctest} COMMAND ${_name})

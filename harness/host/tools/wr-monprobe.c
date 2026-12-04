@@ -17,7 +17,7 @@
  * ended up in: exit 3 when a connection reached READY in the other mode, none reached the required one (an empty count proves nothing) or a secure
  * connection ended on a secret, nonce or tag failure (sec_failures != 0).
  * A fsid mismatch (exit 4) keeps its code, being the more serious finding. A refused offer shows on the event line as
- * status=M2_BAD_METHOD with allowed_modes= (bit v = mode v: 1 crc, 2 secure), allowed_methods= and offered_method=.
+ * status=M2_BAD_METHOD (a refused mode) or status=AUTH_DENIED (a refused key or user: the server's result is -13) with allowed_modes= (bit v = mode v: 1 crc, 2 secure), allowed_methods= and offered_method=.
  *
  * Output (stdout, one record per line, "@<ms since start> <kind> <key=value ...>"):
  *   event, monmap, osdmap, result, stats (conns_secure= conns_crc= sec_failures= accel= gcm=host|portable gcm_ops=; gcm=host means the hook's
@@ -270,7 +270,7 @@ static void print_event(const probe *p, const wr_event *e)
 	if (e->err.status != WR_OK)
 		printf(" status=%s module=%u peer_result=%d what=\"%s\"", wr_status_name(e->err.status),
 		       (unsigned)e->err.module, (int)e->err.peer_result, e->err.what != NULL ? e->err.what : "");
-	if (e->err.status == WR_E_M2_BAD_METHOD) /* a0 = allowed methods, a1 = allowed connection modes (bit v = mode v), a2 = the method offered */
+	if (e->err.status == WR_E_M2_BAD_METHOD || e->err.status == WR_E_AUTH_DENIED) /* the same errinfo for both (the result -13 is AUTH_DENIED): a0 = allowed methods, a1 = allowed connection modes (bit v = mode v), a2 = the method offered */
 		printf(" allowed_modes=0x%llx allowed_methods=0x%llx offered_method=%llu", (unsigned long long)e->err.a1,
 		       (unsigned long long)e->err.a0, (unsigned long long)e->err.a2);
 	printf("\n");

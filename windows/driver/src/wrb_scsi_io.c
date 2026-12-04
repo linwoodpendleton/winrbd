@@ -44,6 +44,26 @@ static int range_ok(const WRB_SCSI_DISK *d, uint64_t lba, uint64_t blocks)
 	return lba <= d->block_count && blocks <= d->block_count - lba;
 }
 
+uint32_t WrbScsiObjectBytes(const WRB_SCSI_DISK *d)
+{
+	return d->object_size != 0 ? d->object_size : WRB_UNMAP_DEFAULT_OBJECT_BYTES;
+}
+
+uint64_t WrbScsiUnmapMaxBlocks(const WRB_SCSI_DISK *d)
+{
+	uint64_t bs = d->block_size != 0 ? d->block_size : 512u;
+	uint64_t obj = WrbScsiObjectBytes(d);
+	uint64_t n = ((uint64_t)WRB_UNMAP_MAX_OBJECTS * obj) / bs; /* 256 x a 32-bit object size cannot overflow 64 bits */
+
+	if (n > 0xFFFFFFFFu) {
+		n = 0xFFFFFFFFu;
+	}
+	if (n > d->block_count) {
+		n = d->block_count;
+	}
+	return n != 0 ? n : 1u;
+}
+
 static void out_of_range(WRB_SCSI_OUT *out, uint64_t lba)
 {
 	WrbScsiCheckInfo(out, WRB_SK_ILLEGAL_REQUEST, WRB_ASC_LBA_OUT_OF_RANGE, 0, lba);
@@ -261,6 +281,10 @@ static void decode_unmap(const WRB_SCSI_IN *in, const WRB_SCSI_DISK *d, WRB_SCSI
 		return;
 	}
 	if (blocks == 0) {
+		return;
+	}
+	if (blocks > WrbScsiUnmapMaxBlocks(d)) { /* SBC-3: more than MAXIMUM UNMAP LBA COUNT is INVALID FIELD IN PARAMETER LIST (the page promised this bound) */
+		WrbScsiCheck(out, WRB_SK_ILLEGAL_REQUEST, WRB_ASC_INVALID_FIELD_PARAM, 0);
 		return;
 	}
 	if (!to_bytes(d, lba, blocks, &off, &len)) {

@@ -177,7 +177,7 @@ static const char * const rbd_feature_names[] = {
  * @v peer_result	The peer's own result (negative Linux errno), 0 if none
  * @v detail		The core's first detail word (a0 of its error record), 0 if none
  *
- * Like rbd_report(), one line; for a refused login it also says which of the two the answer points at, and for an image with
+ * Like rbd_report(), one line; for a refused login (WR_E_AUTH_DENIED, or WR_E_M2_BAD_METHOD from a core that did not tell them apart) it also says which of the two the answer points at, and for an image with
  * features the client does not support it names them (the core's text only says "mask in a0").
  */
 void rbd_report_peer ( const char *what, wr_status status,
@@ -199,14 +199,18 @@ void rbd_report_peer ( const char *what, wr_status status,
 		printf ( " (create the image with the layering feature only)\n" );
 		return;
 	}
-	if ( status != WR_E_M2_BAD_METHOD ) {
+	if ( ( status != WR_E_M2_BAD_METHOD ) && ( status != WR_E_AUTH_DENIED ) ) {
 		rbd_report ( what, status );
 		return;
 	}
+	/* The core says WR_E_AUTH_DENIED for a refusal with the result -13 (a wrong key, an unknown user, missing capabilities) and
+	 * WR_E_M2_BAD_METHOD for any other result (-95: the mode); the answer decides the hint only for the latter, so an old core's
+	 * "BAD_METHOD with -13" and the present core's "AUTH_DENIED" print the same hint. */
 	printf ( "rbd: %s failed: %s (%s; the cluster answered %ld): %s\n",
 		 what, wr_strerror ( status ), wr_status_name ( status ),
 		 ( long ) peer_result,
-		 ( peer_result == RBD_PEER_EOPNOTSUPP ) ?
+		 ( ( status == WR_E_M2_BAD_METHOD ) &&
+		   ( peer_result == RBD_PEER_EOPNOTSUPP ) ) ?
 		 "it does not allow the connection mode of the URI (option mode)" :
 		 "check the key (rbd-key), the user and its capabilities" );
 }

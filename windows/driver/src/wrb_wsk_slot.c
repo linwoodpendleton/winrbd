@@ -168,7 +168,13 @@ static void reset_runtime(WRB_SLOT_SM *s)
 	s->ClosePosted = 0u;
 	s->CancelPosted = 0u;
 	s->Fault = 0u;
+	s->Polite = 0u;
+	s->DiscPosted = 0u;
+	s->DiscDone = 0u;
+	s->PeerEof = 0u;
+	s->DiscCancelPosted = 0u;
 	s->DeadlineMs = WR_DEADLINE_NONE;
+	s->PoliteUntilMs = WR_DEADLINE_NONE;
 	s->RxPosted = 0u;
 	s->RxHave = 0u;
 	s->RxOff = 0u;
@@ -202,12 +208,21 @@ void WrbSlotPosted(WRB_SLOT_SM *s, uint32_t kind)
 	s->Inflight |= kind;
 	if (kind == WRB_K_CLOSE) {
 		s->ClosePosted = 1u;
+		s->Polite = 0u; /* the close is out: whatever of the goodbye is left is the close's to cancel, and no polite deadline means anything now */
+		s->PoliteUntilMs = WR_DEADLINE_NONE;
+	} else if (kind == WRB_K_DISC) {
+		s->DiscPosted = 1u;
 	}
 }
 
 void WrbSlotCancelPosted(WRB_SLOT_SM *s)
 {
 	s->CancelPosted = 1u;
+}
+
+void WrbSlotCancelDiscPosted(WRB_SLOT_SM *s)
+{
+	s->DiscCancelPosted = 1u;
 }
 
 int WrbSlotBeginClose(WRB_SLOT_SM *s, int32_t err, uint64_t now_ms)
@@ -224,6 +239,30 @@ int WrbSlotBeginClose(WRB_SLOT_SM *s, int32_t err, uint64_t now_ms)
 	s->RxHave = 0u; /* nothing staged is worth pushing into a connection that is going away */
 	s->RxOff = 0u;
 	return 1;
+}
+
+int WrbSlotBeginClosePolite(WRB_SLOT_SM *s, int32_t err, uint64_t now_ms, uint32_t polite_ms)
+{
+	int was_up = (s->State == WRB_SS_UP && s->HaveSocket);
+
+	if (!WrbSlotBeginClose(s, err, now_ms)) {
+		return 0;
+	}
+	if (was_up && polite_ms != 0u) {
+		s->Polite = 1u;
+		s->PoliteUntilMs = add_sat(now_ms, polite_ms);
+		s->DeadlineMs = add_sat(add_sat(now_ms, polite_ms), WRB_SLOT_CLOSE_DEADLINE_MS);
+	}
+	return 1;
+}
+
+void WrbSlotDiscDone(WRB_SLOT_SM *s, int32_t ntstatus)
+{
+	s->Inflight &= ~WRB_K_DISC;
+	s->DiscDone = 1u;
+	if (!nts_ok(ntstatus)) {
+		s->Polite = 0u; /* the connection cannot be ended politely any more: close it */
+	}
 }
 
 WRB_CONNECT_RESULT WrbSlotConnectDone(WRB_SLOT_SM *s, int32_t ntstatus, uint64_t now_ms)
@@ -252,6 +291,14 @@ WRB_RECV_RESULT WrbSlotRecvDone(WRB_SLOT_SM *s, int32_t ntstatus, uint64_t info,
 
 	s->Inflight &= ~WRB_K_RECV;
 	s->RxPosted = 0u;
+	if (s->State == WRB_SS_CLOSING && s->Polite) {
+		/* draining after our disconnect (or the receive that was already pending when the close began): the bytes are thrown away; the peer's
+		 * own end, or any failure, or a count that makes no sense, means the connection is over and nothing more is waited for */
+		if (!nts_ok(ntstatus) || info == 0u || info > (uint64_t)posted) {
+			s->PeerEof = 1u;
+		}
+		return WRB_RR_IGNORED;
+	}
 	if (s->State != WRB_SS_UP) {
 		return WRB_RR_IGNORED;
 	}
@@ -311,6 +358,21 @@ WRB_SLOT_CMD WrbSlotNextCmd(const WRB_SLOT_SM *s)
 		return s->CancelPosted ? WRB_SC_NONE : WRB_SC_CANCEL_CONNECT;
 	}
 	if (s->HaveSocket && !s->ClosePosted) {
+		if (s->Polite) {
+			if (!s->DiscPosted) {
+				/* our FIN goes out behind the bytes already handed to the transport: not while a send is still in flight */
+				return (s->Inflight & WRB_K_SEND) != 0u ? WRB_SC_NONE : WRB_SC_POST_DISCONNECT;
+			}
+			if (!s->PeerEof && (s->Inflight & WRB_K_RECV) == 0u) {
+				return WRB_SC_POST_DRAIN;
+			}
+			if (!(s->DiscDone && s->PeerEof)) {
+				return WRB_SC_NONE; /* wait for the disconnect to complete and for the peer's end; WrbSlotDeadline ends the wait */
+			}
+		}
+		if ((s->Inflight & WRB_K_DISC) != 0u && !s->DiscCancelPosted) {
+			return WRB_SC_CANCEL_DISC; /* the polite phase is over (Polite is clear here) with our disconnect still pending: cancel it, then close */
+		}
 		return WRB_SC_POST_CLOSE;
 	}
 	if (s->Inflight != 0u || s->HaveSocket) {
@@ -326,6 +388,11 @@ void WrbSlotReported(WRB_SLOT_SM *s)
 
 WRB_DEADLINE_RESULT WrbSlotDeadline(WRB_SLOT_SM *s, uint64_t now_ms)
 {
+	if (s->State == WRB_SS_CLOSING && s->Polite && now_ms >= s->PoliteUntilMs) {
+		s->Polite = 0u; /* out of patience: whatever is still pending is cancelled by the close that follows */
+		s->PoliteUntilMs = WR_DEADLINE_NONE;
+		return WRB_DL_POLITE_OVER;
+	}
 	if (s->State == WRB_SS_CONNECTING && now_ms >= s->DeadlineMs) {
 		(void)WrbSlotBeginClose(s, WRB_ERR_ETIMEDOUT, now_ms);
 		return WRB_DL_CONNECT_TIMEOUT;
@@ -340,6 +407,9 @@ WRB_DEADLINE_RESULT WrbSlotDeadline(WRB_SLOT_SM *s, uint64_t now_ms)
 
 uint64_t WrbSlotWake(const WRB_SLOT_SM *s)
 {
+	if (s->State == WRB_SS_CLOSING && s->Polite && s->PoliteUntilMs < s->DeadlineMs) {
+		return s->PoliteUntilMs;
+	}
 	if (s->State == WRB_SS_CONNECTING || s->State == WRB_SS_CLOSING) {
 		return s->DeadlineMs;
 	}

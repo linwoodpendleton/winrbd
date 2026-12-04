@@ -302,7 +302,7 @@ static void test_captured_refusals(const wrt_json *j)
 		rig_init(&r);
 		rig_at(&r, 98, WRI_M2_AUTH);
 		rig_inject(&r, f.b, f.n);
-		rig_check_failed(&r, WR_E_M2_BAD_METHOD);
+		rig_check_failed(&r, WR_E_AUTH_DENIED); /* the captured answers of a real cluster to a wrong key and to a key without OSD caps */
 		WRT_CHECK_U64((int64_t)r.c.err.peer_result, -13);
 		WRT_CHECK_U64(r.c.err.a0, 1u << 2);               /* allowed methods {2} */
 		WRT_CHECK_U64(r.c.err.a1, (1u << 1) | (1u << 2)); /* allowed modes {1, 2} */

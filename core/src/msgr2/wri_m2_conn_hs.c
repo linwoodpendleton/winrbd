@@ -30,6 +30,8 @@ WR_FILE_LICENCE_MIT
 #define IDENT_PAYLOAD_MAX 160u /* IPv6 CLIENT_IDENT: 52 + 47 + 5 * 8 + 8 */
 #define HELLO_FRAME_MAX (FRAME_FIXED + 1u + WRI_EADDR_MAX_WIRE)
 
+#define BAD_METHOD_EACCES (-13) /* the result of AUTH_BAD_METHOD for refused credentials (a negative errno: Linux EACCES) */
+
 #define FAIL(x, c, st, what, a0, a1, a2) \
 	(WRI_M2C_FAIL((x), (c), (st), (what), (a0), (a1), (a2)), (st))
 #define FAIL0(x, c, st, what) FAIL((x), (c), (st), (what), 0, 0, 0)
@@ -221,6 +223,14 @@ HS_NOINLINE static wr_status on_bad_method(const wri_ctx *x, wri_m2_conn *c, wri
 	if (st != WR_OK)
 		return FAIL0(x, c, st, "malformed AUTH_BAD_METHOD");
 	c->err.peer_result = b.result; /* set before the failure is reported to the upper layer */
+	/* A server that refuses the cephx credentials says AUTH_BAD_METHOD with -EACCES: an unknown entity, a wrong key, a key type that is not allowed, or an
+	 * entity without the capabilities of the service (docs/spec/cephx.md 6, confirmed on a live cluster for the wrong key and for the missing OSD caps).
+	 * That is an authentication refusal, and the status says so (the administrator checks the key and the caps), not "the method was refused": the
+	 * status WR_E_M2_BAD_METHOD stays for what a mode or method refusal really is (-EOPNOTSUPP, or any other result). The errinfo carries the same
+	 * three masks either way (a0 the server's allowed methods, a1 its allowed modes, a2 the method we offered), and the peer's result. */
+	if (b.result == BAD_METHOD_EACCES)
+		return FAIL(x, c, WR_E_AUTH_DENIED, "server denied the credentials: wrong key, unknown user or missing capabilities",
+			    list_mask(b.allowed_methods, b.n_methods), list_mask(b.allowed_modes, b.n_modes), b.method);
 	return FAIL(x, c, WR_E_M2_BAD_METHOD, "server refused the authentication method or mode",
 		    list_mask(b.allowed_methods, b.n_methods), list_mask(b.allowed_modes, b.n_modes), b.method);
 }
