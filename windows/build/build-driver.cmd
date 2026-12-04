@@ -11,6 +11,8 @@ rem   analyze       "analyze": Code Analysis with the WDK's DriverMustFixRules r
 rem                 "recommended": the DriverRecommendedRules rule set, warnings only (a report, not a gate)
 rem
 rem   WRB_VSDEVCMD  path of VsDevCmd.bat when it is not in the default place (see below)
+rem   WRB_PP        a file name: before the build, write the preprocessed project (msbuild /pp: every imported file, in order, with the
+rem                 file that imported it) there, so a build on a new machine image can be diagnosed (CI keeps the WDK lines of it)
 rem
 rem Output: <source-root>\windows\driver\out\<Config>\winrbd.sys (unsigned), winrbd.inf, the catalog, pdb\winrbd.pdb.
 rem Never signs, never enables test-signing, never installs anything: SignMode=Off comes from the property sheets.
@@ -43,5 +45,6 @@ if /i "%ANALYZE%"=="analyze" set EXTRA=/p:RunCodeAnalysis=true /p:CodeAnalysisRu
 if /i "%ANALYZE%"=="recommended" set EXTRA=/p:RunCodeAnalysis=true /p:CodeAnalysisRuleSet=%CA%DriverRecommendedRules.ruleset /p:CodeAnalysisTreatWarningsAsErrors=false
 
 cd /d "%SRC%\windows\driver"
+if defined WRB_PP msbuild winrbd.vcxproj /nologo /v:q /p:Configuration=%CFG% /p:Platform=x64 /p:WinrbdPackages=%PKG% /pp:"%WRB_PP%"
 msbuild winrbd.vcxproj /m:8 /nodeReuse:false /nologo /v:minimal /p:Configuration=%CFG% /p:Platform=x64 /p:WinrbdPackages=%PKG% %EXTRA%
 exit /b %ERRORLEVEL%

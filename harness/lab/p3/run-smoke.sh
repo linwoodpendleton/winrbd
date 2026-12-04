@@ -741,6 +741,7 @@ p3_fault() {
     # how long the cluster itself needed to serve the image's first object again (a read that answers, even "no such object", means the
     # PG is active): the guest's stall can then be told from a slow lab. Read from here, with the admin key of the lab VM, not by the guest.
     local served
+    # shellcheck disable=SC2016  # the text is a script for the lab VM's shell: $1, $2 and $t must reach it unexpanded
     served=$(printf '%s\n' 'pool=$1; obj=$2; t=0
 while [ "$t" -lt 900 ]; do
     out=$(timeout 4 rados -p "$pool" stat "$obj" 2>&1); rc=$?

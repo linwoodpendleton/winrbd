@@ -24,5 +24,19 @@
   <Import Project="$(WDKContentRoot)build\$(WDKBuildFolder)\x64\WindowsKernelModeDriver\WDK.x64.WindowsKernelModeDriver.props" />
   <Import Project="$(WDKContentRoot)DesignTime\CommonConfiguration\Neutral\WDK\$(WDKBuildFolder)\WDK.props" />
   <Import Project="$(WDKContentRoot)build\$(WDKBuildFolder)\WindowsDriver.Default.props" />
-  <Import Project="$(WDKContentRoot)build\$(WDKBuildFolder)\x64\ImportAfter\WDK.x64.WindowsKernelModeDriver.Platform.props" />
+  <!-- The body of build\<ver>\x64\ImportAfter\WDK.x64.WindowsKernelModeDriver.Platform.props of the package, imported here file by file (same files, same
+       order, same conditions, as in package 10.0.26100.6584) instead of importing that sheet itself. MSBuild imports one file once per
+       project, and on a machine that has the WDK Visual Studio extension, Microsoft.Cpp.props has already imported that sheet by the
+       time we get here (through Platforms\x64\ImportAfter\Microsoft.Cpp.WDK.props), when IsKernelModeToolset was not yet true, so
+       that earlier import brought in nothing and ours would be dropped (MSB4011) and ValidNTTargetVersions would stay empty (MSB4044).
+       Importing its parts leaves that earlier no-op import harmless, and on a machine without the extension nothing changes.
+       A new WDK package version means comparing this block with the sheet of that package (windows/build/README.md). -->
+  <Import Condition="'$(IsKernelModeToolset)'=='true' and '$(ConversionToolVersion)' == '1.0'" Project="$(WDKBinRoot)\conversion\OverrideMacros.props" />
+  <Import Condition="'$(IsKernelModeToolset)'=='true'" Project="$(WDKContentRoot)build\$(WDKBuildFolder)\WindowsDriver.common.props" />
+  <Import Condition="'$(IsKernelModeToolset)'=='true'" Project="$(WDKContentRoot)build\$(WDKBuildFolder)\WindowsDriver.KernelMode.Default.props" />
+  <Import Condition="'$(IsKernelModeToolset)'=='true' and '$(DriverType)'!=''" Project="$(WDKContentRoot)build\$(WDKBuildFolder)\WindowsDriver.KernelMode.props" />
+  <Import Condition="'$(IsKernelModeToolset)'=='true' and '$(ConversionToolVersion)' == '1.0'" Project="$(WDKBinRoot)\conversion\Conversion.props" />
+  <Import Condition="'$(IsKernelModeToolset)'=='true'" Project="$(WDKContentRoot)build\$(WDKBuildFolder)\WindowsDriver.KernelMode.LateEvaluation.props" />
+  <Import Condition="'$(IsKernelModeToolset)'=='true'" Project="$(WDKContentRoot)build\$(WDKBuildFolder)\WindowsDriver.LateEvaluation.props" />
+  <Import Condition="'$(IsKernelModeToolset)'=='true' and Exists('$(VCTargetsPath)\Platforms\$(Platform)\PlatformToolsets\$(PlatformToolset)\ImportAfter')" Project="$(VCTargetsPath)\Platforms\$(Platform)\PlatformToolsets\$(PlatformToolset)\ImportAfter\*.props" />
 </Project>

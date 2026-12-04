@@ -15,9 +15,13 @@
 # The host tests of the driver's pure files (the "win" label of ctest: configuration, profile, SCSI emulation, WSK slot) run in harness.yml
 # with every other test of the harness, so they are not repeated here.
 #
-# Status: written and run step by step on the lab's Windows host (Visual Studio 2022 Build Tools 17.13, MSVC 14.43), not yet run on a hosted
-# runner. A hosted windows-2022 image carries a newer MSVC (14.44 or later) than the 14.43 the zero-warning claim of the docs was measured with: if
-# this job turns red on its first run, a new compiler warning at /W4 /WX is the first thing to look at (the log names the file and line).
+# Status: written and run step by step on the lab's Windows host (Visual Studio 2022 Build Tools 17.13, MSVC 14.43). The first hosted run
+# (run 47366485627) failed in the four driver jobs before compiling anything: the hosted windows-2022 image has Visual Studio Enterprise
+# with the WDK extension, whose Platforms\x64\ImportAfter\Microsoft.Cpp.WDK.props imports the NuGet package's driver sheet too early
+# (MSB4011, then MSB4044 ValidNTTargetVersions); windows/build/msbuild/winrbd-wdk-2-toolset.props now imports that sheet's parts itself, and
+# the step "Imported WDK property sheets" prints what was imported. That fix has not yet been seen on a hosted runner. The image also carries a
+# newer MSVC (14.44 or later) than the 14.43 the zero-warning claim of the docs was measured with: a new compiler warning at /W4 /WX is the
+# next thing to look at (the log names the file and line).
 name: windows-driver
 
 on:
@@ -81,8 +85,30 @@ jobs:
 
       - name: Build winrbd.sys (${{ matrix.config }} ${{ matrix.analyze }})
         shell: cmd
+        env:
+          WRB_PP: ${{ runner.temp }}\wb\imports-${{ matrix.config }}.xml
         run: |
           call "%GITHUB_WORKSPACE%\windows\build\build-driver.cmd" ${{ matrix.config }} "%RUNNER_TEMP%\wb\src" "%RUNNER_TEMP%\wb\packages\" ${{ matrix.analyze }}
+
+      # Which property sheets the project really imported, in order (msbuild /pp, written by build-driver.cmd): the hosted image has a
+      # system WDK extension that the lab host has not, and what it pulls in is the first thing to look at when a driver build breaks
+      # after an image update. Only the lines that name a WDK sheet, and what is in the extension's ImportAfter directory.
+      - name: Imported WDK property sheets
+        if: always()
+        shell: powershell
+        run: |
+          $pp = "$env:RUNNER_TEMP\wb\imports-${{ matrix.config }}.xml"
+          if (Test-Path $pp) {
+            Select-String -Path $pp -Pattern '^[A-Za-z]:\\.*\.(props|targets|Props)\s*$' | ForEach-Object { $_.Line.Trim() } |
+              Where-Object { $_ -match 'WDK|WindowsDriver|ImportAfter' }
+          } else { 'no preprocessed project (the build stopped before it)' }
+          $vs = & "${env:ProgramFiles(x86)}\Microsoft Visual Studio\Installer\vswhere.exe" -latest -products * -property installationPath
+          "--- $vs\MSBuild\Microsoft\VC\v170\Platforms\x64\ImportAfter"
+          Get-ChildItem "$vs\MSBuild\Microsoft\VC\v170\Platforms\x64\ImportAfter" -ErrorAction SilentlyContinue | ForEach-Object { $_.Name }
+          $ex = "$vs\MSBuild\Microsoft\VC\v170\Platforms\x64"
+          foreach ($f in 'ImportBefore\Default\Microsoft.Cpp.WDK.props', 'ImportBefore\Microsoft.Cpp.WDK.props', 'ImportAfter\Microsoft.Cpp.WDK.props', 'ImportAfter\Microsoft.Cpp.WDK.targets') {
+            "--- $f"; Get-Content (Join-Path $ex $f) -ErrorAction SilentlyContinue
+          }
 
       # What a build must leave: the unsigned driver, its INF and an unsigned catalog. A warning is already an error (/WX; /analyze
       # with TreatWarningsAsErrors), so a build that finished is a build without one.
