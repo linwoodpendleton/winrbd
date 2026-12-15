@@ -197,13 +197,25 @@ WNBD:
 5. Offline driver injection (DISM) of the boot-start driver and required service registry entries into the image; documented, scripted.
 6. Full boot to desktop in QEMU / KVM, then on one physical machine with PXE.
 
+**Status.** Part A (milestones 1 to 3 and the boot-adapter question) **ran on 2026-12-15** in throwaway QEMU guests against the Phase 2 lab cluster (`harness/lab/p4/`, evidence in `harness/lab/p4/results/`, design section 27 of `docs/design/windows-driver.md`). A stock Windows 11 IoT LTSC 2024 image on RBD starts `bootmgr`, `winload` and the kernel through iPXE `sanboot rbd://` and stops with `INACCESSIBLE_BOOT_DEVICE`, as predicted. `winrbd.sys`, injected **offline** with DISM plus the service and device-node registry entries as a **boot-start** driver, is loaded by `winload`, its root-enumerated device node is made from the offline registry, and Windows accepts the disk behind it as the **boot and system disk** (`IsBoot`, `IsSystem`, lock screen in 49 s) when that disk is a local copy of the image mapped into the guest (QEMU `ivshmem`), with no network. The boot-time network was measured (a boot-start driver gets WSK 2.6 s after `DriverEntry`; `tcpip` and `NDIS` are boot-start, the NIC miniport is not; a static address works without a user-mode service; DHCP is a user-mode service, so the address has to be static or come from the firmware) and the choice is documented: **the OS stack with the NIC miniport promoted to boot-start**. **The disk over the network is not reached**: with iPXE as the firmware leg the kernel loads the driver, but with a 90 s wait in `HwFindAdapter` WSK was not ready (the reading that the wait holds up the network's start is inferred, not measured) and with no wait `INACCESSIBLE_BOOT_DEVICE` came first; iPXE also stalled on the injected image at the default read-ahead (cause not determined). **Not shown:** the handoff table read by a boot-start driver, crash dump and hibernation, a production-signed driver, real hardware, a sealed real-world Windows template (not fetched).
+
+| # | Milestone | State |
+|---|---|---|
+| 1 | Plain case: `bootmgr` / `winload` from an `rbd://` disk | **done for UEFI** (2026-12-15): OVMF + iPXE, no local disk, the stop code `INACCESSIBLE_BOOT_DEVICE` after 98 s and 2,848 object operations, `devpath=vendor`; the stock ESP has no `\EFI\BOOT\BOOTX64.EFI`, a copy of `bootmgfw.efi` was added. BIOS (SeaBIOS, MBR, Windows 10 10240 zh-CN, INT 13h through the 32-bit `ipxe.pxe`): **done**, the same stop code after 61 s and 969 operations |
+| 2 | How a boot-start driver reads the handoff table; what Windows requires of a boot-critical storage adapter | **adapter: done in QEMU with a local disk copy** (design 27.3): no `CriticalDeviceDatabase` exists in this Windows build; `Start=0` plus the device node in the offline `Enum` was enough; the minimal set is not bisected. **Handoff table: not done** (nothing reads `rBFT` from Windows yet) |
+| 3 | Boot-start NIC and TCP/IP, or a minimal network path | **decided, not implemented** (27.4): the OS stack, NIC miniport boot-start (by `Start=0` in the injection, or `BootFlags`), static address from the image or from the handoff table. Measured: WSK ready 2.6 s after `DriverEntry`, first connect 8.7 to 10.1 s |
+| 4 | Driver takes NIC identity and address from the handoff table, connects, opens the image, becomes the system disk | **not done; the first obstacle is found** (27.4.1): the attach has to finish before the kernel mounts the boot volume, and a 90 s wait did not get WSK ready (inferred: the wait holds up the network's start). The disk identity part is shown (the GPT GUID inside the image is the one Windows reports, no second disk) |
+| 5 | Offline injection (DISM) | **scripted for the lab** (`harness/lab/p4/guest/inject.ps1`): DISM puts the package in the store, copies `winrbd.sys` and makes `Services\winrbd` with `Start=3`; the device node and `Start=0` are written by the script; an injection from a Windows with the same image as its own disk changes the image's partition GUIDs (found the hard way) |
+| 6 | Full boot to desktop in QEMU / KVM, then on one physical machine | QEMU: **to the lock screen with the system volume behind the driver and a local copy of the disk**; the network leg is not reached; physical machine: not in part A |
+
 **Deliverables.** Working boot path, `docs/` procedure for preparing an image, handoff table spec v1 final.
 
 **Exit criteria.** Cold boot to login, repeated, with no gateway in the path; a short log from WinDbg showing the driver took over the disk from the firmware view.
 
 **Open questions / risks.**
-- Is WSK available to a boot-start storage driver at the point it needs it? Old WNBD only used WSK after full boot, so there is no evidence either way in the repo.
-- Does a virtual miniport work as the boot disk adapter, and does Windows insist on a crash-dump / hibernate capable path?
+- Is WSK available to a boot-start storage driver at the point it needs it? **Answered for the data path (design 27.4): yes, 2.6 s after `DriverEntry`, by the retry loop**; but a driver that holds its PnP start for 90 s to wait for it did not get it (27.4.1, cause inferred).
+- (Older note) Old WNBD only used WSK after full boot, so there was no evidence either way in the repo before part A.
+- Does a virtual miniport work as the boot disk adapter, and does Windows insist on a crash-dump / hibernate capable path? **The first half is answered: it works (27.3). The second half is not tested.**
 - Key handling in the handoff table (see the design doc): the cephx key is readable by the OS administrator.
 - Secure Boot is off in this phase; later work depends on signing options.
 
@@ -428,13 +440,24 @@ WNBD:
 5. 离线把启动期驱动和所需服务注册表项注入镜像(DISM);写成文档并脚本化。
 6. 先在 QEMU / KVM 里完整启动到桌面,再在一台物理机上用 PXE 做同样的事。
 
+**当前状态。** A 部分(里程碑 1 到 3 以及启动适配器问题)**已于 2026-12-15 运行**,在一次性的 QEMU 客户机里,对着第二阶段的实验集群(`harness/lab/p4/`,证据在 `harness/lab/p4/results/`,设计文档 `docs/design/windows-driver.md` 第 27 节)。RBD 上一个原版 Windows 11 IoT LTSC 2024 镜像,经 iPXE `sanboot rbd://` 启动,`bootmgr`、`winload` 和内核都能起来,然后按预期停在 `INACCESSIBLE_BOOT_DEVICE`。`winrbd.sys` 用 DISM 加上服务与设备节点的注册表项,**离线**注入为**启动期**驱动:`winload` 加载了它,它的根枚举设备节点由离线注册表生成,Windows 把它后面的磁盘当作**启动盘和系统盘**(`IsBoot`、`IsSystem`,49 秒到锁屏)——前提是那块盘是映射进客户机的镜像本地副本(QEMU `ivshmem`),没有网络。启动期网络已测量(启动期驱动在 `DriverEntry` 后 2.6 秒拿到 WSK;`tcpip` 与 `NDIS` 是启动期的,网卡 miniport 不是;静态地址不需要用户态服务,DHCP 是用户态服务,所以地址必须是静态的或来自固件),选型已写下:**用操作系统自带的网络栈,把网卡 miniport 提升为启动期**。**经网络的磁盘没有做到**:iPXE 作固件段时内核能加载驱动,但在 `HwFindAdapter` 里等 90 秒时 WSK 没有就绪("等待卡住了网络的启动"是推断,不是测量),不等待则 `INACCESSIBLE_BOOT_DEVICE` 先出现;此外 iPXE 在默认预读下对注入后的镜像曾卡住(原因未定)。**没有证明的:**启动期驱动读取交接表、崩溃转储与休眠、正式签名的驱动、真实硬件、封好的真实 Windows 模板(没有取)。
+
+| # | 里程碑 | 状态 |
+|---|---|---|
+| 1 | 先证明最基本的情况:`bootmgr` / `winload` 能从 `rbd://` 磁盘启动 | **UEFI 已完成**(2026-12-15):OVMF + iPXE,没有本地盘,98 秒后停机码 `INACCESSIBLE_BOOT_DEVICE`,共 2,848 次对象操作,`devpath=vendor`;原版 ESP 里没有 `\EFI\BOOT\BOOTX64.EFI`,加了一份 `bootmgfw.efi` 的副本。BIOS(SeaBIOS、MBR、Windows 10 10240 简体中文版,经 32 位 `ipxe.pxe` 的 INT 13h):**已完成**,61 秒后同一个停机码,969 次操作 |
+| 2 | 启动期驱动如何读取交接表;Windows 对启动关键存储适配器的要求 | **适配器:用本地磁盘副本在 QEMU 里完成**(设计 27.3):这个 Windows 版本里没有 `CriticalDeviceDatabase`;`Start=0` 加离线 `Enum` 里的设备节点就够了,最小集合没有二分。**交接表:没做**(Windows 里还没有任何东西读 `rBFT`) |
+| 3 | 启动期网卡与 TCP/IP,或自带最小网络路径 | **已选定,未实现**(27.4):用操作系统的栈,网卡 miniport 启动期(注入时 `Start=0`,或 `BootFlags`),静态地址来自镜像或交接表。实测:`DriverEntry` 后 2.6 秒 WSK 可用,首次连接成功在 8.7 到 10.1 秒 |
+| 4 | 驱动从交接表取得网卡标识与地址,连接,打开镜像,成为系统盘 | **没做,已找到第一个障碍**(27.4.1):内核挂载启动卷之前挂载必须完成,而 90 秒的等待没有等到 WSK 就绪(推断:等待卡住了网络的启动)。磁盘标识部分已证明(镜像里的 GPT GUID 就是 Windows 报告的那个,没有出现第二块盘) |
+| 5 | 离线注入(DISM) | **实验室里已脚本化**(`harness/lab/p4/guest/inject.ps1`):DISM 把包放进驱动库、复制 `winrbd.sys`、生成 `Start=3` 的 `Services\winrbd`;设备节点与 `Start=0` 由脚本写入;在一台以同一镜像为自己系统盘的 Windows 里做注入,会改掉镜像的分区 GUID(吃过亏) |
+| 6 | 先在 QEMU / KVM 里完整启动到桌面,再在一台物理机上用 PXE | QEMU:**系统卷在驱动后面、磁盘为本地副本时到锁屏**;网络一段没有做到;物理机:不在 A 部分 |
+
 **交付物。** 能工作的启动路径、镜像准备流程的 `docs/` 文档、定稿的 v1 交接表规格。
 
 **退出标准。** 冷启动到登录界面,可重复,路径中没有网关;一份简短的 WinDbg 日志,显示驱动从固件视角接管了磁盘。
 
 **未决问题 / 风险。**
-- 启动期存储驱动在需要的那一刻,WSK 是否可用?旧版 WNBD 只在系统完全启动后才用 WSK,仓库里两个方向都没有证据。
-- 虚拟 miniport 能否作启动盘适配器?Windows 是否硬性要求具备崩溃转储 / 休眠能力的路径?
+- 启动期存储驱动在需要的那一刻,WSK 是否可用?**数据路径上已回答(设计 27.4):可用,`DriverEntry` 后 2.6 秒,靠重试循环**;但驱动若在 PnP 启动里等它 90 秒,没有等到(27.4.1,原因是推断)。旧版 WNBD 只在系统完全启动后才用 WSK,A 部分之前仓库里没有证据。
+- 虚拟 miniport 能否作启动盘适配器?Windows 是否硬性要求具备崩溃转储 / 休眠能力的路径?**前半已回答:能(27.3);后半没有测。**
 - 交接表中的密钥处理(见设计文档):cephx 密钥操作系统管理员可读。
 - 这一阶段 Secure Boot 关闭;后续工作取决于签名方案。
 

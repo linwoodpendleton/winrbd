@@ -40,9 +40,15 @@ VOID WrbLabSerialLog(const char *Format, ...)
 	KIRQL Old = PASSIVE_LEVEL;
 	BOOLEAN Locked = FALSE;
 
+	/* Phase 4: every line starts with the time since boot in milliseconds (the interrupt time: valid from the first driver on, at any IRQL), so
+	 * that the serial log is the boot timeline of the driver against the network stack (docs/design/windows-driver.md 27.4). */
+	(VOID)RtlStringCbPrintfA(Line, sizeof(Line), "[%I64u ms] ", (ULONGLONG)(KeQueryInterruptTime() / 10000ull));
+	if (!NT_SUCCESS(RtlStringCbLengthA(Line, sizeof(Line), &Len))) {
+		Len = 0;
+	}
 	va_start(Args, Format);
-	if (!NT_SUCCESS(RtlStringCbVPrintfA(Line, sizeof(Line), Format, Args))) {
-		(VOID)RtlStringCbCopyA(Line, sizeof(Line), "winrbd: (log line too long)\n");
+	if (!NT_SUCCESS(RtlStringCbVPrintfA(Line + Len, sizeof(Line) - Len, Format, Args))) {
+		(VOID)RtlStringCbCopyA(Line + Len, sizeof(Line) - Len, "winrbd: (log line too long)\n");
 	}
 	va_end(Args);
 	if (!NT_SUCCESS(RtlStringCbLengthA(Line, sizeof(Line), &Len))) {

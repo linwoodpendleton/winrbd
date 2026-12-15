@@ -21,7 +21,7 @@
 | --- | --- |
 | `p3b.env.example` | where the lab machine keeps the base images and the RAM disk; copy to `p3b.env` (git-ignored) |
 | `lib.sh` | settings and helpers; starts QEMU `nice -n 19`, through the machine's VM guard when there is one; refuses writable disks outside `P3B_RAM` |
-| `lab-vm.sh` | the Phase 2 Ceph VM from a RAM copy of its disks: `prepare`, `start`, `health`, `ssh`, `stop`, `clean` |
+| `lab-vm.sh` | the Phase 2 Ceph VM from a RAM copy of its disks: `prepare`, `start`, `health`, `ssh`, `stop`, `clean`; `P3B_EXTRA_OSDS=N` (Phase 4) adds N empty sparse virtio disks of `P3B_EXTRA_OSD_GB` (24) GiB, which `harness/lab/p4/cluster.sh grow` turns into OSDs |
 | `w11.sh` | the throwaway Windows 11 guest as an overlay of the prepared base image: `start [--wait\|--reuse]`, `stop`, `status`, `shot`, `ssh`, `put`, `get`, `clean`; `W11_PCAP=1` captures the lab NIC (headers only) |
 | `cluster.sh` | throwaway cephx users and images (`wrtest-p3b-*` only), the key files, the staging and build of `wr-rbd` in the lab VM, `oracle` passthrough, `clean` |
 | `oracle.sh` | runs inside the lab VM: SHA-256 of ranges through the core, krbd and `rbd export`, `rbd du`, an NTFS file with `ntfscat`, "zero or data" of a range |

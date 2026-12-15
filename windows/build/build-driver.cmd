@@ -11,6 +11,7 @@ rem   analyze       "analyze": Code Analysis with the WDK's DriverMustFixRules r
 rem                 "recommended": the DriverRecommendedRules rule set, warnings only (a report, not a gate)
 rem
 rem   WRB_VSDEVCMD  path of VsDevCmd.bat when it is not in the default place (see below)
+rem   WRB_MSBUILD_ARGS  more msbuild arguments, e.g. /p:WrbLabSerial=true /p:WrbBootExp=true (lab builds, design 27)
 rem   WRB_PP        a file name: before the build, write the preprocessed project (msbuild /pp: every imported file, in order, with the
 rem                 file that imported it) there, so a build on a new machine image can be diagnosed (CI keeps the WDK lines of it)
 rem
@@ -39,7 +40,8 @@ if not exist "%VSDEV%" echo build-driver: VsDevCmd.bat not found: set WRB_VSDEVC
 call "%VSDEV%" -arch=amd64 -host_arch=amd64 >nul
 if errorlevel 1 exit /b 1
 
-set EXTRA=
+rem WRB_MSBUILD_ARGS: more msbuild arguments for every configuration, for example /p:WrbLabSerial=true (the lab builds: design 12.3, 27)
+set EXTRA=%WRB_MSBUILD_ARGS%
 set CA=%PKG%Microsoft.Windows.WDK.x64.10.0.26100.6584\c\CodeAnalysis\
 if /i "%ANALYZE%"=="analyze" set EXTRA=/p:RunCodeAnalysis=true /p:CodeAnalysisRuleSet=%CA%DriverMustFixRules.ruleset /p:CodeAnalysisTreatWarningsAsErrors=true
 if /i "%ANALYZE%"=="recommended" set EXTRA=/p:RunCodeAnalysis=true /p:CodeAnalysisRuleSet=%CA%DriverRecommendedRules.ruleset /p:CodeAnalysisTreatWarningsAsErrors=false

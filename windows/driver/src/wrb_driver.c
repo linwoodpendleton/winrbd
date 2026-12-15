@@ -32,6 +32,7 @@ _Use_decl_annotations_ NTSTATUS DriverEntry(PDRIVER_OBJECT DriverObject, PUNICOD
 
 	ExInitializeDriverRuntime(DrvRtPoolNxOptIn);
 	WrbDriverObject = DriverObject;
+	WRB_LOG_INFO("DriverEntry\n"); /* the first line of the boot timeline (design 27.4) */
 
 	/* Keep the service key path: the pointer we are given is only valid during DriverEntry. */
 	Copy = (PWCHAR)ExAllocatePool2(POOL_FLAG_NON_PAGED, (SIZE_T)RegistryPath->Length + sizeof(WCHAR), WRB_TAG_MISC);

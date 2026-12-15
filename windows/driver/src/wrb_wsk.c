@@ -63,6 +63,10 @@ static BOOLEAN WrbWskCaptured;
 #define WRB_WSK_TOTAL_MAX (256ull * 1024ull * 1024ull) /* all staging buffers of one shim together: non-paged memory is not unlimited */
 #define WRB_WSK_WAIT_SLICE_MS 50u
 
+/* Phase 4 part A: the boot timeline of the network (docs/design/windows-driver.md 27.4). Each of these lines is logged once per driver load. */
+static LONG WrbWskLoggedNotReady;
+static LONG WrbWskLoggedConnect; /* counts the connect results logged: the first few only (the boot timeline, design 27.4) */
+
 static ULONGLONG WrbWskNowMs(VOID)
 {
 	return KeQueryInterruptTime() / 10000ull; /* 100 ns units */
@@ -99,9 +103,13 @@ _Use_decl_annotations_ NTSTATUS WrbWskStartup(ULONG TimeoutMs)
 	Status = WskCaptureProviderNPI(&WrbWskRegistration, TimeoutMs, &WrbWskProvider);
 	if (!NT_SUCCESS(Status)) {
 		/* STATUS_DEVICE_NOT_READY: the subsystem is not up yet. The caller retries; the registration stays. */
+		if (Status == STATUS_DEVICE_NOT_READY && InterlockedExchange(&WrbWskLoggedNotReady, 1) == 0) {
+			WRB_LOG_INFO("WSK: provider not ready yet, retrying\n");
+		}
 		return Status;
 	}
 	WrbWskCaptured = TRUE;
+	WRB_LOG_INFO("WSK: provider captured\n");
 	return STATUS_SUCCESS;
 }
 
@@ -461,6 +469,9 @@ static BOOLEAN WrbWskReap(WRB_WSK_SLOT *Slot, wr_client *Client, ULONGLONG NowMs
 			Status = STATUS_UNSUCCESSFUL; /* a success without a socket would be dereferenced by the next receive: a provider fault, a failed connect */
 		}
 		R = WrbSlotConnectDone(&Slot->Sm, Status, NowMs);
+		if (InterlockedIncrement(&WrbWskLoggedConnect) <= 12) {
+			WRB_LOG_INFO("WSK: connect %ld finished, status 0x%08x\n", WrbWskLoggedConnect, (ULONG)Status);
+		}
 		if (Slot->Sm.HaveSocket) {
 			Slot->Socket = (PWSK_SOCKET)Info; /* IoStatus.Information is the socket on success [MS: nc-wsk-pfn_wsk_socket_connect] */
 		}

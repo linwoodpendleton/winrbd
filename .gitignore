@@ -125,6 +125,10 @@ harness/.ceph-ref/
 # agent logs and the driver's log lines are what its verdict tables are made from, and they carry no key (a hash prefix at most). The screenshots and the other result files were never ignored.
 !/harness/lab/p3b/results/**/*.log
 
+# The Phase 4 part A evidence (harness/lab/p4: the iPXE console, the driver's boot timeline on COM2, the screenshots) is committed on the same terms: the logs are what
+# its verdict tables are made from and they carry no key. The Windows image, the cephx key and the guest's disk are never in these directories.
+!/harness/lab/p4/results/**/*.log
+
 # Python bytecode
 __pycache__/
 *.pyc

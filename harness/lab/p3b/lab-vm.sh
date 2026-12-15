@@ -12,6 +12,9 @@
 #
 # The VM is the one of harness/lab/p2/cluster (same MACs, same multicast layer 2 230.77.12.1:7712, ssh on 127.0.0.1:22232, 4 vCPU, 8 GiB),
 # only its writable disks are on the tmpfs and it runs with the default cache mode (the guard refuses O_DIRECT modes on the tmpfs).
+#
+# Phase 4 addition: P3B_EXTRA_OSDS=N (default 0) and P3B_EXTRA_OSD_GB=G (default 24) add N empty sparse virtio disks `osd3.qcow2`, ... to the VM (they live in
+# the RAM disk like the others and are created by `prepare`); the cluster does not use them until `harness/lab/p4/cluster.sh grow` adds them as OSDs.
 set -u
 HERE=$(cd "$(dirname "$0")" && pwd)
 # shellcheck source=lib.sh
@@ -26,6 +29,9 @@ MAC_INET=52:54:00:77:12:01
 MAC_PRIV=52:54:00:77:12:10
 KEY=$SRC/ssh/id_ed25519
 LAB_USER=${P3B_LAB_USER:?set P3B_LAB_USER (the ssh account of the lab VM) in p3b.env}
+EXTRA_OSDS=${P3B_EXTRA_OSDS:-0}
+EXTRA_GB=${P3B_EXTRA_OSD_GB:-24}
+[[ $EXTRA_OSDS =~ ^[0-9]$ ]] && [[ $EXTRA_GB =~ ^[0-9]{1,3}$ ]] || p3b_die "P3B_EXTRA_OSDS must be 0 to 9 and P3B_EXTRA_OSD_GB a number"
 SSH_OPTS=(-i "$KEY" -p "$PORT" -o BatchMode=yes -o IdentitiesOnly=yes -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null -o LogLevel=ERROR -o ConnectTimeout=10)
 
 # shellcheck disable=SC2029
@@ -40,12 +46,20 @@ case ${1:-} in
         p3b_note "copying $f.qcow2 ($(du -h "$SRC/vm/$f.qcow2" | cut -f1) on disk)"
         if nice -n 19 cp --sparse=always "$SRC/vm/$f.qcow2" "$D/$f.qcow2.part"; then mv "$D/$f.qcow2.part" "$D/$f.qcow2"; else p3b_die "copy of $f.qcow2 failed"; fi
     done
+    for i in $(seq 3 $((2 + EXTRA_OSDS))); do
+        [ -f "$D/osd$i.qcow2" ] || qemu-img create -q -f qcow2 "$D/osd$i.qcow2" "${EXTRA_GB}G" || p3b_die "cannot create osd$i.qcow2"
+    done
     cp "$SRC/vm/seed.iso" "$D/seed.iso"
     for f in root osd0 osd1 osd2; do qemu-img check "$D/$f.qcow2" | tail -n 3 | head -n 1; done
     p3b_load ;;
   start)
     p3b_pid_alive "$D/qemu.pid" "$NAME" && { echo "$NAME already running (pid $(cat "$D/qemu.pid"))"; exit 0; }
     for f in root osd0 osd1 osd2; do [ -f "$D/$f.qcow2" ] || p3b_die "no $D/$f.qcow2: run prepare first"; done
+    extra=()
+    for i in $(seq 3 $((2 + EXTRA_OSDS))); do
+        [ -f "$D/osd$i.qcow2" ] || p3b_die "no $D/osd$i.qcow2: run prepare first (P3B_EXTRA_OSDS=$EXTRA_OSDS)"
+        extra+=(-drive "file=$D/osd$i.qcow2,if=none,id=osd$i,format=qcow2,discard=unmap" -device "virtio-blk-pci,drive=osd$i,serial=winrbd-osd$i")
+    done
     p3b_mac_port_free "$MAC_INET" "$MAC_PRIV" -- "$PORT"
     rm -f "$D/qemu.pid" "$D/qmp.sock" "$D/console.sock"
     # shellcheck disable=SC2054  # QEMU option values contain commas by design
@@ -58,6 +72,7 @@ case ${1:-} in
         -drive "file=$D/osd0.qcow2,if=none,id=osd0,format=qcow2,discard=unmap" -device virtio-blk-pci,drive=osd0,serial=winrbd-osd0
         -drive "file=$D/osd1.qcow2,if=none,id=osd1,format=qcow2,discard=unmap" -device virtio-blk-pci,drive=osd1,serial=winrbd-osd1
         -drive "file=$D/osd2.qcow2,if=none,id=osd2,format=qcow2,discard=unmap" -device virtio-blk-pci,drive=osd2,serial=winrbd-osd2
+        "${extra[@]}"
         -netdev "user,id=net0,hostfwd=tcp:127.0.0.1:$PORT-:22" -device "virtio-net-pci,netdev=net0,mac=$MAC_INET"
         -netdev "socket,id=net1,mcast=230.77.12.1:7712,localaddr=127.0.0.1" -device "virtio-net-pci,netdev=net1,mac=$MAC_PRIV"
         -daemonize -pidfile "$D/qemu.pid")
@@ -90,7 +105,7 @@ PY
   clean)
     p3b_pid_alive "$D/qemu.pid" "$NAME" && p3b_die "$NAME is running: stop it first"
     [ -d "$D" ] || { echo "nothing to clean"; exit 0; }
-    for f in root.qcow2 osd0.qcow2 osd1.qcow2 osd2.qcow2 seed.iso qemu.pid qmp.sock console.sock console.log; do rm -f -- "$D/$f"; done
+    for f in root.qcow2 osd0.qcow2 osd1.qcow2 osd2.qcow2 osd3.qcow2 osd4.qcow2 osd5.qcow2 osd6.qcow2 osd7.qcow2 osd8.qcow2 osd9.qcow2 seed.iso qemu.pid qmp.sock console.sock console.log; do rm -f -- "$D/$f"; done
     rmdir "$D" 2>/dev/null; echo "RAM copy of the lab VM removed" ;;
   *) sed -n '2,13p' "$0"; exit 2 ;;
 esac

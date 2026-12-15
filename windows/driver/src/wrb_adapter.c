@@ -26,6 +26,9 @@
  *   SrbGet* / SrbSet* (srbhelper.h inlines), RtlZeroMemory: any
  */
 #include "wrb_adapter.h"
+#ifdef WRB_BOOT_EXPERIMENT
+#include "wrb_bootexp.h"
+#endif
 #include "wrb_config.h"
 #include "wrb_driver.h"
 #include "wrb_io.h"
@@ -86,6 +89,7 @@ _Use_decl_annotations_ ULONG WrbHwFindAdapter(PVOID DeviceExtension, PVOID HwCon
 	if (ConfigInfo->DumpMode != 0) {
 		return SP_RETURN_NOT_FOUND;
 	}
+	WRB_LOG_INFO("HwFindAdapter: start, irql %lu\n", (ULONG)KeGetCurrentIrql()); /* after the dump-mode refusal: that path logs nothing (HIGH_LEVEL) */
 
 	/* HwFindAdapter is called again on the SAME device extension after a PnP stop and start (Storport zeroes the extension only when it is first
 	 * allocated). The engine and its session survive a stop (3.6): keep them, only fill in the port configuration again (review finding F7). */
@@ -93,6 +97,12 @@ _Use_decl_annotations_ ULONG WrbHwFindAdapter(PVOID DeviceExtension, PVOID HwCon
 		WrbFillPortConfig(ConfigInfo, WrbEngineConfiguredMaxTransfer(Ext->Engine));
 		return SP_RETURN_FOUND;
 	}
+#ifdef WRB_BOOT_EXPERIMENT
+	if (Ext->Exp != NULL) {
+		WrbFillPortConfig(ConfigInfo, WRB_DEFAULT_MAX_TRANSFER);
+		return SP_RETURN_FOUND;
+	}
+#endif
 	Ext->AttachStatus = STATUS_OBJECT_NAME_NOT_FOUND;
 
 	/* Microsoft: HwFindAdapter runs at DISPATCH_LEVEL for a miniport that does not support ScsiRestartAdapter (this one does). Reading the
@@ -104,6 +114,15 @@ _Use_decl_annotations_ ULONG WrbHwFindAdapter(PVOID DeviceExtension, PVOID HwCon
 		return SP_RETURN_FOUND;
 	}
 
+#ifdef WRB_BOOT_EXPERIMENT
+	/* Lab builds: ExpMode 1 or 2 in the Parameters key gives a local disk (RAM, or the ivshmem region of the guest) and no network at all. */
+	if (NT_SUCCESS(WrbBootExpAttach(&WrbServiceKey, &Ext->Exp, &MaxTransfer))) {
+		Ext->AttachStatus = STATUS_SUCCESS;
+		WRB_LOG_INFO("HwFindAdapter: done, local experiment disk attached\n");
+		WrbFillPortConfig(ConfigInfo, MaxTransfer);
+		return SP_RETURN_FOUND;
+	}
+#endif
 	Cfg = (WRB_CONFIG *)ExAllocatePool2(POOL_FLAG_NON_PAGED, sizeof(*Cfg), WRB_TAG_MISC);
 	if (Cfg == NULL) {
 		return SP_RETURN_ERROR;
@@ -152,6 +171,7 @@ _Use_decl_annotations_ ULONG WrbHwFindAdapter(PVOID DeviceExtension, PVOID HwCon
 		(VOID)WrbEngineWaitAttached(Ext->Engine);
 	}
 
+	WRB_LOG_INFO("HwFindAdapter: done, engine %lu, attach status 0x%08x\n", (ULONG)(Ext->Engine != NULL), (ULONG)Ext->AttachStatus);
 	WrbFillPortConfig(ConfigInfo, MaxTransfer);
 	return SP_RETURN_FOUND;
 }
@@ -173,6 +193,12 @@ _Use_decl_annotations_ VOID WrbHwFreeAdapterResources(PVOID DeviceExtension)
 	PWRB_EXTENSION Ext = (PWRB_EXTENSION)DeviceExtension;
 
 	WRB_ASSERT_PASSIVE();
+#ifdef WRB_BOOT_EXPERIMENT
+	if (Ext->Exp != NULL) {
+		WrbBootExpDetach(Ext->Exp);
+		Ext->Exp = NULL;
+	}
+#endif
 	if (Ext->Engine != NULL) {
 		WrbEngineDestroy(Ext->Engine);
 		Ext->Engine = NULL;
@@ -318,6 +344,11 @@ _Use_decl_annotations_ BOOLEAN WrbHwStartIo(PVOID DeviceExtension, PVOID Srb)
 		if (SrbGetPathId(Srb) != WRB_BUS || SrbGetTargetId(Srb) != WRB_TARGET || SrbGetLun(Srb) != WRB_LUN) {
 			SrbStatus = SRB_STATUS_NO_DEVICE;
 		} else {
+#ifdef WRB_BOOT_EXPERIMENT
+			if (Ext->Exp != NULL) {
+				SrbStatus = WrbBootExpExecute(Ext->Exp, Srb);
+			} else
+#endif
 			SrbStatus = WrbScsiExecute(Ext->Engine, Srb, &Pending);
 		}
 		break;

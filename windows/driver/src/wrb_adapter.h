@@ -13,10 +13,13 @@
 #include "wrb_common.h"
 #include "wrb_engine.h"
 
+struct WRB_BOOTEXP; /* lab builds only (wrb_bootexp.h) */
+
 /* The adapter's per-HBA storage (DeviceExtension). One per root-enumerated winrbd device; there is normally exactly one. */
 typedef struct WRB_EXTENSION {
 	WRB_ENGINE *Engine; /* NULL = no configuration, or it failed: the adapter exists and shows no disk */
 	NTSTATUS AttachStatus;
+	struct WRB_BOOTEXP *Exp; /* lab builds only (WRB_BOOT_EXPERIMENT): a local disk instead of the engine; NULL in every other build */
 } WRB_EXTENSION, *PWRB_EXTENSION;
 
 /* The single disk's address. */

@@ -39,7 +39,8 @@ log_calls() {
 	END { if (open) print start ":" buf }'
 }
 
-ALLOC_OK=" wrb_driver.c wrb_adapter.c wrb_engine.c wrb_wsk.c wrb_io.c wrb_bounce.c wrb_config_reg.c "
+# wrb_bootexp.c is a lab-only file (msbuild /p:WrbBootExp=true, design 27): its two allocations are made in HwFindAdapter, at attach time
+ALLOC_OK=" wrb_driver.c wrb_adapter.c wrb_engine.c wrb_wsk.c wrb_io.c wrb_bounce.c wrb_config_reg.c wrb_bootexp.c "
 
 find "$drv" -type f \( -name '*.c' -o -name '*.h' -o -name '*.inf' -o -name '*.rc' -o -name '*.vcxproj' \) -not -path '*/out/*' | LC_ALL=C sort |
 while read -r f; do

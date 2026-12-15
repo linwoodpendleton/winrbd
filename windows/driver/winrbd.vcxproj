@@ -107,6 +107,19 @@
       <PreprocessorDefinitions>WRB_LAB_SERIAL_LOG=1;%(PreprocessorDefinitions)</PreprocessorDefinitions>
     </ClCompile>
   </ItemDefinitionGroup>
+  <!-- Lab only (Phase 4 part A, design 27): msbuild /p:WrbBootExp=true adds a local experiment disk (RAM or the ivshmem region of the guest) behind the
+       adapter, selected by the registry value ExpMode (src\wrb_bootexp.c). Never part of a release. -->
+  <ItemGroup Condition="'$(WrbBootExp)' == 'true'">
+    <ClCompile Include="src\wrb_bootexp.c" />
+  </ItemGroup>
+  <ItemDefinitionGroup Condition="'$(WrbBootExp)' == 'true'">
+    <ClCompile>
+      <PreprocessorDefinitions>WRB_BOOT_EXPERIMENT=1;%(PreprocessorDefinitions)</PreprocessorDefinitions>
+    </ClCompile>
+    <Link>
+      <AdditionalDependencies>$(DDK_LIB_PATH)hal.lib;%(AdditionalDependencies)</AdditionalDependencies>
+    </Link>
+  </ItemDefinitionGroup>
   <ItemGroup>
     <ClCompile Include="src\wrb_adapter.c" />
     <ClCompile Include="src\wrb_bounce.c" />
@@ -131,6 +144,7 @@
   <ItemGroup>
     <ClInclude Include="src\wrb_adapter.h" />
     <ClInclude Include="src\km\stdint.h" />
+    <ClInclude Include="src\wrb_bootexp.h" />
     <ClInclude Include="src\wrb_bounce.h" />
     <ClInclude Include="src\wrb_common.h" />
     <ClInclude Include="src\km\wrb_core_cfg.h" />
