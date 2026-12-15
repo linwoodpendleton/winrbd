@@ -47,6 +47,11 @@ typedef struct WRB_WSK_PARAMS {
 	 * loopback address is refused unless it equals one of these. Optional: with AllowCount 0 every loopback address is refused. */
 	const wr_addr *Allow;
 	ULONG AllowCount;        /* at most WRB_SLOT_ALLOW_MAX; Allow is copied, the caller keeps its array */
+	/* Phase 4 part B (design 28.4): the loader's NIC address. When HaveLocalIpv4, an IPv4 connect is BOUND to it (the address the handoff table's NIC
+	 * block carried and the image's Tcpip interface key holds), so the disk's traffic leaves by the NIC iPXE used. Until the interface has the address
+	 * the connect fails like any other failed connect and the core retries it. */
+	BOOLEAN HaveLocalIpv4;
+	UCHAR LocalIpv4[4];
 } WRB_WSK_PARAMS;
 
 /*

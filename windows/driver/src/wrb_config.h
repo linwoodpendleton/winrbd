@@ -93,6 +93,16 @@ WR_MUST_CHECK wr_status WrbConfigFromHandoff(_In_ const wr_handoff_info *Info, _
 WR_MUST_CHECK NTSTATUS WrbConfigLoadRegistry(_In_ PCUNICODE_STRING ServiceKey, _Out_ WRB_CONFIG *Cfg,
 					     _Outptr_result_maybenull_ const char **Why);
 
+/*
+ * Boot-disk path (Phase 4 part B): *Cfg was filled from the handoff table (WrbConfigFromHandoff). Add what only this machine knows, from the same
+ * Parameters key: the numeric options (BlockSize, MaxTransfer, OpenTimeoutMs, IoTimeoutMs, AttachWaitMs; never the identity, ReadOnly or MsgrMode)
+ * and, when the table carried no key, Parameters\Secret\Key. A missing Parameters key or a missing Secret is success (defaults, no key: the
+ * validator then refuses a table without a key). A wrong value is STATUS_INVALID_PARAMETER with a static reason; Enable = 0 is
+ * STATUS_OBJECT_NAME_NOT_FOUND. PASSIVE_LEVEL. On failure the caller wipes *Cfg.
+ */
+WR_MUST_CHECK NTSTATUS WrbConfigLoadOverlay(_In_ PCUNICODE_STRING ServiceKey, _Inout_ WRB_CONFIG *Cfg,
+					    _Outptr_result_maybenull_ const char **Why);
+
 /* Cross-field checks: names present and printable, one monitor at least, a key of a size the core accepts, block size, limits.
  * Returns WR_OK or a core status; the reason is the core's static text for that status (wr_strerror), never the value. */
 WR_MUST_CHECK wr_status WrbConfigValidate(_In_ const WRB_CONFIG *Cfg);

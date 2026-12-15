@@ -1,0 +1,57 @@
+[2J[01;01H[=3h[2J[01;01H
+>>Start PXE over IPv4.
+  Station IP address is 10.0.2.15
+
+  Server IP address is 10.0.2.2
+  NBP filename is ipxe.efi
+  NBP filesize is 1442304 Bytes
+ Downloading NBP file...
+
+  NBP file downloaded successfully.
+BdsDxe: loading Boot0001 "UEFI PXEv4 (MAC:525400771197)" from PciRoot(0x0)/Pci(0x3,0x0)/MAC(525400771197,0x1)/IPv4(0.0.0.0,0x0,DHCP,0.0.0.0,0.0.0.0,0.0.0.0)
+BdsDxe: starting Boot0001 "UEFI PXEv4 (MAC:525400771197)" from PciRoot(0x0)/Pci(0x3,0x0)/MAC(525400771197,0x1)/IPv4(0.0.0.0,0x0,DHCP,0.0.0.0,0.0.0.0,0.0.0.0)
+iPXE initialising devices...
+autoexec.ipxe... ok
+
+
+
+[1m[37m[40miPXE 2.0.0+[0m[37m[40m -- Open Source Network Boot Firmware -- [0m[36m[40mhttps://ipxe.org[0m[37m[40m
+Features: DNS HTTP HTTPS iSCSI TFTP VLAN SRP AoE EFI Menu
+WRRUN-BEGIN row=E-B
+Waiting for link-up on net1... ok
+WRRUN-NET-OK
+WRRUN-SAN-START sanboot
+Registered SAN device 0x80
+Booting from SAN device 0x80
+rbd: counters: 440 ops done, 0 resent, 20 failed, 0 resets, 0 reopens, 0 stall closes; heap block 2048 KiB
+rbd: counters: 1484 ops done, 0 resent, 20 failed, 0 resets, 0 reopens, 0 stall closes; heap block 2048 KiB
+rbd: counters: 2677 ops done, 0 resent, 20 failed, 0 resets, 0 reopens, 0 stall closes; heap block 2048 KiB
+[3024 ms] winrbd: DriverEntry
+[3024 ms] winrbd: attachexp: mode 0, lun wait 30000 ms, settle 3000 ms
+[3027 ms] winrbd: probe: the NIC driver object exists
+[3027 ms] winrbd: HwFindAdapter: start, irql 0
+[3030 ms] winrbd: probe: NIC driver device objects 4, NET interfaces 2
+[3030 ms] winrbd: handoff: rBFT read, 232 bytes, flags 0x06, 1 monitors, secret in table 1, nic family 4
+[3038 ms] winrbd: HwFindAdapter: configuration from the rBFT table, attach wait 90000 ms, open timeout 240000 ms
+[3108 ms] winrbd: engine state 0 -> 1, core status 0 (WR_OK)
+[3116 ms] winrbd: WSK: provider captured
+[3120 ms] winrbd: WSK: connect 1 finished, status 0xc0000207
+[3384 ms] winrbd: WSK: connect 2 finished, status 0xc0000207
+[3784 ms] winrbd: WSK: connect 3 finished, status 0xc0000207
+[4606 ms] winrbd: WSK: connect 4 finished, status 0xc0000207
+[5547 ms] winrbd: WSK: connect 5 finished, status 0xc0000207
+[6466 ms] winrbd: WSK: connect 6 finished, status 0xc0000207
+[7442 ms] winrbd: WSK: connect 7 finished, status 0xc0000207
+[8236 ms] winrbd: WSK: connect 8 finished, status 0xc0000207
+[9034 ms] winrbd: WSK: connect 9 finished, status 0xc0000207
+[9970 ms] winrbd: WSK: connect 10 finished, status 0xc0000207
+[10818 ms] winrbd: WSK: connect 11 finished, status 0xc0000207
+[11799 ms] winrbd: WSK: connect 12 finished, status 0xc0000207
+[36920 ms] winrbd: engine state 1 -> 2, core status 0 (WR_OK)
+[36924 ms] winrbd: HwFindAdapter: done, engine 1, attach status 0x00000000
+[36930 ms] winrbd: attachexp: the first INQUIRY that finds the LUN
+[36965 ms] winrbd: attachexp: read 1, opcode 0x28
+[38077 ms] winrbd: attachexp: read 2, opcode 0x28
+[38081 ms] winrbd: attachexp: read 3, opcode 0x28
+[38090 ms] winrbd: attachexp: read 4, opcode 0x28
+[72929 ms] winrbd: probe: ends

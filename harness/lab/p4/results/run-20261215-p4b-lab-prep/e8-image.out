@@ -1,0 +1,71 @@
+12G
+load 2.13 2.41 2.36 memavail_gb 377 ram_free_gb 60
+P4-LAB inject INFO target disk 1: 34359738368 bytes, GPT, guid {11b5948f-de2e-44e3-991b-b3d52636210b}
+P4-LAB inject INFO os volume T:, esp U: (Microsoft, Boot)
+P4-LAB inject INFO BEFORE: drivers\winrbd.sys present: False; DriverStore winrbd dirs: 0
+P4-LAB inject INFO BEFORE: offline Services\winrbd present: False; ControlSet001 Control\CriticalDeviceDatabase present: False
+P4-LAB inject INFO hive P4SYS unloaded
+P4-LAB inject INFO dism /Add-Driver (the package into the offline driver store)
+P4-LAB inject INFO dism: Deployment Image Servicing and Management tool
+P4-LAB inject INFO dism: Version: 10.0.26100.1150
+P4-LAB inject INFO dism: Image Version: 10.0.26100.1742
+P4-LAB inject INFO dism: Found 1 driver package(s) to install.
+P4-LAB inject INFO dism: Installing 1 of 1 - C:\lab\p4\pkg\LabBootExp\winrbd.inf: The driver package was successfully installed.
+P4-LAB inject INFO dism: The operation completed successfully.
+P4-LAB inject INFO AFTER DISM: drivers\winrbd.sys present: True; DriverStore winrbd dirs: winrbd.inf_amd64_aa89fdc46f0720e9
+P4-LAB inject INFO AFTER DISM: offline Services\winrbd present: True
+P4-LAB inject INFO hive P4SYS unloaded
+P4-LAB inject INFO AFTER DISM: DRIVERS hive has a winrbd package key: False
+P4-LAB inject INFO hive P4SYSD unloaded
+P4-LAB inject INFO template device node: Enum\ROOT\SCSIADAPTER\0001; Service=winrbd Class= ConfigFlags=0 Driver={4d36e97b-e325-11ce-bfc1-08002be10318}\0002 Capabilities=0
+P4-LAB inject INFO copied the device node's values: node True, Device Parameters True
+P4-LAB inject INFO reg copy Services\winrbd : The operation completed successfully.
+P4-LAB inject INFO reg copy Control\Class\{4d36e97b-e325-11ce-bfc1-08002be10318}\0002 : The operation completed successfully.
+P4-LAB inject INFO service as written: Type : 1 Start : 0 ErrorControl : 1 Group : SCSI Miniport ImagePath : \SystemRoot\System32\drivers\winrbd.sys DisplayName : @oem1.inf,%WinrbdDeviceDesc%;winrbd RBD Virtual Adapter
+P4-LAB inject INFO config: WARNING: the key file can be read by ordinary users (Everyone, Authenticated Users or Users): move
+P4-LAB inject INFO config:  it somewhere only Administrators can read, and delete it when done
+P4-LAB inject INFO config: Parameters\Monitors written
+P4-LAB inject INFO config: Parameters\User written
+P4-LAB inject INFO config: Parameters\Pool written
+P4-LAB inject INFO config: Parameters\Image written
+P4-LAB inject INFO config: Parameters\Enable written
+P4-LAB inject INFO config: Parameters\BlockSize written
+P4-LAB inject INFO config: Parameters\OpenTimeoutMs written
+P4-LAB inject INFO config: Parameters\AttachWaitMs written
+P4-LAB inject INFO config: Secret: created with the protected ACL attached
+P4-LAB inject INFO config: Secret\Key written (ACL checked: SYSTEM and Administrators only)
+P4-LAB inject INFO config: configuration complete; the driver reads it when it starts (restart the adapter or the machine)
+P4-LAB inject INFO experiment value Parameters\ExpAttachMode = 1
+P4-LAB inject INFO experiment value Parameters\ExpProbe = 1
+P4-LAB inject INFO experiment value Parameters\ExpSettleMs = 0
+P4-LAB inject INFO offline hive: CrashControl AutoReboot = 0
+P4-LAB inject INFO hive P4SYS unloaded
+P4-LAB inject INFO image's drivers\winrbd.sys sha256 4E2B1C35F01DD0660F13206F20F93D4D0BEAB5842E3C68B57B4BC9B1B5E1DC65; the signed package's 4E2B1C35F01DD0660F13206F20F93D4D0BEAB5842E3C68B57B4BC9B1B5E1DC65; equal: True
+P4-LAB inject INFO bcdedit /set {default} testsigning on: The operation completed successfully.
+P4-LAB inject INFO bcdedit /set {default} bootlog yes: The operation completed successfully.
+P4-LAB inject INFO bcdedit /set {default} recoveryenabled no: The operation completed successfully.
+P4-LAB inject INFO bcdedit /set {default} bootstatuspolicy ignoreallfailures: The operation completed successfully.
+P4-LAB inject INFO target disk offline (volumes flushed and dismounted)
+P4-LAB inject PASS image injected (mode rbd)
+P4-LAB nic-inject INFO NIC Ethernet 2 52-54-00-77-12-97: interface guid {6A9166D0-5EDE-4D82-B503-CBC7E7D967D8}, driver file e1i68x64.sys, service e1i68x64, pnp PCI\VEN_8086&DEV_10D3&SUBSYS_00008086&REV_00\3&11583659&0&20
+P4-LAB nic-inject INFO before: service e1i68x64: Start=3 Type=1 Group=NDIS Tag=13 ErrorControl=1 DependOnService= BootFlags=1
+P4-LAB nic-inject INFO after:  service e1i68x64: Start=0 BootFlags=1
+P4-LAB nic-inject INFO service Afd: Start 1 -> 0 (Group=PNP_TDI Tag= DependOnService=)
+P4-LAB nic-inject INFO network class: UpperFilters=[] LowerFilters=[]
+P4-LAB nic-inject INFO device node PCI\VEN_8086&DEV_10D3&SUBSYS_00008086&REV_00\3&11583659&0&20: Service=e1i68x64 UpperFilters=[] LowerFilters=[] ConfigFlags=0
+P4-LAB nic-inject INFO service NDIS      Start=0 Group=NDIS Wrapper Tag=
+P4-LAB nic-inject INFO service Tcpip     Start=0 Group=PNP_TDI Tag=3
+P4-LAB nic-inject INFO service NetBT     Start=1 Group=PNP_TDI Tag=
+P4-LAB nic-inject INFO service Ndisuio   Start=3 Group=NDIS Tag=
+P4-LAB nic-inject INFO service WFPLWFS   Start=0 Group=PNP_TDI Tag=
+P4-LAB nic-inject INFO service MsLldp    Start=2 Group=NDIS Tag=
+P4-LAB nic-inject INFO service Psched    Start=1 Group=NDIS Tag=
+P4-LAB nic-inject INFO service NativeWifiP Start=3 Group=NDIS Tag=
+P4-LAB nic-inject INFO service vwifibus  Start=3 Group= Tag=
+P4-LAB nic-inject INFO before: EnableDHCP=0 IPAddress=10.77.0.97 SubnetMask=255.255.255.0 DefaultGateway=
+P4-LAB nic-inject INFO after:  EnableDHCP=0 IPAddress=10.77.0.97 SubnetMask=255.255.255.0 DefaultGateway= NameServer=
+P4-LAB nic-inject PASS
+winrbd-w11 stopped (ACPI power-off)
+No problems found. 10173 free sectors (5.0 MiB) available in 2
+segments, the largest of which is 8159 (4.0 MiB) in size.
+image: $P3B_RAM/p4/e8.raw (12G of data); inject log: $P3B_RAM/p4/e8.raw.inject.log

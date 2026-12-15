@@ -15,6 +15,9 @@
 #include "wrb_io.h"
 #include "wrb_log.h"
 #include "wrb_wsk.h"
+#ifdef WRB_BOOT_EXPERIMENT
+#include "wrb_attachexp.h"
+#endif
 
 DRIVER_INITIALIZE DriverEntry;
 DRIVER_UNLOAD WrbDriverUnload;
@@ -86,6 +89,9 @@ _Use_decl_annotations_ NTSTATUS DriverEntry(PDRIVER_OBJECT DriverObject, PUNICOD
 		return Status;
 	}
 
+#ifdef WRB_BOOT_EXPERIMENT
+	WrbAttachExpInit(DriverObject, RegistryPath); /* Phase 4 part B lab: where does the attach wait run (design 28.5) */
+#endif
 	WrbStorPortUnload = DriverObject->DriverUnload;
 	DriverObject->DriverUnload = WrbDriverUnload;
 	return Status;

@@ -73,7 +73,7 @@
       <SDLCheck>true</SDLCheck>
     </ClCompile>
     <Link>
-      <AdditionalDependencies>$(DDK_LIB_PATH)libcntpr.lib;$(DDK_LIB_PATH)netio.lib;$(DDK_LIB_PATH)storport.lib;$(DDK_LIB_PATH)cng.lib;%(AdditionalDependencies)</AdditionalDependencies>
+      <AdditionalDependencies>$(DDK_LIB_PATH)libcntpr.lib;$(DDK_LIB_PATH)netio.lib;$(DDK_LIB_PATH)storport.lib;$(DDK_LIB_PATH)cng.lib;$(DDK_LIB_PATH)aux_klib.lib;%(AdditionalDependencies)</AdditionalDependencies>
       <ProgramDatabaseFile>$(OutDir)pdb\$(TargetName).pdb</ProgramDatabaseFile>
     </Link>
     <DriverSign>
@@ -111,6 +111,7 @@
        adapter, selected by the registry value ExpMode (src\wrb_bootexp.c). Never part of a release. -->
   <ItemGroup Condition="'$(WrbBootExp)' == 'true'">
     <ClCompile Include="src\wrb_bootexp.c" />
+    <ClCompile Include="src\wrb_attachexp.c" />
   </ItemGroup>
   <ItemDefinitionGroup Condition="'$(WrbBootExp)' == 'true'">
     <ClCompile>
@@ -129,6 +130,7 @@
     <ClCompile Include="src\wrb_driver.c" />
     <ClCompile Include="src\wrb_engine.c" />
     <ClCompile Include="src\wrb_engine_loop.c" />
+    <ClCompile Include="src\wrb_handoff_find.c" />
     <ClCompile Include="src\wrb_hostops.c" />
     <ClCompile Include="src\wrb_io.c" />
     <ClCompile Include="src\wrb_profile.c" />
@@ -153,6 +155,7 @@
     <ClInclude Include="src\wrb_driver.h" />
     <ClInclude Include="src\wrb_engine.h" />
     <ClInclude Include="src\wrb_engine_int.h" />
+    <ClInclude Include="src\wrb_handoff_find.h" />
     <ClInclude Include="src\wrb_hostops.h" />
     <ClInclude Include="src\wrb_io.h" />
     <ClInclude Include="src\wrb_log.h" />

@@ -15,6 +15,8 @@
 #                                                                winrbd-boot as `sanboot rbd://`; Windows loses that disk and gets it again through winrbd.sys over WSK from
 #                                                                the same image (the injected image names itself in its Parameters key). The whole Phase 4 path, in QEMU.
 #   options: --secs N (900)  --every S (3: a screendump every S seconds, kept when the screen changed)  --mem MB (8192)  --cpus N (4)
+#            --shutdown S (Phase 4 part B: after the collect, ask the guest for a CLEAN shutdown over ssh and wait up to S seconds for its power-off: the flush path of the driver and a
+#                          cold start from a cleanly stopped system; the time is in shutdown.txt. Without it the guest is stopped like a power cut)
 #            --hold S (after the first collect, wait S seconds and collect again)  --no-shm (ivshmem mode without the shared memory device: the control)  --label TEXT
 # Output in DIR: command.txt, serial1.log (COM1), driver.log (COM2: the lab-serial driver's lines, each with the time since boot), shots/*.png,
 # shots/shots.txt, shots/qmp-events.txt, guest/ (when ssh answered). Nothing else is kept; the disk is the caller's to delete.
@@ -22,11 +24,11 @@ set -u -o pipefail
 HERE=$(cd "$(dirname "$0")" && pwd)
 . "$HERE/../p3b/lib.sh"
 p3b_need_box
-ipxe_opts=() image="" user="" keyf="" ipxe_dir="$P3B_RAM/p4/q/ipxe" ip=10.77.0.97 hold=0 noshm=0 mode="" disk="" out="" secs=900 every=3 mem=8192 cpus=4 label=""
+ipxe_opts=() image="" user="" keyf="" ipxe_dir="$P3B_RAM/p4/q/ipxe" ip=10.77.0.97 hold=0 shutdown=0 noshm=0 mode="" disk="" out="" secs=900 every=3 mem=8192 cpus=4 label=""
 while [ $# -gt 0 ]; do case $1 in
   --mode) mode=$2; shift 2;; --disk) disk=$2; shift 2;; --out) out=$2; shift 2;; --secs) secs=$2; shift 2;; --every) every=$2; shift 2;;
   --opt) ipxe_opts+=(--opt "$2"); shift 2;; --image) image=$2; shift 2;; --user) user=$2; shift 2;; --key-file) keyf=$2; shift 2;; --ipxe-dir) ipxe_dir=$2; shift 2;; --ip) ip=$2; shift 2;;
-  --no-shm) noshm=1; shift;; --hold) hold=$2; shift 2;; --mem) mem=$2; shift 2;; --cpus) cpus=$2; shift 2;; --label) label=$2; shift 2;;
+  --no-shm) noshm=1; shift;; --hold) hold=$2; shift 2;; --shutdown) shutdown=$2; shift 2;; --mem) mem=$2; shift 2;; --cpus) cpus=$2; shift 2;; --label) label=$2; shift 2;;
   *) p3b_die "unknown option $1";; esac; done
 [ -n "$mode" ] && [ -n "$out" ] && { [ -n "$disk" ] || [ "$mode" = pxe ]; } || p3b_die "usage: see the header"
 [[ $secs =~ ^[0-9]{1,6}$ && $hold =~ ^[0-9]{1,6}$ && $every =~ ^[0-9]{1,4}$ ]] || p3b_die "--secs, --hold and --every are whole numbers of seconds"
@@ -96,7 +98,9 @@ case $mode in
 esac
 # -no-reboot -no-shutdown: a reset or a power-off of the guest PAUSES it instead of ending QEMU, so the last frame stays readable and the QMP event says which it was
 args+=(-no-reboot -no-shutdown -D "$out/qemu.log" -d guest_errors -daemonize -pidfile "$PIDF")
-{ echo "label: $label"; printf '%q ' qemu-system-x86_64 "${args[@]}"; echo; } > "$out/command.txt"
+# the lab box's directories are written as placeholders, so the kept file does not carry the box's layout
+{ echo "label: $label"; printf '%q ' qemu-system-x86_64 "${args[@]}"; echo; } |
+  sed -e "s#$P3B_RAM#\$P3B_RAM#g" -e "s#$P3B_BASE#\$P3B_BASE#g" -e "s#$HOME#~#g" > "$out/command.txt"
 p3b_load > "$out/box-load-before.txt"
 p3b_launch "${args[@]}" || exit $?
 t0=$(date +%s)
@@ -109,6 +113,8 @@ while p3b_pid_alive "$PIDF" "$NAME"; do
     if [ "$sshok" = 0 ] && [ "$t" -ge 20 ] && timeout 25 ssh "${SSH_OPTS[@]}" "$GUEST_USER"@127.0.0.1 'echo ssh-ok-p4' 2>/dev/null | grep -q ssh-ok-p4; then
         sshok=1; echo "$t" > "$out/ssh-up-at.txt"
         mkdir -p "$out/guest"
+        # the collect script of THIS tree (not the copy that was injected with the image), so that a better one needs no new image
+        scp -q -i "$KEY" -P "$PORT" -o IdentitiesOnly=yes -o BatchMode=yes -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null -o LogLevel=ERROR "$HERE/guest/collect.ps1" "$GUEST_USER"@127.0.0.1:C:/lab/p4/collect.ps1 2>/dev/null || true
         timeout 300 ssh "${SSH_OPTS[@]}" "$GUEST_USER"@127.0.0.1 'powershell -NoProfile -ExecutionPolicy Bypass -File C:\lab\p4\collect.ps1' > "$out/guest/collect.txt" 2>&1 || true
         echo "ssh answered at $t s; facts collected" > "$out/stop-reason.txt"
         if [ "$hold" -gt 0 ]; then    # a second look HOLD seconds after the first (the disk of a late attach, the address of a NIC)
@@ -122,6 +128,16 @@ while p3b_pid_alive "$PIDF" "$NAME"; do
     fi
     sleep 3
 done
+if [ "$shutdown" -gt 0 ] && [ "$sshok" = 1 ] && p3b_pid_alive "$PIDF" "$NAME"; then
+    ts=$(date +%s)
+    timeout 25 ssh "${SSH_OPTS[@]}" "$GUEST_USER"@127.0.0.1 'shutdown /s /t 0' >/dev/null 2>&1 || true
+    res="no power-off event within $shutdown s"
+    while p3b_pid_alive "$PIDF" "$NAME" && [ $(( $(date +%s) - ts )) -lt "$shutdown" ]; do
+        if grep -q '"SHUTDOWN"' "$out/shots/qmp-events.txt" 2>/dev/null; then res="clean power-off after $(( $(date +%s) - ts )) s: $(grep -m1 '"SHUTDOWN"' "$out/shots/qmp-events.txt" | cut -c1-200)"; break; fi
+        sleep 2
+    done
+    echo "$res" > "$out/shutdown.txt"
+fi
 [ -s "$out/stop-reason.txt" ] || echo "the guest exited by itself after $(( $(date +%s) - t0 )) s" > "$out/stop-reason.txt"
 sleep 4
 kill "$spid" 2>/dev/null; wait "$spid" 2>/dev/null

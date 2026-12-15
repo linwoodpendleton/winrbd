@@ -7,18 +7,26 @@
 # The registry entries are harvested from an ordinary online install of the same package in THIS guest (devcon install root\winrbd): a device node
 # that PnP made itself is the only specification of "a root-enumerated device node" that is not a guess. Start is then changed to 0.
 #
-#   inject.ps1 -Mode ram|ivshmem|rbd [-ExpMiB N] [-Pkg DIR] [-TargetDisk N] [-Devcon PATH]
+#   inject.ps1 -Mode ram|ivshmem|rbd|handoff [-ExpMiB N] [-Pkg DIR] [-TargetDisk N] [-Devcon PATH]
 #              [-Monitors M -User U -Pool P -Image I -KeyFile F]          (-Mode rbd: the cluster configuration of the normal driver)
+#              [-ExtraConfig '-AttachWaitMs N -OpenTimeoutMs N [-KeyFile F]']   (-Mode handoff, Phase 4 part B: NO identity in the registry; the loader's
+#                                                                                rBFT table says where the disk is, the registry has only how long to wait, and
+#                                                                                optionally the key (Secret\Key) when the table does not carry it)
+#              [-ExpValues 'ExpAttachMode=1,...']                         (lab-only DWORDs of Parameters read by the LabBootExp flavour, wrb_attachexp.c)
+#              [-LoadGroup NAME] [-Tag N]                                 (the service's Group, appended to ServiceGroupOrder\List when it is not in it:
+#                                                                           the order in which boot-start drivers are loaded; design 28.5)
 #
 # The target disk must have a GPT disk GUID that differs from this guest's own boot disk (image.sh set-guid): Windows puts a disk with the same
 # GUID offline. Prints "P4-LAB inject INFO|PASS|FAIL text". Run only in the throwaway guest, elevated, with test signing on.
 param(
-    [Parameter(Mandatory)][ValidateSet('ram', 'ivshmem', 'rbd')][string]$Mode,
+    [Parameter(Mandatory)][ValidateSet('ram', 'ivshmem', 'rbd', 'handoff')][string]$Mode,
+    [string]$LoadGroup = '', [int]$Tag = 0,
     [int]$ExpMiB = 64,
     [string]$Pkg = 'C:\lab\p4\pkg\LabBootExp',
     [int]$TargetDisk = 1,
     [string]$Devcon = 'C:\lab\p4\bin\devcon.exe',
     [string]$Monitors = '', [string]$User = '', [string]$Pool = '', [string]$Image = '', [string]$KeyFile = '',
+    [string]$ExpValues = '',                                                 # lab experiments (wrb_attachexp.c): 'ExpAttachMode=1,ExpSettleMs=3000' = DWORDs of Parameters
     [string]$ExtraConfig = '',                                              # more `winrbd-config.ps1 Set` arguments, e.g. '-OpenTimeoutMs 240000' (mode rbd)
     [string]$Config = 'C:\lab\p4\winrbd-config.ps1',
     [ValidateSet('all', 'dism', 'reg', 'bcd')][string]$Stage = 'all'     # a stage on its own, to bisect a boot problem of the injected image (run them in this order)
@@ -124,12 +132,37 @@ try {
     Set-ItemProperty $svc ErrorControl 1 -Type DWord           # normal: a driver that fails to load must not be a boot loop in the experiment
     Say ("service as written: " + ((Get-ItemProperty $svc | Select-Object Type, Start, ErrorControl, Group, ImagePath, DisplayName | Out-String).Trim() -replace '\s+', ' '))
     New-Item "$svc\Parameters" -Force | Out-Null
-    if ($Mode -eq 'rbd') {
+    if ($Mode -eq 'handoff') {
+        # no identity at all: only the options (and the key, when asked); the table of the boot loader says where the disk is
+        & powershell -NoProfile -ExecutionPolicy Bypass -File $Config Set -ServiceKeyPath "$HK\ControlSet001\Services\winrbd" -BlockSize 512 @($ExtraConfig -split '\s+' | Where-Object { $_ }) 2>&1 | ForEach-Object { Say "config: $_" }
+        if ($LASTEXITCODE -ne 0) { throw "winrbd-config.ps1 exit $LASTEXITCODE" }
+    } elseif ($Mode -eq 'rbd') {
         & powershell -NoProfile -ExecutionPolicy Bypass -File $Config Set -ServiceKeyPath "$HK\ControlSet001\Services\winrbd" -Monitors $Monitors -User $User -Pool $Pool -Image $Image -KeyFile $KeyFile -BlockSize 512 -Enable 1 @($ExtraConfig -split '\s+' | Where-Object { $_ }) 2>&1 | ForEach-Object { Say "config: $_" }
         if ($LASTEXITCODE -ne 0) { throw "winrbd-config.ps1 exit $LASTEXITCODE" }
     } else {
         Set-ItemProperty "$svc\Parameters" ExpMode $(if ($Mode -eq 'ram') { 1 } else { 2 }) -Type DWord
         Set-ItemProperty "$svc\Parameters" ExpMiB $ExpMiB -Type DWord
+    }
+    if ($ExpValues -ne '') {
+        foreach ($kv in ($ExpValues -split ',')) {
+            $n, $v = $kv -split '=', 2
+            if ($n -notmatch '^Exp[A-Za-z]{1,30}$' -or $v -notmatch '^[0-9]{1,9}$') { throw "bad -ExpValues item '$kv'" }
+            Set-ItemProperty "$svc\Parameters" $n ([int]$v) -Type DWord
+            Say "experiment value Parameters\$n = $v"
+        }
+    }
+    if ($LoadGroup -ne '') {
+        # the load order of boot-start drivers: Group names a group, ServiceGroupOrder\List says in which order the groups are loaded (a group that is not in the list
+        # is appended: it is then loaded after every listed one), Tag orders the drivers inside a group (GroupOrderList is not used)
+        $sgo = "$cs\Control\ServiceGroupOrder"
+        $list = [string[]](Get-ItemProperty $sgo).List
+        Say ("ServiceGroupOrder\List before: {0} groups, last 3: {1}" -f $list.Count, (($list | Select-Object -Last 3) -join ' | '))
+        if ($list -notcontains $LoadGroup) { Set-ItemProperty $sgo List ([string[]]($list + $LoadGroup)) -Type MultiString }
+        $list = [string[]](Get-ItemProperty $sgo).List
+        Say ("ServiceGroupOrder\List after:  {0} groups, last 3: {1}" -f $list.Count, (($list | Select-Object -Last 3) -join ' | '))
+        Set-ItemProperty $svc Group $LoadGroup -Type String
+        if ($Tag -gt 0) { Set-ItemProperty $svc Tag $Tag -Type DWord }
+        Say ("service group now: " + ((Get-ItemProperty $svc | Select-Object Group, Tag | Out-String).Trim() -replace '\s+', ' '))
     }
     Set-ItemProperty "$cs\Control\CrashControl" AutoReboot 0 -Type DWord   # keep the stop screen on the screen for the screenshots
     Say ("offline hive: CrashControl AutoReboot = " + (Get-ItemProperty "$cs\Control\CrashControl").AutoReboot)

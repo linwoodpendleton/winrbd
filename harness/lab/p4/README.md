@@ -1,5 +1,5 @@
 <!-- SPDX-License-Identifier: MIT -->
-# Phase 4 part A lab: Windows on RBD, from `bootmgr` to the boot-adapter question
+# Phase 4 lab: Windows on RBD, from `bootmgr` to the boot-adapter question (part A), and the boot-time network (part B)
 
 Phase 4 asks for a Windows installation on an RBD image that boots through iPXE with no iSCSI and no gateway. **Part A** answers the three questions that decide whether the rest of the phase can be built the way `docs/design/windows-driver.md` 13.3 assumes. The results and what they mean are in that document, **section 27**; this directory has the scripts and the evidence.
 
@@ -9,7 +9,34 @@ Phase 4 asks for a Windows installation on an RBD image that boots through iPXE 
 | M2 | Is the root-enumerated virtual Storport miniport `winrbd.sys`, injected offline as a **boot-start** driver, loaded by `winload`, and does it become the adapter of the **boot disk**? | **Yes**, in a guest whose system disk is reachable only through it (QEMU `ivshmem` as the local copy, no network): `Disk 0 WINRBD RBD DISK`, `IsBoot` and `IsSystem` true, to the lock screen. Details, what DISM does and does not do, and the failures on the way: 27.3 |
 | M3 | Boot-time network: NIC and `tcpip` early, or a minimal network path in the driver? | **Chosen in 27.4: the OS stack, with the NIC miniport promoted to boot-start.** Not implemented. The measured timeline of the driver against `NDIS` / `NETIO` / `tcpip` is in 27.4 |
 
-## What is here
+## Part B (2026-12-15): the driver reads the handoff table, and the system disk behind the network
+
+Part B's question is the one part A left open (design 27.4.1): **can the kernel mount the boot volume from a driver that needs the network?** The answer, measured with the scripts below, is in `docs/design/windows-driver.md` **section 28**; the evidence is `results/run-20261215-p4b-*` (list in `results/README.md`); the procedure for preparing such an image is `docs/boot-image-preparation.md`. In one sentence: **yes, in QEMU (UEFI): a Windows 11 system disk served from RBD over the network through `winrbd.sys` reaches the lock screen, five cold boots in a row, no local disk, no gateway**; the driver reads `rBFT` in a boot-start `HwFindAdapter`, the boot NIC is boot-start with a static address from the image, and it takes three measures, two of which were each shown necessary by a failing run: `winrbd` loads **after** the network stack (a service group at the end of `ServiceGroupOrder\List`), `afd.sys` is boot-start, and `AttachWaitMs` is 90 s (28.5, 28.6). Not shown: hardware, BIOS, crash dump, a debugger, the least working wait.
+
+| File | Purpose |
+| --- | --- |
+| `p4b-sign.sh` | test-signs freshly built packages **inside the throwaway tool guest** (`guest/sign-pkg.ps1`; the key is deleted there) |
+| `p4b-image.sh` | one injected boot image from the prepared image (`prep.raw`): `--mode handoff` (no identity in the registry, the loader's `rBFT` table says where the disk is) or `--mode rbd` (the cluster configuration in the registry, a local-disk boot for the ordering experiments), `--nic MAC,IP` (boot-start NIC miniport and its static address, no gateway), `--svc Afd=0` (start type of other services), `--load-group G --tag N` (load order), `--exp 'ExpAttachMode=1,...'` (the lab-only values of `wrb_attachexp.c`) |
+| `p4b-local.sh` | boots such an image from a **local AHCI disk** through a throwaway qcow2 overlay (the disk never depends on the network, so the boot always ends and the log says when the adapter, the NIC and the network came up): the ordering experiments E1 to E11 (the lab VM and the RAM disk: see the warning below) |
+| `p4b-pxe.sh` | the whole chain: injected image in handoff mode, imported into the lab cluster, PXE guest with **no local disk** (`m2-run.sh --mode pxe`), `readahead=0` and `handoff=key` by default (`--default-readahead` drops the first); `--keep-image` / `--reuse-image` boot one cluster image again (the cold boots of B4), `--shutdown S` asks the guest for a clean shutdown after the facts were collected (`m2-run.sh --shutdown`, the time is in `shutdown.txt`), without it the guest is killed like a power cut |
+| `guest/nic-inject.ps1` | the boot NIC of the offline image: miniport `Start=0` (and optionally `BootFlags`), the static address in its `Tcpip` interface key (no DHCP, no gateway, no APIPA), other services' start type (`-Services`), and what sits on the NIC's stack |
+| `../../../windows/driver/src/wrb_attachexp.c` | **lab builds only** (`msbuild /p:WrbBootExp=true`): the attach-ordering experiments (`ExpAttachMode` 0 / 1 / 2, `ExpProbe`) of design 28.5; not in any release |
+| `guest/collect.ps1` | (extended) the Kernel-PnP start events, the order of the boot log (`BOOTLOG_LOADED`) |
+| `guest/inject.ps1` | (extended) `-Mode handoff`, `-LoadGroup`/`-Tag`, `-ExpValues` |
+
+**Two lab traps found on the way.** (1) The RAM disk fills: the lab cluster's OSD disks are qcow2 files in it and **grow with every import and never shrink** (about 37 GiB at the start, 102 GiB after about twelve 12 GiB imports); when it is full, QEMU kills the lab VM (it did, twice) and the VM guard refuses new guests below 12 GiB free. `prep.raw` therefore lives on the box's disk (`$P3B_BASE/p4-store/`, with a symlink in the RAM disk: only the *target* of an image copy has to be in the RAM disk), the pristine `p4-w11p` image was deleted from the cluster when it was not needed, and every run script deletes its raw image after the import. (2) The lab VM must be started with `P3B_EXTRA_OSDS=3` after any stop, or its three extra OSDs have no disks and the pool is degraded.
+
+```sh
+# on the lab box (the same environment as above); the signed packages are in the tool guest after p4b-sign.sh
+./p4b-sign.sh LabBootExp=$P3B_RAM/p4/pkgsrc/LabBootExp LabRelease=$P3B_RAM/p4/pkgsrc/LabRelease
+./p4b-image.sh --prep $P3B_RAM/p4/prep.raw --out $P3B_RAM/p4/e.raw --mode rbd --pkg 'C:\lab\p4\pkg\LabBootExp' \
+    --rbd "10.77.0.10 wrtest-p4-b winrbd-boot p4-data $P3B_RAM/keys/wrtest-p4-b.key" --attach-wait 20000 --exp ExpAttachMode=1,ExpProbe=1 \
+    --nic 52:54:00:77:12:97,10.77.0.97 --svc Afd=0
+./p4b-local.sh $P3B_RAM/p4/e.raw $P3B_RAM/p4/runs/e --secs 300 --every 5                 # the ordering experiments
+./p4b-pxe.sh --name h1 --out $P3B_RAM/p4/runs/h1 --attach-wait 90000 --load-group 'winrbd late' --tag 1 --secs 360   # the whole chain
+```
+
+## What is here (part A)
 
 | File | Purpose |
 | --- | --- |

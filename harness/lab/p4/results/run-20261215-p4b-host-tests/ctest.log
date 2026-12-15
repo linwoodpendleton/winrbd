@@ -1,0 +1,598 @@
+Internal ctest changing into directory: $HOSTTEST/build
+Test project $HOSTTEST/build
+        Start   1: core_sources_in_sync
+        Start   2: core_no_libc
+        Start   3: core_no_globals
+        Start   4: core_freestanding
+  1/267 Test   #1: core_sources_in_sync .............   Passed    0.04 sec
+        Start   5: core_freestanding_os
+  2/267 Test   #2: core_no_libc .....................   Passed    0.10 sec
+        Start   6: core_freestanding_m32
+  3/267 Test   #3: core_no_globals ..................   Passed    0.81 sec
+        Start   7: auth.cipher
+  4/267 Test   #7: auth.cipher ......................   Passed    0.12 sec
+        Start   8: auth.client
+  5/267 Test   #8: auth.client ......................   Passed    0.01 sec
+        Start   9: auth.client.err
+  6/267 Test   #9: auth.client.err ..................   Passed    0.41 sec
+        Start  10: auth.hs
+  7/267 Test   #5: core_freestanding_os .............   Passed   12.79 sec
+        Start  11: auth.key
+  8/267 Test  #11: auth.key .........................   Passed    0.00 sec
+        Start  12: auth.renew
+  9/267 Test  #12: auth.renew .......................   Passed    0.04 sec
+        Start  13: auth.secret
+ 10/267 Test  #10: auth.hs ..........................   Passed   12.07 sec
+        Start  14: client.api
+ 11/267 Test  #14: client.api .......................   Passed    0.02 sec
+        Start  15: client.map
+ 12/267 Test   #6: core_freestanding_m32 ............   Passed   13.42 sec
+        Start  16: client.mem
+ 13/267 Test  #15: client.map .......................   Passed    0.19 sec
+        Start  17: client.osd.api
+ 14/267 Test  #17: client.osd.api ...................   Passed    0.14 sec
+        Start  18: client.osd.clock
+ 15/267 Test   #4: core_freestanding ................   Passed   13.79 sec
+        Start  19: client.osd.events
+ 16/267 Test  #18: client.osd.clock .................   Passed    0.08 sec
+        Start  20: client.osd.geom
+ 17/267 Test  #19: client.osd.events ................   Passed    0.22 sec
+        Start  21: client.osd.link
+ 18/267 Test  #21: client.osd.link ..................   Passed    0.05 sec
+        Start  22: client.osd.mem
+ 19/267 Test  #22: client.osd.mem ...................   Passed    1.23 sec
+        Start  23: client.osd.open
+ 20/267 Test  #16: client.mem .......................   Passed    1.84 sec
+        Start  24: client.pump
+ 21/267 Test  #23: client.osd.open ..................   Passed    0.80 sec
+        Start  25: client.sec.conn
+ 22/267 Test  #20: client.osd.geom ..................   Passed    3.19 sec
+        Start  26: client.sec.events
+ 23/267 Test  #24: client.pump ......................   Passed    2.61 sec
+        Start  27: client.sec.mem
+ 24/267 Test  #26: client.sec.events ................   Passed    3.19 sec
+        Start  28: client.secrets
+ 25/267 Test  #28: client.secrets ...................   Passed    0.18 sec
+        Start  29: core.budgets
+ 26/267 Test  #13: auth.secret ......................   Passed    8.75 sec
+        Start  30: core.docs
+ 27/267 Test  #30: core.docs ........................   Passed    0.09 sec
+        Start  31: crush.audit
+ 28/267 Test  #31: crush.audit ......................   Passed    0.19 sec
+        Start  32: crush.dec
+ 29/267 Test  #32: crush.dec ........................   Passed    0.10 sec
+        Start  33: crush.dec.mg
+ 30/267 Test  #33: crush.dec.mg .....................   Passed    0.52 sec
+        Start  34: crush.hash
+ 31/267 Test  #34: crush.hash .......................   Passed    0.59 sec
+        Start  35: crush.legacy
+ 32/267 Test  #27: client.sec.mem ...................   Passed    9.40 sec
+        Start  36: crush.ln
+ 33/267 Test  #36: crush.ln .........................   Passed    0.04 sec
+        Start  37: crush.map
+ 34/267 Test  #29: core.budgets .....................   Passed   12.64 sec
+        Start  38: crypto.aes
+ 35/267 Test  #38: crypto.aes .......................   Passed    0.54 sec
+        Start  39: crypto.aesct
+ 36/267 Test  #35: crush.legacy .....................   Passed   12.41 sec
+        Start  40: crypto.aesct.ossl
+ 37/267 Test  #39: crypto.aesct .....................   Passed    4.35 sec
+        Start  41: crypto.crc32c
+ 38/267 Test  #41: crypto.crc32c ....................   Passed    0.60 sec
+        Start  42: crypto.ct.vg
+ 39/267 Test  #42: crypto.ct.vg .....................   Passed    0.56 sec
+        Start  43: crypto.cts
+ 40/267 Test  #43: crypto.cts .......................   Passed    0.10 sec
+        Start  44: crypto.diff.ossl
+ 41/267 Test  #40: crypto.aesct.ossl ................   Passed    4.02 sec
+        Start  45: crypto.gcm
+ 42/267 Test  #44: crypto.diff.ossl .................   Passed    2.28 sec
+        Start  46: crypto.gcm.ossl
+ 43/267 Test  #37: crush.map ........................   Passed   17.36 sec
+        Start  47: crypto.ghash
+ 44/267 Test  #45: crypto.gcm .......................   Passed    7.45 sec
+        Start  48: crypto.hash
+ 45/267 Test  #47: crypto.ghash .....................   Passed    2.27 sec
+        Start  49: crypto.pgcm
+ 46/267 Test  #48: crypto.hash ......................   Passed    0.60 sec
+        Start  50: crypto.prim
+ 47/267 Test  #50: crypto.prim ......................   Passed    0.02 sec
+        Start  51: denc.addr
+ 48/267 Test  #51: denc.addr ........................   Passed    0.05 sec
+        Start  52: denc.envelope
+ 49/267 Test  #52: denc.envelope ....................   Passed    0.00 sec
+        Start  53: denc.map
+ 50/267 Test  #53: denc.map .........................   Passed    0.04 sec
+        Start  54: fuzzlong.close.drain
+ 51/267 Test  #54: fuzzlong.close.drain .............   Passed    0.03 sec
+        Start  55: fuzzlong.conn.len.lie
+ 52/267 Test  #55: fuzzlong.conn.len.lie ............   Passed    0.01 sec
+        Start  56: fuzzlong.pause.epoch
+ 53/267 Test  #56: fuzzlong.pause.epoch .............   Passed    0.02 sec
+        Start  57: handoff
+ 54/267 Test  #57: handoff ..........................   Passed    0.68 sec
+        Start  58: handoff.vec
+ 55/267 Test  #58: handoff.vec ......................   Passed    0.01 sec
+        Start  60: host.cmp.edges
+ 56/267 Test  #60: host.cmp.edges ...................   Passed    0.01 sec
+        Start  61: host.gcm.aesni
+ 57/267 Test  #46: crypto.gcm.ossl ..................   Passed   17.43 sec
+        Start  65: host.sys
+ 58/267 Test  #65: host.sys .........................   Passed    0.06 sec
+        Start  69: imgio.replay
+ 59/267 Test  #69: imgio.replay .....................   Passed    0.63 sec
+        Start  75: m2.conn.edge
+ 60/267 Test  #75: m2.conn.edge .....................   Passed    0.01 sec
+        Start  76: m2.conn.hs
+ 61/267 Test  #76: m2.conn.hs .......................   Passed    0.01 sec
+        Start  77: m2.conn.msg
+ 62/267 Test  #77: m2.conn.msg ......................   Passed    0.01 sec
+        Start  78: m2.conn.rej
+ 63/267 Test  #78: m2.conn.rej ......................   Passed    0.03 sec
+        Start  79: m2.conn.rx
+ 64/267 Test  #79: m2.conn.rx .......................   Passed    0.01 sec
+        Start  80: m2.conn.sec.fail
+ 65/267 Test  #49: crypto.pgcm ......................   Passed   13.82 sec
+        Start  81: m2.conn.sec.hs
+ 66/267 Test  #61: host.gcm.aesni ...................   Passed   12.63 sec
+        Start  82: m2.conn.sec.msgs
+ 67/267 Test  #81: m2.conn.sec.hs ...................   Passed    0.26 sec
+        Start  83: m2.conn.vec
+ 68/267 Test  #83: m2.conn.vec ......................   Passed    0.01 sec
+        Start  84: m2.ctl
+ 69/267 Test  #84: m2.ctl ...........................   Passed    0.01 sec
+        Start  85: m2.ctl.replay
+ 70/267 Test  #85: m2.ctl.replay ....................   Passed    0.39 sec
+        Start  86: m2.frame
+ 71/267 Test  #86: m2.frame .........................   Passed    0.00 sec
+        Start  87: m2.modes
+ 72/267 Test  #87: m2.modes .........................   Passed    0.00 sec
+        Start  88: m2.preauth
+ 73/267 Test  #88: m2.preauth .......................   Passed    0.00 sec
+        Start  89: m2.replay
+ 74/267 Test  #89: m2.replay ........................   Passed    0.62 sec
+        Start  90: m2.rx
+ 75/267 Test  #90: m2.rx ............................   Passed    0.39 sec
+        Start  91: m2.sec.init
+ 76/267 Test  #91: m2.sec.init ......................   Passed    0.35 sec
+        Start  92: m2.sec.len
+ 77/267 Test  #92: m2.sec.len .......................   Passed    0.43 sec
+        Start  93: m2.sec.nonce
+ 78/267 Test  #93: m2.sec.nonce .....................   Passed    0.04 sec
+        Start  95: m2.sec.rx.bad
+ 79/267 Test  #80: m2.conn.sec.fail .................   Passed    3.76 sec
+        Start  96: m2.sec.rx.budget
+ 80/267 Test  #96: m2.sec.rx.budget .................   Passed    0.37 sec
+        Start  97: m2.sec.rx.frames
+ 81/267 Test  #95: m2.sec.rx.bad ....................   Passed    2.84 sec
+        Start  98: m2.sec.switch
+ 82/267 Test  #98: m2.sec.switch ....................   Passed    0.01 sec
+        Start  99: m2.sec.tx.diff
+ 83/267 Test  #97: m2.sec.rx.frames .................   Passed    4.61 sec
+        Start 100: m2.sec.tx.frames
+ 84/267 Test  #25: client.sec.conn ..................   Passed   57.38 sec
+        Start 101: m2.sec.tx.stream
+ 85/267 Test #101: m2.sec.tx.stream .................   Passed    8.79 sec
+        Start 102: map.hardening
+ 86/267 Test  #99: m2.sec.tx.diff ...................   Passed   20.21 sec
+        Start 103: map.skel
+ 87/267 Test #103: map.skel .........................   Passed    0.00 sec
+        Start 104: map.vec.err
+ 88/267 Test #102: map.hardening ....................   Passed    5.89 sec
+        Start 105: map.vec.full
+ 89/267 Test #105: map.vec.full .....................   Passed    0.40 sec
+        Start 106: map.vec.pgs
+ 90/267 Test #106: map.vec.pgs ......................   Passed    0.27 sec
+        Start 107: map.vec.place
+ 91/267 Test #107: map.vec.place ....................   Passed    0.58 sec
+        Start 108: mapgen.self
+ 92/267 Test #108: mapgen.self ......................   Passed    2.03 sec
+        Start 109: mapstore.epoch
+ 93/267 Test #109: mapstore.epoch ...................   Passed    0.09 sec
+        Start 110: mapstore.mem
+ 94/267 Test #110: mapstore.mem .....................   Passed    0.11 sec
+        Start 111: mon.client
+ 95/267 Test #111: mon.client .......................   Passed    0.03 sec
+        Start 112: mon.hosts
+ 96/267 Test #112: mon.hosts ........................   Passed    0.00 sec
+        Start 113: mon.msgs
+ 97/267 Test #113: mon.msgs .........................   Passed    0.00 sec
+        Start 114: mon.session
+ 98/267 Test #114: mon.session ......................   Passed    0.10 sec
+        Start 115: oracle.cli
+ 99/267 Test #115: oracle.cli .......................   Passed    8.85 sec
+        Start 116: osd.hardening
+100/267 Test  #82: m2.conn.sec.msgs .................   Passed   40.24 sec
+        Start 117: osd.msg.bo
+101/267 Test #117: osd.msg.bo .......................   Passed    0.39 sec
+        Start 118: osd.msg.cap
+102/267 Test #118: osd.msg.cap ......................   Passed    0.00 sec
+        Start 119: osd.msg.enc
+103/267 Test #119: osd.msg.enc ......................   Passed    0.01 sec
+        Start 120: osd.msg.rep
+104/267 Test #120: osd.msg.rep ......................   Passed    0.05 sec
+        Start 121: osd.req.backoff
+105/267 Test #121: osd.req.backoff ..................   Passed    0.04 sec
+        Start 122: osd.req.basic
+106/267 Test #122: osd.req.basic ....................   Passed    0.08 sec
+        Start 123: osd.req.budget
+107/267 Test #123: osd.req.budget ...................   Passed    0.77 sec
+        Start 124: osd.req.cancel
+108/267 Test #124: osd.req.cancel ...................   Passed    0.13 sec
+        Start 125: osd.req.resend
+109/267 Test #125: osd.req.resend ...................   Passed    0.16 sec
+        Start 126: osd.req.time
+110/267 Test #126: osd.req.time .....................   Passed    0.08 sec
+        Start 127: osd.sess.bo
+111/267 Test #127: osd.sess.bo ......................   Passed    0.05 sec
+        Start 128: osd.sess.conn
+112/267 Test #128: osd.sess.conn ....................   Passed    0.11 sec
+        Start 129: osd.sess.pool
+113/267 Test #129: osd.sess.pool ....................   Passed    0.03 sec
+        Start 130: osd.sess.rx
+114/267 Test #130: osd.sess.rx ......................   Passed    0.14 sec
+        Start 131: osd.skel
+115/267 Test #131: osd.skel .........................   Passed    0.00 sec
+        Start 132: osd.vec.backoff
+116/267 Test #132: osd.vec.backoff ..................   Passed    0.01 sec
+        Start 133: osd.vec.replay
+117/267 Test #133: osd.vec.replay ...................   Passed    0.04 sec
+        Start 134: osd.vec.sweep
+118/267 Test #134: osd.vec.sweep ....................   Passed    1.92 sec
+        Start 135: osdmap.budget
+119/267 Test #135: osdmap.budget ....................   Passed    1.83 sec
+        Start 136: osdmap.core
+120/267 Test #136: osdmap.core ......................   Passed    0.37 sec
+        Start 137: osdmap.full
+121/267 Test #137: osdmap.full ......................   Passed    0.64 sec
+        Start 138: osdmap.inc
+122/267 Test #116: osd.hardening ....................   Passed    8.03 sec
+        Start 139: osdmap.pool
+123/267 Test #100: m2.sec.tx.frames .................   Passed   40.81 sec
+        Start 140: osdmap.seq
+124/267 Test #139: osdmap.pool ......................   Passed    0.74 sec
+        Start 141: osdmap.tab
+125/267 Test #141: osdmap.tab .......................   Passed    0.04 sec
+        Start 142: place.cache
+126/267 Test #138: osdmap.inc .......................   Passed    1.94 sec
+        Start 143: place.live
+127/267 Test #140: osdmap.seq .......................   Passed    1.16 sec
+        Start 144: place.pipe
+128/267 Test #104: map.vec.err ......................   Passed   25.10 sec
+        Start 145: place.real
+129/267 Test #145: place.real .......................   Passed    0.38 sec
+        Start 146: place.stage
+130/267 Test #144: place.pipe .......................   Passed    1.57 sec
+        Start 147: ra
+131/267 Test #146: place.stage ......................   Passed    0.65 sec
+        Start 148: ra.sim
+132/267 Test #142: place.cache ......................   Passed    6.60 sec
+        Start 149: rbd.cls.dec
+133/267 Test #149: rbd.cls.dec ......................   Passed    0.01 sec
+        Start 150: rbd.cls.enc
+134/267 Test #150: rbd.cls.enc ......................   Passed    0.00 sec
+        Start 151: rbd.geom
+135/267 Test #148: ra.sim ...........................   Passed    3.86 sec
+        Start 152: rbd.io.basic
+136/267 Test #152: rbd.io.basic .....................   Passed    0.12 sec
+        Start 153: rbd.io.budget
+137/267 Test #151: rbd.geom .........................   Passed    1.32 sec
+        Start 154: rbd.io.cancel
+138/267 Test #154: rbd.io.cancel ....................   Passed    0.10 sec
+        Start 155: rbd.io.chaos
+139/267 Test #143: place.live .......................   Passed    8.19 sec
+        Start 156: rbd.io.fence
+140/267 Test #156: rbd.io.fence .....................   Passed    0.07 sec
+        Start 157: rbd.io.model
+141/267 Test #153: rbd.io.budget ....................   Passed    1.87 sec
+        Start 158: rbd.io.snap
+142/267 Test #158: rbd.io.snap ......................   Passed    0.04 sec
+        Start 159: rbd.open.err
+143/267 Test #159: rbd.open.err .....................   Passed    0.14 sec
+        Start 160: rbd.open.ok
+144/267 Test #160: rbd.open.ok ......................   Passed    0.06 sec
+        Start 161: rbd.open.refresh
+145/267 Test #161: rbd.open.refresh .................   Passed    0.14 sec
+        Start 162: rbd.open.refuse
+146/267 Test #155: rbd.io.chaos .....................   Passed    1.76 sec
+        Start 163: rbd.policy
+147/267 Test #163: rbd.policy .......................   Passed    0.00 sec
+        Start 164: rbd.vec.replay
+148/267 Test #162: rbd.open.refuse ..................   Passed    0.45 sec
+        Start 165: rburl
+149/267 Test #164: rbd.vec.replay ...................   Passed    0.27 sec
+        Start 166: ref.gcm
+150/267 Test #165: rburl ............................   Passed    0.30 sec
+        Start 167: ref.gcm.ossl
+151/267 Test #157: rbd.io.model .....................   Passed   22.12 sec
+        Start 168: replay.public
+152/267 Test #168: replay.public ....................   Passed    0.43 sec
+        Start 169: secure.hardening
+153/267 Test #167: ref.gcm.ossl .....................   Passed   24.57 sec
+        Start 170: secure.live.dry
+154/267 Test #166: ref.gcm ..........................   Passed   24.62 sec
+        Start 171: secure.skel
+155/267 Test #171: secure.skel ......................   Passed    0.00 sec
+        Start 172: sim.m2
+156/267 Test #172: sim.m2 ...........................   Passed    0.01 sec
+        Start 173: sim.m2.faults
+157/267 Test #173: sim.m2.faults ....................   Passed    0.01 sec
+        Start 174: sim.m2.hard
+158/267 Test #174: sim.m2.hard ......................   Passed    0.02 sec
+        Start 175: sim.m2.viol
+159/267 Test #175: sim.m2.viol ......................   Passed    0.03 sec
+        Start 176: sim.mon
+160/267 Test #176: sim.mon ..........................   Passed    0.26 sec
+        Start 177: sim.mon.faults
+161/267 Test #177: sim.mon.faults ...................   Passed    0.05 sec
+        Start 178: sim.mon.msgs
+162/267 Test #178: sim.mon.msgs .....................   Passed    0.02 sec
+        Start 179: sim.osd
+163/267 Test #179: sim.osd ..........................   Passed    1.29 sec
+        Start 180: sim.osd.cls
+164/267 Test #180: sim.osd.cls ......................   Passed    0.02 sec
+        Start 181: sim.osd.ops
+165/267 Test #181: sim.osd.ops ......................   Passed    0.24 sec
+        Start 182: sim.sec
+166/267 Test #169: secure.hardening .................   Passed    7.40 sec
+        Start 183: sim.sec.fault
+167/267 Test #182: sim.sec ..........................   Passed    2.89 sec
+        Start 184: sim.sec.hs
+168/267 Test #184: sim.sec.hs .......................   Passed    0.24 sec
+        Start 185: sim.sec.mode
+169/267 Test #147: ra ...............................   Passed   37.81 sec
+        Start 186: smoke.basics
+170/267 Test #186: smoke.basics .....................   Passed    0.00 sec
+        Start 187: smoke.support
+171/267 Test #187: smoke.support ....................   Passed    0.00 sec
+        Start 188: util.ctx
+172/267 Test #188: util.ctx .........................   Passed    0.00 sec
+        Start 189: util.cursor
+173/267 Test #189: util.cursor ......................   Passed    0.00 sec
+        Start 190: util.mem
+174/267 Test #190: util.mem .........................   Passed    0.03 sec
+        Start 191: util.misc
+175/267 Test #191: util.misc ........................   Passed    0.60 sec
+        Start 192: winrbd.io.pool
+176/267 Test #192: winrbd.io.pool ...................   Passed    0.19 sec
+        Start 193: wrbcfg.parse
+177/267 Test #193: wrbcfg.parse .....................   Passed    0.00 sec
+        Start 194: wrbscsi.bs
+178/267 Test #194: wrbscsi.bs .......................   Passed    0.08 sec
+        Start 195: wrbscsi.cmds
+179/267 Test #195: wrbscsi.cmds .....................   Passed    0.00 sec
+        Start 196: wrbscsi.rw
+180/267 Test #185: sim.sec.mode .....................   Passed    3.18 sec
+        Start 197: wrbscsi.sense
+181/267 Test #197: wrbscsi.sense ....................   Passed    0.00 sec
+        Start 198: fuzzseed.fuzz_client_osd
+182/267 Test #183: sim.sec.fault ....................   Passed    5.02 sec
+        Start 199: fuzzseed.fuzz_client_secure
+183/267 Test #198: fuzzseed.fuzz_client_osd .........   Passed    7.95 sec
+        Start 200: fuzzseed.fuzz_client_session
+184/267 Test #200: fuzzseed.fuzz_client_session .....   Passed   15.01 sec
+        Start 201: fuzzseed.fuzz_crush_dec
+185/267 Test #201: fuzzseed.fuzz_crush_dec ..........   Passed    0.02 sec
+        Start 202: fuzzseed.fuzz_crush_map
+186/267 Test #202: fuzzseed.fuzz_crush_map ..........   Passed    2.61 sec
+        Start 203: fuzzseed.fuzz_cx_envelope
+187/267 Test #203: fuzzseed.fuzz_cx_envelope ........   Passed    0.03 sec
+        Start 204: fuzzseed.fuzz_cx_reply
+188/267 Test #204: fuzzseed.fuzz_cx_reply ...........   Passed    0.08 sec
+        Start 205: fuzzseed.fuzz_denc_addr
+189/267 Test #205: fuzzseed.fuzz_denc_addr ..........   Passed    0.00 sec
+        Start 206: fuzzseed.fuzz_gcm
+190/267 Test #206: fuzzseed.fuzz_gcm ................   Passed    0.08 sec
+        Start 207: fuzzseed.fuzz_handoff
+191/267 Test #207: fuzzseed.fuzz_handoff ............   Passed    0.01 sec
+        Start 208: fuzzseed.fuzz_m2_conn
+192/267 Test #208: fuzzseed.fuzz_m2_conn ............   Passed    0.09 sec
+        Start 209: fuzzseed.fuzz_m2_conn_sec
+193/267 Test #199: fuzzseed.fuzz_client_secure ......   Passed   26.24 sec
+        Start 210: fuzzseed.fuzz_m2_ctl
+194/267 Test #210: fuzzseed.fuzz_m2_ctl .............   Passed    0.01 sec
+        Start 211: fuzzseed.fuzz_m2_rx
+195/267 Test #211: fuzzseed.fuzz_m2_rx ..............   Passed    0.03 sec
+        Start 212: fuzzseed.fuzz_m2_sec_rx
+196/267 Test #209: fuzzseed.fuzz_m2_conn_sec ........   Passed    2.32 sec
+        Start 213: fuzzseed.fuzz_m2_sec_tx
+197/267 Test #213: fuzzseed.fuzz_m2_sec_tx ..........   Passed    1.65 sec
+        Start 214: fuzzseed.fuzz_mapstore
+198/267 Test #214: fuzzseed.fuzz_mapstore ...........   Passed    0.08 sec
+        Start 215: fuzzseed.fuzz_mon_msgs
+199/267 Test #215: fuzzseed.fuzz_mon_msgs ...........   Passed    0.02 sec
+        Start 216: fuzzseed.fuzz_mon_session
+200/267 Test #216: fuzzseed.fuzz_mon_session ........   Passed    0.10 sec
+        Start 217: fuzzseed.fuzz_osd_backoff
+201/267 Test #217: fuzzseed.fuzz_osd_backoff ........   Passed    0.00 sec
+        Start 218: fuzzseed.fuzz_osd_reply
+202/267 Test #218: fuzzseed.fuzz_osd_reply ..........   Passed    0.00 sec
+        Start 219: fuzzseed.fuzz_osd_req
+203/267 Test #219: fuzzseed.fuzz_osd_req ............   Passed    0.01 sec
+        Start 220: fuzzseed.fuzz_osd_sess
+204/267 Test #220: fuzzseed.fuzz_osd_sess ...........   Passed    0.00 sec
+        Start 221: fuzzseed.fuzz_osdmap_full
+205/267 Test #221: fuzzseed.fuzz_osdmap_full ........   Passed    0.10 sec
+        Start 222: fuzzseed.fuzz_osdmap_inc
+206/267 Test #222: fuzzseed.fuzz_osdmap_inc .........   Passed    0.17 sec
+        Start 223: fuzzseed.fuzz_rbd_cls
+207/267 Test #223: fuzzseed.fuzz_rbd_cls ............   Passed    0.01 sec
+        Start 224: fuzzseed.fuzz_rbd_open
+208/267 Test #224: fuzzseed.fuzz_rbd_open ...........   Passed    0.01 sec
+        Start 225: fuzzseed.fuzz_rburl
+209/267 Test #225: fuzzseed.fuzz_rburl ..............   Passed    0.01 sec
+        Start 226: fuzzseed.fuzz_smoke
+210/267 Test #226: fuzzseed.fuzz_smoke ..............   Passed    0.00 sec
+        Start 227: fuzzseed.fuzz_util_cursor
+211/267 Test #227: fuzzseed.fuzz_util_cursor ........   Passed    0.02 sec
+        Start 228: oracle.selftest
+212/267 Test #212: fuzzseed.fuzz_m2_sec_rx ..........   Passed    3.55 sec
+        Start 229: vectors_mapb_check
+213/267 Test #196: wrbscsi.rw .......................   Passed   39.33 sec
+        Start 230: vectors_mapb_selftest
+214/267 Test #229: vectors_mapb_check ...............   Passed    9.89 sec
+        Start 231: vectors_placement_check
+215/267 Test #231: vectors_placement_check ..........   Passed    0.19 sec
+        Start 232: vectors_osdc_check
+216/267 Test #232: vectors_osdc_check ...............   Passed    0.96 sec
+        Start 233: vectors_osdc_selftest
+217/267 Test #228: oracle.selftest ..................   Passed   12.88 sec
+        Start 234: vectors_imgio_check
+218/267 Test #234: vectors_imgio_check ..............   Passed    0.26 sec
+        Start 235: vectors_imgio_selftest
+219/267 Test #235: vectors_imgio_selftest ...........   Passed    2.25 sec
+        Start 236: ci26.selftest
+220/267 Test #236: ci26.selftest ....................   Passed    0.76 sec
+        Start 237: krbdcmp.selftest
+221/267 Test #233: vectors_osdc_selftest ............   Passed   19.39 sec
+        Start 238: crypto.ct.valgrind
+222/267 Test #238: crypto.ct.valgrind ...............***Skipped   0.00 sec
+        Start 239: crypto.ct.rodata
+223/267 Test #239: crypto.ct.rodata .................   Passed    0.11 sec
+        Start 240: crypto.ct.rodata.selftest
+224/267 Test #240: crypto.ct.rodata.selftest ........   Passed    0.28 sec
+        Start 241: vectors_secure_check
+225/267 Test #241: vectors_secure_check .............   Passed    1.01 sec
+        Start 242: vectors_secure_selftest
+226/267 Test #242: vectors_secure_selftest ..........   Passed   20.54 sec
+        Start 243: securelive.selftest
+227/267 Test #230: vectors_mapb_selftest ............   Passed   62.36 sec
+        Start 244: lab.exit.selftest
+228/267 Test #244: lab.exit.selftest ................   Passed    1.02 sec
+        Start 247: handoff.vectors_in_sync
+229/267 Test #247: handoff.vectors_in_sync ..........   Passed    0.06 sec
+        Start 248: builder.selftest
+230/267 Test #237: krbdcmp.selftest .................   Passed   56.83 sec
+        Start 249: qemu_scripts.selftest
+231/267 Test #170: secure.live.dry ..................   Passed  113.25 sec
+        Start 251: images.selftest
+232/267 Test #251: images.selftest ..................   Passed   23.87 sec
+        Start 252: ipxe_ci.check
+233/267 Test #252: ipxe_ci.check ....................   Passed    2.38 sec
+        Start 253: ipxe_ci.check_negative
+234/267 Test #248: builder.selftest .................   Passed   80.87 sec
+        Start 254: ipxe.check
+235/267 Test #254: ipxe.check .......................   Passed    2.24 sec
+        Start 255: core_std_c
+236/267 Test #253: ipxe_ci.check_negative ...........   Passed   55.53 sec
+        Start 256: core_ipxe_headers_i386
+237/267 Test #256: core_ipxe_headers_i386 ...........***Skipped   0.01 sec
+        Start 257: core_callgraph_i386
+238/267 Test #255: core_std_c .......................   Passed    3.39 sec
+        Start 258: core_ipxe_headers_x86_64
+239/267 Test #258: core_ipxe_headers_x86_64 .........***Skipped   0.01 sec
+        Start 259: core_callgraph_x86_64
+240/267 Test #257: core_callgraph_i386 ..............   Passed    2.12 sec
+        Start 260: gates.selftest
+241/267 Test #259: core_callgraph_x86_64 ............   Passed    1.98 sec
+        Start 261: bios.selftest
+242/267 Test #243: securelive.selftest ..............   Passed  107.44 sec
+        Start 262: uefi.selftest
+243/267 Test #261: bios.selftest ....................   Passed    8.14 sec
+        Start 264: measure.selftest
+244/267 Test #262: uefi.selftest ....................   Passed   10.58 sec
+        Start 265: win.config
+245/267 Test #265: win.config .......................   Passed    0.01 sec
+        Start 266: win.config_reg
+246/267 Test #266: win.config_reg ...................   Passed    0.02 sec
+        Start 267: win.engine_calc
+247/267 Test #267: win.engine_calc ..................   Passed    0.05 sec
+        Start 268: win.profile
+248/267 Test #268: win.profile ......................   Passed    0.82 sec
+        Start 269: win.scsi
+249/267 Test #269: win.scsi .........................   Passed    1.41 sec
+        Start 270: win.wsk_slot
+250/267 Test #270: win.wsk_slot .....................   Passed    0.06 sec
+        Start 271: win.rbdsmoke_pure
+251/267 Test #271: win.rbdsmoke_pure ................   Passed    0.05 sec
+        Start 272: win.rbdsmoke_pattern
+252/267 Test #272: win.rbdsmoke_pattern .............   Passed    1.49 sec
+253/267 Test #264: measure.selftest .................   Passed   12.35 sec
+254/267 Test #260: gates.selftest ...................   Passed   23.96 sec
+255/267 Test #249: qemu_scripts.selftest ............   Passed  133.60 sec
+        Start  59: host.cmp
+256/267 Test  #59: host.cmp .........................   Passed   35.86 sec
+        Start  62: host.loop
+257/267 Test  #62: host.loop ........................   Passed    6.72 sec
+        Start  63: host.loop.osd
+258/267 Test  #63: host.loop.osd ....................   Passed   27.40 sec
+        Start  64: host.loop.sec
+259/267 Test  #64: host.loop.sec ....................   Passed  128.45 sec
+        Start  66: host.tool.krbdcmp
+260/267 Test  #66: host.tool.krbdcmp ................   Passed   68.03 sec
+        Start  67: host.tool.rbd
+261/267 Test  #67: host.tool.rbd ....................   Passed   36.11 sec
+        Start  68: host.tool.rbd.sec
+262/267 Test  #68: host.tool.rbd.sec ................   Passed  166.07 sec
+        Start  94: m2.sec.replay
+263/267 Test  #94: m2.sec.replay ....................   Passed   40.57 sec
+        Start 245: faultinject.selftest
+264/267 Test #245: faultinject.selftest .............   Passed   57.88 sec
+        Start 246: exitrun.selftest
+265/267 Test #246: exitrun.selftest .................   Passed  144.83 sec
+        Start 250: winpe.selftest
+266/267 Test #250: winpe.selftest ...................***Skipped   0.02 sec
+        Start 263: robust.selftest
+267/267 Test #263: robust.selftest ..................   Passed  156.54 sec
+
+100% tests passed, 0 tests failed out of 267
+
+Label Time Summary:
+auth          =  21.40 sec*proc (7 tests)
+bios          =   8.14 sec*proc (1 test)
+builder       =  80.87 sec*proc (1 test)
+checks        = 1043.68 sec*proc (39 tests)
+ci26          =   0.76 sec*proc (1 test)
+client        =  80.53 sec*proc (15 tests)
+core          =  60.26 sec*proc (11 tests)
+crush         =  31.22 sec*proc (7 tests)
+crypto        =  54.43 sec*proc (16 tests)
+ct            =   0.39 sec*proc (3 tests)
+denc          =   0.08 sec*proc (3 tests)
+exitrun       = 203.73 sec*proc (3 tests)
+fuzz          =  60.19 sec*proc (30 tests)
+fuzzlong      =   0.06 sec*proc (3 tests)
+gates         =  23.96 sec*proc (1 test)
+handoff       =   0.75 sec*proc (3 tests)
+host          = 481.33 sec*proc (10 tests)
+images        =  23.87 sec*proc (1 test)
+imgio         =   0.63 sec*proc (1 test)
+ipxe          =  60.15 sec*proc (3 tests)
+krbdcmp       =  56.83 sec*proc (1 test)
+m2            = 164.79 sec*proc (27 tests)
+map           =  32.25 sec*proc (6 tests)
+mapgen        =   2.03 sec*proc (1 test)
+mapstore      =   0.20 sec*proc (2 tests)
+measure       =  12.35 sec*proc (1 test)
+mon           =   0.14 sec*proc (4 tests)
+oracle        =  21.72 sec*proc (2 tests)
+osd           =  12.05 sec*proc (19 tests)
+osdmap        =   6.71 sec*proc (7 tests)
+place         =  17.39 sec*proc (5 tests)
+qemu          = 133.60 sec*proc (1 test)
+ra            =  41.67 sec*proc (2 tests)
+rbd           =  28.47 sec*proc (16 tests)
+rburl         =   0.30 sec*proc (1 test)
+ref           =  49.19 sec*proc (2 tests)
+replay        =   0.43 sec*proc (1 test)
+robust        = 156.54 sec*proc (1 test)
+secure        = 120.65 sec*proc (3 tests)
+securelive    = 107.44 sec*proc (1 test)
+sim           =  13.28 sec*proc (14 tests)
+smoke         =   0.00 sec*proc (2 tests)
+uefi          =  10.58 sec*proc (1 test)
+util          =   0.64 sec*proc (4 tests)
+vectors       = 116.86 sec*proc (9 tests)
+win           =   3.91 sec*proc (8 tests)
+winpe         =   0.02 sec*proc (1 test)
+winrbd        =   0.19 sec*proc (1 test)
+wrbcfg        =   0.00 sec*proc (1 test)
+wrbscsi       =  39.41 sec*proc (4 tests)
+
+Total Test time (real) = 1257.88 sec
+
+The following tests did not run:
+	238 - crypto.ct.valgrind (Skipped)
+	250 - winpe.selftest (Skipped)
+	256 - core_ipxe_headers_i386 (Skipped)
+	258 - core_ipxe_headers_x86_64 (Skipped)

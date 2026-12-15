@@ -1,0 +1,41 @@
+<!-- SPDX-License-Identifier: MIT -->
+# Preparing a Windows image that boots from RBD (lab procedure, Phase 4 part B)
+
+**Status: what ran on 2026-12-15 in throwaway QEMU guests, UEFI, Windows 11 IoT LTSC 2024 (build 26100.1742), against the lab cluster.** It is the procedure the scripts of [`harness/lab/p4/`](../harness/lab/p4/README.md) carry out; the reasons and the measurements behind each step are in [`design/windows-driver.md`](design/windows-driver.md) sections 27 and 28. It is **not a product installer** and has three limits that are not negotiable:
+
+* **Test signing only, only inside throwaway guests.** The driver package is signed in a disposable Windows guest with a certificate made there whose private key is deleted at the end of the run (`harness/lab/p3b/guest/sign.ps1`). The image's BCD gets `testsigning on`. Never use the company's EV key, never turn test signing on for a real machine, and no signed binary is shipped by this project.
+* **No physical machine, no BIOS boot of the handoff table, no crash dump or hibernation.** The image has Fast Startup and hibernation off.
+* **One NIC model and one Windows build were tested** (QEMU `e1000e`, Intel driver `e1i68x64`). Whatever the steps below say about the NIC is for that one.
+
+Every command below runs on the lab box or in the throwaway tool guest; **never write to a customer's disk, and never to the production Ceph clusters of other projects**: the lab cluster is `winrbd-p2-ceph` and only `wrtest-p4-*` users and `p4-*` images are used.
+
+## What the image needs, in one table
+
+| Where (offline `SYSTEM` hive, `ControlSet001`) | Value | Why |
+|---|---|---|
+| `Services\winrbd` | `Start = 0`, `ErrorControl = 1`, `Type = 1`, `ImagePath = \SystemRoot\System32\drivers\winrbd.sys` | boot-start: the loader loads it (27.3) |
+| `Services\winrbd` | `Group = "winrbd late"`, `Tag = 1`; and `"winrbd late"` **appended to the end of** `Control\ServiceGroupOrder\List` | the driver loads **after** `NDIS`, `tcpip` and the NIC miniport, so the NIC is started **before** the adapter's PnP start (28.5 F1, F2). With the default group the adapter starts first and holds the NIC back |
+| `Services\winrbd\Parameters` | `AttachWaitMs = 90000`, `OpenTimeoutMs = 240000`, `BlockSize = 512`; **no** `Monitors`, `User`, `Pool`, `Image`: the loader's `rBFT` table names the disk | `HwFindAdapter` holds the start until the image is open; the image opened 29 to 37 s after boot start in the lab guest while the kernel waited (28.5 F5); the least working wait was not tried |
+| `Services\winrbd\Parameters\Secret\Key` | the cephx key **only** when the iPXE script does not use `handoff=key` | 28.3 (an owner decision) |
+| `Enum\ROOT\SCSIADAPTER\<n>` + `Control\Class\{4d36e97b-e325-11ce-bfc1-08002be10318}\<nnnn>` | the device node of an online `devcon install ... root\winrbd` of the same package, harvested and written offline | there is no `CriticalDeviceDatabase` in this build; the harvested node is what PnP made itself (27.3) |
+| `Services\e1i68x64` (the boot NIC's miniport) | `Start = 0` | the loader loads the NIC driver; it is not read from the disk behind the network (27.4). This NIC's INF already carries `BootFlags = 1` (28.4) |
+| `Services\Tcpip\Parameters\Interfaces\{guid of the boot NIC}` | `EnableDHCP = 0`, `IPAddress`, `SubnetMask`, `IPAutoconfigurationEnabled = 0`, **no `DefaultGateway`** | a user-mode DHCP client cannot be waited for by the system disk (27.4); the address must be the one in the table (the driver binds to it, 28.4) |
+| `Services\Afd` | `Start = 0` in the runs of 28.7 | WSK capture 0.3 s after our start returns instead of after the network stack's system start (28.5 F3). **Whether it is needed is in 28.6 (run H3)** |
+| the image's BCD (`\EFI\Microsoft\Boot\BCD`, edited with `bcdedit /store`) | `testsigning on` (**lab only**), `bootlog yes`, `recoveryenabled no`, `bootstatuspolicy ignoreallfailures` | test signing; the boot log; no recovery screen in a lab boot |
+| `Control\CrashControl` | `AutoReboot = 0` | a stop screen stays readable (lab only) |
+
+## The steps
+
+1. **A prepared image.** A Windows 11 guest installed on a 32 GiB GPT disk, then `harness/lab/p4/guest/prep-image.ps1` in it (no hibernation or Fast Startup, no recovery partition, `C:` shrunk so that the disk is 32 GiB, `\EFI\BOOT\BOOTX64.EFI` on the ESP: the firmware's fallback path is what `devpath=vendor` boots), a clean stop, then `harness/lab/p4/image.sh raw-from OVERLAY.qcow2 prep.raw 32` (a sparse raw image of the stopped guest, the backup GPT moved with `sgdisk -e`). The image is the owner's: it never leaves the lab box.
+2. **Build and sign the driver.** `harness/lab/p4/windows-build.cmd` on the Windows side of the build host (`LabRelease` = the normal driver plus the serial log on COM2; the lab flavours are never part of a release), copy the package to the lab box, `harness/lab/p4/p4b-sign.sh LabRelease=DIR` (the signing happens in the throwaway tool guest; its output says `signed and key deleted`).
+3. **Inject, offline.** `harness/lab/p4/p4b-image.sh --prep prep.raw --out target.raw --mode handoff --pkg 'C:\lab\p4\pkg\LabRelease' --attach-wait 90000 --load-group "winrbd late" --tag 1 --nic MAC,IP --svc Afd=0`. It starts the tool guest with `target.raw` as a **second disk** and runs, in it: `guest/inject.ps1` (the DISM `/Add-Driver` of the package into the offline driver store, the service and device node, `Start = 0`, the options, the load group, the BCD), then `guest/nic-inject.ps1` (the NIC miniport's `Start`, the static address, `-Services`). **While the image is a second disk of the tool guest its disk GUID and partition GUIDs are made random and put back afterwards** (`image.sh isolate` / `restore`): Windows regenerates the partition GUIDs of a second disk whose GUIDs equal its own boot disk's, and the image's BCD names the OS partition by GUID (found the hard way in part A, 27.3). The NIC with that `MAC` in the tool guest must have the same PCI position as in the guest that will boot the image (27.4: Windows ties an adapter to its place on the bus), which is why the lab declares the AHCI controller first in every guest.
+4. **Import** into the lab cluster: `harness/lab/p4/cluster.sh import NAME target.raw` (a sparse stream: `rbd import --image-format 2 --image-feature layering`, zero runs are not written) and `cluster.sh user-create b` for the throwaway cephx user (caps: that one pool). The key file stays in the RAM disk of the box, mode 600, and is deleted with the user.
+5. **The iPXE script** (`harness/lab/p2/qemu/gen-script.sh`, row `E-B`): `sanboot rbd://...` with the options `handoff=key` (the table carries the key) and, in the lab, `readahead=0` (the stall of part A, 27.4.1 and 28.7). The NIC's static address in the script, in the table and in the image's `Tcpip` key is **one value written three times**.
+6. **Boot** with no local disk: `harness/lab/p4/p4b-pxe.sh` does steps 3 to 6 and the boot (`m2-run.sh --mode pxe`). Expect, in the driver's serial log: `handoff: rBFT read ...`, `HwFindAdapter: configuration from the rBFT table`, `WSK: provider captured`, connects that fail with `0xc0000207` (bound to the address before it is on the interface), `engine state 1 -> 2` after 30 to 40 s, then `HwFindAdapter: done`; the system reaches the lock screen about 2 minutes after the start. `guest/collect.ps1` (run over ssh by `m2-run.sh`) prints `Disk 0: WINRBD RBD DISK ... boot True, system True`.
+
+## When it does not boot
+
+* `INACCESSIBLE_BOOT_DEVICE` (`0x7B`) about 3 s after the driver's `DriverEntry` with the log ending at `WSK: provider not ready yet`: **the load order** (the adapter starts before the NIC, 28.5 F1). Check `Group` and the end of `ServiceGroupOrder\List` in the image.
+* The log ends after `connect N finished, status 0xc0000207` for ever: the address in the image is not the address in the table (28.4).
+* A stop screen later than 100 s with the log showing `engine state 1 -> 2`: the open worked; look at the screenshot and the Windows side (`guest/collect.ps1`).
+* The firmware leg stalls (iPXE counters stop, QEMU at 100 % of a vCPU, no Windows code ran): the read-ahead stall of 27.4.1; use `readahead=0` (28.7 says what was seen).

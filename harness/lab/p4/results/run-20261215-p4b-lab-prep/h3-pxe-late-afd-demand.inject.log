@@ -1,0 +1,60 @@
+P4-LAB inject INFO target disk 1: 34359738368 bytes, GPT, guid {45125817-7f36-4e3b-83df-013f48cf2d62}
+P4-LAB inject INFO os volume T:, esp U: (Microsoft, Boot)
+P4-LAB inject INFO BEFORE: drivers\winrbd.sys present: False; DriverStore winrbd dirs: 0
+P4-LAB inject INFO BEFORE: offline Services\winrbd present: False; ControlSet001 Control\CriticalDeviceDatabase present: False
+P4-LAB inject INFO hive P4SYS unloaded
+P4-LAB inject INFO dism /Add-Driver (the package into the offline driver store)
+P4-LAB inject INFO dism: Deployment Image Servicing and Management tool
+P4-LAB inject INFO dism: Version: 10.0.26100.1150
+P4-LAB inject INFO dism: Image Version: 10.0.26100.1742
+P4-LAB inject INFO dism: Found 1 driver package(s) to install.
+P4-LAB inject INFO dism: Installing 1 of 1 - C:\lab\p4\pkg\LabRelease\winrbd.inf: The driver package was successfully installed.
+P4-LAB inject INFO dism: The operation completed successfully.
+P4-LAB inject INFO AFTER DISM: drivers\winrbd.sys present: True; DriverStore winrbd dirs: winrbd.inf_amd64_aa89fdc46f0720e9
+P4-LAB inject INFO AFTER DISM: offline Services\winrbd present: True
+P4-LAB inject INFO hive P4SYS unloaded
+P4-LAB inject INFO AFTER DISM: DRIVERS hive has a winrbd package key: False
+P4-LAB inject INFO hive P4SYSD unloaded
+P4-LAB inject INFO template device node: Enum\ROOT\SCSIADAPTER\0001; Service=winrbd Class= ConfigFlags=0 Driver={4d36e97b-e325-11ce-bfc1-08002be10318}\0002 Capabilities=0
+P4-LAB inject INFO copied the device node's values: node True, Device Parameters True
+P4-LAB inject INFO reg copy Services\winrbd : The operation completed successfully.
+P4-LAB inject INFO reg copy Control\Class\{4d36e97b-e325-11ce-bfc1-08002be10318}\0002 : The operation completed successfully.
+P4-LAB inject INFO service as written: Type : 1 Start : 0 ErrorControl : 1 Group : SCSI Miniport ImagePath : \SystemRoot\System32\drivers\winrbd.sys DisplayName : @oem1.inf,%WinrbdDeviceDesc%;winrbd RBD Virtual Adapter
+P4-LAB inject INFO config: Parameters\BlockSize written
+P4-LAB inject INFO config: Parameters\OpenTimeoutMs written
+P4-LAB inject INFO config: Parameters\AttachWaitMs written
+P4-LAB inject INFO config: WARNING: the configuration is not complete yet (missing: Monitors, User, Pool, Image, Secret\Key);
+P4-LAB inject INFO config:  the driver attaches no disk until it is
+P4-LAB inject INFO ServiceGroupOrder\List before: 70 groups, last 3: Extended Base | PCI Configuration | MS Transactions
+P4-LAB inject INFO ServiceGroupOrder\List after:  71 groups, last 3: PCI Configuration | MS Transactions | winrbd late
+P4-LAB inject INFO service group now: Group Tag ----- --- winrbd late 1
+P4-LAB inject INFO offline hive: CrashControl AutoReboot = 0
+P4-LAB inject INFO hive P4SYS unloaded
+P4-LAB inject INFO image's drivers\winrbd.sys sha256 B3328239144C8FB93885CE90280E020850D70B30249E1ABB7C41A92F19BA2838; the signed package's B3328239144C8FB93885CE90280E020850D70B30249E1ABB7C41A92F19BA2838; equal: True
+P4-LAB inject INFO bcdedit /set {default} testsigning on: The operation completed successfully.
+P4-LAB inject INFO bcdedit /set {default} bootlog yes: The operation completed successfully.
+P4-LAB inject INFO bcdedit /set {default} recoveryenabled no: The operation completed successfully.
+P4-LAB inject INFO bcdedit /set {default} bootstatuspolicy ignoreallfailures: The operation completed successfully.
+P4-LAB inject INFO bcd: 
+P4-LAB inject INFO bcd: Windows Boot Loader
+P4-LAB inject INFO bcd: -------------------
+P4-LAB inject INFO bcd: identifier              {default}
+P4-LAB inject INFO bcd: device                  partition=C:
+P4-LAB inject INFO bcd: path                    \WINDOWS\system32\winload.efi
+P4-LAB inject INFO bcd: description             Windows 11
+P4-LAB inject INFO bcd: locale                  en-US
+P4-LAB inject INFO bcd: inherit                 {bootloadersettings}
+P4-LAB inject INFO bcd: displaymessageoverride  Recovery
+P4-LAB inject INFO bcd: recoveryenabled         No
+P4-LAB inject INFO bcd: testsigning             Yes
+P4-LAB inject INFO bcd: isolatedcontext         Yes
+P4-LAB inject INFO bcd: allowedinmemorysettings 0x15000075
+P4-LAB inject INFO bcd: osdevice                partition=C:
+P4-LAB inject INFO bcd: systemroot              \WINDOWS
+P4-LAB inject INFO bcd: resumeobject            {786812a0-ec49-11f1-81f7-ec6b65df8e71}
+P4-LAB inject INFO bcd: nx                      OptIn
+P4-LAB inject INFO bcd: bootmenupolicy          Standard
+P4-LAB inject INFO bcd: bootstatuspolicy        IgnoreAllFailures
+P4-LAB inject INFO bcd: bootlog                 Yes
+P4-LAB inject INFO target disk offline (volumes flushed and dismounted)
+P4-LAB inject PASS image injected (mode handoff)

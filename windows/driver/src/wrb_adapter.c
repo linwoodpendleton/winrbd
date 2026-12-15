@@ -27,10 +27,12 @@
  */
 #include "wrb_adapter.h"
 #ifdef WRB_BOOT_EXPERIMENT
+#include "wrb_attachexp.h"
 #include "wrb_bootexp.h"
 #endif
 #include "wrb_config.h"
 #include "wrb_driver.h"
+#include "wrb_handoff_find.h"
 #include "wrb_io.h"
 #include "wrb_log.h"
 #include "wrb_profile.h"
@@ -65,6 +67,39 @@ static VOID WrbFillPortConfig(PPORT_CONFIGURATION_INFORMATION ConfigInfo, ULONG 
 	/* Opt-in: without it Storport answers a command timeout with a LUN / device / bus reset, which abandons every request of the LUN, and the
 	 * per-request abort of WrbEngineAbort is never used (design 3.1, review finding F8). */
 	ConfigInfo->FeatureSupport |= STOR_ADAPTER_FEATURE_ABORT_COMMAND;
+}
+
+/* Phase 4 part B (design 28.2): the registry names no disk, so the boot loader's rBFT table is asked. The identity (monitors, user, pool, image,
+ * mode, NIC) comes from the table; the registry adds only how this machine reaches it (options, and the key when the table has none). A registry
+ * that DOES name a disk always wins: that is a data disk and the table (the system disk's) is not its business. Returns STATUS_OBJECT_NAME_NOT_FOUND
+ * when there is nothing to attach (no table, or Enable = 0), a success with *Cfg filled, or a status with a static *Why. */
+static NTSTATUS WrbAttachConfigFromHandoff(WRB_CONFIG *Cfg, const char **Why)
+{
+	const char *HoWhy = NULL;
+	const char *OvWhy = NULL;
+	int CoreStatus = 0;
+	ULONG Wait;
+	ULONG Open;
+	NTSTATUS St;
+
+	St = WrbHandoffLoad(Cfg, &CoreStatus, &HoWhy);
+	if (St == STATUS_NOT_FOUND) {
+		return STATUS_OBJECT_NAME_NOT_FOUND; /* *Why stays the registry's reason: no disk configured */
+	}
+	if (!NT_SUCCESS(St)) {
+		*Why = HoWhy;
+		return St;
+	}
+	St = WrbConfigLoadOverlay(&WrbServiceKey, Cfg, &OvWhy);
+	if (!NT_SUCCESS(St)) {
+		WrbConfigWipe(Cfg);
+		*Why = OvWhy;
+		return St;
+	}
+	Wait = Cfg->AttachWaitMs;
+	Open = Cfg->OpenTimeoutMs;
+	WRB_LOG_INFO("HwFindAdapter: configuration from the rBFT table, attach wait %lu ms, open timeout %lu ms\n", Wait, Open);
+	return STATUS_SUCCESS;
 }
 
 _Use_decl_annotations_ ULONG WrbHwFindAdapter(PVOID DeviceExtension, PVOID HwContext, PVOID BusInformation, PVOID LowerDevice,
@@ -104,6 +139,9 @@ _Use_decl_annotations_ ULONG WrbHwFindAdapter(PVOID DeviceExtension, PVOID HwCon
 	}
 #endif
 	Ext->AttachStatus = STATUS_OBJECT_NAME_NOT_FOUND;
+#ifdef WRB_BOOT_EXPERIMENT
+	KeInitializeSpinLock(&Ext->HeldLock);
+#endif
 
 	/* Microsoft: HwFindAdapter runs at DISPATCH_LEVEL for a miniport that does not support ScsiRestartAdapter (this one does). Reading the
 	 * registry, allocating 40 MiB and starting a thread are PASSIVE_LEVEL work: at any other level no disk is attached (design R11). */
@@ -131,6 +169,9 @@ _Use_decl_annotations_ ULONG WrbHwFindAdapter(PVOID DeviceExtension, PVOID HwCon
 	/* Attach by configuration: no configuration means an adapter without a disk, not a failure of the adapter. */
 	WrbConfigDefaults(Cfg);
 	Status = WrbConfigLoadRegistry(&WrbServiceKey, Cfg, &Why);
+	if (Status == STATUS_OBJECT_NAME_NOT_FOUND) {
+		Status = WrbAttachConfigFromHandoff(Cfg, &Why);
+	}
 	if (NT_SUCCESS(Status)) {
 		St = WrbConfigValidate(Cfg);
 		if (St != WR_OK) {
@@ -168,6 +209,10 @@ _Use_decl_annotations_ ULONG WrbHwFindAdapter(PVOID DeviceExtension, PVOID HwCon
 
 	/* The boot disk (Phase 4) holds the PnP start for a bounded time until the image is open: AttachWaitMs, 0 for a data disk (design 3.2). */
 	if (Ext->Engine != NULL) {
+#ifdef WRB_BOOT_EXPERIMENT
+		WrbAttachExpSetEngine(Ext->Engine);
+		if (WrbAttachExpMode() == 0) /* mode 1: the wait runs in the boot reinitialization routine (wrb_attachexp.h) */
+#endif
 		(VOID)WrbEngineWaitAttached(Ext->Engine);
 	}
 
@@ -333,6 +378,70 @@ static UCHAR WrbAdapterBarrier(PWRB_EXTENSION Ext, PVOID Srb, PBOOLEAN Pending)
 	return SRB_STATUS_PENDING;
 }
 
+#ifdef WRB_BOOT_EXPERIMENT
+/* Attach mode 2 (wrb_attachexp.h): held SRBs. Runs at DISPATCH_LEVEL from the 50 ms timer of the miniport. LAB PROBE ONLY (WRB_BOOT_EXPERIMENT): a one-shot
+ * measurement of the LUN scan (design 28.5 E10), not a feature. A stop or removal of the adapter while SRBs are held leaves them and the timer pending, and
+ * WrbHwFreeAdapterResources does not complete them: do not use mode 2 on a guest that is stopped or removed during the hold. */
+static VOID WrbHeldTimer(PVOID DeviceExtension)
+{
+	PWRB_EXTENSION Ext = (PWRB_EXTENSION)DeviceExtension;
+	WRB_ENGINE_STATE St = (Ext->Engine != NULL) ? WrbEngineState(Ext->Engine) : WRB_ES_FAILED;
+	PVOID Srbs[8];
+	ULONG N, I;
+	KIRQL Old;
+
+	Ext->HeldMs += 50;
+	if (St == WRB_ES_STARTING && Ext->HeldMs < WrbAttachExpLunWaitMs()) {
+		StorPortNotification(RequestTimerCall, DeviceExtension, (PHW_TIMER)WrbHeldTimer, 50000ul);
+		return;
+	}
+	KeAcquireSpinLock(&Ext->HeldLock, &Old);
+	N = Ext->HeldCount;
+	RtlCopyMemory(Srbs, Ext->Held, sizeof(Srbs));
+	Ext->HeldCount = 0;
+	Ext->HeldTimerArmed = FALSE;
+	Ext->HeldMs = 0; /* a second hold round (a stop and start of the adapter) counts from zero again */
+	KeReleaseSpinLock(&Ext->HeldLock, Old);
+	WRB_LOG_INFO("attachexp: %lu held SRBs are answered now, engine state %lu, after %lu ms\n", N, (ULONG)St, Ext->HeldMs);
+	for (I = 0; I < N; I++) {
+		BOOLEAN Pending = FALSE;
+		UCHAR S = WrbScsiExecute(Ext->Engine, Srbs[I], &Pending);
+
+		if (!Pending) {
+			SrbSetSrbStatus(Srbs[I], S);
+			StorPortNotification(RequestComplete, DeviceExtension, Srbs[I]);
+		}
+	}
+}
+
+/* TRUE = the SRB is held (neither answered nor failed). */
+static BOOLEAN WrbHoldSrb(PWRB_EXTENSION Ext, PVOID Srb)
+{
+	KIRQL Old;
+	BOOLEAN Held = FALSE;
+	BOOLEAN Arm = FALSE;
+
+	if (WrbAttachExpMode() != 2 || Ext->Engine == NULL || WrbEngineState(Ext->Engine) != WRB_ES_STARTING) {
+		return FALSE;
+	}
+	KeAcquireSpinLock(&Ext->HeldLock, &Old);
+	if (Ext->HeldCount < RTL_NUMBER_OF(Ext->Held)) {
+		Ext->Held[Ext->HeldCount++] = Srb;
+		Held = TRUE;
+		if (!Ext->HeldTimerArmed) {
+			Ext->HeldTimerArmed = TRUE;
+			Arm = TRUE;
+		}
+	}
+	KeReleaseSpinLock(&Ext->HeldLock, Old);
+	if (Arm) {
+		WRB_LOG_INFO("attachexp: the first SRB of the LUN scan is held until the image is open\n");
+		StorPortNotification(RequestTimerCall, (PVOID)Ext, (PHW_TIMER)WrbHeldTimer, 50000ul);
+	}
+	return Held;
+}
+#endif
+
 _Use_decl_annotations_ BOOLEAN WrbHwStartIo(PVOID DeviceExtension, PVOID Srb)
 {
 	PWRB_EXTENSION Ext = (PWRB_EXTENSION)DeviceExtension;
@@ -345,6 +454,10 @@ _Use_decl_annotations_ BOOLEAN WrbHwStartIo(PVOID DeviceExtension, PVOID Srb)
 			SrbStatus = SRB_STATUS_NO_DEVICE;
 		} else {
 #ifdef WRB_BOOT_EXPERIMENT
+			WrbAttachExpNoteSrb(Srb, Ext->Engine); /* before the call: a queued SRB may complete at any moment and is not read again */
+			if (WrbHoldSrb(Ext, Srb)) {
+				return TRUE; /* held: answered by the timer when the image is open */
+			}
 			if (Ext->Exp != NULL) {
 				SrbStatus = WrbBootExpExecute(Ext->Exp, Srb);
 			} else

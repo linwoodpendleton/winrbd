@@ -199,6 +199,8 @@ struct WRB_WSK {
 	NTSTATUS FaultStatus;
 	ULONG AllowCount;
 	wr_addr Allow[WRB_SLOT_ALLOW_MAX];
+	BOOLEAN HaveLocalIpv4;      /* bind IPv4 connects to LocalIpv4 (WRB_WSK_PARAMS) */
+	UCHAR LocalIpv4[4];
 	WRB_WSK_SLOT *Slot;         /* array of Slots entries, in the same allocation, after this header */
 };
 
@@ -375,6 +377,8 @@ _Use_decl_annotations_ NTSTATUS WrbWskCreate(const WRB_WSK_PARAMS *Params, WRB_W
 	Wsk->StageTx = WrbWskRoundStage(Params->StageTxBytes);
 	Wsk->Wake = Params->Wake;
 	KeInitializeEvent(&Wsk->Parking, SynchronizationEvent, FALSE);
+	Wsk->HaveLocalIpv4 = Params->HaveLocalIpv4;
+	RtlCopyMemory(Wsk->LocalIpv4, Params->LocalIpv4, sizeof(Wsk->LocalIpv4));
 	Wsk->AllowCount = Params->AllowCount;
 	for (i = 0; i < Params->AllowCount; i++) {
 		Wsk->Allow[i] = Params->Allow[i];
@@ -684,12 +688,15 @@ _Use_decl_annotations_ BOOLEAN WrbWskFaulted(const WRB_WSK *Wsk, NTSTATUS *Statu
 
 /* ---- actions --------------------------------------------------------------------------------------------------------------------------- */
 
-static VOID WrbWskFillAddresses(WRB_WSK_SLOT *Slot, const wr_addr *Addr)
+static VOID WrbWskFillAddresses(const WRB_WSK *Wsk, WRB_WSK_SLOT *Slot, const wr_addr *Addr)
 {
 	RtlZeroMemory(&Slot->Local, sizeof(Slot->Local));
 	RtlZeroMemory(&Slot->Remote, sizeof(Slot->Remote));
 	if (Addr->family == WR_AF_IPV4) {
-		Slot->Local.Ipv4.sin_family = AF_INET; /* the wildcard: the stack picks the route (Phase 4 binds to the loader's NIC, design 13.3) */
+		Slot->Local.Ipv4.sin_family = AF_INET; /* the wildcard (the stack picks the route), unless the loader's NIC address is known (design 28.4) */
+		if (Wsk->HaveLocalIpv4) {
+			RtlCopyMemory(&Slot->Local.Ipv4.sin_addr, Wsk->LocalIpv4, 4);
+		}
 		Slot->Remote.Ipv4.sin_family = AF_INET;
 		Slot->Remote.Ipv4.sin_port = RtlUshortByteSwap(Addr->port);
 		RtlCopyMemory(&Slot->Remote.Ipv4.sin_addr, Addr->ip, 4);
@@ -723,7 +730,7 @@ static VOID WrbWskActionConnect(WRB_WSK *Wsk, WRB_WSK_SLOT *Slot, const wr_actio
 		(VOID)WrbSlotBeginClose(&Slot->Sm, WrbSlotAddrErrno(Verdict), NowMs);
 		return;
 	}
-	WrbWskFillAddresses(Slot, &Action->addr);
+	WrbWskFillAddresses(Wsk, Slot, &Action->addr);
 	WrbWskPostConnect(Slot);
 }
 

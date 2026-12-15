@@ -3,7 +3,7 @@
 # stage-inject.sh - run ONE stage of guest/inject.ps1 on the target image in the tool guest (the throwaway Windows guest of ../p3b/w11.sh with the target as its
 # second disk), then put the target image back as it should boot. Used to bisect a boot problem of the injected image: every stage leaves a copy.
 #
-#   stage-inject.sh TARGET.raw STAGE [MODE [EXPMIB]]      STAGE is dism, reg, bcd or all; MODE ram|ivshmem|rbd (default ivshmem), EXPMIB (default 32768)
+#   stage-inject.sh TARGET.raw STAGE [MODE [EXPMIB]]      STAGE is dism, reg, bcd or all; MODE ram|ivshmem|rbd|handoff (default ivshmem), EXPMIB (default 32768)
 #   stage-inject.sh TARGET.raw hive KEY NAME VALUE       one DWORD in the offline SYSTEM hive (guest/hive-set.ps1), e.g. Services\\e1i68x64 Start 0
 #   stage-inject.sh TARGET.raw run 'COMMAND'              any command line in the tool guest with the target as its second disk (guest/*.ps1 and ../p3b/guest/sign.ps1 are in C:\\lab\\p4)
 #   stage-inject.sh TARGET.raw fresh PREP.raw             TARGET.raw becomes a sparse copy of the prepared image (nothing is injected)
@@ -37,9 +37,13 @@ W=$HERE/../p3b/w11.sh
 trap '"$W" stop >/dev/null 2>&1 || true; "$IMG" restore "$target" $restore' EXIT
 export W11_EXTRA="-drive if=none,id=tgt,file=$target,format=raw,discard=unmap -device ide-hd,drive=tgt,bus=ahci.1,serial=P4TARGET"
 "$W" start --reuse --wait | tail -n 1
-"$W" put "$HERE"/guest/*.ps1 "$HERE/../p3b/guest/sign.ps1" C:/lab/p4/    # sign-pkg.ps1 calls the sign.ps1 of part B (C:\lab\p4\sign.ps1)
+"$W" put "$HERE"/guest/*.ps1 "$HERE/../p3b/guest/sign.ps1" "$HERE/../../../windows/tools/winrbd-config.ps1" C:/lab/p4/    # sign-pkg.ps1 calls the sign.ps1 of part B (C:\lab\p4\sign.ps1)
+# P4_KEYFILE: a mode-600 file with the throwaway user's key, for `-ExtraConfig '-KeyFile C:\lab\p4\u.key'` (the key stays in this throwaway guest and its RAM-disk overlay)
+if [ -n "${P4_KEYFILE:-}" ]; then "$W" put "$P4_KEYFILE" C:/lab/p4/u.key; fi
 rc=0
 "$W" ssh "$guestcmd" | tee "${P4_INJECT_LOG:-/dev/null}" | grep -v 'bcd:' | cut -c1-220 || rc=$?
 if [ -n "${P4_AFTER:-}" ]; then "$W" ssh "$P4_AFTER" | cut -c1-220 || rc=$?; fi    # a second command in the same session (e.g. guest/net-static.ps1)
+# the throwaway user's key must not stay in the reused overlay of the tool guest (it is a lab user in a RAM disk, but later runs sign other packages there)
+if [ -n "${P4_KEYFILE:-}" ]; then "$W" ssh "powershell -NoProfile -Command Remove-Item -Force -ErrorAction SilentlyContinue C:\\lab\\p4\\u.key" >/dev/null 2>&1 || true; fi
 "$W" stop | tail -n 1
 exit $rc

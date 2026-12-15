@@ -21,3 +21,19 @@ if (Test-Path $bt) {
 Get-WinEvent -FilterHashtable @{ LogName = 'System'; StartTime = (Get-Date).AddMinutes(-30) } -ErrorAction SilentlyContinue | Where-Object { $_.Message -match 'winrbd|WINRBD' } | Select-Object -First 15 | % { Say ("event {0} {1}: {2}" -f $_.Id, $_.ProviderName, (($_.Message -split "`n")[0])) }
 Get-WinEvent -LogName 'Microsoft-Windows-Kernel-Boot/Operational' -MaxEvents 30 -ErrorAction SilentlyContinue | Where-Object { $_.Message -match 'driver|winrbd' } | Select-Object -First 8 | % { Say ("kernel-boot {0}: {1}" -f $_.Id, (($_.Message -split "`n")[0])) }
 Say ("CodeIntegrity: " + ((Get-WinEvent -LogName 'Microsoft-Windows-CodeIntegrity/Operational' -MaxEvents 40 -ErrorAction SilentlyContinue | Where-Object { $_.Message -match 'winrbd' } | Select-Object -First 4 | % { "$($_.Id) $(($_.Message -split "`n")[0])" }) -join ' | '))
+# Phase 4 part B: the ORDER in which the PnP manager started the devices of this boot (design 28.5). Kernel-PnP writes a start event (410) for every device with
+# the time of the start, even for the ones of the boot phase (they are logged when the event log service is up). Absolute times with milliseconds, in the
+# order of the log, and the time Windows says the system started, so that the driver's own log (ms since boot) can be put next to it.
+$boot = Get-WinEvent -FilterHashtable @{ LogName = 'System'; ProviderName = 'Microsoft-Windows-Kernel-General'; Id = 12 } -MaxEvents 1 -ErrorAction SilentlyContinue
+if ($boot) { Say ("kernel-general 12 (OS started) at {0:HH:mm:ss.fff}" -f $boot.TimeCreated) }
+$ev = Get-WinEvent -LogName 'Microsoft-Windows-Kernel-PnP/Configuration' -ErrorAction SilentlyContinue | Where-Object { $_.Id -in 400, 410, 411, 420 } | Sort-Object TimeCreated
+$n = 0
+foreach ($e in $ev) {
+    $inst = $e.Properties[0].Value
+    if ($inst -match 'ROOT\\SCSIADAPTER|PCI\\VEN_8086|PCI\\VEN_1AF4|SCSI\\|ROOT\\ACPI_HAL|ACPI\\PNP0A|STORAGE\\|ROOT\\SYSTEM|ROOT\\NET|DISK\\|ROOT\\NDIS|SWD\\') {
+        Say ("pnp-order {0:HH:mm:ss.fff} id {1} {2}" -f $e.TimeCreated, $e.Id, $inst); $n++
+    }
+}
+Say ("pnp-order: {0} of {1} events listed" -f $n, @($ev).Count)
+Get-WinEvent -LogName 'Microsoft-Windows-Kernel-PnP/Configuration' -ErrorAction SilentlyContinue | Where-Object { $_.Id -in 411, 420 } | Select-Object -First 6 | ForEach-Object { Say ("pnp-fail {0:HH:mm:ss.fff} id {1}: {2}" -f $_.TimeCreated, $_.Id, (($_.Message -split "`n")[0])) }
+if (Test-Path $bt) { Say ("ntbtlog full: " + ((Get-Content $bt | Select-String -Pattern 'BOOTLOG_LOADED' | ForEach-Object { ($_.Line -split '\\')[-1] }) -join ' ')) }

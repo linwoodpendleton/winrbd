@@ -1048,6 +1048,122 @@ static void test_environment(void)
 	WrbConfigWipe(&c);
 }
 
+/* ---- the overlay of a boot disk (Phase 4 part B): a config from the handoff table, plus the options and maybe the key ----------------------- */
+
+/* One overlay of the service key SVC onto *c (which the caller filled, as WrbConfigFromHandoff does); the bookkeeping is the loader's. */
+static NTSTATUS overlay(WRB_CONFIG *c, const char **why)
+{
+	us_buf u;
+	NTSTATUS st;
+	win_kshim_state *k;
+
+	reg_counters_reset();
+	*why = (const char *)0x1;
+	us_make(&u, SVC);
+	st = WrbConfigLoadOverlay(&u.us, c, why);
+	us_free(&u);
+	k = win_kshim_state_get();
+	WRT_CHECK(g_bad_calls == 0);
+	WRT_CHECK(k->allocs == k->frees && k->bytes_live == 0);
+	WRT_CHECK(g_free_calls == 1 && g_free_dirty == 0); /* one block, zero when freed, the key's copies included */
+	WRT_CHECK(k->dbg_prints == 0);
+	WRT_CHECK(NT_SUCCESS(st) ? *why == NULL : *why != NULL);
+	WRT_CHECK(!has_marker(*why));
+	return st;
+}
+
+/* What WrbConfigFromHandoff leaves: identity and mode from the table, defaults elsewhere, no key unless the table carried one. */
+static void table_config(WRB_CONFIG *c, int with_key)
+{
+	WrbConfigDefaults(c);
+	c->Flags |= WRB_CF_FROM_HANDOFF;
+	strcpy(c->Cluster.user, "winrbd-boot");
+	strcpy(c->Pool, "winrbd-boot");
+	strcpy(c->Image, "p4-w11");
+	c->Cluster.n_mons = 1;
+	c->Cluster.mons[0].family = WR_AF_IPV4;
+	c->Cluster.mons[0].port = 3300;
+	c->MsgrMode = WR_MODE_CRC_ONLY;
+	c->ReadOnly = 1;
+	if (with_key) {
+		const uint8_t raw[16] = { 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16 };
+
+		WRT_CHECK(wr_key_from_raw(&c->Cluster.key, WR_KEY_TYPE_AES, raw, sizeof(raw)) == WR_OK);
+		c->Flags |= WRB_CF_KEY_PRESENT;
+	}
+}
+
+static void test_overlay(void)
+{
+	WRB_CONFIG c;
+	const char *why;
+
+	/* options only: the numbers are taken, the identity, ReadOnly and MsgrMode of the table are not touched, and with a key in the table the key is not read */
+	reg_reset();
+	reg_key(PAR);
+	reg_dword(PAR, "AttachWaitMs", 90000);
+	reg_dword(PAR, "OpenTimeoutMs", 240000);
+	reg_dword(PAR, "ReadOnly", 0);                 /* ignored: the table says read-only */
+	reg_dword(PAR, "MsgrMode", WR_MODE_STOCK);     /* ignored */
+	reg_sz(PAR, "User", "intruder");               /* ignored: the identity is the table's */
+	reg_sz(SEC, "Key", KEY_B64);                   /* ignored: the table has a key */
+	table_config(&c, 1);
+	WRT_CHECK(overlay(&c, &why) == STATUS_SUCCESS);
+	WRT_CHECK_U64(c.AttachWaitMs, 90000);
+	WRT_CHECK_U64(c.OpenTimeoutMs, 240000);
+	WRT_CHECK(c.ReadOnly == 1 && c.MsgrMode == WR_MODE_CRC_ONLY && strcmp(c.Cluster.user, "winrbd-boot") == 0);
+	WRT_CHECK(g_queries == 6); /* Enable and the five options: no identity, no key */
+	WRT_CHECK(strcmp(g_order[0], "Enable") == 0 && strcmp(g_order[5], "AttachWaitMs") == 0);
+	WrbConfigWipe(&c);
+
+	/* a table without a key: the key comes from Parameters\Secret\Key, read last */
+	reg_reset();
+	reg_key(PAR);
+	reg_sz(SEC, "Key", KEY_B64);
+	table_config(&c, 0);
+	WRT_CHECK(overlay(&c, &why) == STATUS_SUCCESS);
+	WRT_CHECK((c.Flags & WRB_CF_KEY_PRESENT) != 0 && g_queries == 7 && strcmp(g_order[6], "Key") == 0);
+	WRT_CHECK(c.AttachWaitMs == 0 && c.OpenTimeoutMs == WRB_DEFAULT_OPEN_TIMEOUT_MS); /* absent options: the defaults stay */
+	WRT_CHECK(WrbConfigValidate(&c) == WR_OK);
+	WrbConfigWipe(&c);
+
+	/* a table without a key and no Secret: success with no key (the validator refuses it later), not a failure here */
+	reg_reset();
+	reg_key(PAR);
+	table_config(&c, 0);
+	WRT_CHECK(overlay(&c, &why) == STATUS_SUCCESS && (c.Flags & WRB_CF_KEY_PRESENT) == 0);
+	WRT_CHECK(WrbConfigValidate(&c) == WR_E_INVAL);
+	WrbConfigWipe(&c);
+
+	/* no Parameters key at all: nothing is read beyond Enable, the table's configuration is as it was */
+	reg_reset();
+	table_config(&c, 1);
+	WRT_CHECK(overlay(&c, &why) == STATUS_SUCCESS && g_queries == 1 && c.AttachWaitMs == 0);
+	WrbConfigWipe(&c);
+
+	/* disabled */
+	reg_reset();
+	reg_key(PAR);
+	reg_dword(PAR, "Enable", 0);
+	table_config(&c, 1);
+	WRT_CHECK(overlay(&c, &why) == STATUS_OBJECT_NAME_NOT_FOUND && why != NULL);
+	WrbConfigWipe(&c);
+
+	/* a wrong option is a refusal with its own static reason; a Secret of the wrong type is too (not "absent") */
+	reg_reset();
+	reg_key(PAR);
+	reg_dword(PAR, "AttachWaitMs", 120001);
+	table_config(&c, 1);
+	WRT_CHECK(overlay(&c, &why) == STATUS_INVALID_PARAMETER && why != NULL);
+	WrbConfigWipe(&c);
+	reg_reset();
+	reg_key(PAR);
+	reg_dword(SEC, "Key", 7);
+	table_config(&c, 0);
+	WRT_CHECK(overlay(&c, &why) == STATUS_INVALID_PARAMETER && why == WrbCpField(WRB_CPF_KEY)->WhyType);
+	WrbConfigWipe(&c);
+}
+
 int main(void)
 {
 	test_good();
@@ -1061,5 +1177,6 @@ int main(void)
 	test_key();
 	test_paths();
 	test_environment();
+	test_overlay();
 	return wrt_finish();
 }

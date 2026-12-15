@@ -45,6 +45,9 @@ typedef struct WRB_REG_SCRATCH {
 static const WCHAR WrbSubParameters[] = { L'\\', L'P', L'a', L'r', L'a', L'm', L'e', L't', L'e', L'r', L's', L'\0' };
 static const WCHAR WrbSubSecret[] = { L'\\', L'S', L'e', L'c', L'r', L'e', L't', L'\0' };
 
+/* The reason of a missing Parameters key; WrbRegOverlay compares the pointer to tell "nothing configured" from "disabled". */
+static const char WrbWhyNoParams[] = "no Parameters key: not configured";
+
 /* A failed query, as a static reason and a status. A value that is not there is the caller's business (RtlQueryRegistryValues
  * returns success and leaves the destination alone), so NAME_NOT_FOUND here means the key itself is missing: the Secret key. */
 static NTSTATUS WrbRegFail(_In_ const WRB_CP_FIELD *F, NTSTATUS Q, _Outptr_result_maybenull_ const char **Why)
@@ -236,7 +239,7 @@ static NTSTATUS WrbRegEnable(_Inout_ WRB_REG_SCRATCH *S, _In_z_ PCWSTR Path, _Ou
 	uint32_t V = 0;
 
 	if (Q == STATUS_OBJECT_NAME_NOT_FOUND || Q == STATUS_OBJECT_PATH_NOT_FOUND) {
-		*Why = "no Parameters key: not configured";
+		*Why = WrbWhyNoParams;
 		return STATUS_OBJECT_NAME_NOT_FOUND;
 	}
 	if (!NT_SUCCESS(Q)) {
@@ -256,6 +259,72 @@ static NTSTATUS WrbRegEnable(_Inout_ WRB_REG_SCRATCH *S, _In_z_ PCWSTR Path, _Ou
 	return STATUS_SUCCESS;
 }
 
+/* The optional numbers of the Parameters key. Identity = TRUE reads all of them (the registry is the whole configuration); FALSE reads only the
+ * ones that describe how this machine reaches the disk (block size, transfer size, timeouts, attach wait) and leaves ReadOnly and MsgrMode to
+ * the handoff table, which is what a boot disk gets its identity and its mode from. */
+static NTSTATUS WrbRegOptions(_Inout_ WRB_REG_SCRATCH *S, _In_z_ PCWSTR Params, _Inout_ WRB_CONFIG *Cfg, BOOLEAN Identity,
+			      _Outptr_result_maybenull_ const char **Why)
+{
+	NTSTATUS St;
+	BOOLEAN Present;
+	uint32_t V = 0;
+
+	*Why = NULL;
+	if (Identity) {
+		St = WrbRegDword(S, Params, WRB_CPF_READ_ONLY, &V, &Present, Why);
+		if (!NT_SUCCESS(St)) {
+			return St;
+		}
+		if (Present) {
+			Cfg->ReadOnly = (UCHAR)V;
+		}
+		St = WrbRegDword(S, Params, WRB_CPF_MSGR_MODE, &V, &Present, Why);
+		if (!NT_SUCCESS(St)) {
+			return St;
+		}
+		if (Present) {
+			Cfg->MsgrMode = (UCHAR)V;
+		}
+	}
+	St = WrbRegDword(S, Params, WRB_CPF_BLOCK_SIZE, &V, &Present, Why);
+	if (!NT_SUCCESS(St)) {
+		return St;
+	}
+	if (Present) {
+		Cfg->BlockSize = V;
+	}
+	St = WrbRegDword(S, Params, WRB_CPF_MAX_TRANSFER, &V, &Present, Why);
+	if (!NT_SUCCESS(St)) {
+		return St;
+	}
+	if (Present) {
+		Cfg->MaxTransfer = V;
+	}
+	St = WrbRegDword(S, Params, WRB_CPF_OPEN_TIMEOUT, &V, &Present, Why);
+	if (!NT_SUCCESS(St)) {
+		return St;
+	}
+	if (Present) {
+		Cfg->OpenTimeoutMs = V;
+	}
+	St = WrbRegDword(S, Params, WRB_CPF_IO_TIMEOUT, &V, &Present, Why);
+	if (!NT_SUCCESS(St)) {
+		return St;
+	}
+	if (Present) {
+		Cfg->IoTimeoutMs = V;
+	}
+	St = WrbRegDword(S, Params, WRB_CPF_ATTACH_WAIT, &V, &Present, Why);
+	if (!NT_SUCCESS(St)) {
+		return St;
+	}
+	if (Present) {
+		Cfg->AttachWaitMs = V;
+	}
+	*Why = WrbCpBlockPair(Cfg->BlockSize, Cfg->MaxTransfer);
+	return *Why != NULL ? STATUS_INVALID_PARAMETER : STATUS_SUCCESS;
+}
+
 /* The load proper. Statuses: SUCCESS; OBJECT_NAME_NOT_FOUND = nothing configured (no Parameters key, Enable = 0, or none of
  * Monitors / User / Pool / Image set: the INF creates an empty Parameters key); INVALID_PARAMETER = a value is wrong or a required
  * one is missing; anything else is the registry's own status. */
@@ -269,7 +338,6 @@ static NTSTATUS WrbRegLoad(_Inout_ WRB_REG_SCRATCH *S, _In_ PCUNICODE_STRING Ser
 	BOOLEAN Have[4] = { FALSE, FALSE, FALSE, FALSE };
 	SIZE_T Count = 0;
 	SIZE_T i;
-	uint32_t V = 0;
 
 	if (!WrbRegPaths(S, ServiceKey)) {
 		*Why = "the service key path is not usable";
@@ -321,62 +389,48 @@ static NTSTATUS WrbRegLoad(_Inout_ WRB_REG_SCRATCH *S, _In_ PCUNICODE_STRING Ser
 	}
 
 	/* Optional numbers: an absent one keeps the default WrbConfigDefaults set. */
-	St = WrbRegDword(S, Params, WRB_CPF_READ_ONLY, &V, &Present, Why);
+	St = WrbRegOptions(S, Params, Cfg, TRUE, Why);
 	if (!NT_SUCCESS(St)) {
 		return St;
-	}
-	if (Present) {
-		Cfg->ReadOnly = (UCHAR)V;
-	}
-	St = WrbRegDword(S, Params, WRB_CPF_MSGR_MODE, &V, &Present, Why);
-	if (!NT_SUCCESS(St)) {
-		return St;
-	}
-	if (Present) {
-		Cfg->MsgrMode = (UCHAR)V;
-	}
-	St = WrbRegDword(S, Params, WRB_CPF_BLOCK_SIZE, &V, &Present, Why);
-	if (!NT_SUCCESS(St)) {
-		return St;
-	}
-	if (Present) {
-		Cfg->BlockSize = V;
-	}
-	St = WrbRegDword(S, Params, WRB_CPF_MAX_TRANSFER, &V, &Present, Why);
-	if (!NT_SUCCESS(St)) {
-		return St;
-	}
-	if (Present) {
-		Cfg->MaxTransfer = V;
-	}
-	St = WrbRegDword(S, Params, WRB_CPF_OPEN_TIMEOUT, &V, &Present, Why);
-	if (!NT_SUCCESS(St)) {
-		return St;
-	}
-	if (Present) {
-		Cfg->OpenTimeoutMs = V;
-	}
-	St = WrbRegDword(S, Params, WRB_CPF_IO_TIMEOUT, &V, &Present, Why);
-	if (!NT_SUCCESS(St)) {
-		return St;
-	}
-	if (Present) {
-		Cfg->IoTimeoutMs = V;
-	}
-	St = WrbRegDword(S, Params, WRB_CPF_ATTACH_WAIT, &V, &Present, Why);
-	if (!NT_SUCCESS(St)) {
-		return St;
-	}
-	if (Present) {
-		Cfg->AttachWaitMs = V;
-	}
-	*Why = WrbCpBlockPair(Cfg->BlockSize, Cfg->MaxTransfer);
-	if (*Why != NULL) {
-		return STATUS_INVALID_PARAMETER;
 	}
 
 	/* The key last: it is in memory for the shortest time and nothing after it can fail and leave it behind. */
 	return WrbRegKey(S, Cfg, Why);
+}
+
+/* The overlay of a boot disk: the cluster identity came from the handoff table; the registry adds only how this machine reaches it (the options
+ * of WrbRegOptions with Identity FALSE) and, when the table carries no key, the key (Parameters\\Secret\\Key: design 8.4, the owner's decision O1).
+ * No Parameters key is not an error (the defaults stay). Enable = 0 is: the same "disabled" answer as the data disk gets. */
+static NTSTATUS WrbRegOverlay(_Inout_ WRB_REG_SCRATCH *S, _In_ PCUNICODE_STRING ServiceKey, _Inout_ WRB_CONFIG *Cfg,
+			      _Outptr_result_maybenull_ const char **Why)
+{
+	NTSTATUS St;
+
+	if (!WrbRegPaths(S, ServiceKey)) {
+		*Why = "the service key path is not usable";
+		return STATUS_INVALID_PARAMETER;
+	}
+	St = WrbRegEnable(S, S->PathParams, Why);
+	if (St == STATUS_OBJECT_NAME_NOT_FOUND && *Why == WrbWhyNoParams) {
+		*Why = NULL;
+		return STATUS_SUCCESS;
+	}
+	if (!NT_SUCCESS(St)) {
+		return St;
+	}
+	St = WrbRegOptions(S, S->PathParams, Cfg, FALSE, Why);
+	if (!NT_SUCCESS(St)) {
+		return St;
+	}
+	if ((Cfg->Flags & WRB_CF_KEY_PRESENT) == 0) {
+		St = WrbRegKey(S, Cfg, Why);
+		if (St == STATUS_INVALID_PARAMETER && *Why == WrbCpField(WRB_CPF_KEY)->WhyMissing) {
+			*Why = NULL; /* no key anywhere: WrbConfigValidate says so, with the core's own status */
+			return STATUS_SUCCESS;
+		}
+		return St;
+	}
+	return STATUS_SUCCESS;
 }
 
 _Use_decl_annotations_ NTSTATUS WrbConfigLoadRegistry(PCUNICODE_STRING ServiceKey, WRB_CONFIG *Cfg, const char **Why)
@@ -406,4 +460,25 @@ _Use_decl_annotations_ NTSTATUS WrbConfigLoadRegistry(PCUNICODE_STRING ServiceKe
 		WrbConfigWipe(Cfg); /* half a configuration (and maybe half a key) is not handed back */
 	}
 	return St;
+}
+
+_Use_decl_annotations_ NTSTATUS WrbConfigLoadOverlay(PCUNICODE_STRING ServiceKey, WRB_CONFIG *Cfg, const char **Why)
+{
+	WRB_REG_SCRATCH *S;
+	NTSTATUS St;
+
+	*Why = NULL;
+	if (KeGetCurrentIrql() != PASSIVE_LEVEL) {
+		*Why = "the configuration can only be read at PASSIVE_LEVEL";
+		return STATUS_INVALID_DEVICE_STATE;
+	}
+	S = (WRB_REG_SCRATCH *)ExAllocatePool2(POOL_FLAG_NON_PAGED, sizeof(*S), WRB_TAG_MISC);
+	if (S == NULL) {
+		*Why = "out of memory reading the configuration";
+		return STATUS_INSUFFICIENT_RESOURCES;
+	}
+	St = WrbRegOverlay(S, ServiceKey, Cfg, Why);
+	RtlSecureZeroMemory(S, sizeof(*S));
+	ExFreePoolWithTag(S, WRB_TAG_MISC);
+	return St; /* on failure the caller wipes *Cfg: it holds the key of the table */
 }

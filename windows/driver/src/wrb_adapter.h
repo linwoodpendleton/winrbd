@@ -20,6 +20,14 @@ typedef struct WRB_EXTENSION {
 	WRB_ENGINE *Engine; /* NULL = no configuration, or it failed: the adapter exists and shows no disk */
 	NTSTATUS AttachStatus;
 	struct WRB_BOOTEXP *Exp; /* lab builds only (WRB_BOOT_EXPERIMENT): a local disk instead of the engine; NULL in every other build */
+#ifdef WRB_BOOT_EXPERIMENT
+	/* attach mode 2 (wrb_attachexp.h): the SRBs of the LUN scan that arrive before the image is open are held here and answered when it is */
+	KSPIN_LOCK HeldLock;
+	PVOID Held[8];
+	ULONG HeldCount;
+	ULONG HeldMs;
+	BOOLEAN HeldTimerArmed;
+#endif
 } WRB_EXTENSION, *PWRB_EXTENSION;
 
 /* The single disk's address. */

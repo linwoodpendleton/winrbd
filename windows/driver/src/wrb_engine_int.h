@@ -49,6 +49,8 @@ struct WRB_ENGINE {
 	ULONG OpenTimeoutMs;
 	ULONG IoTimeoutMs;
 	ULONG AttachWaitMs;
+	BOOLEAN HaveLocalIpv4;       /* the loader's NIC address (IPv4) from the handoff table: connects are bound to it (design 28.4) */
+	UCHAR LocalIpv4[4];
 	ULONG AllowCount;
 	wr_addr Allow[WRB_SLOT_ALLOW_MAX];   /* the configured monitors: the one loopback exception of the shim's address policy (5.5) */
 

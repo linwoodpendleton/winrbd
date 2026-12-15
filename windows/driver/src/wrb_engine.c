@@ -253,6 +253,12 @@ _Use_decl_annotations_ NTSTATUS WrbEngineCreate(PVOID HwExtension, WRB_CONFIG *C
 	Eng->OpenTimeoutMs = Cfg->OpenTimeoutMs;
 	Eng->IoTimeoutMs = Cfg->IoTimeoutMs;
 	Eng->AttachWaitMs = Cfg->AttachWaitMs;
+	Eng->HaveLocalIpv4 = FALSE;
+	if ((Cfg->Flags & WRB_CF_NIC_KNOWN) != 0 && Cfg->NicFamily == 4 &&
+	    (Cfg->NicIp[0] | Cfg->NicIp[1] | Cfg->NicIp[2] | Cfg->NicIp[3]) != 0) {
+		Eng->HaveLocalIpv4 = TRUE;
+		RtlCopyMemory(Eng->LocalIpv4, Cfg->NicIp, sizeof(Eng->LocalIpv4));
+	}
 	Eng->AllowCount = 0;
 	for (I = 0; I < Cfg->Cluster.n_mons && I < WRB_SLOT_ALLOW_MAX; I++) {
 		Eng->Allow[Eng->AllowCount++] = Cfg->Cluster.mons[I];
@@ -295,6 +301,8 @@ _Use_decl_annotations_ NTSTATUS WrbEngineCreate(PVOID HwExtension, WRB_CONFIG *C
 	Wp.Wake = &Eng->Wake;
 	Wp.Allow = Eng->Allow;
 	Wp.AllowCount = Eng->AllowCount;
+	Wp.HaveLocalIpv4 = Eng->HaveLocalIpv4;
+	RtlCopyMemory(Wp.LocalIpv4, Eng->LocalIpv4, sizeof(Wp.LocalIpv4));
 	Status = WrbWskCreate(&Wp, &Eng->Wsk);
 	if (!NT_SUCCESS(Status)) {
 		WRB_LOG_ERROR("engine: the WSK shim was not created, 0x%08x\n", Status);
@@ -306,6 +314,12 @@ _Use_decl_annotations_ NTSTATUS WrbEngineCreate(PVOID HwExtension, WRB_CONFIG *C
 	Arena.size = Eng->ArenaBytes;
 	Bulk.base = Eng->BulkMem;
 	Bulk.size = Eng->BulkBytes;
+	/* A boot disk (the table of the loader named it, or the registry asks for an attach wait) reaches a network that comes up while the system starts: the
+	 * monitor hunt retries at least every second, not with the data-disk back-off that grows to 15 s (design 28.6). Both values are the core's own config. */
+	if ((Cfg->Flags & WRB_CF_FROM_HANDOFF) != 0 || Cfg->AttachWaitMs != 0) {
+		Eng->Prof.Core.hunt_backoff_min_ms = 250;
+		Eng->Prof.Core.hunt_backoff_max_ms = 1000;
+	}
 	St = wr_client_create(&Eng->Prof.Core, &Eng->Host, &Cfg->Cluster, Arena, Bulk, &Eng->Client);
 	if (St != WR_OK) {
 		WRB_LOG_ERROR("engine: the core client was not created, core status %d (%s)\n", St, wr_status_name(St));
