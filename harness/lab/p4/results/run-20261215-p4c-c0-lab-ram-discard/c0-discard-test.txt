@@ -1,0 +1,51 @@
+# C0: does freed space come back to the RAM disk? 2026-12-15T18:33:29Z
+## 1. before
+ram-disk: size 120.0 GiB, used 16.9 GiB, free 103.1 GiB
+file osd0.qcow2 allocated   3.42 GiB of  12.0 GiB virtual
+file osd1.qcow2 allocated   4.00 GiB of  12.0 GiB virtual
+file osd2.qcow2 allocated   3.40 GiB of  12.0 GiB virtual
+file osd3.qcow2 allocated   0.03 GiB of  12.0 GiB virtual
+file osd4.qcow2 allocated   0.03 GiB of  12.0 GiB virtual
+file osd5.qcow2 allocated   0.03 GiB of  12.0 GiB virtual
+osd-files-allocated: 10.90 GiB
+p3b: image winrbd-boot/p4-c0 (6144 MiB) created
+   14      1312   91.5455   366 MiB/s
+   15      1408   92.3911   370 MiB/s
+   16      1496   93.0955   372 MiB/s
+elapsed: 16   ops: 1536   ops/sec: 93.3108   bytes/sec: 373 MiB/s
+## 2. after writing 6 GiB into an image (pool size 2: 12 GiB raw)
+ram-disk: size 120.0 GiB, used 23.2 GiB, free 96.8 GiB
+file osd0.qcow2 allocated   3.46 GiB of  12.0 GiB virtual
+file osd1.qcow2 allocated   4.07 GiB of  12.0 GiB virtual
+file osd2.qcow2 allocated   3.43 GiB of  12.0 GiB virtual
+file osd3.qcow2 allocated   2.78 GiB of  12.0 GiB virtual
+file osd4.qcow2 allocated   1.79 GiB of  12.0 GiB virtual
+file osd5.qcow2 allocated   1.65 GiB of  12.0 GiB virtual
+osd-files-allocated: 17.18 GiB
+p3b: image winrbd-boot/p4-c0 removed
+## 3. 60 s after rbd rm (discard-on only)
+ram-disk: size 120.0 GiB, used 11.3 GiB, free 108.7 GiB
+file osd0.qcow2 allocated   1.35 GiB of  12.0 GiB virtual
+file osd1.qcow2 allocated   2.12 GiB of  12.0 GiB virtual
+file osd2.qcow2 allocated   1.71 GiB of  12.0 GiB virtual
+file osd3.qcow2 allocated   0.08 GiB of  12.0 GiB virtual
+file osd4.qcow2 allocated   0.06 GiB of  12.0 GiB virtual
+file osd5.qcow2 allocated   0.05 GiB of  12.0 GiB virtual
+osd-files-allocated: 5.37 GiB
+noout is set
+p3b: osd.0: Creating an OSD daemon form without an OSD FSID value Trimming a non healthy bluestore is a dangerous operation which could cause data loss, please run fsck and confirm with --yes-i-really-really-mean-it option 
+p3b: osd.1: Creating an OSD daemon form without an OSD FSID value Trimming a non healthy bluestore is a dangerous operation which could cause data loss, please run fsck and confirm with --yes-i-really-really-mean-it option 
+p3b: osd.2: Creating an OSD daemon form without an OSD FSID value Trimming a non healthy bluestore is a dangerous operation which could cause data loss, please run fsck and confirm with --yes-i-really-really-mean-it option 
+p3b: osd.3: Creating an OSD daemon form without an OSD FSID value Trimming a non healthy bluestore is a dangerous operation which could cause data loss, please run fsck and confirm with --yes-i-really-really-mean-it option 
+p3b: osd.4: Creating an OSD daemon form without an OSD FSID value Trimming a non healthy bluestore is a dangerous operation which could cause data loss, please run fsck and confirm with --yes-i-really-really-mean-it option 
+p3b: osd.5: Creating an OSD daemon form without an OSD FSID value Trimming a non healthy bluestore is a dangerous operation which could cause data loss, please run fsck and confirm with --yes-i-really-really-mean-it option 
+noout is unset
+## 4. after trim
+ram-disk: size 120.0 GiB, used 11.3 GiB, free 108.7 GiB
+file osd0.qcow2 allocated   1.34 GiB of  12.0 GiB virtual
+file osd1.qcow2 allocated   2.11 GiB of  12.0 GiB virtual
+file osd2.qcow2 allocated   1.71 GiB of  12.0 GiB virtual
+file osd3.qcow2 allocated   0.07 GiB of  12.0 GiB virtual
+file osd4.qcow2 allocated   0.05 GiB of  12.0 GiB virtual
+file osd5.qcow2 allocated   0.04 GiB of  12.0 GiB virtual
+osd-files-allocated: 5.31 GiB

@@ -1,0 +1,370 @@
+
+************* Path validation summary **************
+Response                         Time (ms)     Location
+Deferred                                       srv*C:\lab\sym*https://msdl.microsoft.com/download/symbols
+OK                                             C:\lab\pdb
+Opened log file 'C:\lab\kd-h2.log'
+
+************* Preparing the environment for Debugger Extensions Gallery repositories **************
+   ExtensionRepository : Implicit
+   UseExperimentalFeatureForNugetShare : true
+   AllowNugetExeUpdate : true
+   NonInteractiveNuget : true
+   AllowNugetMSCredentialProviderInstall : true
+   AllowParallelInitializationOfLocalRepositories : true
+
+   -- Configuring repositories
+      ----> Repository : LocalInstalled, Enabled: true
+      ----> Repository : UserExtensions, Enabled: true
+
+>>>>>>>>>>>>> Preparing the environment for Debugger Extensions Gallery repositories completed, duration 0.016 seconds
+
+************* Waiting for Debugger Extensions Gallery to Initialize **************
+
+>>>>>>>>>>>>> Waiting for Debugger Extensions Gallery to Initialize completed, duration 0.031 seconds
+   ----> Repository : UserExtensions, Enabled: true, Packages count: 0
+   ----> Repository : LocalInstalled, Enabled: true, Packages count: 46
+
+Microsoft (R) Windows Debugger Version 10.0.29708.1000 AMD64
+Copyright (c) Microsoft Corporation. All rights reserved.
+
+Opened \\.\COM1
+Waiting to reconnect...
+NatVis script successfully loaded from 'C:\lab\dbg\x64\amd64\Visualizers\atlmfc.natvis'
+NatVis script successfully loaded from 'C:\lab\dbg\x64\amd64\Visualizers\concurrency.natvis'
+NatVis script successfully loaded from 'C:\lab\dbg\x64\amd64\Visualizers\cpp_rest.natvis'
+NatVis script successfully loaded from 'C:\lab\dbg\x64\amd64\Visualizers\Kernel.natvis'
+NatVis script successfully loaded from 'C:\lab\dbg\x64\amd64\Visualizers\ObjectiveC.natvis'
+NatVis script successfully loaded from 'C:\lab\dbg\x64\amd64\Visualizers\stl.natvis'
+NatVis script successfully loaded from 'C:\lab\dbg\x64\amd64\Visualizers\Usb4Kd.natvis'
+NatVis script successfully loaded from 'C:\lab\dbg\x64\amd64\Visualizers\Windows.Data.Json.natvis'
+NatVis script successfully loaded from 'C:\lab\dbg\x64\amd64\Visualizers\Windows.Devices.Geolocation.natvis'
+NatVis script successfully loaded from 'C:\lab\dbg\x64\amd64\Visualizers\Windows.Devices.Sensors.natvis'
+NatVis script successfully loaded from 'C:\lab\dbg\x64\amd64\Visualizers\Windows.Media.natvis'
+NatVis script successfully loaded from 'C:\lab\dbg\x64\amd64\Visualizers\windows.natvis'
+NatVis script successfully loaded from 'C:\lab\dbg\x64\amd64\Visualizers\winrt.natvis'
+Connected to Windows 10 26100 x64 target at (Tue Dec 15 22:32:46.499 2026 (UTC + 0:00)), ptr64 TRUE
+Kernel Debugger connection established.
+
+************* Path validation summary **************
+Response                         Time (ms)     Location
+Deferred                                       srv*C:\lab\sym*https://msdl.microsoft.com/download/symbols
+OK                                             C:\lab\pdb
+Symbol search path is: srv*C:\lab\sym*https://msdl.microsoft.com/download/symbols;C:\lab\pdb
+Executable search path is: 
+Windows 10 Kernel Version 26100 MP (1 procs) Free x64
+Edition build lab: 26100.1.amd64fre.ge_release.240331-1435
+Kernel base = 0xfffff805`82800000 PsLoadedModuleList = 0xfffff805`836f4770
+System Uptime: 0 days 0:00:00.001
+nt!DebugService2+0x5:
+fffff805`82cb9965 cc              int     3
+kd> ﻿
+    ^ Syntax error in '﻿'
+kd> vertarget
+Windows 10 Kernel Version 26100 MP (1 procs) Free x64
+Edition build lab: 26100.1.amd64fre.ge_release.240331-1435
+Kernel base = 0xfffff805`82800000 PsLoadedModuleList = 0xfffff805`836f4770
+System Uptime: 0 days 0:00:00.001
+kd> ed nt!Kd_SCSIMINIPORT_Mask 0xf
+kd> sxe ld:winrbd
+kd> g
+nt!DebugService2+0x5:
+fffff805`82cb9965 cc              int     3
+kd> .echo ==== winrbd.sys is loaded by the boot loader's driver list
+==== winrbd.sys is loaded by the boot loader's driver list
+kd> .lastevent
+Last event: Load module winrbd.sys at fffff805`16f50000
+  debugger time: Tue Dec 15 22:33:50.904 2026 (UTC + 0:00)
+kd> sxd ld
+kd> bp winrbd!WrbWskAction 0n14
+kd> g
+WnbdGetPersistentOpt:84 Couldn't retrieve registry key: LogLevel. Status: -1073741772
+WnbdGetPersistentOpt:84 Couldn't retrieve registry key: NewMappingsAllowed. Status: -1073741772
+WnbdGetPersistentOpt:84 Couldn't retrieve registry key: EtwLoggingEnabled. Status: -1073741772
+WnbdGetPersistentOpt:84 Couldn't retrieve registry key: WppLoggingEnabled. Status: -1073741772
+WnbdGetPersistentOpt:84 Couldn't retrieve registry key: DbgPrintEnabled. Status: -1073741772
+WnbdGetPersistentOpt:84 Couldn't retrieve registry key: MaxIOReqPerAdapter. Status: -1073741772
+WnbdGetPersistentOpt:84 Couldn't retrieve registry key: MaxIOReqPerLun. Status: -1073741772
+WnbdGetPersistentOpt:84 Couldn't retrieve registry key: RemoveStaleConnections. Status: -1073741772
+WnbdGetPersistentOpt:84 Couldn't retrieve registry key: StaleReqTimeoutMs. Status: -1073741772
+WnbdGetPersistentOpt:84 Couldn't retrieve registry key: StaleConnTimeoutMs. Status: -1073741772
+KDTARGET: Refreshing KD connection
+winrbd: DriverEntry
+winrbd: HwFindAdapter: start, irql 0
+winrbd: handoff: rBFT read, 232 bytes, flags 0x06, 1 monitors, secret in table 1, nic family 4
+winrbd: HwFindAdapter: configuration from the rBFT table, attach wait 90000 ms, open timeout 240000 ms
+winrbd: engine state 0 -> 1, core status 0 (WR_OK)
+winrbd: WSK: provider captured
+winrbd: WSK: connect 1 finished, status 0xc0000207 (the 0 connects before it ended with status 0x00000000)
+winrbd core: msgr2 connection closed by the transport mod=3 conn=65537 st=-24 a=1 5 0 0
+winrbd core: monitor session ended, hunting mod=5 conn=0 st=-24 a=fa 1 0 0
+winrbd core: msgr2 connection closed by the transport mod=3 conn=131073 st=-24 a=1 5 0 0
+winrbd core: monitor session ended, hunting mod=5 conn=0 st=-24 a=195 1 0 0
+winrbd: WSK: 3 connects in a row bound to the table's address failed (last status 0xc0000207): from now on connects use the wildcard local address
+winrbd core: msgr2 connection closed by the transport mod=3 conn=196609 st=-24 a=1 5 0 0
+winrbd core: monitor session ended, hunting mod=5 conn=0 st=-24 a=3bc 1 0 0
+winrbd: WSK: connect 4 finished, status 0xc000023c (the 2 connects before it ended with status 0xc0000207)
+winrbd core: msgr2 connection closed by the transport mod=3 conn=262145 st=-24 a=1 76 0 0
+winrbd core: monitor session ended, hunting mod=5 conn=0 st=-24 a=38e 1 0 0
+winrbd core: msgr2 connection closed by the transport mod=3 conn=327681 st=-24 a=1 76 0 0
+winrbd core: monitor session ended, hunting mod=5 conn=0 st=-24 a=3a7 1 0 0
+winrbd core: msgr2 connection closed by the transport mod=3 conn=393217 st=-24 a=1 76 0 0
+winrbd core: monitor session ended, hunting mod=5 conn=0 st=-24 a=362 1 0 0
+winrbd core: msgr2 connection closed by the transport mod=3 conn=458753 st=-24 a=1 76 0 0
+winrbd core: monitor session ended, hunting mod=5 conn=0 st=-24 a=310 1 0 0
+winrbd core: msgr2 connection closed by the transport mod=3 conn=524289 st=-24 a=1 76 0 0
+winrbd core: monitor session ended, hunting mod=5 conn=0 st=-24 a=3cf 1 0 0
+winrbd core: msgr2 connection closed by the transport mod=3 conn=589825 st=-24 a=1 76 0 0
+winrbd core: monitor session ended, hunting mod=5 conn=0 st=-24 a=3ad 1 0 0
+winrbd core: msgr2 connection closed by the transport mod=3 conn=655361 st=-24 a=1 76 0 0
+winrbd core: monitor session ended, hunting mod=5 conn=0 st=-24 a=3af 1 0 0
+winrbd core: msgr2 connection closed by the transport mod=3 conn=720897 st=-24 a=1 76 0 0
+winrbd core: monitor session ended, hunting mod=5 conn=0 st=-24 a=3b9 1 0 0
+winrbd core: msgr2 connection closed by the transport mod=3 conn=786433 st=-24 a=1 76 0 0
+winrbd core: monitor session ended, hunting mod=5 conn=0 st=-24 a=393 1 0 0
+winrbd core: msgr2 connection closed by the transport mod=3 conn=851969 st=-24 a=1 76 0 0
+winrbd core: monitor session ended, hunting mod=5 conn=0 st=-24 a=3e4 1 0 0
+Breakpoint 0 hit
+winrbd!WrbWskAction:
+fffff805`16f592c0 48895c2408      mov     qword ptr [rsp+8],rbx
+2: kd> .echo ==== C2b. about 15 s into the driver's life: the NIC, the protocols bound to it, and who is waiting
+==== C2b. about 15 s into the driver's life: the NIC, the protocols bound to it, and who is waiting
+2: kd> vertarget
+Windows 10 Kernel Version 26100 MP (4 procs) Free x64
+Edition build lab: 26100.1.amd64fre.ge_release.240331-1435
+Kernel base = 0xfffff805`82800000 PsLoadedModuleList = 0xfffff805`836f4770
+Debug session time: Tue Dec 15 22:34:27.441 2026 (UTC + 0:00)
+System Uptime: 0 days 0:00:14.191
+2: kd> .sympath C:\lab\sym;C:\lab\pdb
+Symbol search path is: C:\lab\sym;C:\lab\pdb
+Expanded Symbol search path is: c:\lab\sym;c:\lab\pdb
+
+************* Path validation summary **************
+Response                         Time (ms)     Location
+OK                                             C:\lab\sym
+OK                                             C:\lab\pdb
+2: kd> .reload
+Connected to Windows 10 26100 x64 target at (Tue Dec 15 22:34:32.797 2026 (UTC + 0:00)), ptr64 TRUE
+Loading Kernel Symbols
+..........
+
+Press ctrl-c (cdb, kd, ntsd) or ctrl-break (windbg) to abort symbol loads that take too long.
+Run !sym noisy before .reload to track down problems loading symbols.
+
+.....................................................
+............
+Loading User Symbols
+
+2: kd> .echo -- NDIS: miniports and protocols (ndiskd extension of the debugger)
+-- NDIS: miniports and protocols (ndiskd extension of the debugger)
+2: kd> !ndiskd.miniports
+Unable to load image \SystemRoot\system32\drivers\ndis.sys, Win32 error 0n2
+    
+    .reload ndis.sys....
+Unable to load image \SystemRoot\system32\drivers\ndis.sys, Win32 error 0n2
+    Reload succeeded, but symbols aren't available.
+    Below output maybe incomplete or incorrect until you fix your symbols.
+*************************************************************************
+***                                                                   ***
+***                                                                   ***
+***    Either you specified an unqualified symbol, or your debugger   ***
+***    doesn't have full symbol information.  Unqualified symbol      ***
+***    resolution is turned off by default. Please either specify a   ***
+***    fully qualified symbol module!symbolname, or enable resolution ***
+***    of unqualified symbols by typing ".symopt- 100". Note that     ***
+***    enabling unqualified symbol resolution with network symbol     ***
+***    server shares in the symbol path may cause the debugger to     ***
+***    appear to hang for long periods of time when an incorrect      ***
+***    symbol name is typed or the network symbol server is down.     ***
+***                                                                   ***
+***    For some commands to work properly, your symbol path           ***
+***    must point to .pdb files that have full type information.      ***
+***                                                                   ***
+***    Certain .pdb files (such as the public OS symbols) do not      ***
+***    contain the required information.  Contact the group that      ***
+***    provided you with these symbols if you need this command to    ***
+***    work.                                                          ***
+***                                                                   ***
+***    Type referenced: ndis!_LIST_ENTRY                              ***
+***                                                                   ***
+*************************************************************************
+*************************************************************************
+***                                                                   ***
+***                                                                   ***
+***    Either you specified an unqualified symbol, or your debugger   ***
+***    doesn't have full symbol information.  Unqualified symbol      ***
+***    resolution is turned off by default. Please either specify a   ***
+***    fully qualified symbol module!symbolname, or enable resolution ***
+***    of unqualified symbols by typing ".symopt- 100". Note that     ***
+***    enabling unqualified symbol resolution with network symbol     ***
+***    server shares in the symbol path may cause the debugger to     ***
+***    appear to hang for long periods of time when an incorrect      ***
+***    symbol name is typed or the network symbol server is down.     ***
+***                                                                   ***
+***    For some commands to work properly, your symbol path           ***
+***    must point to .pdb files that have full type information.      ***
+***                                                                   ***
+***    Certain .pdb files (such as the public OS symbols) do not      ***
+***    contain the required information.  Contact the group that      ***
+***    provided you with these symbols if you need this command to    ***
+***    work.                                                          ***
+***                                                                   ***
+***    Type referenced: ndis!_NDIS_USER_OPEN_CONTEXT                  ***
+***                                                                   ***
+*************************************************************************
+*************************************************************************
+***                                                                   ***
+***                                                                   ***
+***    Either you specified an unqualified symbol, or your debugger   ***
+***    doesn't have full symbol information.  Unqualified symbol      ***
+***    resolution is turned off by default. Please either specify a   ***
+***    fully qualified symbol module!symbolname, or enable resolution ***
+***    of unqualified symbols by typing ".symopt- 100". Note that     ***
+***    enabling unqualified symbol resolution with network symbol     ***
+***    server shares in the symbol path may cause the debugger to     ***
+***    appear to hang for long periods of time when an incorrect      ***
+***    symbol name is typed or the network symbol server is down.     ***
+***                                                                   ***
+***    For some commands to work properly, your symbol path           ***
+***    must point to .pdb files that have full type information.      ***
+***                                                                   ***
+***    Certain .pdb files (such as the public OS symbols) do not      ***
+***    contain the required information.  Contact the group that      ***
+***    provided you with these symbols if you need this command to    ***
+***    work.                                                          ***
+***                                                                   ***
+***    Type referenced: ndis!_NDIS_MINIPORT_BLOCK                     ***
+***                                                                   ***
+*************************************************************************
+    [No netadapters found]
+2: kd> !ndiskd.protocols
+*************************************************************************
+***                                                                   ***
+***                                                                   ***
+***    Either you specified an unqualified symbol, or your debugger   ***
+***    doesn't have full symbol information.  Unqualified symbol      ***
+***    resolution is turned off by default. Please either specify a   ***
+***    fully qualified symbol module!symbolname, or enable resolution ***
+***    of unqualified symbols by typing ".symopt- 100". Note that     ***
+***    enabling unqualified symbol resolution with network symbol     ***
+***    server shares in the symbol path may cause the debugger to     ***
+***    appear to hang for long periods of time when an incorrect      ***
+***    symbol name is typed or the network symbol server is down.     ***
+***                                                                   ***
+***    For some commands to work properly, your symbol path           ***
+***    must point to .pdb files that have full type information.      ***
+***                                                                   ***
+***    Certain .pdb files (such as the public OS symbols) do not      ***
+***    contain the required information.  Contact the group that      ***
+***    provided you with these symbols if you need this command to    ***
+***    work.                                                          ***
+***                                                                   ***
+***    Type referenced: ndis!_LIST_ENTRY                              ***
+***                                                                   ***
+*************************************************************************
+*************************************************************************
+***                                                                   ***
+***                                                                   ***
+***    Either you specified an unqualified symbol, or your debugger   ***
+***    doesn't have full symbol information.  Unqualified symbol      ***
+***    resolution is turned off by default. Please either specify a   ***
+***    fully qualified symbol module!symbolname, or enable resolution ***
+***    of unqualified symbols by typing ".symopt- 100". Note that     ***
+***    enabling unqualified symbol resolution with network symbol     ***
+***    server shares in the symbol path may cause the debugger to     ***
+***    appear to hang for long periods of time when an incorrect      ***
+***    symbol name is typed or the network symbol server is down.     ***
+***                                                                   ***
+***    For some commands to work properly, your symbol path           ***
+***    must point to .pdb files that have full type information.      ***
+***                                                                   ***
+***    Certain .pdb files (such as the public OS symbols) do not      ***
+***    contain the required information.  Contact the group that      ***
+***    provided you with these symbols if you need this command to    ***
+***    work.                                                          ***
+***                                                                   ***
+***    Type referenced: ndis!_NDIS_PROTOCOL_BLOCK                     ***
+***                                                                   ***
+*************************************************************************
+2: kd> .echo -- the device nodes that have not started yet
+-- the device nodes that have not started yet
+2: kd> !devnode 0 0x10
+Dumping IopRootDeviceNode (= 0xffffca0b3d725b00)
+2: kd> .echo -- the adapter
+-- the adapter
+2: kd> !devnode 0 1 winrbd
+Dumping IopRootDeviceNode (= 0xffffca0b3d725b00)
+DevNode 0xffffca0b3d752260 for PDO 0xffffca0b3d752070
+  InstancePath is "ROOT\SCSIADAPTER\0001"
+  ServiceName is "winrbd"
+  State = DeviceNodeStartPending (0x307)
+  Previous State = DeviceNodeResourcesAssigned (0x306)
+2: kd> bc *
+2: kd> g
+winrbd core: msgr2 connection closed by the transport mod=3 conn=917505 st=-24 a=1 76 0 0
+winrbd core: monitor session ended, hunting mod=5 conn=0 st=-24 a=35e 1 0 0
+winrbd core: msgr2 connection closed by the transport mod=3 conn=983041 st=-24 a=1 76 0 0
+winrbd core: monitor session ended, hunting mod=5 conn=0 st=-24 a=338 1 0 0
+winrbd core: msgr2 connection closed by the transport mod=3 conn=1048577 st=-24 a=1 76 0 0
+winrbd core: monitor session ended, hunting mod=5 conn=0 st=-24 a=382 1 0 0
+winrbd core: msgr2 connection closed by the transport mod=3 conn=1114113 st=-24 a=1 76 0 0
+winrbd core: monitor session ended, hunting mod=5 conn=0 st=-24 a=373 1 0 0
+winrbd core: msgr2 connection closed by the transport mod=3 conn=1179649 st=-24 a=1 76 0 0
+winrbd core: monitor session ended, hunting mod=5 conn=0 st=-24 a=36b 1 0 0
+winrbd core: msgr2 connection closed by the transport mod=3 conn=1245185 st=-24 a=1 76 0 0
+winrbd core: monitor session ended, hunting mod=5 conn=0 st=-24 a=367 1 0 0
+winrbd core: msgr2 connection closed by the transport mod=3 conn=1310721 st=-24 a=1 76 0 0
+winrbd core: monitor session ended, hunting mod=5 conn=0 st=-24 a=3b3 1 0 0
+winrbd core: msgr2 connection closed by the transport mod=3 conn=1376257 st=-24 a=1 76 0 0
+winrbd core: monitor session ended, hunting mod=5 conn=0 st=-24 a=3e3 1 0 0
+winrbd core: msgr2 connection closed by the transport mod=3 conn=1441793 st=-24 a=1 76 0 0
+winrbd core: monitor session ended, hunting mod=5 conn=0 st=-24 a=331 1 0 0
+winrbd core: msgr2 connection closed by the transport mod=3 conn=1507329 st=-24 a=1 76 0 0
+winrbd core: monitor session ended, hunting mod=5 conn=0 st=-24 a=34e 1 0 0
+winrbd core: msgr2 connection closed by the transport mod=3 conn=1572865 st=-24 a=1 76 0 0
+winrbd core: monitor session ended, hunting mod=5 conn=0 st=-24 a=330 1 0 0
+winrbd core: msgr2 connection closed by the transport mod=3 conn=1638401 st=-24 a=1 76 0 0
+winrbd core: monitor session ended, hunting mod=5 conn=0 st=-24 a=319 1 0 0
+winrbd core: msgr2 connection closed by the transport mod=3 conn=1703937 st=-24 a=1 76 0 0
+winrbd core: monitor session ended, hunting mod=5 conn=0 st=-24 a=39e 1 0 0
+winrbd core: msgr2 connection closed by the transport mod=3 conn=1769473 st=-24 a=1 76 0 0
+winrbd core: monitor session ended, hunting mod=5 conn=0 st=-24 a=36c 1 0 0
+winrbd core: msgr2 connection closed by the transport mod=3 conn=1835009 st=-24 a=1 76 0 0
+winrbd core: monitor session ended, hunting mod=5 conn=0 st=-24 a=376 1 0 0
+winrbd core: msgr2 connection closed by the transport mod=3 conn=1900545 st=-24 a=1 76 0 0
+winrbd core: monitor session ended, hunting mod=5 conn=0 st=-24 a=311 1 0 0
+winrbd core: msgr2 connection closed by the transport mod=3 conn=1966081 st=-24 a=1 76 0 0
+winrbd core: monitor session ended, hunting mod=5 conn=0 st=-24 a=30c 1 0 0
+winrbd core: msgr2 connection closed by the transport mod=3 conn=2031617 st=-24 a=1 76 0 0
+winrbd core: monitor session ended, hunting mod=5 conn=0 st=-24 a=393 1 0 0
+winrbd core: msgr2 connection closed by the transport mod=3 conn=2097153 st=-24 a=1 76 0 0
+winrbd core: monitor session ended, hunting mod=5 conn=0 st=-24 a=37b 1 0 0
+winrbd core: msgr2 connection closed by the transport mod=3 conn=2162689 st=-24 a=1 76 0 0
+winrbd core: monitor session ended, hunting mod=5 conn=0 st=-24 a=2ff 1 0 0
+winrbd core: msgr2 connection closed by the transport mod=3 conn=2228225 st=-24 a=1 76 0 0
+winrbd core: monitor session ended, hunting mod=5 conn=0 st=-24 a=33b 1 0 0
+winrbd core: msgr2 connection closed by the transport mod=3 conn=2293761 st=-24 a=1 76 0 0
+winrbd core: monitor session ended, hunting mod=5 conn=0 st=-24 a=308 1 0 0
+winrbd core: msgr2 connection closed by the transport mod=3 conn=2359297 st=-24 a=1 76 0 0
+winrbd core: monitor session ended, hunting mod=5 conn=0 st=-24 a=381 1 0 0
+winrbd core: msgr2 connection closed by the transport mod=3 conn=2424833 st=-24 a=1 76 0 0
+winrbd core: monitor session ended, hunting mod=5 conn=0 st=-24 a=3de 1 0 0
+winrbd core: msgr2 connection closed by the transport mod=3 conn=2490369 st=-24 a=1 76 0 0
+winrbd core: monitor session ended, hunting mod=5 conn=0 st=-24 a=385 1 0 0
+winrbd core: msgr2 connection closed by the transport mod=3 conn=2555905 st=-24 a=1 76 0 0
+winrbd core: monitor session ended, hunting mod=5 conn=0 st=-24 a=3dd 1 0 0
+winrbd: WSK: connect 40 finished, status 0x00000000 (the 35 connects before it ended with status 0xc000023c)
+winrbd core: msgr2 session ready mod=3 conn=2621441 st=0 a=1 0 1 1
+winrbd core: msgr2 session ready mod=3 conn=65538 st=0 a=4 2 1 1
+winrbd: engine state 1 -> 2, core status 0 (WR_OK)
+winrbd: HwFindAdapter: attach wait ended after 35919 ms of at most 90000 ms (engine settled), engine state 2
+winrbd: HwFindAdapter: done, engine 1, attach status 0x00000000
+winrbd core: msgr2 session ready mod=3 conn=65539 st=0 a=4 0 1 1
+winrbd core: msgr2 session ready mod=3 conn=65540 st=0 a=4 3 1 1
+winrbd core: msgr2 session ready mod=3 conn=65541 st=0 a=4 4 1 1
+winrbd core: msgr2 session ready mod=3 conn=65542 st=0 a=4 1 1 1
+winrbd core: msgr2 session ready mod=3 conn=65543 st=0 a=4 5 1 1
+DriverEntry failed 0xc00000bb for driver \REGISTRY\MACHINE\SYSTEM\ControlSet001\Services\uiomap
+DriverEntry failed 0xc00000bb for driver \REGISTRY\MACHINE\SYSTEM\ControlSet001\Services\NetworkPrivacyPolicy
+Shutdown occurred at (Tue Dec 15 22:40:56.182 2026 (UTC + 0:00))...unloading all symbol tables.
+Waiting to reconnect...

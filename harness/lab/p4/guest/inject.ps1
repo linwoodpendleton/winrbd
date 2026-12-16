@@ -13,6 +13,8 @@
 #                                                                                rBFT table says where the disk is, the registry has only how long to wait, and
 #                                                                                optionally the key (Secret\Key) when the table does not carry it)
 #              [-ExpValues 'ExpAttachMode=1,...']                         (lab-only DWORDs of Parameters read by the LabBootExp flavour, wrb_attachexp.c)
+#              [-KernelDebug serial]                                      (Phase 4 part C: the image's BCD gets `debug on` and `dbgsettings serial debugport:1 baudrate:115200`: a kernel
+#                                                                           debugger can attach over COM1 of the guest; lab images only, never a release)
 #              [-LoadGroup NAME] [-Tag N]                                 (the service's Group, appended to ServiceGroupOrder\List when it is not in it:
 #                                                                           the order in which boot-start drivers are loaded; design 28.5)
 #
@@ -26,6 +28,7 @@ param(
     [int]$TargetDisk = 1,
     [string]$Devcon = 'C:\lab\p4\bin\devcon.exe',
     [string]$Monitors = '', [string]$User = '', [string]$Pool = '', [string]$Image = '', [string]$KeyFile = '',
+    [ValidateSet('', 'serial')][string]$KernelDebug = '',                   # Phase 4 part C: 'serial' = kernel debugging over COM1 (the image's BCD)
     [string]$ExpValues = '',                                                 # lab experiments (wrb_attachexp.c): 'ExpAttachMode=1,ExpSettleMs=3000' = DWORDs of Parameters
     [string]$ExtraConfig = '',                                              # more `winrbd-config.ps1 Set` arguments, e.g. '-OpenTimeoutMs 240000' (mode rbd)
     [string]$Config = 'C:\lab\p4\winrbd-config.ps1',
@@ -183,6 +186,12 @@ try {
     $bcd = "${ESP}:\EFI\Microsoft\Boot\BCD"
     foreach ($a in @('/set', '{default}', 'testsigning', 'on'), @('/set', '{default}', 'bootlog', 'yes'), @('/set', '{default}', 'recoveryenabled', 'no'), @('/set', '{default}', 'bootstatuspolicy', 'ignoreallfailures')) {
         & bcdedit /store $bcd @a 2>&1 | ForEach-Object { Say "bcdedit $($a -join ' '): $_" }
+    }
+    if ($KernelDebug -eq 'serial') {
+        foreach ($a in @('/dbgsettings', 'serial', 'debugport:1', 'baudrate:115200'), @('/set', '{default}', 'debug', 'on')) {
+            & bcdedit /store $bcd @a 2>&1 | ForEach-Object { Say "bcdedit $($a -join ' '): $_" }
+        }
+        & bcdedit /store $bcd /dbgsettings 2>&1 | ForEach-Object { Say "bcd dbgsettings: $_" }
     }
     & bcdedit /store $bcd /enum '{default}' 2>&1 | ForEach-Object { Say "bcd: $_" }
 

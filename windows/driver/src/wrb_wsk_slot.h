@@ -105,6 +105,45 @@ WRB_ADDR_VERDICT WrbSlotAddrCheck(const wr_addr *a, const wr_addr *allow, uint32
 /* errno the refusal is reported with (EACCES for a policy refusal, EINVAL for a malformed address). */
 int32_t WrbSlotAddrErrno(WRB_ADDR_VERDICT v);
 
+/* ---- the bound local address, and when it is given up (Phase 4 part C, owner decision of 2026-12-15) ----------------------------- */
+
+/*
+ * A boot disk binds its IPv4 connects to the NIC address the handoff table carried (design 28.4), so the disk's traffic leaves by the NIC the
+ * firmware used. If that address is not on any interface of the running system (the image's own Tcpip key differs from the table's) every bound
+ * connect fails for ever (STATUS_INVALID_ADDRESS_COMPONENT, 28.4). The rule: after WRB_BIND_FALLBACK_FAILS connects in a row that were made bound
+ * and failed (any failure: refused, timed out, invalid address; not a connect the slot itself cancelled, see WrbBindClassify), the shim stops binding for good (the wildcard local address: the stack
+ * picks the route) and says so once. A bound connect that succeeds starts the count again. Connects made after the fallback, and bound connects
+ * that were already in flight when it happened, change nothing. Engine thread only; no lock, no allocation, no log: the caller logs the one
+ * line when WrbBindNoteConnect returns 1.
+ */
+#define WRB_BIND_FALLBACK_FAILS 3u
+
+typedef struct WRB_BIND_POLICY {
+	uint8_t Have;       /* a table address is known and not given up: the next connect is bound */
+	uint8_t FellBack;   /* the address was given up (Have is 0 for good) */
+	uint8_t Pad[2];
+	uint32_t Fails;     /* consecutive failed bound connects since the last success */
+} WRB_BIND_POLICY;
+
+void WrbBindInit(WRB_BIND_POLICY *p, int have_address);
+/* Is the next IPv4 connect bound to the table's address? */
+int WrbBindUse(const WRB_BIND_POLICY *p);
+/*
+ * What a completed connect says about the table's address (judged from the slot as it was BEFORE WrbSlotConnectDone consumed the completion):
+ * WRB_BC_OK: the connect succeeded (also when the slot was already closing or quarantined: the address works); WRB_BC_FAIL: it failed while the slot
+ * was connecting, or after the slot's own connect deadline cancelled it (a timeout); WRB_BC_IGNORE: it failed because the slot itself cancelled it
+ * (its owner closed the connection, the slot was quarantined): nothing is learned about the address.
+ */
+typedef enum WRB_BIND_CLASS {
+	WRB_BC_IGNORE = 0,
+	WRB_BC_FAIL = 1,
+	WRB_BC_OK = 2
+} WRB_BIND_CLASS;
+
+WRB_BIND_CLASS WrbBindClassify(uint32_t state_before, uint8_t err_set_before, int32_t err_before, int32_t ntstatus);
+/* A connect completed. `was_bound`: it was made with the bound address; `ok`: it succeeded. Returns 1 exactly once: for the completion that gave the address up. */
+int WrbBindNoteConnect(WRB_BIND_POLICY *p, int was_bound, int ok);
+
 /* ---- the state machine ----------------------------------------------------------------------------------------------------------- */
 
 typedef enum WRB_SLOT_STATE {

@@ -1,0 +1,40 @@
+[2J[01;01H[=3h[2J[01;01H
+>>Start PXE over IPv4.
+  Station IP address is 10.0.2.15
+
+  Server IP address is 10.0.2.2
+  NBP filename is ipxe.efi
+  NBP filesize is 1442304 Bytes
+ Downloading NBP file...
+
+  NBP file downloaded successfully.
+BdsDxe: loading Boot0001 "UEFI PXEv4 (MAC:525400771197)" from PciRoot(0x0)/Pci(0x3,0x0)/MAC(525400771197,0x1)/IPv4(0.0.0.0,0x0,DHCP,0.0.0.0,0.0.0.0,0.0.0.0)
+BdsDxe: starting Boot0001 "UEFI PXEv4 (MAC:525400771197)" from PciRoot(0x0)/Pci(0x3,0x0)/MAC(525400771197,0x1)/IPv4(0.0.0.0,0x0,DHCP,0.0.0.0,0.0.0.0,0.0.0.0)
+iPXE initialising devices...
+autoexec.ipxe... ok
+
+
+
+[1m[37m[40miPXE 2.0.0+[0m[37m[40m -- Open Source Network Boot Firmware -- [0m[36m[40mhttps://ipxe.org[0m[37m[40m
+Features: DNS HTTP HTTPS iSCSI TFTP VLAN SRP AoE EFI Menu
+WRRUN-BEGIN row=E-B
+Waiting for link-up on net1... ok
+WRRUN-NET-OK
+WRRUN-SAN-START sanboot
+Registered SAN device 0x80
+Booting from SAN device 0x80
+rbd: counters: 540 ops done, 0 resent, 20 failed, 0 resets, 0 reopens, 0 stall closes; heap block 2048 KiB
+rbd: counters: 1879 ops done, 0 resent, 20 failed, 0 resets, 0 reopens, 0 stall closes; heap block 2048 KiB
+[2920 ms] winrbd: DriverEntry
+[2924 ms] winrbd: HwFindAdapter: start, irql 0
+[2924 ms] winrbd: handoff: rBFT read, 233 bytes, flags 0x06, 1 monitors, secret in table 1, nic family 4
+[2930 ms] winrbd: HwFindAdapter: configuration from the rBFT table, attach wait 7500 ms, open timeout 240000 ms
+[3008 ms] winrbd: engine state 0 -> 1, core status 0 (WR_OK)
+[3011 ms] winrbd: WSK: provider captured
+[3011 ms] winrbd: WSK: connect 1 finished, status 0xc0000207 (the 0 connects before it ended with status 0x00000000)
+[3715 ms] winrbd: WSK: 3 connects in a row bound to the table's address failed (last status 0xc0000207): from now on connects use the wildcard local address
+[4490 ms] winrbd: WSK: connect 4 finished, status 0xc000023c (the 2 connects before it ended with status 0xc0000207)
+[10517 ms] winrbd: HwFindAdapter: attach wait ended after 7505 ms of at most 7500 ms (limit reached), engine state 1
+[10520 ms] winrbd: HwFindAdapter: done, engine 1, attach status 0x00000000
+[37404 ms] winrbd: WSK: connect 41 finished, status 0x00000000 (the 36 connects before it ended with status 0xc000023c)
+[38589 ms] winrbd: engine state 1 -> 2, core status 0 (WR_OK)

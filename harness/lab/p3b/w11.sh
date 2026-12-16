@@ -10,6 +10,9 @@
 # variables copy are below $P3B_RAM, which is where the lab machine keeps writable VM disks. `clean` removes them.
 # The guest: q35, KVM, 4 vCPU, 8 GiB, UEFI (OVMF 4M, Secure Boot off), AHCI disk, two e1000e NICs: one user-mode (ssh forwarded on
 # 127.0.0.1:22341 of the box) and one on the lab's layer 2 (230.77.12.1:7712, MAC 52:54:00:77:12:97 = 10.77.0.97).
+# A second instance next to the first (Phase 4 part C, the debugger guest: design 29.1): W11_NAME (QEMU -name), W11_DIR (its directory below $P3B_RAM), W11_PORT (ssh forward),
+# W11_MAC1 / W11_MAC2 (its NICs) and W11_LAB_MCAST (the layer 2 of the second NIC; another group keeps it off the lab network, so that it does not clash with the guest under
+# test that has the same address), W11_KD_SOCKET (COM1 is the SERVER side of this unix socket, which the guest under test connects to as a client: `m2-run.sh --kd-socket`; the debugger guest is started first and keeps the socket across the boots of the guest under test).
 # Settings (environment): W11_CPUS (4), W11_MEM_MB (8192), W11_PCAP=1 (headers only, 96 bytes per packet, of everything the lab NIC sends
 # and receives, in $P3B_RAM/w11/lab.pcap), W11_DRIVER_LOG=1 (COM2 into $P3B_RAM/w11/driver.log: the lines of a lab-serial driver build), W11_EXTRA (more QEMU arguments, e.g. a second serial port for a kernel debugger).
 set -u
@@ -18,9 +21,9 @@ HERE=$(cd "$(dirname "$0")" && pwd)
 . "$HERE/lib.sh"
 p3b_need_box
 
-NAME=winrbd-w11
+NAME=${W11_NAME:-winrbd-w11}
 B=$P3B_BASE/win11
-D=$P3B_RAM/w11
+D=$P3B_RAM/${W11_DIR:-w11}
 BASE=$B/w11/base.qcow2
 BASEVARS=$B/w11/base-OVMF_VARS.fd
 OVL=$D/overlay.qcow2
@@ -30,9 +33,10 @@ PIDF=$D/qemu.pid
 SERIAL=$D/serial.log
 KEY=$B/ssh/id_ed25519
 GUEST_USER=${W11_USER:?set W11_USER (the ssh account of the guest) in p3b.env}
-PORT=22341
-MAC1=52:54:00:77:11:97
-MAC2=52:54:00:77:12:97
+PORT=${W11_PORT:-22341}
+MAC1=${W11_MAC1:-52:54:00:77:11:97}
+MAC2=${W11_MAC2:-52:54:00:77:12:97}
+LAB_MCAST=${W11_LAB_MCAST:-230.77.12.1:7712}
 DISK_SERIAL=${W11_DISK_SERIAL:-WINRBD-W11}   # the disk serial the base image was installed with (p3b.env), so that Windows sees the same disk
 CPUS=${W11_CPUS:-4}
 MEM=${W11_MEM_MB:-8192}
@@ -62,14 +66,16 @@ case ${1:-} in
     rm -f "$QMP" "$PIDF"
     # shellcheck disable=SC2054  # QEMU option values contain commas by design
     args=(-name "$NAME" -machine "q35,accel=kvm" -cpu host -smp "$CPUS" -m "$MEM" -rtc base=utc -display none -vga std
-        -qmp "unix:$QMP,server,nowait" -serial "file:$SERIAL"
+        -qmp "unix:$QMP,server,nowait"
         -drive "if=pflash,format=raw,unit=0,readonly=on,file=/usr/share/OVMF/OVMF_CODE_4M.fd"
         -drive "if=pflash,format=raw,unit=1,file=$VARS"
         -device ich9-ahci,id=ahci
         -drive "if=none,id=hd0,file=$OVL,format=qcow2,discard=unmap,detect-zeroes=unmap"
         -device "ide-hd,drive=hd0,bus=ahci.0,bootindex=1,serial=$DISK_SERIAL"
         -netdev "user,id=n0,hostfwd=tcp:127.0.0.1:$PORT-:22" -device "e1000e,netdev=n0,mac=$MAC1"
-        -netdev "socket,id=lab,mcast=230.77.12.1:7712,localaddr=127.0.0.1" -device "e1000e,netdev=lab,mac=$MAC2")
+        -netdev "socket,id=lab,mcast=$LAB_MCAST,localaddr=127.0.0.1" -device "e1000e,netdev=lab,mac=$MAC2")
+    # COM1: a file (the firmware's text), or the server side of the debug socket that the guest under test connects to (kd in this guest reads COM1)
+    if [ -n "${W11_KD_SOCKET:-}" ]; then args+=(-chardev "socket,id=kdc,path=$W11_KD_SOCKET,server=on,wait=off" -serial chardev:kdc); else args+=(-serial "file:$SERIAL"); fi
     [ "${W11_PCAP:-0}" = 1 ] && args+=(-object "filter-dump,id=dump0,netdev=lab,file=$D/lab.pcap,maxlen=96")
     # the second serial port (COM2, I/O port 0x2F8) into a file: the log lines of a driver built with WrbLabSerial=true
     [ "${W11_DRIVER_LOG:-0}" = 1 ] && args+=(-serial "file:$D/driver.log")

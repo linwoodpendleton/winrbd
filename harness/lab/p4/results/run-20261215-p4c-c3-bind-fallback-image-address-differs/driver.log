@@ -1,0 +1,44 @@
+[2J[01;01H[=3h[2J[01;01H
+>>Start PXE over IPv4.
+  Station IP address is 10.0.2.15
+
+  Server IP address is 10.0.2.2
+  NBP filename is ipxe.efi
+  NBP filesize is 1442304 Bytes
+ Downloading NBP file...
+
+  NBP file downloaded successfully.
+BdsDxe: loading Boot0001 "UEFI PXEv4 (MAC:525400771197)" from PciRoot(0x0)/Pci(0x3,0x0)/MAC(525400771197,0x1)/IPv4(0.0.0.0,0x0,DHCP,0.0.0.0,0.0.0.0,0.0.0.0)
+BdsDxe: starting Boot0001 "UEFI PXEv4 (MAC:525400771197)" from PciRoot(0x0)/Pci(0x3,0x0)/MAC(525400771197,0x1)/IPv4(0.0.0.0,0x0,DHCP,0.0.0.0,0.0.0.0,0.0.0.0)
+iPXE initialising devices...
+autoexec.ipxe... ok
+
+
+
+[1m[37m[40miPXE 2.0.0+[0m[37m[40m -- Open Source Network Boot Firmware -- [0m[36m[40mhttps://ipxe.org[0m[37m[40m
+Features: DNS HTTP HTTPS iSCSI TFTP VLAN SRP AoE EFI Menu
+WRRUN-BEGIN row=E-B
+Waiting for link-up on net1... ok
+WRRUN-NET-OK
+WRRUN-SAN-START sanboot
+Registered SAN device 0x80
+Booting from SAN device 0x80
+rbd: counters: 193 ops done, 1 resent, 20 failed, 0 resets, 0 reopens, 0 stall closes; heap block 2048 KiB
+rbd: counters: 1000 ops done, 1 resent, 20 failed, 0 resets, 0 reopens, 0 stall closes; heap block 2048 KiB
+rbd: counters: 2089 ops done, 1 resent, 20 failed, 0 resets, 0 reopens, 0 stall closes; heap block 2048 KiB
+rbd: counters: 2859 ops done, 1 resent, 20 failed, 6 resets, 0 reopens, 0 stall closes; heap block 2048 KiB
+[3029 ms] winrbd: DriverEntry
+[3029 ms] winrbd: HwFindAdapter: start, irql 0
+[3032 ms] winrbd: handoff: rBFT read, 232 bytes, flags 0x06, 1 monitors, secret in table 1, nic family 4
+[3037 ms] winrbd: HwFindAdapter: configuration from the rBFT table, attach wait 90000 ms, open timeout 240000 ms
+[3125 ms] winrbd: engine state 0 -> 1, core status 0 (WR_OK)
+[3129 ms] winrbd: WSK: provider captured
+[3129 ms] winrbd: WSK: connect 1 finished, status 0xc0000207 (the 0 connects before it ended with status 0x00000000)
+[3881 ms] winrbd: WSK: 3 connects in a row bound to the table's address failed (last status 0xc0000207): from now on connects use the wildcard local address
+[4652 ms] winrbd: WSK: connect 4 finished, status 0xc000023c (the 2 connects before it ended with status 0xc0000207)
+[36958 ms] winrbd: WSK: connect 41 finished, status 0x00000000 (the 36 connects before it ended with status 0xc000023c)
+[37166 ms] winrbd: engine state 1 -> 2, core status 0 (WR_OK)
+[37170 ms] winrbd: HwFindAdapter: attach wait ended after 34040 ms of at most 90000 ms (engine settled), engine state 2
+[37174 ms] winrbd: HwFindAdapter: done, engine 1, attach status 0x00000000
+[239034 ms] winrbd: engine state 2 -> 3, core status -9 (WR_E_TIMEOUT)
+[242040 ms] winrbd: WSK: connect 48 finished, status 0xc000023d (the 6 connects before it ended with status 0x00000000)

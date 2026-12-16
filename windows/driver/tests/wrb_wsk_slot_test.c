@@ -874,6 +874,70 @@ static void test_random_machine(void)
 	CHECK(cancelled_disc > 2);                /* ... and a polite phase that ran out with the disconnect still pending (rare in the walk, 4 of 180: the directed test is the proof) */
 }
 
+
+/* The bound local address and its fallback (Phase 4 part C, design 29.4): three failed bound connects in a row give the address up, once and for good. */
+static void test_bind_policy(void)
+{
+	WRB_BIND_POLICY p;
+	unsigned i;
+
+	/* no table address: nothing is bound, nothing is ever "given up" */
+	WrbBindInit(&p, 0);
+	CHECK(!WrbBindUse(&p));
+	for (i = 0; i < 10; i++) {
+		CHECK(WrbBindNoteConnect(&p, 0, 0) == 0);
+		CHECK(WrbBindNoteConnect(&p, 1, 0) == 0); /* a bound completion that cannot happen without an address: still not a fallback */
+	}
+	CHECK(!WrbBindUse(&p) && !p.FellBack);
+
+	/* the table's address: bound until the third failure in a row, which is reported exactly once */
+	WrbBindInit(&p, 1);
+	CHECK(WrbBindUse(&p));
+	CHECK(WrbBindNoteConnect(&p, 1, 0) == 0 && WrbBindUse(&p));
+	CHECK(WrbBindNoteConnect(&p, 1, 0) == 0 && WrbBindUse(&p));
+	CHECK(WrbBindNoteConnect(&p, 1, 0) == 1);
+	CHECK(!WrbBindUse(&p) && p.FellBack);
+	for (i = 0; i < 20; i++) {
+		CHECK(WrbBindNoteConnect(&p, 1, 0) == 0); /* bound connects that were in flight: nothing more to say */
+		CHECK(WrbBindNoteConnect(&p, 0, 0) == 0);
+		CHECK(WrbBindNoteConnect(&p, 1, 1) == 0);
+		CHECK(!WrbBindUse(&p) && p.FellBack);     /* for good: a success does not bring the binding back */
+	}
+
+	/* a success in between starts the count again: two, a success, two more is not a fallback */
+	WrbBindInit(&p, 1);
+	CHECK(WrbBindNoteConnect(&p, 1, 0) == 0);
+	CHECK(WrbBindNoteConnect(&p, 1, 0) == 0);
+	CHECK(WrbBindNoteConnect(&p, 1, 1) == 0 && p.Fails == 0u);
+	CHECK(WrbBindNoteConnect(&p, 1, 0) == 0);
+	CHECK(WrbBindNoteConnect(&p, 1, 0) == 0 && WrbBindUse(&p));
+	CHECK(WrbBindNoteConnect(&p, 1, 0) == 1 && !WrbBindUse(&p));
+
+	/* a connect made without the address (wildcard) neither counts nor resets */
+	WrbBindInit(&p, 1);
+	CHECK(WrbBindNoteConnect(&p, 1, 0) == 0);
+	CHECK(WrbBindNoteConnect(&p, 0, 1) == 0 && p.Fails == 1u);
+	CHECK(WrbBindNoteConnect(&p, 0, 0) == 0 && p.Fails == 1u);
+	CHECK(WrbBindNoteConnect(&p, 1, 0) == 0);
+	CHECK(WrbBindNoteConnect(&p, 1, 0) == 1);
+
+	/* what a completion says: success is OK in every state; a failure while connecting, or after the slot's own timeout, is a failure; our own cancel is not */
+	CHECK(WrbBindClassify(WRB_SS_CONNECTING, 0u, 0, 0) == WRB_BC_OK);
+	CHECK(WrbBindClassify(WRB_SS_QUARANTINED, 1u, WRB_ERR_EIO, 0) == WRB_BC_OK);
+	CHECK(WrbBindClassify(WRB_SS_CLOSING, 1u, 0, 0) == WRB_BC_OK);
+	CHECK(WrbBindClassify(WRB_SS_CONNECTING, 0u, 0, WRB_NTS_CONNECTION_REFUSED) == WRB_BC_FAIL);
+	CHECK(WrbBindClassify(WRB_SS_CONNECTING, 0u, 0, WRB_NTS_TIMEOUT) == WRB_BC_FAIL);
+	CHECK(WrbBindClassify(WRB_SS_CLOSING, 1u, WRB_ERR_ETIMEDOUT, ((int32_t)0xC0000120)) == WRB_BC_FAIL);
+	CHECK(WrbBindClassify(WRB_SS_CLOSING, 1u, WRB_ERR_ECONNABORTED, ((int32_t)0xC0000120)) == WRB_BC_IGNORE);
+	CHECK(WrbBindClassify(WRB_SS_CLOSING, 0u, 0, ((int32_t)0xC0000120)) == WRB_BC_IGNORE);
+	CHECK(WrbBindClassify(WRB_SS_QUARANTINED, 1u, WRB_ERR_ETIMEDOUT, ((int32_t)0xC0000120)) == WRB_BC_IGNORE);
+
+	/* the counter saturates instead of wrapping (it cannot get there, but the arithmetic must not depend on it) */
+	WrbBindInit(&p, 1);
+	p.Fails = UINT32_MAX;
+	CHECK(WrbBindNoteConnect(&p, 1, 0) == 1 && p.Fails == UINT32_MAX);
+}
+
 int main(void)
 {
 	test_errno();
@@ -884,6 +948,7 @@ int main(void)
 	test_tx();
 	test_tx_stream();
 	test_polite();
+	test_bind_policy();
 	test_random_machine();
 	printf("wrb_wsk_slot_test: %u checks, %u failed\n", g_checks, g_failed);
 	return g_failed == 0u ? 0 : 1;

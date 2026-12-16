@@ -420,8 +420,16 @@ _Use_decl_annotations_ BOOLEAN WrbEngineWaitAttached(WRB_ENGINE *Eng)
 
 	WRB_ASSERT_PASSIVE();
 	if (Eng->AttachWaitMs != 0 && Eng->State == (LONG)WRB_ES_STARTING) {
+		ULONGLONG Start = KeQueryInterruptTime();
+		NTSTATUS Wait;
+
+		/* An upper bound, not a delay: the wait is on the event WrbEngSetState sets when the engine is READY or FAILED, so it ends the moment the image is open
+		 * (design 29.3: the log line below says how long it really took, and why it ended). */
 		Timeout.QuadPart = -(LONGLONG)Eng->AttachWaitMs * 10000;
-		(VOID)KeWaitForSingleObject(&Eng->AttachDone, Executive, KernelMode, FALSE, &Timeout);
+		Wait = KeWaitForSingleObject(&Eng->AttachDone, Executive, KernelMode, FALSE, &Timeout);
+		WRB_LOG_INFO("HwFindAdapter: attach wait ended after %lu ms of at most %lu ms (%s), engine state %lu\n",
+			     (ULONG)((KeQueryInterruptTime() - Start) / 10000ull), Eng->AttachWaitMs, Wait == STATUS_TIMEOUT ? "limit reached" : "engine settled",
+			     (ULONG)Eng->State);
 	}
 	return (BOOLEAN)(Eng->State == (LONG)WRB_ES_READY);
 }

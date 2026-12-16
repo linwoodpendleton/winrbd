@@ -1,0 +1,8 @@
+.echo ==== B1. winrbd!DriverEntry: the kernel calls the boot-start driver. rcx is its DRIVER_OBJECT
+vertarget
+.sympath C:\lab\sym;C:\lab\pdb
+r rcx
+dt nt!_DRIVER_OBJECT @rcx DriverName DeviceObject Flags DriverStart
+bc *
+bp nt!IopMarkBootPartition
+g

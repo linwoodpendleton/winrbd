@@ -1,0 +1,13 @@
+.echo ==== C2b. about 15 s into the driver's life: the NIC, the protocols bound to it, and who is waiting
+vertarget
+.sympath C:\lab\sym;C:\lab\pdb
+.reload
+.echo -- NDIS: miniports and protocols (ndiskd extension of the debugger)
+!ndiskd.miniports
+!ndiskd.protocols
+.echo -- the device nodes that have not started yet
+!devnode 0 0x10
+.echo -- the adapter
+!devnode 0 1 winrbd
+bc *
+g

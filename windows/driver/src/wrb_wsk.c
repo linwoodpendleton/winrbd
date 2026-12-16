@@ -65,7 +65,9 @@ static BOOLEAN WrbWskCaptured;
 
 /* Phase 4 part A: the boot timeline of the network (docs/design/windows-driver.md 27.4). Each of these lines is logged once per driver load. */
 static LONG WrbWskLoggedNotReady;
-static LONG WrbWskLoggedConnect; /* counts the connect results logged: the first few only (the boot timeline, design 27.4) */
+/* The connect results in the log (the boot timeline of the network, design 27.4, 29.3): one line when the status differs from the status of the line before
+ * (and the first one), at most WRB_WSK_CONNECT_LOG_MAX lines per shim. The counters live in the WRB_WSK instance (one pump thread per instance). */
+#define WRB_WSK_CONNECT_LOG_MAX 40
 
 static ULONGLONG WrbWskNowMs(VOID)
 {
@@ -183,6 +185,7 @@ typedef struct DECLSPEC_ALIGN(MEMORY_ALLOCATION_ALIGNMENT) WRB_WSK_SLOT {
 	PMDL TxMdl;
 	WSK_BUF RxBuf;              /* the WSK_BUFs live here, not on the stack: WSK may read them until the IRP completes */
 	WSK_BUF TxBuf;
+	BOOLEAN ConnectBound;       /* the connect in flight was made with the table's local address */
 	SOCKADDR_INET Local;        /* the socket addresses of the connect: kept until its IRP completes */
 	SOCKADDR_INET Remote;
 	wr_conn_id RefusedId;       /* a CONNECT refused because the slot was busy: answered by the next pump */
@@ -199,7 +202,11 @@ struct WRB_WSK {
 	NTSTATUS FaultStatus;
 	ULONG AllowCount;
 	wr_addr Allow[WRB_SLOT_ALLOW_MAX];
-	BOOLEAN HaveLocalIpv4;      /* bind IPv4 connects to LocalIpv4 (WRB_WSK_PARAMS) */
+	LONG ConnLines;             /* connect lines logged (cap WRB_WSK_CONNECT_LOG_MAX) */
+	LONG ConnSeen;              /* connects completed */
+	LONG ConnRun;               /* connects since the last line that had the status of that line, the line's own connect included */
+	NTSTATUS ConnLast;          /* the status of the last line */
+	WRB_BIND_POLICY Bind;       /* bind IPv4 connects to LocalIpv4 (WRB_WSK_PARAMS) until the policy gives it up (wrb_wsk_slot.h) */
 	UCHAR LocalIpv4[4];
 	WRB_WSK_SLOT *Slot;         /* array of Slots entries, in the same allocation, after this header */
 };
@@ -377,7 +384,7 @@ _Use_decl_annotations_ NTSTATUS WrbWskCreate(const WRB_WSK_PARAMS *Params, WRB_W
 	Wsk->StageTx = WrbWskRoundStage(Params->StageTxBytes);
 	Wsk->Wake = Params->Wake;
 	KeInitializeEvent(&Wsk->Parking, SynchronizationEvent, FALSE);
-	Wsk->HaveLocalIpv4 = Params->HaveLocalIpv4;
+	WrbBindInit(&Wsk->Bind, Params->HaveLocalIpv4);
 	RtlCopyMemory(Wsk->LocalIpv4, Params->LocalIpv4, sizeof(Wsk->LocalIpv4));
 	Wsk->AllowCount = Params->AllowCount;
 	for (i = 0; i < Params->AllowCount; i++) {
@@ -467,15 +474,40 @@ static BOOLEAN WrbWskReap(WRB_WSK_SLOT *Slot, wr_client *Client, ULONGLONG NowMs
 		NTSTATUS Status = Op->Status;
 		ULONG_PTR Info = Op->Info;
 		WRB_CONNECT_RESULT R;
+		WRB_BIND_CLASS BindClass;
+		WRB_WSK *Wsk;
 
 		(VOID)InterlockedAnd(&Slot->DoneMask, ~(LONG)WRB_K_CONNECT);
 		if (NT_SUCCESS(Status) && Status != STATUS_TIMEOUT && Info == 0) {
 			Status = STATUS_UNSUCCESSFUL; /* a success without a socket would be dereferenced by the next receive: a provider fault, a failed connect */
 		}
+		/* What the completion says about the table's address, judged from the slot as it was before the completion is consumed: a connect that the slot
+		 * itself cancelled (its owner closed it, or the slot was quarantined) says nothing about the address (design 29.5). */
+		BindClass = WrbBindClassify(Slot->Sm.State, Slot->Sm.ErrSet, Slot->Sm.Err, (int32_t)Status);
 		R = WrbSlotConnectDone(&Slot->Sm, Status, NowMs);
-		if (InterlockedIncrement(&WrbWskLoggedConnect) <= 12) {
-			WRB_LOG_INFO("WSK: connect %ld finished, status 0x%08x\n", WrbWskLoggedConnect, (ULONG)Status);
+		Wsk = Slot->Owner;
+		Wsk->ConnSeen++;
+		if (Wsk->ConnSeen == 1 || Status != Wsk->ConnLast) {
+			if (Wsk->ConnLines < WRB_WSK_CONNECT_LOG_MAX) {
+				Wsk->ConnLines++;
+				if (Wsk->ConnSeen == 1) {
+					WRB_LOG_INFO("WSK: connect 1 finished, status 0x%08x\n", (ULONG)Status);
+				} else {
+					WRB_LOG_INFO("WSK: connect %ld finished, status 0x%08x (after %ld connects with status 0x%08x)\n", Wsk->ConnSeen, (ULONG)Status,
+						     Wsk->ConnRun, (ULONG)Wsk->ConnLast);
+				}
+			}
+			Wsk->ConnLast = Status;
+			Wsk->ConnRun = 1;
+		} else {
+			Wsk->ConnRun++;
 		}
+		/* The table's address is given up after WRB_BIND_FALLBACK_FAILS failures in a row (owner decision of 2026-12-15, design 29.5): once, no address in the line. */
+		if (BindClass != WRB_BC_IGNORE && WrbBindNoteConnect(&Wsk->Bind, Slot->ConnectBound, BindClass == WRB_BC_OK)) {
+			WRB_LOG_WARN("WSK: %lu connects in a row bound to the table's address failed (last status 0x%08x): from now on connects use the wildcard local address\n",
+				     (ULONG)WRB_BIND_FALLBACK_FAILS, (ULONG)Status);
+		}
+		Slot->ConnectBound = FALSE;
 		if (Slot->Sm.HaveSocket) {
 			Slot->Socket = (PWSK_SOCKET)Info; /* IoStatus.Information is the socket on success [MS: nc-wsk-pfn_wsk_socket_connect] */
 		}
@@ -690,12 +722,14 @@ _Use_decl_annotations_ BOOLEAN WrbWskFaulted(const WRB_WSK *Wsk, NTSTATUS *Statu
 
 static VOID WrbWskFillAddresses(const WRB_WSK *Wsk, WRB_WSK_SLOT *Slot, const wr_addr *Addr)
 {
+	Slot->ConnectBound = FALSE;
 	RtlZeroMemory(&Slot->Local, sizeof(Slot->Local));
 	RtlZeroMemory(&Slot->Remote, sizeof(Slot->Remote));
 	if (Addr->family == WR_AF_IPV4) {
-		Slot->Local.Ipv4.sin_family = AF_INET; /* the wildcard (the stack picks the route), unless the loader's NIC address is known (design 28.4) */
-		if (Wsk->HaveLocalIpv4) {
+		Slot->Local.Ipv4.sin_family = AF_INET; /* the wildcard (the stack picks the route), unless the loader's NIC address is known and not given up (design 28.4, 29.5) */
+		if (WrbBindUse(&Wsk->Bind)) {
 			RtlCopyMemory(&Slot->Local.Ipv4.sin_addr, Wsk->LocalIpv4, 4);
+			Slot->ConnectBound = TRUE;
 		}
 		Slot->Remote.Ipv4.sin_family = AF_INET;
 		Slot->Remote.Ipv4.sin_port = RtlUshortByteSwap(Addr->port);

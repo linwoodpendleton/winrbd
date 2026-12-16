@@ -1,0 +1,20 @@
+# run_wsk_slot_test.sh on the reviewing machine (macOS, Apple clang as gcc and clang), tree of 2026-12-15 after the review fixes (WrbBindClassify, per-instance connect-log counters)
+Apple clang version 16.0.0 (clang-1600.0.26.6)
+run_wsk_slot_test: gcc -O0 
+wrb_wsk_slot_test: 3959802 checks, 0 failed
+run_wsk_slot_test: gcc -O0 sanitizers
+wrb_wsk_slot_test: 3959802 checks, 0 failed
+run_wsk_slot_test: gcc -O2 
+wrb_wsk_slot_test: 3959802 checks, 0 failed
+run_wsk_slot_test: gcc -O2 sanitizers
+wrb_wsk_slot_test: 3959802 checks, 0 failed
+run_wsk_slot_test: clang -O0 
+wrb_wsk_slot_test: 3959802 checks, 0 failed
+run_wsk_slot_test: clang -O0 sanitizers
+wrb_wsk_slot_test: 3959802 checks, 0 failed
+run_wsk_slot_test: clang -O2 
+wrb_wsk_slot_test: 3959802 checks, 0 failed
+run_wsk_slot_test: clang -O2 sanitizers
+wrb_wsk_slot_test: 3959802 checks, 0 failed
+# check-driver-sources.sh
+check-driver-sources: clean

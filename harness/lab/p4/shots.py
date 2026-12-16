@@ -5,7 +5,7 @@
     shots.py QMP-SOCKET OUTDIR EVERY [MAXSECS]
 
 One QMP connection for the whole run (a monitor takes one client at a time). Names are t<seconds since this script started, 4 digits>.png (a second
-frame in the same second gets a letter). Writes OUTDIR/shots.txt: "<seconds> <md5 of the pixels> <file>". Ends when QEMU closes the socket or after
+frame in the same second gets a letter). Writes OUTDIR/shots.txt: "<seconds> <md5 of the pixels> <file>". A file OUTDIR/inject-nmi (kdctl.sh nmi) makes it send one NMI (a kernel debugger breaks in on it). Ends when QEMU closes the socket or after
 MAXSECS. Standard library only (zlib writes the PNG).
 """
 import hashlib, json, os, socket, struct, sys, time, zlib
@@ -60,9 +60,14 @@ def main():
     last, n = None, 0
     tmp = os.path.join(out, ".frame.ppm")
     lst = open(os.path.join(out, "shots.txt"), "a")
+    trig = os.path.join(out, "inject-nmi")
     while time.time() - t0 < maxs:
         t = time.time() - t0
         try:
+            if os.path.exists(trig):  # Phase 4 part C (kdctl.sh nmi): a file named inject-nmi makes this connection (the monitor takes one client) send an NMI to the guest, once
+                os.remove(trig)
+                with open(os.path.join(out, "qmp-events.txt"), "a") as ev:
+                    ev.write("%.1f %s\n" % (time.time() - t0, json.dumps({"inject-nmi": call("inject-nmi")})))
             r = call("screendump", {"filename": tmp})
         except (EOFError, OSError, ValueError):
             break

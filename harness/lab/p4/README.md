@@ -1,5 +1,5 @@
 <!-- SPDX-License-Identifier: MIT -->
-# Phase 4 lab: Windows on RBD, from `bootmgr` to the boot-adapter question (part A), and the boot-time network (part B)
+# Phase 4 lab: Windows on RBD, from `bootmgr` to the boot-adapter question (part A), the boot-time network (part B), and the debugger, the least wait and the bind fallback (part C)
 
 Phase 4 asks for a Windows installation on an RBD image that boots through iPXE with no iSCSI and no gateway. **Part A** answers the three questions that decide whether the rest of the phase can be built the way `docs/design/windows-driver.md` 13.3 assumes. The results and what they mean are in that document, **section 27**; this directory has the scripts and the evidence.
 
@@ -35,6 +35,23 @@ Part B's question is the one part A left open (design 27.4.1): **can the kernel 
 ./p4b-local.sh $P3B_RAM/p4/e.raw $P3B_RAM/p4/runs/e --secs 300 --every 5                 # the ordering experiments
 ./p4b-pxe.sh --name h1 --out $P3B_RAM/p4/runs/h1 --attach-wait 90000 --load-group 'winrbd late' --tag 1 --secs 360   # the whole chain
 ```
+
+## Part C (2026-12-15): a kernel debugger on the boot, the least attach wait, the bind fallback, a lab that cannot fill its RAM disk
+
+Part C closes Phase 4 in QEMU. What it found, and the numbers, are in `docs/design/windows-driver.md` **section 29**; the evidence is `results/run-20261215-p4c-*` (list in `results/README.md`). The scripts below are new in this part; the ones of parts A and B are unchanged except where this table says so.
+
+| File | Purpose |
+| --- | --- |
+| `cluster.sh discard-on` / `trim` / `ram`, `ram.sh` | **C0.** BlueStore sends discards for the space it frees (`bdev_enable_discard`), the OSD disks of the lab VM are qcow2 files opened with `discard=unmap`, so the RAM disk gets it back; `trim` (pool empty) runs `ceph-bluestore-tool trim` on every OSD in turn; `ram` / `ram.sh` print the RAM disk's use and every OSD file's allocated and virtual size. `import` refuses when `copies x data + P4_RAM_FLOOR_GB` (30) does not fit in the free RAM disk. `../p3b/lab-vm.sh prepare` refuses OSD disks above `P3B_OSD_CAP_GB` (72) GiB in all (virtual), the extra disks are 12 GiB each (they were 24) |
+| `kdctl.sh`, `guest/kdrun.ps1`, `guest/kd-install.ps1`, `guest/kd-symfetch.ps1` | **C1.** The kernel debugger side: a second throwaway Windows guest (the base image's overlay, `../p3b/w11.sh` with its own directory, ssh port, MACs and layer 2; COM1 = the server side of a unix socket) runs Microsoft's `kd.exe` against COM1 of the guest under test. **WinDbg is downloaded from Microsoft into that guest only** (`kd-install.ps1`: the bundle that `windbg.appinstaller` names, signature checked, unpacked, not installed) and goes with the guest when it is cleaned; `kd-symfetch.ps1` puts the public symbols of a few drivers into the guest's cache (the debugger must not look for hundreds of modules on a 115200 baud line) |
+| `kd-capture.sh`, `kd/*.txt` | one debugged boot of a kept image: breakpoints and the commands of each stop (`kd/early.txt`: the loader's view at the first kernel module load; `kd/at1.txt`, `kd/at2.txt`: `winrbd!DriverEntry` and `nt!IopMarkBootPartition`; `kd/c2-at*.txt`: snapshots in the attach wait) |
+| `p4b-image.sh --kd`, `guest/inject.ps1 -KernelDebug serial`, `m2-run.sh --kd-socket`, `p4b-pxe.sh --kd SOCKET` | the image's BCD gets `debug on` and `dbgsettings serial debugport:1 baudrate:115200`; COM1 of the guest under test is a client of the debugger guest's socket |
+| `wait-bisect.sh`, `reg-dword-patch.py` | **C2.** The least working `AttachWaitMs` on ONE image of the cluster: the value cell is found in the raw image and written in the cluster image through the kernel RBD client of the lab VM (four bytes), then the image is booted again (`p4b-pxe.sh --reuse-image`) |
+| `p4b-pxe.sh --image-ip A.B.C.D` | **C3.** the address the IMAGE gives the boot NIC, when it differs from the table's |
+| `collect-results.sh` | copies the evidence of runs out of the box's RAM disk with the box's paths and account rewritten |
+| `../p3b/w11.sh` (extended) | `W11_NAME`, `W11_DIR`, `W11_PORT`, `W11_MAC1/2`, `W11_LAB_MCAST`, `W11_KD_SOCKET`: a second instance next to the first |
+
+**Two traps found in part C** (both cost hours): (1) `kd.exe` run with its stdout redirected into a pipe that nobody reads stops after a few KB of output and then looks "deaf" (a breakpoint was hit, the target waited, the transcript was silent); leave stdout alone. (2) A debugger over a serial line must never be asked for symbols of hundreds of modules (`.reload`, `!drvobj` flags that resolve every dispatch routine, `kn` through a module the debugger does not know): put the few `.pdb` files it needs into its cache first (`kd-symfetch.ps1`) and use `.sympath` with the cache only.
 
 ## What is here (part A)
 

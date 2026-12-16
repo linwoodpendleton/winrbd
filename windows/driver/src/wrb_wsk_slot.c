@@ -155,6 +155,56 @@ int32_t WrbSlotAddrErrno(WRB_ADDR_VERDICT v)
 	}
 }
 
+/* ---- the bound local address (see the header) ----------------------------------------------------------------------------------- */
+
+void WrbBindInit(WRB_BIND_POLICY *p, int have_address)
+{
+	p->Have = have_address ? 1u : 0u;
+	p->FellBack = 0u;
+	p->Pad[0] = 0u;
+	p->Pad[1] = 0u;
+	p->Fails = 0u;
+}
+
+int WrbBindUse(const WRB_BIND_POLICY *p)
+{
+	return p->Have != 0u;
+}
+
+WRB_BIND_CLASS WrbBindClassify(uint32_t state_before, uint8_t err_set_before, int32_t err_before, int32_t ntstatus)
+{
+	if (nts_ok(ntstatus)) {
+		return WRB_BC_OK;
+	}
+	if (state_before == WRB_SS_CONNECTING) {
+		return WRB_BC_FAIL;
+	}
+	if (state_before == WRB_SS_CLOSING && err_set_before != 0u && err_before == WRB_ERR_ETIMEDOUT) {
+		return WRB_BC_FAIL; /* the slot's own connect deadline passed and cancelled the connect: the address did not answer */
+	}
+	return WRB_BC_IGNORE;
+}
+
+int WrbBindNoteConnect(WRB_BIND_POLICY *p, int was_bound, int ok)
+{
+	if (!was_bound || p->Have == 0u) {
+		return 0; /* a wildcard connect says nothing about the table's address; after the fallback nothing is counted */
+	}
+	if (ok) {
+		p->Fails = 0u;
+		return 0;
+	}
+	if (p->Fails < UINT32_MAX) {
+		p->Fails++;
+	}
+	if (p->Fails < WRB_BIND_FALLBACK_FAILS) {
+		return 0;
+	}
+	p->Have = 0u;
+	p->FellBack = 1u;
+	return 1;
+}
+
 /* ---- the state machine --------------------------------------------------------------------------------------------------------- */
 
 static void reset_runtime(WRB_SLOT_SM *s)

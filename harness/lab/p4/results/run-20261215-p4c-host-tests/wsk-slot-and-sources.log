@@ -1,0 +1,11 @@
+# run_wsk_slot_test.sh gcc on the lab box (Ubuntu 22.04, gcc 11.4); tree of 2026-12-15 with the bind policy
+run_wsk_slot_test: gcc -O0 
+wrb_wsk_slot_test: 3959793 checks, 0 failed
+run_wsk_slot_test: gcc -O0 sanitizers
+wrb_wsk_slot_test: 3959793 checks, 0 failed
+run_wsk_slot_test: gcc -O2 
+wrb_wsk_slot_test: 3959793 checks, 0 failed
+run_wsk_slot_test: gcc -O2 sanitizers
+wrb_wsk_slot_test: 3959793 checks, 0 failed
+# check-driver-sources.sh
+check-driver-sources: clean

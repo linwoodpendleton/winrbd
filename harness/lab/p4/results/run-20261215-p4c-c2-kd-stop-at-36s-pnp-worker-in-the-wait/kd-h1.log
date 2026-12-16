@@ -1,0 +1,937 @@
+
+************* Path validation summary **************
+Response                         Time (ms)     Location
+Deferred                                       srv*C:\lab\sym*https://msdl.microsoft.com/download/symbols
+OK                                             C:\lab\pdb
+Opened log file 'C:\lab\kd-h1.log'
+
+************* Preparing the environment for Debugger Extensions Gallery repositories **************
+   ExtensionRepository : Implicit
+   UseExperimentalFeatureForNugetShare : true
+   AllowNugetExeUpdate : true
+   NonInteractiveNuget : true
+   AllowNugetMSCredentialProviderInstall : true
+   AllowParallelInitializationOfLocalRepositories : true
+
+   -- Configuring repositories
+      ----> Repository : LocalInstalled, Enabled: true
+      ----> Repository : UserExtensions, Enabled: true
+
+>>>>>>>>>>>>> Preparing the environment for Debugger Extensions Gallery repositories completed, duration 0.000 seconds
+
+************* Waiting for Debugger Extensions Gallery to Initialize **************
+
+>>>>>>>>>>>>> Waiting for Debugger Extensions Gallery to Initialize completed, duration 0.078 seconds
+   ----> Repository : UserExtensions, Enabled: true, Packages count: 0
+   ----> Repository : LocalInstalled, Enabled: true, Packages count: 46
+
+Microsoft (R) Windows Debugger Version 10.0.29708.1000 AMD64
+Copyright (c) Microsoft Corporation. All rights reserved.
+
+Opened \\.\COM1
+Waiting to reconnect...
+NatVis script successfully loaded from 'C:\lab\dbg\x64\amd64\Visualizers\atlmfc.natvis'
+NatVis script successfully loaded from 'C:\lab\dbg\x64\amd64\Visualizers\concurrency.natvis'
+NatVis script successfully loaded from 'C:\lab\dbg\x64\amd64\Visualizers\cpp_rest.natvis'
+NatVis script successfully loaded from 'C:\lab\dbg\x64\amd64\Visualizers\Kernel.natvis'
+NatVis script successfully loaded from 'C:\lab\dbg\x64\amd64\Visualizers\ObjectiveC.natvis'
+NatVis script successfully loaded from 'C:\lab\dbg\x64\amd64\Visualizers\stl.natvis'
+NatVis script successfully loaded from 'C:\lab\dbg\x64\amd64\Visualizers\Usb4Kd.natvis'
+NatVis script successfully loaded from 'C:\lab\dbg\x64\amd64\Visualizers\Windows.Data.Json.natvis'
+NatVis script successfully loaded from 'C:\lab\dbg\x64\amd64\Visualizers\Windows.Devices.Geolocation.natvis'
+NatVis script successfully loaded from 'C:\lab\dbg\x64\amd64\Visualizers\Windows.Devices.Sensors.natvis'
+NatVis script successfully loaded from 'C:\lab\dbg\x64\amd64\Visualizers\Windows.Media.natvis'
+NatVis script successfully loaded from 'C:\lab\dbg\x64\amd64\Visualizers\windows.natvis'
+NatVis script successfully loaded from 'C:\lab\dbg\x64\amd64\Visualizers\winrt.natvis'
+Connected to Windows 10 26100 x64 target at (Tue Dec 15 22:20:32.066 2026 (UTC + 0:00)), ptr64 TRUE
+Kernel Debugger connection established.
+
+************* Path validation summary **************
+Response                         Time (ms)     Location
+Deferred                                       srv*C:\lab\sym*https://msdl.microsoft.com/download/symbols
+OK                                             C:\lab\pdb
+Symbol search path is: srv*C:\lab\sym*https://msdl.microsoft.com/download/symbols;C:\lab\pdb
+Executable search path is: 
+Windows 10 Kernel Version 26100 MP (1 procs) Free x64
+Edition build lab: 26100.1.amd64fre.ge_release.240331-1435
+Kernel base = 0xfffff801`7b800000 PsLoadedModuleList = 0xfffff801`7c6f4770
+System Uptime: 0 days 0:00:00.001
+nt!DebugService2+0x5:
+fffff801`7bcb9965 cc              int     3
+kd> ﻿
+    ^ Syntax error in '﻿'
+kd> vertarget
+Windows 10 Kernel Version 26100 MP (1 procs) Free x64
+Edition build lab: 26100.1.amd64fre.ge_release.240331-1435
+Kernel base = 0xfffff801`7b800000 PsLoadedModuleList = 0xfffff801`7c6f4770
+System Uptime: 0 days 0:00:00.001
+kd> ed nt!Kd_SCSIMINIPORT_Mask 0xf
+kd> sxe ld:winrbd
+kd> g
+nt!DebugService2+0x5:
+fffff801`7bcb9965 cc              int     3
+kd> .echo ==== winrbd.sys is loaded by the boot loader's driver list
+==== winrbd.sys is loaded by the boot loader's driver list
+kd> .lastevent
+Last event: Load module winrbd.sys at fffff801`0ffe0000
+  debugger time: Tue Dec 15 22:21:36.655 2026 (UTC + 0:00)
+kd> sxd ld
+kd> bp winrbd!WrbWskAction 0n40
+kd> g
+WnbdGetPersistentOpt:84 Couldn't retrieve registry key: LogLevel. Status: -1073741772
+WnbdGetPersistentOpt:84 Couldn't retrieve registry key: NewMappingsAllowed. Status: -1073741772
+WnbdGetPersistentOpt:84 Couldn't retrieve registry key: EtwLoggingEnabled. Status: -1073741772
+WnbdGetPersistentOpt:84 Couldn't retrieve registry key: WppLoggingEnabled. Status: -1073741772
+WnbdGetPersistentOpt:84 Couldn't retrieve registry key: DbgPrintEnabled. Status: -1073741772
+WnbdGetPersistentOpt:84 Couldn't retrieve registry key: MaxIOReqPerAdapter. Status: -1073741772
+WnbdGetPersistentOpt:84 Couldn't retrieve registry key: MaxIOReqPerLun. Status: -1073741772
+WnbdGetPersistentOpt:84 Couldn't retrieve registry key: RemoveStaleConnections. Status: -1073741772
+WnbdGetPersistentOpt:84 Couldn't retrieve registry key: StaleReqTimeoutMs. Status: -1073741772
+WnbdGetPersistentOpt:84 Couldn't retrieve registry key: StaleConnTimeoutMs. Status: -1073741772
+KDTARGET: Refreshing KD connection
+winrbd: DriverEntry
+winrbd: HwFindAdapter: start, irql 0
+winrbd: handoff: rBFT read, 232 bytes, flags 0x06, 1 monitors, secret in table 1, nic family 4
+winrbd: HwFindAdapter: configuration from the rBFT table, attach wait 90000 ms, open timeout 240000 ms
+winrbd: engine state 0 -> 1, core status 0 (WR_OK)
+winrbd: WSK: provider captured
+winrbd: WSK: connect 1 finished, status 0xc0000207 (the 0 connects before it ended with status 0x00000000)
+winrbd core: msgr2 connection closed by the transport mod=3 conn=65537 st=-24 a=1 5 0 0
+winrbd core: monitor session ended, hunting mod=5 conn=0 st=-24 a=fa 1 0 0
+winrbd core: msgr2 connection closed by the transport mod=3 conn=131073 st=-24 a=1 5 0 0
+winrbd core: monitor session ended, hunting mod=5 conn=0 st=-24 a=179 1 0 0
+winrbd: WSK: 3 connects in a row bound to the table's address failed (last status 0xc0000207): from now on connects use the wildcard local address
+winrbd core: msgr2 connection closed by the transport mod=3 conn=196609 st=-24 a=1 5 0 0
+winrbd core: monitor session ended, hunting mod=5 conn=0 st=-24 a=32d 1 0 0
+winrbd: WSK: connect 4 finished, status 0xc000023c (the 2 connects before it ended with status 0xc0000207)
+winrbd core: msgr2 connection closed by the transport mod=3 conn=262145 st=-24 a=1 76 0 0
+winrbd core: monitor session ended, hunting mod=5 conn=0 st=-24 a=320 1 0 0
+winrbd core: msgr2 connection closed by the transport mod=3 conn=327681 st=-24 a=1 76 0 0
+winrbd core: monitor session ended, hunting mod=5 conn=0 st=-24 a=39d 1 0 0
+winrbd core: msgr2 connection closed by the transport mod=3 conn=393217 st=-24 a=1 76 0 0
+winrbd core: monitor session ended, hunting mod=5 conn=0 st=-24 a=3c0 1 0 0
+winrbd core: msgr2 connection closed by the transport mod=3 conn=458753 st=-24 a=1 76 0 0
+winrbd core: monitor session ended, hunting mod=5 conn=0 st=-24 a=3ae 1 0 0
+winrbd core: msgr2 connection closed by the transport mod=3 conn=524289 st=-24 a=1 76 0 0
+winrbd core: monitor session ended, hunting mod=5 conn=0 st=-24 a=379 1 0 0
+winrbd core: msgr2 connection closed by the transport mod=3 conn=589825 st=-24 a=1 76 0 0
+winrbd core: monitor session ended, hunting mod=5 conn=0 st=-24 a=366 1 0 0
+winrbd core: msgr2 connection closed by the transport mod=3 conn=655361 st=-24 a=1 76 0 0
+winrbd core: monitor session ended, hunting mod=5 conn=0 st=-24 a=321 1 0 0
+winrbd core: msgr2 connection closed by the transport mod=3 conn=720897 st=-24 a=1 76 0 0
+winrbd core: monitor session ended, hunting mod=5 conn=0 st=-24 a=322 1 0 0
+winrbd core: msgr2 connection closed by the transport mod=3 conn=786433 st=-24 a=1 76 0 0
+winrbd core: monitor session ended, hunting mod=5 conn=0 st=-24 a=31d 1 0 0
+winrbd core: msgr2 connection closed by the transport mod=3 conn=851969 st=-24 a=1 76 0 0
+winrbd core: monitor session ended, hunting mod=5 conn=0 st=-24 a=39c 1 0 0
+winrbd core: msgr2 connection closed by the transport mod=3 conn=917505 st=-24 a=1 76 0 0
+winrbd core: monitor session ended, hunting mod=5 conn=0 st=-24 a=38e 1 0 0
+winrbd core: msgr2 connection closed by the transport mod=3 conn=983041 st=-24 a=1 76 0 0
+winrbd core: monitor session ended, hunting mod=5 conn=0 st=-24 a=2f7 1 0 0
+winrbd core: msgr2 connection closed by the transport mod=3 conn=1048577 st=-24 a=1 76 0 0
+winrbd core: monitor session ended, hunting mod=5 conn=0 st=-24 a=3db 1 0 0
+winrbd core: msgr2 connection closed by the transport mod=3 conn=1114113 st=-24 a=1 76 0 0
+winrbd core: monitor session ended, hunting mod=5 conn=0 st=-24 a=35f 1 0 0
+winrbd core: msgr2 connection closed by the transport mod=3 conn=1179649 st=-24 a=1 76 0 0
+winrbd core: monitor session ended, hunting mod=5 conn=0 st=-24 a=3c2 1 0 0
+winrbd core: msgr2 connection closed by the transport mod=3 conn=1245185 st=-24 a=1 76 0 0
+winrbd core: monitor session ended, hunting mod=5 conn=0 st=-24 a=378 1 0 0
+winrbd core: msgr2 connection closed by the transport mod=3 conn=1310721 st=-24 a=1 76 0 0
+winrbd core: monitor session ended, hunting mod=5 conn=0 st=-24 a=2ef 1 0 0
+winrbd core: msgr2 connection closed by the transport mod=3 conn=1376257 st=-24 a=1 76 0 0
+winrbd core: monitor session ended, hunting mod=5 conn=0 st=-24 a=389 1 0 0
+winrbd core: msgr2 connection closed by the transport mod=3 conn=1441793 st=-24 a=1 76 0 0
+winrbd core: monitor session ended, hunting mod=5 conn=0 st=-24 a=353 1 0 0
+winrbd core: msgr2 connection closed by the transport mod=3 conn=1507329 st=-24 a=1 76 0 0
+winrbd core: monitor session ended, hunting mod=5 conn=0 st=-24 a=309 1 0 0
+winrbd core: msgr2 connection closed by the transport mod=3 conn=1572865 st=-24 a=1 76 0 0
+winrbd core: monitor session ended, hunting mod=5 conn=0 st=-24 a=32e 1 0 0
+winrbd core: msgr2 connection closed by the transport mod=3 conn=1638401 st=-24 a=1 76 0 0
+winrbd core: monitor session ended, hunting mod=5 conn=0 st=-24 a=36a 1 0 0
+winrbd core: msgr2 connection closed by the transport mod=3 conn=1703937 st=-24 a=1 76 0 0
+winrbd core: monitor session ended, hunting mod=5 conn=0 st=-24 a=3e7 1 0 0
+winrbd core: msgr2 connection closed by the transport mod=3 conn=1769473 st=-24 a=1 76 0 0
+winrbd core: monitor session ended, hunting mod=5 conn=0 st=-24 a=3ae 1 0 0
+winrbd core: msgr2 connection closed by the transport mod=3 conn=1835009 st=-24 a=1 76 0 0
+winrbd core: monitor session ended, hunting mod=5 conn=0 st=-24 a=3a2 1 0 0
+winrbd core: msgr2 connection closed by the transport mod=3 conn=1900545 st=-24 a=1 76 0 0
+winrbd core: monitor session ended, hunting mod=5 conn=0 st=-24 a=313 1 0 0
+winrbd core: msgr2 connection closed by the transport mod=3 conn=1966081 st=-24 a=1 76 0 0
+winrbd core: monitor session ended, hunting mod=5 conn=0 st=-24 a=34d 1 0 0
+winrbd core: msgr2 connection closed by the transport mod=3 conn=2031617 st=-24 a=1 76 0 0
+winrbd core: monitor session ended, hunting mod=5 conn=0 st=-24 a=3c3 1 0 0
+winrbd core: msgr2 connection closed by the transport mod=3 conn=2097153 st=-24 a=1 76 0 0
+winrbd core: monitor session ended, hunting mod=5 conn=0 st=-24 a=342 1 0 0
+winrbd core: msgr2 connection closed by the transport mod=3 conn=2162689 st=-24 a=1 76 0 0
+winrbd core: monitor session ended, hunting mod=5 conn=0 st=-24 a=376 1 0 0
+winrbd core: msgr2 connection closed by the transport mod=3 conn=2228225 st=-24 a=1 76 0 0
+winrbd core: monitor session ended, hunting mod=5 conn=0 st=-24 a=373 1 0 0
+winrbd core: msgr2 connection closed by the transport mod=3 conn=2293761 st=-24 a=1 76 0 0
+winrbd core: monitor session ended, hunting mod=5 conn=0 st=-24 a=345 1 0 0
+winrbd core: msgr2 connection closed by the transport mod=3 conn=2359297 st=-24 a=1 76 0 0
+winrbd core: monitor session ended, hunting mod=5 conn=0 st=-24 a=38e 1 0 0
+winrbd core: msgr2 connection closed by the transport mod=3 conn=2424833 st=-24 a=1 76 0 0
+winrbd core: monitor session ended, hunting mod=5 conn=0 st=-24 a=3c1 1 0 0
+winrbd core: msgr2 connection closed by the transport mod=3 conn=2490369 st=-24 a=1 76 0 0
+winrbd core: monitor session ended, hunting mod=5 conn=0 st=-24 a=31f 1 0 0
+winrbd core: msgr2 connection closed by the transport mod=3 conn=2555905 st=-24 a=1 76 0 0
+winrbd core: monitor session ended, hunting mod=5 conn=0 st=-24 a=359 1 0 0
+Breakpoint 0 hit
+winrbd!WrbWskAction:
+fffff801`0ffe92c0 48895c2408      mov     qword ptr [rsp+8],rbx
+0: kd> .echo ==== C2a. a good 20 s into the driver's life: the kernel is in the boot device wait, the network is not usable yet (winrbd's connects fail)
+==== C2a. a good 20 s into the driver's life: the kernel is in the boot device wait, the network is not usable yet (winrbd's connects fail)
+0: kd> vertarget
+Windows 10 Kernel Version 26100 MP (4 procs) Free x64
+Edition build lab: 26100.1.amd64fre.ge_release.240331-1435
+Kernel base = 0xfffff801`7b800000 PsLoadedModuleList = 0xfffff801`7c6f4770
+Debug session time: Tue Dec 15 22:22:51.053 2026 (UTC + 0:00)
+System Uptime: 0 days 0:00:36.478
+0: kd> .sympath C:\lab\sym;C:\lab\pdb
+Symbol search path is: C:\lab\sym;C:\lab\pdb
+Expanded Symbol search path is: c:\lab\sym;c:\lab\pdb
+
+************* Path validation summary **************
+Response                         Time (ms)     Location
+OK                                             C:\lab\sym
+OK                                             C:\lab\pdb
+0: kd> .reload
+Connected to Windows 10 26100 x64 target at (Tue Dec 15 22:22:56.265 2026 (UTC + 0:00)), ptr64 TRUE
+Loading Kernel Symbols
+...........
+
+Press ctrl-c (cdb, kd, ntsd) or ctrl-break (windbg) to abort symbol loads that take too long.
+Run !sym noisy before .reload to track down problems loading symbols.
+
+....................................................
+............
+Loading User Symbols
+
+0: kd> .echo -- who is waiting for what
+-- who is waiting for what
+0: kd> !stacks 2
+Proc.Thread  .Thread  Ticks   ThreadState Blocker
+.cache nodecodeptes
+
+Max cache size is       : 1048576 bytes (0x400 KB) 
+Total memory in cache   : 0 bytes (0 KB) 
+Number of regions cached: 0
+0 full reads broken into 0 partial reads
+    counts: 0 cached/0 uncached, 0.00% cached
+    bytes : 0 cached/0 uncached, 0.00% cached
+** Prototype PTEs are implicitly decoded
+                            [fffff8017c7cdf80 Idle]
+   0.000000  fffff8017c7d0640 000091e RUNNING    nt!KiIdleLoop+0x127
+   0.000020  ffffbf024777d080 000091e STANDBY    nt!KiSwapContext+0x76
+                                        nt!KiSwapThread+0x928
+                                        nt!KiExecuteDpcDelegate+0x90
+                                        nt!KiStartSystemThread+0x34
+   0.000024  ffffbf024778e080 000091e INITIALIZEDnt!KiStartSystemThread
+   0.000000  ffffbf024779f080 000091e RUNNING    nt!HalProcessorIdle+0xf
+                                        nt!PoIdle+0xcf
+                                        nt!KiIdleLoop+0x54
+   0.000028  ffffbf024780d2c0 000091e STANDBY    nt!KiSwapContext+0x76
+                                        nt!KiSwapThread+0x928
+                                        nt!KiExecuteDpcDelegate+0x90
+                                        nt!KiStartSystemThread+0x34
+   0.00002c  ffffbf02477b0080 000091e INITIALIZEDnt!KiStartSystemThread
+   0.000000  ffffbf02477ed280 000091e RUNNING    nt!HalProcessorIdle+0xf
+                                        nt!PoIdle+0xcf
+                                        nt!KiIdleLoop+0x54
+   0.000030  ffffbf02478182c0 000091e STANDBY    nt!KiSwapContext+0x76
+                                        nt!KiSwapThread+0x928
+                                        nt!KiExecuteDpcDelegate+0x90
+                                        nt!KiStartSystemThread+0x34
+   0.000034  ffffbf02477c1080 000091e INITIALIZEDnt!KiStartSystemThread
+   0.000000  ffffbf02477f1280 000091e RUNNING    nt!HalProcessorIdle+0xf
+                                        nt!PoIdle+0xcf
+                                        nt!KiIdleLoop+0x54
+   0.000038  ffffbf024782e2c0 000091e RUNNING    nt!KiSwapContext+0x76
+                                        nt!KiSwapThread+0x928
+                                        nt!KiExecuteDpcDelegate+0x90
+                                        nt!KiStartSystemThread+0x34
+   0.00003c  ffffbf02477e3080 000091e INITIALIZEDnt!KiStartSystemThread
+                            [ffffbf0247699040 System]
+   4.000008  ffffbf0247696100 000084e Blocked    nt!KiSwapContext+0x76
+                                        nt!KiSwapThread+0x928
+                                        nt!KiCommitThreadWait+0x370
+                                        nt!KeWaitForSingleObject+0x7a4
+                                        winrbd!WrbEngineWaitAttached+0x7d
+                                        winrbd!WrbHwFindAdapter+0x284
+                                        storport!RaCallMiniportFindAdapter+0xe2
+                                        storport!RaidAdapterStartMiniport+0x6d
+                                        storport!RaidAdapterStartDevice+0x4b8
+                                        storport!RaidAdapterStartDeviceIrp+0x12f
+                                        storport!RaidAdapterPnpIrp+0x1a0
+                                        storport!RaDriverPnpIrp+0x50
+                                        nt!IofCallDriver+0xbe
+                                        nt!PnpAsynchronousCall+0xe6
+                                        nt!PnpSendIrp+0x9a
+                                        nt!PnpStartDevice+0x88
+                                        nt!PnpStartDeviceNode+0x1b9
+                                        nt!PipProcessStartPhase1+0x59
+                                        nt!PipProcessDevNodeTree+0x645
+                                        nt!PnpDeviceActionWorker+0x27d2c9
+                                        nt!PnpRequestDeviceAction+0x2b6
+                                        nt!IopInitializeBootDrivers+0x5d6
+                                        nt!IoInitSystemPreDrivers+0xf40
+                                        nt!IoInitSystem+0x17
+                                        nt!Phase1Initialization+0x3b
+                                        nt!PspSystemThreadStartup+0x5a
+                                        nt!KiStartSystemThread+0x34
+   4.00000c  ffffbf024775b080 00008e3 Blocked    nt!KiSwapContext+0x76
+                                        nt!KiSwapThread+0x928
+                                        nt!KiCommitThreadWait+0x370
+                                        nt!KeWaitForSingleObject+0x7a4
+                                        nt!PopIrpWorkerControl+0x22
+                                        nt!PspSystemThreadStartup+0x5a
+                                        nt!KiStartSystemThread+0x34
+   4.000010  ffffbf0247739080 00008e3 Blocked    nt!KiSwapContext+0x76
+                                        nt!KiSwapThread+0x928
+                                        nt!KiCommitThreadWait+0x370
+                                        nt!KeWaitForSingleObject+0x7a4
+                                        nt!PopIrpWorker+0x108
+                                        nt!PspSystemThreadStartup+0x5a
+                                        nt!KiStartSystemThread+0x34
+   4.000014  ffffbf024774a080 00008e3 Blocked    nt!KiSwapContext+0x76
+                                        nt!KiSwapThread+0x928
+                                        nt!KiCommitThreadWait+0x370
+                                        nt!KeWaitForSingleObject+0x7a4
+                                        nt!PopIrpWorker+0x108
+                                        nt!PspSystemThreadStartup+0x5a
+                                        nt!KiStartSystemThread+0x34
+   4.000018  ffffbf024776c080 00008e3 Blocked    nt!KiSwapContext+0x76
+                                        nt!KiSwapThread+0x928
+                                        nt!KiCommitThreadWait+0x370
+                                        nt!KeWaitForMultipleObjects+0x56e
+                                        nt!PopFxProcessWorkPool+0xef
+                                        nt!PopFxStaticWorkPoolThread+0x44
+                                        nt!PspSystemThreadStartup+0x5a
+                                        nt!KiStartSystemThread+0x34
+   4.00001c  ffffbf0247706080 00008e3 Blocked    nt!KiSwapContext+0x76
+                                        nt!KiSwapThread+0x928
+                                        nt!KiCommitThreadWait+0x370
+                                        nt!KeWaitForMultipleObjects+0x56e
+                                        nt!PopFxProcessWorkPool+0xef
+                                        nt!PopFxStaticWorkPoolThread+0x44
+                                        nt!PspSystemThreadStartup+0x5a
+                                        nt!KiStartSystemThread+0x34
+   4.000040  ffffbf024781c280 00000d3 Blocked    nt!KiSwapContext+0x76
+                                        nt!KiSwapThread+0x928
+                                        nt!KiCommitThreadWait+0x370
+                                        nt!KeWaitForMultipleObjects+0x56e
+                                        nt!ExpWorkQueueManagerThread+0x139
+                                        nt!PspSystemThreadStartup+0x5a
+                                        nt!KiStartSystemThread+0x34
+   4.000044  ffffbf0247802080 00008c8 Blocked    nt!KiSwapContext+0x76
+                                        nt!KiSwapThread+0x928
+                                        nt!KiCommitThreadWait+0x370
+                                        nt!KeWaitForSingleObject+0x7a4
+                                        nt!ObWaitForSingleObject+0xbf
+                                        nt!NtWaitForSingleObject+0x6a
+                                        nt!SepRmCallLsa+0x2c1
+                                        nt!ExpWorkerThread+0x1b2
+                                        nt!PspSystemThreadStartup+0x5a
+                                        nt!KiStartSystemThread+0x34
+   4.000048  ffffbf0247823080 00008db Blocked    nt!KiSwapContext+0x76
+                                        nt!KiSwapThread+0x928
+                                        nt!KiCommitThreadWait+0x370
+                                        nt!KeRemoveQueueEx+0x386
+                                        nt!ExpWorkerFactoryManagerThread+0x56
+                                        nt!PspSystemThreadStartup+0x5a
+                                        nt!KiStartSystemThread+0x34
+   4.00004c  ffffbf02477d2080 00008da Blocked    nt!KiSwapContext+0x76
+                                        nt!KiSwapThread+0x928
+                                        nt!KiCommitThreadWait+0x370
+                                        nt!KeWaitForGate+0xe1
+                                        nt!KiExecuteDpc+0x88
+                                        nt!PspSystemThreadStartup+0x5a
+                                        nt!KiStartSystemThread+0x34
+   4.000050  ffffbf02476bb080 00008db Blocked    nt!KiSwapContext+0x76
+                                        nt!KiSwapThread+0x928
+                                        nt!KiCommitThreadWait+0x370
+                                        nt!KeWaitForGate+0xe1
+                                        nt!KiExecuteDpc+0x88
+                                        nt!PspSystemThreadStartup+0x5a
+                                        nt!KiStartSystemThread+0x34
+   4.000054  ffffbf02476ea080 00008db Blocked    nt!KiSwapContext+0x76
+                                        nt!KiSwapThread+0x928
+                                        nt!KiCommitThreadWait+0x370
+                                        nt!KeWaitForGate+0xe1
+                                        nt!KiExecuteDpc+0x88
+                                        nt!PspSystemThreadStartup+0x5a
+                                        nt!KiStartSystemThread+0x34
+   4.000058  ffffbf02476ec080 00008db Blocked    nt!KiSwapContext+0x76
+                                        nt!KiSwapThread+0x928
+                                        nt!KiCommitThreadWait+0x370
+                                        nt!KeWaitForGate+0xe1
+                                        nt!KiExecuteDpc+0x88
+                                        nt!PspSystemThreadStartup+0x5a
+                                        nt!KiStartSystemThread+0x34
+   4.00005c  ffffbf02476f4080 000001f Blocked    nt!KiSwapContext+0x76
+                                        nt!KiSwapThread+0x928
+                                        nt!KiCommitThreadWait+0x370
+                                        nt!KeWaitForMultipleObjects+0x56e
+                                        nt!KeBalanceSetManager+0xa6
+                                        nt!PspSystemThreadStartup+0x5a
+                                        nt!KiStartSystemThread+0x34
+   4.000060  ffffbf02476f6080 00000df Blocked    nt!KiSwapContext+0x76
+                                        nt!KiSwapThread+0x928
+                                        nt!KiCommitThreadWait+0x370
+                                        nt!KeWaitForSingleObject+0x7a4
+                                        nt!KeSwapProcessOrStack+0x4d
+                                        nt!PspSystemThreadStartup+0x5a
+                                        nt!KiStartSystemThread+0x34
+   4.000064  ffffbf0247708080 0000669 Blocked    nt!KiSwapContext+0x76
+                                        nt!KiSwapThread+0x928
+                                        nt!KiCommitThreadWait+0x370
+                                        nt!KeWaitForMultipleObjects+0x56e
+                                        nt!MiRebuildLargePagesThread+0xf7
+                                        nt!PspSystemThreadStartup+0x5a
+                                        nt!KiStartSystemThread+0x34
+   4.000068  ffffbf024770a080 00008d8 Blocked    nt!KiSwapContext+0x76
+                                        nt!KiSwapThread+0x928
+                                        nt!KiCommitThreadWait+0x370
+                                        nt!KeWaitForMultipleObjects+0x56e
+                                        nt!MiZeroPageThread+0x165
+                                        nt!PspSystemThreadStartup+0x5a
+                                        nt!KiStartSystemThread+0x34
+   4.00006c  ffffbf024770c080 00008d8 Blocked    nt!KiSwapContext+0x76
+                                        nt!KiSwapThread+0x928
+                                        nt!KiCommitThreadWait+0x370
+                                        nt!KeWaitForMultipleObjects+0x56e
+                                        nt!MiDereferenceSegmentThread+0xf8
+                                        nt!PspSystemThreadStartup+0x5a
+                                        nt!KiStartSystemThread+0x34
+   4.000070  ffffbf024770e080 00008d8 Blocked    nt!KiSwapContext+0x76
+                                        nt!KiSwapThread+0x928
+                                        nt!KiCommitThreadWait+0x370
+                                        nt!KeWaitForMultipleObjects+0x56e
+                                        nt!MiMappedPageWriter+0x2e9
+                                        nt!PspSystemThreadStartup+0x5a
+                                        nt!KiStartSystemThread+0x34
+   4.000074  ffffbf0247710080 0000669 Blocked    nt!KiSwapContext+0x76
+                                        nt!KiSwapThread+0x928
+                                        nt!KiCommitThreadWait+0x370
+                                        nt!KeWaitForMultipleObjects+0x56e
+                                        nt!MiZeroNodeConductorWait+0xb9
+                                        nt!MiNodeZeroConductor+0x10f
+                                        nt!PspSystemThreadStartup+0x5a
+                                        nt!KiStartSystemThread+0x34
+   4.000078  ffffbf0247712080 00008c4 Blocked    nt!KiSwapContext+0x76
+                                        nt!KiSwapThread+0x928
+                                        nt!KiCommitThreadWait+0x370
+                                        nt!KeWaitForSingleObject+0x7a4
+                                        nt!FsRtlWaitForSmssEvent+0x1c
+                                        nt!ExpWorkerThread+0x1b2
+                                        nt!PspSystemThreadStartup+0x5a
+                                        nt!KiStartSystemThread+0x34
+   4.00007c  ffffbf024771b080 000001f Blocked    nt!KiSwapContext+0x76
+                                        nt!KiSwapThread+0x928
+                                        nt!KiCommitThreadWait+0x370
+                                        nt!KeWaitForMultipleObjects+0x56e
+                                        nt!MiReadyToZeroNextLargePage+0x191
+                                        nt!MiBackgroundZeroLocalPages+0x119
+                                        nt!MiBackgroundZeroNodePages+0xbd
+                                        nt!PspSystemThreadStartup+0x5a
+                                        nt!KiStartSystemThread+0x34
+   4.000088  ffffbf024772c080 00008c4 Blocked    nt!KiSwapContext+0x76
+                                        nt!KiSwapThread+0x928
+                                        nt!KiCommitThreadWait+0x370
+                                        nt!KeRemoveQueueEx+0x386
+                                        nt!FsRtlWorkerThread+0x53
+                                        nt!PspSystemThreadStartup+0x5a
+                                        nt!KiStartSystemThread+0x34
+   4.00008c  ffffbf024772e080 00008c4 Blocked    nt!KiSwapContext+0x76
+                                        nt!KiSwapThread+0x928
+                                        nt!KiCommitThreadWait+0x370
+                                        nt!KeRemoveQueueEx+0x386
+                                        nt!FsRtlWorkerThread+0x53
+                                        nt!PspSystemThreadStartup+0x5a
+                                        nt!KiStartSystemThread+0x34
+   4.000090  ffffbf0247730080 00000d3 Blocked    nt!KiSwapContext+0x76
+                                        nt!KiSwapThread+0x928
+                                        nt!KiCommitThreadWait+0x370
+                                        nt!KeRemovePriQueue+0x1e8
+                                        nt!ExpWorkerThread+0xe6
+                                        nt!PspSystemThreadStartup+0x5a
+                                        nt!KiStartSystemThread+0x34
+   4.000094  ffffbf0247732080 000000f Blocked    nt!KiSwapContext+0x76
+                                        nt!KiSwapThread+0x928
+                                        nt!KiCommitThreadWait+0x370
+                                        nt!KeRemovePriQueue+0x1e8
+                                        nt!ExpWorkerThread+0xe6
+                                        nt!PspSystemThreadStartup+0x5a
+                                        nt!KiStartSystemThread+0x34
+   4.000098  ffffbf024775f400 00000be Blocked    nt!KiSwapContext+0x76
+                                        nt!KiSwapThread+0x928
+                                        nt!KiCommitThreadWait+0x370
+                                        nt!KeRemovePriQueue+0x1e8
+                                        nt!ExpWorkerThread+0xe6
+                                        nt!PspSystemThreadStartup+0x5a
+                                        nt!KiStartSystemThread+0x34
+   4.00009c  ffffbf024777a080 00008c2 Blocked    nt!KiSwapContext+0x76
+                                        nt!KiSwapThread+0x928
+                                        nt!KiCommitThreadWait+0x370
+                                        nt!KeWaitForSingleObject+0x7a4
+                                        nt!KeWaitForMultipleObjects+0xa8
+                                        nt!EtwpLogger+0x12a
+                                        nt!PspSystemThreadStartup+0x5a
+                                        nt!KiStartSystemThread+0x34
+   4.0000a0  ffffbf0247781080 0000028 Blocked    nt!KiSwapContext+0x76
+                                        nt!KiSwapThread+0x928
+                                        nt!KiCommitThreadWait+0x370
+                                        nt!KeWaitForMultipleObjects+0x56e
+                                        nt!EtwpLogger+0x12a
+                                        nt!PspSystemThreadStartup+0x5a
+                                        nt!KiStartSystemThread+0x34
+   4.0000a4  ffffbf024778b080 00008c1 Blocked    nt!KiSwapContext+0x76
+                                        nt!KiSwapThread+0x928
+                                        nt!KiCommitThreadWait+0x370
+                                        nt!KeWaitForMultipleObjects+0x56e
+                                        nt!EtwpLogger+0x12a
+                                        nt!PspSystemThreadStartup+0x5a
+                                        nt!KiStartSystemThread+0x34
+   4.0000a8  ffffbf0247790080 0000028 Blocked    nt!KiSwapContext+0x76
+                                        nt!KiSwapThread+0x928
+                                        nt!KiCommitThreadWait+0x370
+                                        nt!KeWaitForMultipleObjects+0x56e
+                                        nt!EtwpLogger+0x12a
+                                        nt!PspSystemThreadStartup+0x5a
+                                        nt!KiStartSystemThread+0x34
+   4.0000ac  ffffbf0247794080 00008bd Blocked    nt!KiSwapContext+0x76
+                                        nt!KiSwapThread+0x928
+                                        nt!KiCommitThreadWait+0x370
+                                        nt!KeWaitForSingleObject+0x7a4
+                                        nt!KeWaitForMultipleObjects+0xa8
+                                        nt!EtwpLogger+0x12a
+                                        nt!PspSystemThreadStartup+0x5a
+                                        nt!KiStartSystemThread+0x34
+   4.0000b0  ffffbf0247796080 00008c0 Blocked    nt!KiSwapContext+0x76
+                                        nt!KiSwapThread+0x928
+                                        nt!KiCommitThreadWait+0x370
+                                        nt!KeWaitForMultipleObjects+0x56e
+                                        nt!EtwpLogger+0x12a
+                                        nt!PspSystemThreadStartup+0x5a
+                                        nt!KiStartSystemThread+0x34
+   4.0000b4  ffffbf024779a080 00008bf Blocked    nt!KiSwapContext+0x76
+                                        nt!KiSwapThread+0x928
+                                        nt!KiCommitThreadWait+0x370
+                                        nt!KeWaitForMultipleObjects+0x56e
+                                        nt!EtwpLogger+0x12a
+                                        nt!PspSystemThreadStartup+0x5a
+                                        nt!KiStartSystemThread+0x34
+   4.0000b8  ffffbf024779c080 0000028 Blocked    nt!KiSwapContext+0x76
+                                        nt!KiSwapThread+0x928
+                                        nt!KiCommitThreadWait+0x370
+                                        nt!KeWaitForMultipleObjects+0x56e
+                                        nt!EtwpLogger+0x12a
+                                        nt!PspSystemThreadStartup+0x5a
+                                        nt!KiStartSystemThread+0x34
+   4.0000bc  ffffbf02477a3080 00008be Blocked    nt!KiSwapContext+0x76
+                                        nt!KiSwapThread+0x928
+                                        nt!KiCommitThreadWait+0x370
+                                        nt!KeWaitForSingleObject+0x7a4
+                                        nt!KeWaitForMultipleObjects+0xa8
+                                        nt!EtwpLogger+0x12a
+                                        nt!PspSystemThreadStartup+0x5a
+                                        nt!KiStartSystemThread+0x34
+   4.0000c0  ffffbf02477a7080 00008be Blocked    nt!KiSwapContext+0x76
+                                        nt!KiSwapThread+0x928
+                                        nt!KiCommitThreadWait+0x370
+                                        nt!KeWaitForSingleObject+0x7a4
+                                        nt!KeWaitForMultipleObjects+0xa8
+                                        nt!EtwpLogger+0x12a
+                                        nt!PspSystemThreadStartup+0x5a
+                                        nt!KiStartSystemThread+0x34
+   4.0000c4  ffffbf02477a9080 00008be Blocked    nt!KiSwapContext+0x76
+                                        nt!KiSwapThread+0x928
+                                        nt!KiCommitThreadWait+0x370
+                                        nt!KeWaitForSingleObject+0x7a4
+                                        nt!KeWaitForMultipleObjects+0xa8
+                                        nt!EtwpLogger+0x12a
+                                        nt!PspSystemThreadStartup+0x5a
+                                        nt!KiStartSystemThread+0x34
+   4.0000c8  ffffbf02477ad080 00008be Blocked    nt!KiSwapContext+0x76
+                                        nt!KiSwapThread+0x928
+                                        nt!KiCommitThreadWait+0x370
+                                        nt!KeWaitForMultipleObjects+0x56e
+                                        nt!EtwpLogger+0x12a
+                                        nt!PspSystemThreadStartup+0x5a
+                                        nt!KiStartSystemThread+0x34
+   4.0000cc  ffffbf02477b2080 00008bd Blocked    nt!KiSwapContext+0x76
+                                        nt!KiSwapThread+0x928
+                                        nt!KiCommitThreadWait+0x370
+                                        nt!KeWaitForSingleObject+0x7a4
+                                        nt!KeWaitForMultipleObjects+0xa8
+                                        nt!EtwpLogger+0x12a
+                                        nt!PspSystemThreadStartup+0x5a
+                                        nt!KiStartSystemThread+0x34
+   4.0000d0  ffffbf02477b6080 00008bd Blocked    nt!KiSwapContext+0x76
+                                        nt!KiSwapThread+0x928
+                                        nt!KiCommitThreadWait+0x370
+                                        nt!KeWaitForSingleObject+0x7a4
+                                        nt!KeWaitForMultipleObjects+0xa8
+                                        nt!EtwpLogger+0x12a
+                                        nt!PspSystemThreadStartup+0x5a
+                                        nt!KiStartSystemThread+0x34
+   4.0000d4  ffffbf02477bc080 00008bd Blocked    nt!KiSwapContext+0x76
+                                        nt!KiSwapThread+0x928
+                                        nt!KiCommitThreadWait+0x370
+                                        nt!KeWaitForMultipleObjects+0x56e
+                                        nt!EtwpLogger+0x12a
+                                        nt!PspSystemThreadStartup+0x5a
+                                        nt!KiStartSystemThread+0x34
+   4.0000d8  ffffbf02477be080 00008bd Blocked    nt!KiSwapContext+0x76
+                                        nt!KiSwapThread+0x928
+                                        nt!KiCommitThreadWait+0x370
+                                        nt!KeWaitForSingleObject+0x7a4
+                                        nt!KeWaitForMultipleObjects+0xa8
+                                        nt!EtwpLogger+0x12a
+                                        nt!PspSystemThreadStartup+0x5a
+                                        nt!KiStartSystemThread+0x34
+   4.0000dc  ffffbf02477c3080 00008bd Blocked    nt!KiSwapContext+0x76
+                                        nt!KiSwapThread+0x928
+                                        nt!KiCommitThreadWait+0x370
+                                        nt!KeWaitForSingleObject+0x7a4
+                                        nt!KeWaitForMultipleObjects+0xa8
+                                        nt!EtwpLogger+0x12a
+                                        nt!PspSystemThreadStartup+0x5a
+                                        nt!KiStartSystemThread+0x34
+   4.0000e0  ffffbf02477c7080 00008bc Blocked    nt!KiSwapContext+0x76
+                                        nt!KiSwapThread+0x928
+                                        nt!KiCommitThreadWait+0x370
+                                        nt!KeRemoveQueueEx+0x386
+                                        nt!IopPassiveInterruptRealtimeWorker+0x31
+                                        nt!PspSystemThreadStartup+0x5a
+                                        nt!KiStartSystemThread+0x34
+   4.0000e4  ffffbf02477c9080 00008bc Blocked    nt!KiSwapContext+0x76
+                                        nt!KiSwapThread+0x928
+                                        nt!KiCommitThreadWait+0x370
+                                        nt!KeWaitForSingleObject+0x7a4
+                                        nt!KeWaitForMultipleObjects+0xa8
+                                        nt!EtwpLogger+0x12a
+                                        nt!PspSystemThreadStartup+0x5a
+                                        nt!KiStartSystemThread+0x34
+   4.0000e8  ffffbf02477cb080 00008bc Blocked    nt!KiSwapContext+0x76
+                                        nt!KiSwapThread+0x928
+                                        nt!KiCommitThreadWait+0x370
+                                        nt!KeRemoveQueueEx+0x386
+                                        nt!IopPassiveInterruptRealtimeWorker+0x31
+                                        nt!PspSystemThreadStartup+0x5a
+                                        nt!KiStartSystemThread+0x34
+   4.0000ec  ffffbf02477cd080 00008bc Blocked    nt!KiSwapContext+0x76
+                                        nt!KiSwapThread+0x928
+                                        nt!KiCommitThreadWait+0x370
+                                        nt!KeRemoveQueueEx+0x386
+                                        nt!IopPassiveInterruptRealtimeWorker+0x31
+                                        nt!PspSystemThreadStartup+0x5a
+                                        nt!KiStartSystemThread+0x34
+   4.0000f0  ffffbf02477cf080 00008bc Blocked    nt!KiSwapContext+0x76
+                                        nt!KiSwapThread+0x928
+                                        nt!KiCommitThreadWait+0x370
+                                        nt!KeRemoveQueueEx+0x386
+                                        nt!IopPassiveInterruptRealtimeWorker+0x31
+                                        nt!PspSystemThreadStartup+0x5a
+                                        nt!KiStartSystemThread+0x34
+Unable to load image \SystemRoot\System32\Drivers\acpiex.sys, Win32 error 0n2
+   4.0000f4  ffffbf0247838100 00008bb Blocked    nt!KiSwapContext+0x76
+                                        nt!KiSwapThread+0x928
+                                        nt!KiCommitThreadWait+0x370
+                                        nt!KeWaitForMultipleObjects+0x56e
+                                        acpiex+0xae3f
+                                        nt!PspSystemThreadStartup+0x5a
+                                        nt!KiStartSystemThread+0x34
+Unable to load image \SystemRoot\System32\drivers\cng.sys, Win32 error 0n2
+   4.0000f8  ffffbf0247ece080 00008bb Blocked    nt!KiSwapContext+0x76
+                                        nt!KiSwapThread+0x928
+                                        nt!KiCommitThreadWait+0x370
+                                        nt!KeWaitForSingleObject+0x7a4
+                                        nt!ObWaitForSingleObject+0xbf
+                                        nt!NtWaitForSingleObject+0x6a
+                                        nt!KiSystemServiceCopyEnd+0x28
+                                        nt!KiServiceLinkage
+                                        cng!BCryptImportKeyPair+0x6d2d
+                                        cng!BCryptSetProperty+0x34c
+                                        nt!PspSystemThreadStartup+0x5a
+                                        nt!KiStartSystemThread+0x34
+   4.0000fc  ffffbf02477de080 00008ac Blocked    nt!KiSwapContext+0x76
+                                        nt!KiSwapThread+0x928
+                                        nt!KiCommitThreadWait+0x370
+                                        nt!KeWaitForMultipleObjects+0x56e
+                                        ACPI!ACPIWorkerThread+0x9a
+                                        nt!PspSystemThreadStartup+0x5a
+                                        nt!KiStartSystemThread+0x34
+   4.000100  ffffbf0247ee1040 00000d9 Blocked    nt!KiSwapContext+0x76
+                                        nt!KiSwapThread+0x928
+                                        nt!KiCommitThreadWait+0x370
+                                        nt!KeRemovePriQueue+0x1e8
+                                        nt!ExpWorkerThread+0xe6
+                                        nt!PspSystemThreadStartup+0x5a
+                                        nt!KiStartSystemThread+0x34
+   4.000104  ffffbf0247ee2040 00008b9 Blocked    nt!KiSwapContext+0x76
+                                        nt!KiSwapThread+0x928
+                                        nt!KiCommitThreadWait+0x370
+                                        nt!KeRemovePriQueue+0x1e8
+                                        nt!ExpWorkerThread+0xe6
+                                        nt!PspSystemThreadStartup+0x5a
+                                        nt!KiStartSystemThread+0x34
+   4.000108  ffffbf0247f74040 00000be Blocked    nt!KiSwapContext+0x76
+                                        nt!KiSwapThread+0x928
+                                        nt!KiCommitThreadWait+0x370
+                                        nt!KeRemovePriQueue+0x1e8
+                                        nt!ExpWorkerThread+0xe6
+                                        nt!PspSystemThreadStartup+0x5a
+                                        nt!KiStartSystemThread+0x34
+   4.00010c  ffffbf0247842500 00000be Blocked    nt!KiSwapContext+0x76
+                                        nt!KiSwapThread+0x928
+                                        nt!KiCommitThreadWait+0x370
+                                        nt!KeRemovePriQueue+0x1e8
+                                        nt!ExpWorkerThread+0xe6
+                                        nt!PspSystemThreadStartup+0x5a
+                                        nt!KiStartSystemThread+0x34
+   4.000110  ffffbf0247f71080 000005e Blocked    nt!KiSwapContext+0x76
+                                        nt!KiSwapThread+0x928
+                                        nt!KiCommitThreadWait+0x370
+                                        nt!KeRemovePriQueue+0x1e8
+                                        nt!ExpWorkerThread+0xe6
+                                        nt!PspSystemThreadStartup+0x5a
+                                        nt!KiStartSystemThread+0x34
+   4.000114  ffffbf0247f5d040 00008b9 Blocked    nt!KiSwapContext+0x76
+                                        nt!KiSwapThread+0x928
+                                        nt!KiCommitThreadWait+0x370
+                                        nt!KeRemovePriQueue+0x1e8
+                                        nt!ExpWorkerThread+0xe6
+                                        nt!PspSystemThreadStartup+0x5a
+                                        nt!KiStartSystemThread+0x34
+   4.000118  ffffbf0247ee6100 00008b6 Blocked    nt!KiSwapContext+0x76
+                                        nt!KiSwapThread+0x928
+                                        nt!KiCommitThreadWait+0x370
+                                        nt!KeWaitForMultipleObjects+0x56e
+                                        pci!RootPmeEventDispatcher+0x8a
+                                        nt!PspSystemThreadStartup+0x5a
+                                        nt!KiStartSystemThread+0x34
+   4.00011c  ffffbf0247f80100 00008b6 Blocked    nt!KiSwapContext+0x76
+                                        nt!KiSwapThread+0x928
+                                        nt!KiCommitThreadWait+0x370
+                                        nt!KeWaitForMultipleObjects+0x56e
+                                        ACPI!PciRootBusBiosMethodDispatcherOnResume+0x53
+                                        nt!PspSystemThreadStartup+0x5a
+                                        nt!KiStartSystemThread+0x34
+   4.000120  ffffbf0247f7d040 00008ad Blocked    nt!KiSwapContext+0x76
+                                        nt!KiSwapThread+0x928
+                                        nt!KiCommitThreadWait+0x370
+                                        nt!KeWaitForSingleObject+0x7a4
+                                        Wdf01000!FxSystemThread::Thread+0xb9
+                                        Wdf01000!FxSystemThread::Thread+0xb9
+                                        Wdf01000!FxSystemThread::StaticThreadThunk+0x9
+                                        nt!PspSystemThreadStartup+0x5a
+                                        nt!KiStartSystemThread+0x34
+   4.000124  ffffbf02476e7040 0000028 Blocked    nt!KiSwapContext+0x76
+                                        nt!KiSwapThread+0x928
+                                        nt!KiCommitThreadWait+0x370
+                                        nt!KeDelayExecutionThread+0x3b4
+                                        Ntfs!NtfsWatchForDeveloperModePresence+0x6a
+                                        nt!ExpWorkerThread+0x1b2
+                                        nt!PspSystemThreadStartup+0x5a
+                                        nt!KiStartSystemThread+0x34
+Unable to load image \SystemRoot\System32\drivers\spaceport.sys, Win32 error 0n2
+   4.000128  ffffbf0247fb0040 00008ab Blocked    nt!KiSwapContext+0x76
+                                        nt!KiSwapThread+0x928
+                                        nt!KiCommitThreadWait+0x370
+                                        nt!KeRemoveQueueEx+0x386
+                                        nt!KeRemoveQueue+0x27
+                                        spaceport+0x26fd3
+                                        nt!PspSystemThreadStartup+0x5a
+                                        nt!KiStartSystemThread+0x34
+Unable to load image \SystemRoot\system32\drivers\wd\WdFilter.sys, Win32 error 0n2
+   4.00012c  ffffbf024932b280 0000870 Blocked    nt!KiSwapContext+0x76
+                                        nt!KiSwapThread+0x928
+                                        nt!KiCommitThreadWait+0x370
+                                        nt!KeWaitForMultipleObjects+0x56e
+                                        WdFilter+0x749a1
+                                        nt!PspSystemThreadStartup+0x5a
+                                        nt!KiStartSystemThread+0x34
+   4.000130  ffffbf024932c040 0000870 Blocked    nt!KiSwapContext+0x76
+                                        nt!KiSwapThread+0x928
+                                        nt!KiCommitThreadWait+0x370
+                                        nt!KeWaitForMultipleObjects+0x56e
+                                        WdFilter+0x7107b
+                                        nt!PspSystemThreadStartup+0x5a
+                                        nt!KiStartSystemThread+0x34
+   4.000134  ffffbf024932d040 0000870 Blocked    nt!KiSwapContext+0x76
+                                        nt!KiSwapThread+0x928
+                                        nt!KiCommitThreadWait+0x370
+                                        nt!KeWaitForMultipleObjects+0x56e
+                                        WdFilter+0x7107b
+                                        nt!PspSystemThreadStartup+0x5a
+                                        nt!KiStartSystemThread+0x34
+   4.000138  ffffbf024932e040 0000870 Blocked    nt!KiSwapContext+0x76
+                                        nt!KiSwapThread+0x928
+                                        nt!KiCommitThreadWait+0x370
+                                        nt!KeWaitForMultipleObjects+0x56e
+                                        WdFilter+0x7107b
+                                        nt!PspSystemThreadStartup+0x5a
+                                        nt!KiStartSystemThread+0x34
+   4.00013c  ffffbf024932f040 0000870 Blocked    nt!KiSwapContext+0x76
+                                        nt!KiSwapThread+0x928
+                                        nt!KiCommitThreadWait+0x370
+                                        nt!KeWaitForMultipleObjects+0x56e
+                                        WdFilter+0x7107b
+                                        nt!PspSystemThreadStartup+0x5a
+                                        nt!KiStartSystemThread+0x34
+   4.000140  ffffbf0249330040 0000870 Blocked    nt!KiSwapContext+0x76
+                                        nt!KiSwapThread+0x928
+                                        nt!KiCommitThreadWait+0x370
+                                        nt!KeWaitForMultipleObjects+0x56e
+                                        WdFilter+0x7107b
+                                        nt!PspSystemThreadStartup+0x5a
+                                        nt!KiStartSystemThread+0x34
+   4.000144  ffffbf0249331040 0000870 Blocked    nt!KiSwapContext+0x76
+                                        nt!KiSwapThread+0x928
+                                        nt!KiCommitThreadWait+0x370
+                                        nt!KeWaitForMultipleObjects+0x56e
+                                        WdFilter+0x7107b
+                                        nt!PspSystemThreadStartup+0x5a
+                                        nt!KiStartSystemThread+0x34
+   4.000148  ffffbf0249332040 000086f Blocked    nt!KiSwapContext+0x76
+                                        nt!KiSwapThread+0x928
+                                        nt!KiCommitThreadWait+0x370
+                                        nt!KeWaitForMultipleObjects+0x56e
+                                        WdFilter+0x7107b
+                                        nt!PspSystemThreadStartup+0x5a
+                                        nt!KiStartSystemThread+0x34
+   4.00014c  ffffbf0249333040 0000870 Blocked    nt!KiSwapContext+0x76
+                                        nt!KiSwapThread+0x928
+                                        nt!KiCommitThreadWait+0x370
+                                        nt!KeWaitForMultipleObjects+0x56e
+                                        WdFilter+0x7107b
+                                        nt!PspSystemThreadStartup+0x5a
+                                        nt!KiStartSystemThread+0x34
+Unable to load image \SystemRoot\System32\drivers\watchdog.sys, Win32 error 0n2
+   4.000150  ffffbf0249342040 000086c Blocked    nt!KiSwapContext+0x76
+                                        nt!KiSwapThread+0x928
+                                        nt!KiCommitThreadWait+0x370
+                                        nt!KeWaitForSingleObject+0x7a4
+                                        watchdog!SMgrNotifySessionChange+0x43f
+                                        nt!PspSystemThreadStartup+0x5a
+                                        nt!KiStartSystemThread+0x34
+Unable to load image \SystemRoot\system32\drivers\ndis.sys, Win32 error 0n2
+   4.000154  ffffbf0249344040 000086c Blocked    nt!KiSwapContext+0x76
+                                        nt!KiSwapThread+0x928
+                                        nt!KiCommitThreadWait+0x370
+                                        nt!KeWaitForSingleObject+0x7a4
+                                        ndis!NdisRegisterPoll+0xc1f1
+                                        ndis!NdisFOidRequestComplete+0x72e
+                                        nt!PspSystemThreadStartup+0x5a
+                                        nt!KiStartSystemThread+0x34
+   4.000158  ffffbf0249336040 000086c Blocked    nt!KiSwapContext+0x76
+                                        nt!KiSwapThread+0x928
+                                        nt!KiCommitThreadWait+0x370
+                                        nt!KeWaitForSingleObject+0x7a4
+                                        ndis!NdisRegisterPoll+0xc1f1
+                                        ndis!NdisFOidRequestComplete+0x72e
+                                        nt!PspSystemThreadStartup+0x5a
+                                        nt!KiStartSystemThread+0x34
+   4.00015c  ffffbf0249337040 000086c Blocked    nt!KiSwapContext+0x76
+                                        nt!KiSwapThread+0x928
+                                        nt!KiCommitThreadWait+0x370
+                                        nt!KeWaitForSingleObject+0x7a4
+                                        ndis!NdisRegisterPoll+0xc1f1
+                                        ndis!NdisFOidRequestComplete+0x72e
+                                        nt!PspSystemThreadStartup+0x5a
+                                        nt!KiStartSystemThread+0x34
+   4.000160  ffffbf0249338040 0000869 Blocked    nt!KiSwapContext+0x76
+                                        nt!KiSwapThread+0x928
+                                        nt!KiCommitThreadWait+0x370
+                                        nt!KeWaitForSingleObject+0x7a4
+                                        ndis!NdisRegisterPoll+0xc1f1
+                                        ndis!NdisFOidRequestComplete+0x72e
+                                        nt!PspSystemThreadStartup+0x5a
+                                        nt!KiStartSystemThread+0x34
+   4.000164  ffffbf02498ac040 00000d3 Blocked    nt!KiSwapContext+0x76
+                                        nt!KiSwapThread+0x928
+                                        nt!KiCommitThreadWait+0x370
+                                        nt!KeRemovePriQueue+0x1e8
+                                        nt!ExpWorkerThread+0xe6
+                                        nt!PspSystemThreadStartup+0x5a
+                                        nt!KiStartSystemThread+0x34
+   4.000168  ffffbf02498c0100 0000037 RUNNING    winrbd!WrbWskAction
+                                        winrbd!WrbEngPass+0x1aa
+                                        winrbd!WrbEngLoop+0x10a
+                                        winrbd!WrbEngineThread+0x73
+                                        nt!PspSystemThreadStartup+0x5a
+                                        nt!KiStartSystemThread+0x34
+   4.00016c  ffffbf02498e7040 00000d3 Blocked    nt!KiSwapContext+0x76
+                                        nt!KiSwapThread+0x928
+                                        nt!KiCommitThreadWait+0x370
+                                        nt!KeRemovePriQueue+0x1e8
+                                        nt!ExpWorkerThread+0xe6
+                                        nt!PspSystemThreadStartup+0x5a
+                                        nt!KiStartSystemThread+0x34
+
+                            [ffffbf024771d080 Registry]
+  80.000084  ffffbf0247723080 00008c8 Blocked    nt!KiSwapContext+0x76
+                                        nt!KiSwapThread+0x928
+                                        nt!KiCommitThreadWait+0x370
+                                        nt!KeWaitForSingleObject+0x7a4
+                                        nt!CmpDummyThreadRoutine+0x1e
+                                        nt!PspSystemThreadStartup+0x5a
+                                        nt!KiStartSystemThread+0x34
+
+
+Threads Processed: 93
+.cache decodeptes
+
+Max cache size is       : 1048576 bytes (0x400 KB) 
+Total memory in cache   : 0 bytes (0 KB) 
+Number of regions cached: 0
+0 full reads broken into 0 partial reads
+    counts: 0 cached/0 uncached, 0.00% cached
+    bytes : 0 cached/0 uncached, 0.00% cached
+** Transition PTEs are implicitly decoded
+** Prototype PTEs are implicitly decoded
+0: kd> .echo -- the device nodes that have not started yet
+-- the device nodes that have not started yet
+0: kd> !devnode 0 0x10
+Dumping IopRootDeviceNode (= 0xffffbf024772ac00)
+0: kd> .echo -- the boot NIC and the adapter
+-- the boot NIC and the adapter
+0: kd> !devnode 0 1 e1i68x64
+Dumping IopRootDeviceNode (= 0xffffbf024772ac00)
+DevNode 0xffffbf0247f758a0 for PDO 0xffffbf02476dc360
+  InstancePath is "PCI\VEN_8086&DEV_10D3&SUBSYS_00008086&REV_00\3&11583659&0&18"
+  ServiceName is "e1i68x64"
+  State = DeviceNodeStarted (0x30a)
+  Previous State = DeviceNodeEnumerateCompletion (0x30f)
+DevNode 0xffffbf0247ee38a0 for PDO 0xffffbf02476de360
+  InstancePath is "PCI\VEN_8086&DEV_10D3&SUBSYS_00008086&REV_00\3&11583659&0&20"
+  ServiceName is "e1i68x64"
+  State = DeviceNodeStarted (0x30a)
+  Previous State = DeviceNodeEnumerateCompletion (0x30f)
+0: kd> !devnode 0 1 winrbd
+Dumping IopRootDeviceNode (= 0xffffbf024772ac00)
+DevNode 0xffffbf024775d850 for PDO 0xffffbf024775d660
+  InstancePath is "ROOT\SCSIADAPTER\0001"
+  ServiceName is "winrbd"
+  State = DeviceNodeStartPending (0x307)
+  Previous State = DeviceNodeResourcesAssigned (0x306)
+0: kd> bc *
+0: kd> g
+winrbd core: msgr2 connection closed by the transport mod=3 conn=2621441 st=-24 a=1 76 0 0
+winrbd core: monitor session ended, hunting mod=5 conn=0 st=-24 a=3b7 1 0 0
+winrbd: WSK: connect 41 finished, status 0x00000000 (the 36 connects before it ended with status 0xc000023c)
+winrbd core: msgr2 session ready mod=3 conn=2686977 st=0 a=1 0 1 1
+winrbd core: msgr2 session ready mod=3 conn=65538 st=0 a=4 2 1 1
+winrbd: engine state 1 -> 2, core status 0 (WR_OK)
+winrbd: HwFindAdapter: attach wait ended after 35293 ms of at most 90000 ms (engine settled), engine state 2
+winrbd: HwFindAdapter: done, engine 1, attach status 0x00000000
+winrbd core: msgr2 session ready mod=3 conn=65539 st=0 a=4 0 1 1
+winrbd core: msgr2 session ready mod=3 conn=65540 st=0 a=4 3 1 1
+winrbd core: msgr2 session ready mod=3 conn=65541 st=0 a=4 4 1 1
+winrbd core: msgr2 session ready mod=3 conn=65542 st=0 a=4 1 1 1
+winrbd core: msgr2 session ready mod=3 conn=65543 st=0 a=4 5 1 1
+DriverEntry failed 0xc00000bb for driver \REGISTRY\MACHINE\SYSTEM\ControlSet001\Services\uiomap
+DriverEntry failed 0xc00000bb for driver \REGISTRY\MACHINE\SYSTEM\ControlSet001\Services\NetworkPrivacyPolicy
+Shutdown occurred at (Tue Dec 15 22:31:29.206 2026 (UTC + 0:00))...unloading all symbol tables.
+Waiting to reconnect...

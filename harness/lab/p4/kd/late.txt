@@ -1,0 +1,15 @@
+.echo ==== B. the lock screen is up and the guest answers ssh: break in by NMI
+vertarget
+.echo -- symbols: the cache of the debugger guest only (no symbol server: the serial line is slow)
+.sympath C:\lab\sym;C:\lab\pdb
+.reload
+lmm winrbd
+.echo -- the ARC names of the loader's view, now mapped by the object manager
+!object \ArcName
+.echo -- the driver, its device objects and the device nodes it drives
+!drvobj winrbd 3
+!devnode 0 1 winrbd
+.echo -- the boot disk and the system root
+!object \Device\Harddisk0
+!object \SystemRoot
+g

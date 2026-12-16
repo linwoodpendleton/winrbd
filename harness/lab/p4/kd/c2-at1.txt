@@ -1,0 +1,13 @@
+.echo ==== C2a. a good 20 s into the driver's life: the kernel is in the boot device wait, the network is not usable yet (winrbd's connects fail)
+vertarget
+.sympath C:\lab\sym;C:\lab\pdb
+.reload
+.echo -- who is waiting for what
+!stacks 2
+.echo -- the device nodes that have not started yet
+!devnode 0 0x10
+.echo -- the boot NIC and the adapter
+!devnode 0 1 e1i68x64
+!devnode 0 1 winrbd
+bc *
+g

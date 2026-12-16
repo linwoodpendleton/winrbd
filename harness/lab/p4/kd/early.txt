@@ -1,0 +1,9 @@
+.echo ==== A. the firmware (loader) view of the boot disk, read at the first kernel module load: before any driver of the boot volume has run
+vertarget
+dt nt!_LOADER_PARAMETER_BLOCK poi(nt!KeLoaderBlock) ArcBootDeviceName ArcHalDeviceName NtBootPathName
+r $t1 = poi(poi(poi(nt!KeLoaderBlock)+0xe8))
+.echo -- the loader's disk signature entry (the GPT disk guid it read through the firmware, and the ARC name of the disk)
+da poi(@$t1+0x18)
+dt nt!_GUID @$t1+0x28
+.echo -- modules in memory at this point
+lm

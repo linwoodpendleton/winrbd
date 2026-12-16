@@ -1,0 +1,321 @@
+
+************* Path validation summary **************
+Response                         Time (ms)     Location
+Deferred                                       srv*C:\lab\sym*https://msdl.microsoft.com/download/symbols
+OK                                             C:\lab\pdb
+Opened log file 'C:\lab\kd-g3.log'
+
+************* Preparing the environment for Debugger Extensions Gallery repositories **************
+   ExtensionRepository : Implicit
+   UseExperimentalFeatureForNugetShare : true
+   AllowNugetExeUpdate : true
+   NonInteractiveNuget : true
+   AllowNugetMSCredentialProviderInstall : true
+   AllowParallelInitializationOfLocalRepositories : true
+
+   -- Configuring repositories
+      ----> Repository : LocalInstalled, Enabled: true
+      ----> Repository : UserExtensions, Enabled: true
+
+>>>>>>>>>>>>> Preparing the environment for Debugger Extensions Gallery repositories completed, duration 0.016 seconds
+
+************* Waiting for Debugger Extensions Gallery to Initialize **************
+
+>>>>>>>>>>>>> Waiting for Debugger Extensions Gallery to Initialize completed, duration 0.047 seconds
+   ----> Repository : UserExtensions, Enabled: true, Packages count: 0
+   ----> Repository : LocalInstalled, Enabled: true, Packages count: 46
+
+Microsoft (R) Windows Debugger Version 10.0.29708.1000 AMD64
+Copyright (c) Microsoft Corporation. All rights reserved.
+
+Opened \\.\COM1
+Waiting to reconnect...
+NatVis script successfully loaded from 'C:\lab\dbg\x64\amd64\Visualizers\atlmfc.natvis'
+NatVis script successfully loaded from 'C:\lab\dbg\x64\amd64\Visualizers\concurrency.natvis'
+NatVis script successfully loaded from 'C:\lab\dbg\x64\amd64\Visualizers\cpp_rest.natvis'
+NatVis script successfully loaded from 'C:\lab\dbg\x64\amd64\Visualizers\Kernel.natvis'
+NatVis script successfully loaded from 'C:\lab\dbg\x64\amd64\Visualizers\ObjectiveC.natvis'
+NatVis script successfully loaded from 'C:\lab\dbg\x64\amd64\Visualizers\stl.natvis'
+NatVis script successfully loaded from 'C:\lab\dbg\x64\amd64\Visualizers\Usb4Kd.natvis'
+NatVis script successfully loaded from 'C:\lab\dbg\x64\amd64\Visualizers\Windows.Data.Json.natvis'
+NatVis script successfully loaded from 'C:\lab\dbg\x64\amd64\Visualizers\Windows.Devices.Geolocation.natvis'
+NatVis script successfully loaded from 'C:\lab\dbg\x64\amd64\Visualizers\Windows.Devices.Sensors.natvis'
+NatVis script successfully loaded from 'C:\lab\dbg\x64\amd64\Visualizers\Windows.Media.natvis'
+NatVis script successfully loaded from 'C:\lab\dbg\x64\amd64\Visualizers\windows.natvis'
+NatVis script successfully loaded from 'C:\lab\dbg\x64\amd64\Visualizers\winrt.natvis'
+Connected to Windows 10 26100 x64 target at (Tue Dec 15 22:10:14.306 2026 (UTC + 0:00)), ptr64 TRUE
+Kernel Debugger connection established.
+
+************* Path validation summary **************
+Response                         Time (ms)     Location
+Deferred                                       srv*C:\lab\sym*https://msdl.microsoft.com/download/symbols
+OK                                             C:\lab\pdb
+Symbol search path is: srv*C:\lab\sym*https://msdl.microsoft.com/download/symbols;C:\lab\pdb
+Executable search path is: 
+Windows 10 Kernel Version 26100 MP (1 procs) Free x64
+Edition build lab: 26100.1.amd64fre.ge_release.240331-1435
+Kernel base = 0xfffff805`cb800000 PsLoadedModuleList = 0xfffff805`cc6f4770
+System Uptime: 0 days 0:00:00.000
+nt!DebugService2+0x5:
+fffff805`cbcb9965 cc              int     3
+kd> ﻿
+    ^ Syntax error in '﻿'
+kd> .echo ==== A. the firmware (loader) view of the boot disk, read at the first kernel module load: before any driver of the boot volume has run
+==== A. the firmware (loader) view of the boot disk, read at the first kernel module load: before any driver of the boot volume has run
+kd> vertarget
+Windows 10 Kernel Version 26100 MP (1 procs) Free x64
+Edition build lab: 26100.1.amd64fre.ge_release.240331-1435
+Kernel base = 0xfffff805`cb800000 PsLoadedModuleList = 0xfffff805`cc6f4770
+System Uptime: 0 days 0:00:00.000
+kd> dt nt!_LOADER_PARAMETER_BLOCK poi(nt!KeLoaderBlock) ArcBootDeviceName ArcHalDeviceName NtBootPathName
+   +0x0b8 ArcBootDeviceName : 0xfffff805`58c42ed0  "multi(0)disk(0)rdisk(0)partition(3)"
+   +0x0c0 ArcHalDeviceName  : 0xfffff805`58d314a0  "multi(0)disk(0)rdisk(0)partition(1)"
+   +0x0c8 NtBootPathName    : 0xfffff805`58c45280  "\WINDOWS\"
+kd> r $t1 = poi(poi(poi(nt!KeLoaderBlock)+0xe8))
+kd> .echo -- the loader's disk signature entry (the GPT disk guid it read through the firmware, and the ARC name of the disk)
+-- the loader's disk signature entry (the GPT disk guid it read through the firmware, and the ARC name of the disk)
+kd> da poi(@$t1+0x18)
+fffff805`58cc52d0  "multi(0)disk(0)rdisk(0)"
+kd> dt nt!_GUID @$t1+0x28
+ {eec6c6f0-5e7a-4abd-8d59-9a5fe647527a}
+   +0x000 Data1            : 0xeec6c6f0
+   +0x004 Data2            : 0x5e7a
+   +0x006 Data3            : 0x4abd
+   +0x008 Data4            : [8]  "???"
+kd> .echo -- modules in memory at this point
+-- modules in memory at this point
+kd> lm
+start             end                 module name
+fffff805`cb800000 fffff805`ccc4f000   nt         (pdb symbols)          c:\lab\sym\ntkrnlmp.pdb\953A8DE880B0818C32DA2DEC1D79C2D91\ntkrnlmp.pdb
+
+Unable to enumerate kernel-mode unloaded modules, HRESULT 0x80004005
+kd> ed nt!Kd_SCSIMINIPORT_Mask 0xf
+kd> sxe ld:winrbd
+kd> g
+nt!DebugService2+0x5:
+fffff805`cbcb9965 cc              int     3
+kd> .echo ==== winrbd.sys is loaded by the boot loader's driver list
+==== winrbd.sys is loaded by the boot loader's driver list
+kd> .lastevent
+Last event: Load module winrbd.sys at fffff805`5fec0000
+  debugger time: Tue Dec 15 22:11:18.761 2026 (UTC + 0:00)
+kd> sxd ld
+kd> bp winrbd!DriverEntry
+kd> g
+WnbdGetPersistentOpt:84 Couldn't retrieve registry key: LogLevel. Status: -1073741772
+WnbdGetPersistentOpt:84 Couldn't retrieve registry key: NewMappingsAllowed. Status: -1073741772
+WnbdGetPersistentOpt:84 Couldn't retrieve registry key: EtwLoggingEnabled. Status: -1073741772
+WnbdGetPersistentOpt:84 Couldn't retrieve registry key: WppLoggingEnabled. Status: -1073741772
+WnbdGetPersistentOpt:84 Couldn't retrieve registry key: DbgPrintEnabled. Status: -1073741772
+WnbdGetPersistentOpt:84 Couldn't retrieve registry key: MaxIOReqPerAdapter. Status: -1073741772
+WnbdGetPersistentOpt:84 Couldn't retrieve registry key: MaxIOReqPerLun. Status: -1073741772
+WnbdGetPersistentOpt:84 Couldn't retrieve registry key: RemoveStaleConnections. Status: -1073741772
+WnbdGetPersistentOpt:84 Couldn't retrieve registry key: StaleReqTimeoutMs. Status: -1073741772
+WnbdGetPersistentOpt:84 Couldn't retrieve registry key: StaleConnTimeoutMs. Status: -1073741772
+KDTARGET: Refreshing KD connection
+Breakpoint 0 hit
+winrbd!DriverEntry:
+fffff805`5fec3814 48895c2418      mov     qword ptr [rsp+18h],rbx
+0: kd> .echo ==== B1. winrbd!DriverEntry: the kernel calls the boot-start driver. rcx is its DRIVER_OBJECT
+==== B1. winrbd!DriverEntry: the kernel calls the boot-start driver. rcx is its DRIVER_OBJECT
+0: kd> vertarget
+Windows 10 Kernel Version 26100 MP (4 procs) Free x64
+Edition build lab: 26100.1.amd64fre.ge_release.240331-1435
+Kernel base = 0xfffff805`cb800000 PsLoadedModuleList = 0xfffff805`cc6f4770
+Debug session time: Tue Dec 15 22:11:31.741 2026 (UTC + 0:00)
+System Uptime: 0 days 0:00:02.923
+0: kd> .sympath C:\lab\sym;C:\lab\pdb
+Symbol search path is: C:\lab\sym;C:\lab\pdb
+Expanded Symbol search path is: c:\lab\sym;c:\lab\pdb
+
+************* Path validation summary **************
+Response                         Time (ms)     Location
+OK                                             C:\lab\sym
+OK                                             C:\lab\pdb
+0: kd> r rcx
+rcx=ffff8887528c0de0
+0: kd> dt nt!_DRIVER_OBJECT @rcx DriverName DeviceObject Flags DriverStart
+   +0x008 DeviceObject : (null) 
+   +0x010 Flags        : 2
+   +0x018 DriverStart  : 0xfffff805`5fec0000 Void
+   +0x038 DriverName   : _UNICODE_STRING "\Driver\winrbd"
+0: kd> bc *
+0: kd> bp nt!IopMarkBootPartition
+0: kd> g
+winrbd: DriverEntry
+winrbd: HwFindAdapter: start, irql 0
+winrbd: handoff: rBFT read, 232 bytes, flags 0x06, 1 monitors, secret in table 1, nic family 4
+winrbd: HwFindAdapter: configuration from the rBFT table, attach wait 90000 ms, open timeout 240000 ms
+winrbd: engine state 0 -> 1, core status 0 (WR_OK)
+winrbd: WSK: provider captured
+winrbd: WSK: connect 1 finished, status 0xc0000207 (the 0 connects before it ended with status 0x00000000)
+winrbd core: msgr2 connection closed by the transport mod=3 conn=65537 st=-24 a=1 5 0 0
+winrbd core: monitor session ended, hunting mod=5 conn=0 st=-24 a=fa 1 0 0
+winrbd core: msgr2 connection closed by the transport mod=3 conn=131073 st=-24 a=1 5 0 0
+winrbd core: monitor session ended, hunting mod=5 conn=0 st=-24 a=189 1 0 0
+winrbd: WSK: 3 connects in a row bound to the table's address failed (last status 0xc0000207): from now on connects use the wildcard local address
+winrbd core: msgr2 connection closed by the transport mod=3 conn=196609 st=-24 a=1 5 0 0
+winrbd core: monitor session ended, hunting mod=5 conn=0 st=-24 a=2f0 1 0 0
+winrbd: WSK: connect 4 finished, status 0xc000023c (the 2 connects before it ended with status 0xc0000207)
+winrbd core: msgr2 connection closed by the transport mod=3 conn=262145 st=-24 a=1 76 0 0
+winrbd core: monitor session ended, hunting mod=5 conn=0 st=-24 a=3db 1 0 0
+winrbd core: msgr2 connection closed by the transport mod=3 conn=327681 st=-24 a=1 76 0 0
+winrbd core: monitor session ended, hunting mod=5 conn=0 st=-24 a=35f 1 0 0
+winrbd core: msgr2 connection closed by the transport mod=3 conn=393217 st=-24 a=1 76 0 0
+winrbd core: monitor session ended, hunting mod=5 conn=0 st=-24 a=3b5 1 0 0
+winrbd core: msgr2 connection closed by the transport mod=3 conn=458753 st=-24 a=1 76 0 0
+winrbd core: monitor session ended, hunting mod=5 conn=0 st=-24 a=31b 1 0 0
+winrbd core: msgr2 connection closed by the transport mod=3 conn=524289 st=-24 a=1 76 0 0
+winrbd core: monitor session ended, hunting mod=5 conn=0 st=-24 a=3d0 1 0 0
+winrbd core: msgr2 connection closed by the transport mod=3 conn=589825 st=-24 a=1 76 0 0
+winrbd core: monitor session ended, hunting mod=5 conn=0 st=-24 a=2f6 1 0 0
+winrbd core: msgr2 connection closed by the transport mod=3 conn=655361 st=-24 a=1 76 0 0
+winrbd core: monitor session ended, hunting mod=5 conn=0 st=-24 a=38d 1 0 0
+winrbd core: msgr2 connection closed by the transport mod=3 conn=720897 st=-24 a=1 76 0 0
+winrbd core: monitor session ended, hunting mod=5 conn=0 st=-24 a=32b 1 0 0
+winrbd core: msgr2 connection closed by the transport mod=3 conn=786433 st=-24 a=1 76 0 0
+winrbd core: monitor session ended, hunting mod=5 conn=0 st=-24 a=313 1 0 0
+winrbd core: msgr2 connection closed by the transport mod=3 conn=851969 st=-24 a=1 76 0 0
+winrbd core: monitor session ended, hunting mod=5 conn=0 st=-24 a=318 1 0 0
+winrbd core: msgr2 connection closed by the transport mod=3 conn=917505 st=-24 a=1 76 0 0
+winrbd core: monitor session ended, hunting mod=5 conn=0 st=-24 a=352 1 0 0
+winrbd core: msgr2 connection closed by the transport mod=3 conn=983041 st=-24 a=1 76 0 0
+winrbd core: monitor session ended, hunting mod=5 conn=0 st=-24 a=3b0 1 0 0
+winrbd core: msgr2 connection closed by the transport mod=3 conn=1048577 st=-24 a=1 76 0 0
+winrbd core: monitor session ended, hunting mod=5 conn=0 st=-24 a=32d 1 0 0
+winrbd core: msgr2 connection closed by the transport mod=3 conn=1114113 st=-24 a=1 76 0 0
+winrbd core: monitor session ended, hunting mod=5 conn=0 st=-24 a=336 1 0 0
+winrbd core: msgr2 connection closed by the transport mod=3 conn=1179649 st=-24 a=1 76 0 0
+winrbd core: monitor session ended, hunting mod=5 conn=0 st=-24 a=3a5 1 0 0
+winrbd core: msgr2 connection closed by the transport mod=3 conn=1245185 st=-24 a=1 76 0 0
+winrbd core: monitor session ended, hunting mod=5 conn=0 st=-24 a=31f 1 0 0
+winrbd core: msgr2 connection closed by the transport mod=3 conn=1310721 st=-24 a=1 76 0 0
+winrbd core: monitor session ended, hunting mod=5 conn=0 st=-24 a=3d5 1 0 0
+winrbd core: msgr2 connection closed by the transport mod=3 conn=1376257 st=-24 a=1 76 0 0
+winrbd core: monitor session ended, hunting mod=5 conn=0 st=-24 a=34d 1 0 0
+winrbd core: msgr2 connection closed by the transport mod=3 conn=1441793 st=-24 a=1 76 0 0
+winrbd core: monitor session ended, hunting mod=5 conn=0 st=-24 a=310 1 0 0
+winrbd core: msgr2 connection closed by the transport mod=3 conn=1507329 st=-24 a=1 76 0 0
+winrbd core: monitor session ended, hunting mod=5 conn=0 st=-24 a=2f1 1 0 0
+winrbd core: msgr2 connection closed by the transport mod=3 conn=1572865 st=-24 a=1 76 0 0
+winrbd core: monitor session ended, hunting mod=5 conn=0 st=-24 a=38b 1 0 0
+winrbd core: msgr2 connection closed by the transport mod=3 conn=1638401 st=-24 a=1 76 0 0
+winrbd core: monitor session ended, hunting mod=5 conn=0 st=-24 a=345 1 0 0
+winrbd core: msgr2 connection closed by the transport mod=3 conn=1703937 st=-24 a=1 76 0 0
+winrbd core: monitor session ended, hunting mod=5 conn=0 st=-24 a=399 1 0 0
+winrbd core: msgr2 connection closed by the transport mod=3 conn=1769473 st=-24 a=1 76 0 0
+winrbd core: monitor session ended, hunting mod=5 conn=0 st=-24 a=335 1 0 0
+winrbd core: msgr2 connection closed by the transport mod=3 conn=1835009 st=-24 a=1 76 0 0
+winrbd core: monitor session ended, hunting mod=5 conn=0 st=-24 a=36b 1 0 0
+winrbd core: msgr2 connection closed by the transport mod=3 conn=1900545 st=-24 a=1 76 0 0
+winrbd core: monitor session ended, hunting mod=5 conn=0 st=-24 a=384 1 0 0
+winrbd core: msgr2 connection closed by the transport mod=3 conn=1966081 st=-24 a=1 76 0 0
+winrbd core: monitor session ended, hunting mod=5 conn=0 st=-24 a=314 1 0 0
+winrbd core: msgr2 connection closed by the transport mod=3 conn=2031617 st=-24 a=1 76 0 0
+winrbd core: monitor session ended, hunting mod=5 conn=0 st=-24 a=32b 1 0 0
+winrbd core: msgr2 connection closed by the transport mod=3 conn=2097153 st=-24 a=1 76 0 0
+winrbd core: monitor session ended, hunting mod=5 conn=0 st=-24 a=314 1 0 0
+winrbd core: msgr2 connection closed by the transport mod=3 conn=2162689 st=-24 a=1 76 0 0
+winrbd core: monitor session ended, hunting mod=5 conn=0 st=-24 a=3a1 1 0 0
+winrbd core: msgr2 connection closed by the transport mod=3 conn=2228225 st=-24 a=1 76 0 0
+winrbd core: monitor session ended, hunting mod=5 conn=0 st=-24 a=3c4 1 0 0
+winrbd core: msgr2 connection closed by the transport mod=3 conn=2293761 st=-24 a=1 76 0 0
+winrbd core: monitor session ended, hunting mod=5 conn=0 st=-24 a=2f7 1 0 0
+winrbd core: msgr2 connection closed by the transport mod=3 conn=2359297 st=-24 a=1 76 0 0
+winrbd core: monitor session ended, hunting mod=5 conn=0 st=-24 a=3a5 1 0 0
+winrbd core: msgr2 connection closed by the transport mod=3 conn=2424833 st=-24 a=1 76 0 0
+winrbd core: monitor session ended, hunting mod=5 conn=0 st=-24 a=33a 1 0 0
+winrbd core: msgr2 connection closed by the transport mod=3 conn=2490369 st=-24 a=1 76 0 0
+winrbd core: monitor session ended, hunting mod=5 conn=0 st=-24 a=39f 1 0 0
+winrbd core: msgr2 connection closed by the transport mod=3 conn=2555905 st=-24 a=1 76 0 0
+winrbd core: monitor session ended, hunting mod=5 conn=0 st=-24 a=3d8 1 0 0
+winrbd core: msgr2 connection closed by the transport mod=3 conn=2621441 st=-24 a=1 76 0 0
+winrbd core: monitor session ended, hunting mod=5 conn=0 st=-24 a=370 1 0 0
+winrbd: WSK: connect 41 finished, status 0x00000000 (the 36 connects before it ended with status 0xc000023c)
+winrbd core: msgr2 session ready mod=3 conn=2686977 st=0 a=1 0 1 1
+winrbd core: msgr2 session ready mod=3 conn=65538 st=0 a=4 2 1 1
+winrbd: engine state 1 -> 2, core status 0 (WR_OK)
+winrbd: HwFindAdapter: attach wait ended after 34801 ms of at most 90000 ms (engine settled), engine state 2
+winrbd: HwFindAdapter: done, engine 1, attach status 0x00000000
+winrbd core: msgr2 session ready mod=3 conn=65539 st=0 a=4 0 1 1
+Breakpoint 0 hit
+nt!IopMarkBootPartition:
+fffff805`cc3db490 48895c2410      mov     qword ptr [rsp+10h],rbx
+3: kd> .echo ==== B2. nt!IopMarkBootPartition: the kernel marks the boot partition. winrbd opened the image before (its own log), the kernel was waiting for the boot device
+==== B2. nt!IopMarkBootPartition: the kernel marks the boot partition. winrbd opened the image before (its own log), the kernel was waiting for the boot device
+3: kd> vertarget
+Windows 10 Kernel Version 26100 MP (4 procs) Free x64
+Edition build lab: 26100.1.amd64fre.ge_release.240331-1435
+Kernel base = 0xfffff805`cb800000 PsLoadedModuleList = 0xfffff805`cc6f4770
+Debug session time: Tue Dec 15 22:12:21.874 2026 (UTC + 0:00)
+System Uptime: 0 days 0:00:39.034
+3: kd> .sympath C:\lab\sym;C:\lab\pdb
+Symbol search path is: C:\lab\sym;C:\lab\pdb
+Expanded Symbol search path is: c:\lab\sym;c:\lab\pdb
+
+************* Path validation summary **************
+Response                         Time (ms)     Location
+OK                                             C:\lab\sym
+OK                                             C:\lab\pdb
+3: kd> .echo -- the kernel is in PnpBootDeviceWait
+-- the kernel is in PnpBootDeviceWait
+3: kd> kn 8
+ # Child-SP          RetAddr               Call Site
+00 fffffa0a`a8c06808 fffff805`cbd5d1d7     nt!IopMarkBootPartition
+01 fffffa0a`a8c06810 fffff805`cc3dd3ed     nt!PnpBootDeviceWait+0xef
+02 fffffa0a`a8c068a0 fffff805`cc3da06c     nt!IopInitializeBootDrivers+0x809
+03 fffffa0a`a8c06a40 fffff805`cc3d90bf     nt!IoInitSystemPreDrivers+0xf40
+04 fffffa0a`a8c06b80 fffff805`cbeca72b     nt!IoInitSystem+0x17
+05 fffffa0a`a8c06bb0 fffff805`cbc5904a     nt!Phase1Initialization+0x3b
+06 fffffa0a`a8c06bf0 fffff805`cbe741c4     nt!PspSystemThreadStartup+0x5a
+07 fffffa0a`a8c06c40 00000000`00000000     nt!KiStartSystemThread+0x34
+3: kd> .echo -- the name the loader gave the boot device, the one the kernel matches the disk against
+-- the name the loader gave the boot device, the one the kernel matches the disk against
+3: kd> dt nt!_LOADER_PARAMETER_BLOCK poi(nt!KeLoaderBlock) ArcBootDeviceName
+   +0x0b8 ArcBootDeviceName : 0xfffff805`58c42ed0  "multi(0)disk(0)rdisk(0)partition(3)"
+3: kd> .echo -- the driver object of winrbd now, its device objects and the device nodes it drives
+-- the driver object of winrbd now, its device objects and the device nodes it drives
+3: kd> !drvobj ffff8887528c0de0 1
+Driver object (ffff8887528c0de0) is for:
+ \Driver\winrbd
+
+Driver Extension List: (id , addr)
+(fffff8055de38980 ffff888750f5adb0)  
+Device Object list:
+ffff888752deb050  ffff8887528ca050  
+3: kd> !devnode 0 1 winrbd
+Dumping IopRootDeviceNode (= 0xffff88875071f2c0)
+DevNode 0xffff888750752c00 for PDO 0xffff888750752a10
+  InstancePath is "ROOT\SCSIADAPTER\0001"
+  ServiceName is "winrbd"
+  State = DeviceNodeStarted (0x30a)
+  Previous State = DeviceNodeEnumerateCompletion (0x30f)
+  DevNode 0xffff888752be2b70 for PDO 0xffff888752deb050
+    InstancePath is "SCSI\Disk&Ven_WINRBD&Prod_RBD_DISK\1&1843ccbc&0&000000"
+    ServiceName is "disk"
+    State = DeviceNodeStarted (0x30a)
+    Previous State = DeviceNodeEnumerateCompletion (0x30f)
+3: kd> .echo -- the ARC names the object manager has
+-- the ARC names the object manager has
+3: kd> !object \ArcName
+Object: ffff988d55282930  Type: (ffff88875068ddc0) Directory
+    ObjectHeader: ffff988d55282900 (new version)
+    HandleCount: 0  PointerCount: 5
+    Directory Object: ffff988d552357e0  Name: ArcName
+
+    Hash Address          Type                      Name
+    ---- -------          ----                      ----
+     02  ffff988d556dc800 SymbolicLink              multi(0)disk(0)rdisk(0)
+     12  ffff988d556dc380 SymbolicLink              multi(0)disk(0)rdisk(0)partition(1)
+     15  ffff988d556dcbf0 SymbolicLink              multi(0)disk(0)rdisk(0)partition(2)
+     19  ffff988d556dd190 SymbolicLink              multi(0)disk(0)rdisk(0)partition(3)
+3: kd> bc *
+3: kd> g
+winrbd core: msgr2 session ready mod=3 conn=65540 st=0 a=4 3 1 1
+winrbd core: msgr2 session ready mod=3 conn=65541 st=0 a=4 4 1 1
+winrbd core: msgr2 session ready mod=3 conn=65542 st=0 a=4 1 1 1
+winrbd core: msgr2 session ready mod=3 conn=65543 st=0 a=4 5 1 1
+DriverEntry failed 0xc00000bb for driver \REGISTRY\MACHINE\SYSTEM\ControlSet001\Services\uiomap
+DriverEntry failed 0xc00000bb for driver \REGISTRY\MACHINE\SYSTEM\ControlSet001\Services\NetworkPrivacyPolicy
+Shutdown occurred at (Tue Dec 15 22:19:22.496 2026 (UTC + 0:00))...unloading all symbol tables.
+Waiting to reconnect...

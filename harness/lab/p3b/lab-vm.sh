@@ -13,7 +13,7 @@
 # The VM is the one of harness/lab/p2/cluster (same MACs, same multicast layer 2 230.77.12.1:7712, ssh on 127.0.0.1:22232, 4 vCPU, 8 GiB),
 # only its writable disks are on the tmpfs and it runs with the default cache mode (the guard refuses O_DIRECT modes on the tmpfs).
 #
-# Phase 4 addition: P3B_EXTRA_OSDS=N (default 0) and P3B_EXTRA_OSD_GB=G (default 24) add N empty sparse virtio disks `osd3.qcow2`, ... to the VM (they live in
+# Phase 4 addition: P3B_EXTRA_OSDS=N (default 0) and P3B_EXTRA_OSD_GB=G (default 12) add N empty sparse virtio disks `osd3.qcow2`, ... to the VM (they live in
 # the RAM disk like the others and are created by `prepare`); the cluster does not use them until `harness/lab/p4/cluster.sh grow` adds them as OSDs.
 set -u
 HERE=$(cd "$(dirname "$0")" && pwd)
@@ -30,7 +30,8 @@ MAC_PRIV=52:54:00:77:12:10
 KEY=$SRC/ssh/id_ed25519
 LAB_USER=${P3B_LAB_USER:?set P3B_LAB_USER (the ssh account of the lab VM) in p3b.env}
 EXTRA_OSDS=${P3B_EXTRA_OSDS:-0}
-EXTRA_GB=${P3B_EXTRA_OSD_GB:-24}
+EXTRA_GB=${P3B_EXTRA_OSD_GB:-12}
+OSD_CAP_GB=${P3B_OSD_CAP_GB:-72}   # Phase 4 part C: the most all OSD disks together may ever hold in the RAM disk (their virtual sizes added up): `prepare` refuses a bigger lab
 [[ $EXTRA_OSDS =~ ^[0-9]$ ]] && [[ $EXTRA_GB =~ ^[0-9]{1,3}$ ]] || p3b_die "P3B_EXTRA_OSDS must be 0 to 9 and P3B_EXTRA_OSD_GB a number"
 SSH_OPTS=(-i "$KEY" -p "$PORT" -o BatchMode=yes -o IdentitiesOnly=yes -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null -o LogLevel=ERROR -o ConnectTimeout=10)
 
@@ -49,6 +50,15 @@ case ${1:-} in
     for i in $(seq 3 $((2 + EXTRA_OSDS))); do
         [ -f "$D/osd$i.qcow2" ] || qemu-img create -q -f qcow2 "$D/osd$i.qcow2" "${EXTRA_GB}G" || p3b_die "cannot create osd$i.qcow2"
     done
+    # the cap of part C (design 29.2): the OSD disks are files in the RAM disk and can never use more than their virtual size, so that sum is the bound
+    tot=0
+    for f in osd0 osd1 osd2 $(seq -f 'osd%g' 3 $((2 + EXTRA_OSDS))); do
+        [ -f "$D/$f.qcow2" ] || continue
+        v=$(qemu-img info --output=json "$D/$f.qcow2" | python3 -I -c 'import json,sys; print(json.load(sys.stdin)["virtual-size"])')
+        tot=$(( tot + v ))
+    done
+    [ "$tot" -le $(( OSD_CAP_GB * 1073741824 )) ] || p3b_die "the OSD disks add up to $(( tot / 1073741824 )) GiB, above the cap of $OSD_CAP_GB GiB (P3B_OSD_CAP_GB): fewer or smaller extra disks"
+    p3b_note "OSD disks: $(( tot / 1073741824 )) GiB virtual in all (cap $OSD_CAP_GB GiB)"
     cp "$SRC/vm/seed.iso" "$D/seed.iso"
     for f in root osd0 osd1 osd2; do qemu-img check "$D/$f.qcow2" | tail -n 3 | head -n 1; done
     p3b_load ;;

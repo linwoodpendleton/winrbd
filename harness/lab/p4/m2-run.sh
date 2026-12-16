@@ -17,6 +17,8 @@
 #   options: --secs N (900)  --every S (3: a screendump every S seconds, kept when the screen changed)  --mem MB (8192)  --cpus N (4)
 #            --shutdown S (Phase 4 part B: after the collect, ask the guest for a CLEAN shutdown over ssh and wait up to S seconds for its power-off: the flush path of the driver and a
 #                          cold start from a cleanly stopped system; the time is in shutdown.txt. Without it the guest is stopped like a power cut)
+#            --kd-socket PATH (Phase 4 part C: COM1 is a CLIENT of this unix socket, which a second guest serves (../p3b/w11.sh with W11_KD_SOCKET, started first): the kernel debugger runs there: the guest's
+#                          BCD must have been made with `p4b-image.sh --kd`; the firmware's COM1 text then goes to the debugger, and iPXE's console is read from COM2's driver.log as usual)
 #            --hold S (after the first collect, wait S seconds and collect again)  --no-shm (ivshmem mode without the shared memory device: the control)  --label TEXT
 # Output in DIR: command.txt, serial1.log (COM1), driver.log (COM2: the lab-serial driver's lines, each with the time since boot), shots/*.png,
 # shots/shots.txt, shots/qmp-events.txt, guest/ (when ssh answered). Nothing else is kept; the disk is the caller's to delete.
@@ -24,11 +26,11 @@ set -u -o pipefail
 HERE=$(cd "$(dirname "$0")" && pwd)
 . "$HERE/../p3b/lib.sh"
 p3b_need_box
-ipxe_opts=() image="" user="" keyf="" ipxe_dir="$P3B_RAM/p4/q/ipxe" ip=10.77.0.97 hold=0 shutdown=0 noshm=0 mode="" disk="" out="" secs=900 every=3 mem=8192 cpus=4 label=""
+ipxe_opts=() image="" user="" keyf="" ipxe_dir="$P3B_RAM/p4/q/ipxe" ip=10.77.0.97 hold=0 shutdown=0 noshm=0 kdsock="" mode="" disk="" out="" secs=900 every=3 mem=8192 cpus=4 label=""
 while [ $# -gt 0 ]; do case $1 in
   --mode) mode=$2; shift 2;; --disk) disk=$2; shift 2;; --out) out=$2; shift 2;; --secs) secs=$2; shift 2;; --every) every=$2; shift 2;;
   --opt) ipxe_opts+=(--opt "$2"); shift 2;; --image) image=$2; shift 2;; --user) user=$2; shift 2;; --key-file) keyf=$2; shift 2;; --ipxe-dir) ipxe_dir=$2; shift 2;; --ip) ip=$2; shift 2;;
-  --no-shm) noshm=1; shift;; --hold) hold=$2; shift 2;; --shutdown) shutdown=$2; shift 2;; --mem) mem=$2; shift 2;; --cpus) cpus=$2; shift 2;; --label) label=$2; shift 2;;
+  --no-shm) noshm=1; shift;; --kd-socket) kdsock=$2; shift 2;; --hold) hold=$2; shift 2;; --shutdown) shutdown=$2; shift 2;; --mem) mem=$2; shift 2;; --cpus) cpus=$2; shift 2;; --label) label=$2; shift 2;;
   *) p3b_die "unknown option $1";; esac; done
 [ -n "$mode" ] && [ -n "$out" ] && { [ -n "$disk" ] || [ "$mode" = pxe ]; } || p3b_die "usage: see the header"
 [[ $secs =~ ^[0-9]{1,6}$ && $hold =~ ^[0-9]{1,6}$ && $every =~ ^[0-9]{1,4}$ ]] || p3b_die "--secs, --hold and --every are whole numbers of seconds"
@@ -71,11 +73,17 @@ if [ "$mode" = pxe ]; then
     tftp_opts=",tftp=$D/tftp,bootfile=ipxe.efi"; nic1_opts=",romfile=,bootindex=1"
 fi
 : > "$out/serial1.log"; : > "$out/driver.log"
+com1=(-serial "file:$out/serial1.log")
+if [ -n "$kdsock" ]; then
+    [[ $kdsock =~ ^[A-Za-z0-9/._-]{1,200}$ ]] && case $(readlink -f "$(dirname "$kdsock")") in "$P3B_RAM"/*) ;; *) false;; esac || p3b_die "--kd-socket must be a plain path below $P3B_RAM"
+    [ -S "$kdsock" ] || p3b_die "no debug socket $kdsock: start the debugger guest first (../p3b/w11.sh with W11_KD_SOCKET)"
+    com1=(-chardev "socket,id=kdc,path=$kdsock" -serial chardev:kdc)
+fi
 # The AHCI controller comes first in EVERY mode, as in ../p3b/w11.sh: Windows knows a NIC by its place on the PCI bus, and the base image's NICs (the static address of the
 # lab NIC is bound to its instance) must sit where they sat when the image was made, or they are new adapters with no address (found out in E-A, design 27.4).
 # shellcheck disable=SC2054  # QEMU option values contain commas by design
 args=(-name "$NAME" -machine "q35,accel=kvm" -cpu host -smp "$cpus" -m "$mem" -rtc base=utc -display none -vga std
-    -qmp "unix:$QMP,server,nowait" -serial "file:$out/serial1.log" -serial "file:$out/driver.log"
+    -qmp "unix:$QMP,server,nowait" "${com1[@]}" -serial "file:$out/driver.log"
     -drive "if=pflash,format=raw,unit=0,readonly=on,file=/usr/share/OVMF/OVMF_CODE_4M.fd"
     -drive "if=pflash,format=raw,unit=1,file=$D/OVMF_VARS.fd"
     -device ich9-ahci,id=ahci

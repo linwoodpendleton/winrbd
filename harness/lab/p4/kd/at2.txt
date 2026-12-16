@@ -1,0 +1,14 @@
+.echo ==== B2. nt!IopMarkBootPartition: the kernel marks the boot partition. winrbd opened the image before (its own log), the kernel was waiting for the boot device
+vertarget
+.sympath C:\lab\sym;C:\lab\pdb
+.echo -- the kernel is in PnpBootDeviceWait
+kn 8
+.echo -- the name the loader gave the boot device, the one the kernel matches the disk against
+dt nt!_LOADER_PARAMETER_BLOCK poi(nt!KeLoaderBlock) ArcBootDeviceName
+.echo -- the driver object of winrbd now, its device objects and the device nodes it drives
+!drvobj @@DRVOBJ@@ 1
+!devnode 0 1 winrbd
+.echo -- the ARC names the object manager has
+!object \ArcName
+bc *
+g
