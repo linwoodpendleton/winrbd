@@ -1,0 +1,55 @@
+# Review of Phase 5 part A step 2: host tests of the changed tree, Linux side of the lab box (Ubuntu 22.04, gcc 11.4; cmake 3.30.5 and shellcheck 0.10.0 are the upstream binaries, downloaded into a scratch directory and deleted afterwards)
+
+== run_entropy_test.sh (the reserve's ring)
+run_entropy_test: gcc -O0 
+wrb_entropy_test: 737627 checks, 0 failed
+run_entropy_test: gcc -O0 sanitizers
+wrb_entropy_test: 737627 checks, 0 failed
+run_entropy_test: gcc -O2 
+wrb_entropy_test: 737627 checks, 0 failed
+run_entropy_test: gcc -O2 sanitizers
+wrb_entropy_test: 737627 checks, 0 failed
+run_entropy_test: clang not found, skipped
+
+== run_wsk_slot_test.sh gcc (the bind grace)
+run_wsk_slot_test: gcc -O0 
+wrb_wsk_slot_test: 3960965 checks, 0 failed
+run_wsk_slot_test: gcc -O0 sanitizers
+wrb_wsk_slot_test: 3960965 checks, 0 failed
+run_wsk_slot_test: gcc -O2 
+wrb_wsk_slot_test: 3960965 checks, 0 failed
+run_wsk_slot_test: gcc -O2 sanitizers
+wrb_wsk_slot_test: 3960965 checks, 0 failed
+
+== ctest -LE lab -j4 (first run, the shell's inherited PATH with the Windows entries that hold spaces)
+222/268 Test #238: crypto.ct.valgrind ...............***Skipped   0.00 sec
+226/268 Test #170: secure.live.dry ..................***Failed   63.05 sec
+234/268 Test #243: securelive.selftest ..............***Failed   62.75 sec
+267/268 Test #250: winpe.selftest ...................***Skipped   0.35 sec
+99% tests passed, 2 tests failed out of 268
+Total Test time (real) = 816.29 sec
+The following tests did not run:
+	238 - crypto.ct.valgrind (Skipped)
+	250 - winpe.selftest (Skipped)
+The following tests FAILED:
+	170 - secure.live.dry (Failed)
+	243 - securelive.selftest (Failed)
+
+== the two failures, found to be an environment problem: the self-test builds a PATH of stand-in tools without quoting, and WSL's inherited PATH has entries with spaces ('env: Files: No such file or directory', exit 127).
+== rerun with PATH=/usr/local/bin:/usr/bin:/bin:/usr/sbin:/sbin (plus cmake):
+ 1/14 Test #170: secure.live.dry ..................   Passed   98.90 sec
+ 2/14 Test #192: winrbd.io.pool ...................   Passed    0.08 sec
+ 3/14 Test #193: wrbcfg.parse .....................   Passed    0.00 sec
+ 4/14 Test #243: securelive.selftest ..............   Passed   98.91 sec
+ 5/14 Test #250: winpe.selftest ...................***Skipped   0.01 sec
+ 6/14 Test #265: win.config .......................   Passed    0.00 sec
+ 7/14 Test #266: win.config_reg ...................   Passed    0.01 sec
+ 8/14 Test #267: win.engine_calc ..................   Passed    0.01 sec
+ 9/14 Test #268: win.profile ......................   Passed    0.19 sec
+10/14 Test #269: win.scsi .........................   Passed    0.37 sec
+11/14 Test #270: win.wsk_slot .....................   Passed    0.02 sec
+12/14 Test #271: win.entropy ......................   Passed    0.01 sec
+13/14 Test #272: win.rbdsmoke_pure ................   Passed    0.01 sec
+14/14 Test #273: win.rbdsmoke_pattern .............   Passed    1.31 sec
+100% tests passed, 0 tests failed out of 14
+Total Test time (real) = 199.83 sec

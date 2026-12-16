@@ -1,0 +1,36 @@
+  cluster:
+    id:     3e2ea2d5-e750-11f1-a548-525400771201
+    health: HEALTH_WARN
+            4 rotating auth service keys using insecure key types
+            (muted: AUTH_INSECURE_CLIENT_KEY_TYPE AUTH_INSECURE_KEYS_ALLOWED AUTH_INSECURE_KEYS_CREATABLE AUTH_INSECURE_SERVICE_TICKETS BLUESTORE_SLOW_OP_ALERT)
+ 
+  services:
+    mon: 1 daemons, quorum winrbd-p2-ceph (age 61m) [leader: winrbd-p2-ceph]
+    mgr: winrbd-p2-ceph.kzhhkv(active, since 5h)
+    osd: 5 osds: 5 up (since 39m), 5 in (since 39m)
+ 
+  data:
+    pools:   3 pools, 161 pgs
+    objects: 3.74k objects, 14 GiB
+    usage:   32 GiB used, 28 GiB / 60 GiB avail
+    pgs:     161 active+clean
+ 
+  io:
+    client:   1.1 KiB/s rd, 86 KiB/s wr, 1 op/s rd, 12 op/s wr
+ 
+HEALTH_WARN 4 rotating auth service keys using insecure key types; (muted: AUTH_INSECURE_CLIENT_KEY_TYPE AUTH_INSECURE_KEYS_ALLOWED AUTH_INSECURE_KEYS_CREATABLE AUTH_INSECURE_SERVICE_TICKETS BLUESTORE_SLOW_OP_ALERT)
+(MUTED, STICKY) [WRN] AUTH_INSECURE_CLIENT_KEY_TYPE: 2 auth client entities with insecure key types
+    entity client.winrbd-aes using insecure key type: aes
+    entity client.wrtest-p4-b using insecure key type: aes
+(MUTED, STICKY) [WRN] AUTH_INSECURE_KEYS_ALLOWED: Monitors are configured to allow auth using insecure key types
+    insecure cipher aes allowed for auth
+(MUTED, STICKY) [WRN] AUTH_INSECURE_KEYS_CREATABLE: Monitors are configured to allow creation of insecure key types
+[WRN] AUTH_INSECURE_ROTATING_SERVICE_KEY_TYPE: 4 rotating auth service keys using insecure key types
+    rotating service keys for mon using insecure key type: aes
+    rotating service keys for mds using insecure key type: aes
+    rotating service keys for osd using insecure key type: aes
+    rotating service keys for mgr using insecure key type: aes
+(MUTED, STICKY) [ERR] AUTH_INSECURE_SERVICE_TICKETS: Monitors are configured to issue insecure service tickets
+(MUTED, STICKY) [WRN] BLUESTORE_SLOW_OP_ALERT: 2 OSD(s) experiencing slow operations in BlueStore
+     osd.0 observed slow operation indications in BlueStore
+     osd.3 observed slow operation indications in BlueStore

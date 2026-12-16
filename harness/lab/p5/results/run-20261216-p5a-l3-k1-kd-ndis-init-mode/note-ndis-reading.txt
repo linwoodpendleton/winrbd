@@ -1,0 +1,30 @@
+Static reading of ndis.sys (Windows 11 IoT Enterprise LTSC 2024, 10.0.26100.1742) with cdb.exe of the WinDbg bundle used as a
+disassembler on the file (cdb -z ndis.sys -y <symbol cache>, the public ndis.pdb from Microsoft's symbol server), in the throwaway
+debugger guest. Nothing was executed or patched.
+
+Microsoft's instruction listing is not kept in this repository (it is vendor code). What was read, and nothing more:
+
+1. Function names (public symbols): ndis!ndisMStartInitMode, ndis!ndisMInitializeInitMode, ndis!ndisInitModeTimeoutDpc,
+   ndis!ndisInitModeTimeoutWorkItem, ndis!ndisMExitInitMode, ndis!ndisCancelInitModeTimeoutTimer,
+   ndis!ndisNotifyBindFailureOnUnboundProtocols, ndis!Ndis::Initmode::CheckAllDriversRunning, ndis!ndisIsSystemBooting,
+   ndis!ndisBootDriverReinit, ndis!ndisDriverReinit, ndis!Ndis::BindEngine::{EndPolicyUpdates,ApplyBindChanges}.
+2. ndisMStartInitMode: after referencing the miniport it sets a byte flag in the miniport block, clears an event
+   (KeClearEvent) and calls NdisSetTimer on a timer field of the miniport block with the interval operand 0x7530 (30,000 ms) as an
+   immediate value (offset +0x51 of the function, "mov edx,7530h", then the call at +0x56). No call that reads a registry value is in
+   this function.
+3. ndisMInitializeInitMode: calls NdisInitializeTimer with ndisInitModeTimeoutDpc and stores the address of
+   ndisInitModeTimeoutWorkItem next to it.
+4. ndisInitModeTimeoutWorkItem: calls ndisNotifyBindFailureOnUnboundProtocols, then ndisMExitInitMode.
+5. ndisMExitInitMode: calls ndisCancelInitModeTimeoutTimer, Ndis::BindEngine::EndPolicyUpdates, Ndis::BindEngine::ApplyBindChanges
+   and ndisAoAcStart.
+6. ndisDriverReinit: calls ndisIfEnsureNsiInitialized and stores the current time (the 64-bit value at 0xFFFFF78000000014, the
+   kernel's interrupt time) in ndisBootFinishedTime. ndisBootDriverReinit registers ndisDriverReinit with
+   IoRegisterDriverReinitialization.
+7. ndisIsSystemBooting: returns 1 while ndisBootFinishedTime is 0, otherwise whether less than 0x23C34600 (600,000,000 x 100 ns =
+   60 s) has passed since it was stamped.
+8. Ndis::Initmode::CheckAllDriversRunning: a function with two loops over a list that returns a flag. What it is asked and by whom
+   was not read (its caller was not identified); that it answers "all drivers of the stack are running" is inferred from its name.
+
+What this does not show: which of the two ways out of the init mode (the 30 s time-out, or an earlier exit) a local-disk boot
+takes; that was not recorded. The runtime facts (the time-out work item calling the bind engine at 33.2 s) are in kd-k2.log and
+kd-digest.txt.

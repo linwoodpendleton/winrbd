@@ -1,0 +1,10 @@
+# host tests of Phase 5 part A, step 1 (the bind grace and the 60 s default), Linux box (WSL, Ubuntu 22.04.5, gcc, Debug, no clang, no sanitizers in ctest)
+# 1. windows/driver/tests/run_wsk_slot_test.sh gcc  (the pure half of the WSK shim: -O0 / -O2, plain and ASan + UBSan, -Werror)
+run_wsk_slot_test: gcc -O0 
+wrb_wsk_slot_test: 3960965 checks, 0 failed
+run_wsk_slot_test: gcc -O0 sanitizers
+wrb_wsk_slot_test: 3960965 checks, 0 failed
+run_wsk_slot_test: gcc -O2 
+wrb_wsk_slot_test: 3960965 checks, 0 failed
+run_wsk_slot_test: gcc -O2 sanitizers
+wrb_wsk_slot_test: 3960965 checks, 0 failed

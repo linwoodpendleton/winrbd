@@ -1,0 +1,13 @@
+Two tests of the ctest suite failed on the lab box: secure.live.dry (#170) and securelive.selftest (#243). Both run `harness/lab/secure-live.sh --selftest`
+(the whole script against stand-in ceph / rbd / systemctl / wr-rbd / wr-monprobe tools); neither touches the driver, the core or anything this part changed.
+
+What was seen, in the order it was done:
+ 1. ctest -LE lab on the tree of this part (-j8): 263 passed, 2 skipped (crypto.ct.valgrind: no Valgrind; winpe.selftest: no WinPE tools), 2 failed (the two above).
+ 2. `ctest -R 'secure.live.dry|securelive.selftest' --output-on-failure` again: both failed again, "selftest: 57 check(s) FAILED"; the first failing check is
+    "a full run exits 0 (127)" (exit status 127: a command was not found by a stand-in).
+ 3. `bash harness/lab/secure-live.sh --selftest` by hand on the tree of this part, and then on the tree of Phase 4 part C (the byte-identical script,
+    `md5sum` equal): the same 57 failed checks on both.
+Part B of Phase 4 recorded 267 of 267 passed on the same box. Why the self-test fails on the box now was not looked at (not the change under test).
+The first ctest run was also disturbed for about a minute by a second ctest that was started on the same build directory by mistake and killed; the counts above are of the run that was not killed.
+
+Cause, found in the review after Phase 5 part A step 2 (see run-20261216-p5b-review-host-tests): the self-test builds a PATH of stand-in tools without quoting it, and the WSL shell of the lab box inherits Windows PATH entries that hold spaces ("env: 'Files': No such file or directory", exit 127). With PATH=/usr/local/bin:/usr/bin:/bin:/usr/sbin:/sbin both tests pass.

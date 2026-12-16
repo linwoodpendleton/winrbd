@@ -875,51 +875,107 @@ static void test_random_machine(void)
 }
 
 
-/* The bound local address and its fallback (Phase 4 part C, design 29.4): three failed bound connects in a row give the address up, once and for good. */
+/* The bound local address and its fallback (Phase 4 part C, design 29.5; the grace of Phase 5 part A, design 30.2): bound failures count only from
+ * WRB_BIND_GRACE_MS after the adapter's start; three of them in a row after that give the address up, once and for good. */
 static void test_bind_policy(void)
 {
 	WRB_BIND_POLICY p;
 	unsigned i;
+	const uint64_t t0 = 7000u;                              /* the adapter's start on the engine's clock (any non-zero reading) */
+	const uint64_t late = t0 + (uint64_t)WRB_BIND_GRACE_MS; /* the first reading at which a failure counts */
 
-	/* no table address: nothing is bound, nothing is ever "given up" */
-	WrbBindInit(&p, 0);
+	CHECK(WRB_BIND_GRACE_MS == 45000u && WRB_BIND_FALLBACK_FAILS == 3u); /* owner decision of 2026-12-16 */
+
+	/* no table address: nothing is bound, nothing is ever "given up" (at any age) */
+	WrbBindInit(&p, 0, t0);
 	CHECK(!WrbBindUse(&p));
 	for (i = 0; i < 10; i++) {
-		CHECK(WrbBindNoteConnect(&p, 0, 0) == 0);
-		CHECK(WrbBindNoteConnect(&p, 1, 0) == 0); /* a bound completion that cannot happen without an address: still not a fallback */
+		CHECK(WrbBindNoteConnect(&p, 0, 0, late + i) == 0);
+		CHECK(WrbBindNoteConnect(&p, 1, 0, late + i) == 0); /* a bound completion that cannot happen without an address: still not a fallback */
 	}
 	CHECK(!WrbBindUse(&p) && !p.FellBack);
 
-	/* the table's address: bound until the third failure in a row, which is reported exactly once */
-	WrbBindInit(&p, 1);
+	/* the table's address: bound until the third failure in a row after the grace, which is reported exactly once */
+	WrbBindInit(&p, 1, t0);
 	CHECK(WrbBindUse(&p));
-	CHECK(WrbBindNoteConnect(&p, 1, 0) == 0 && WrbBindUse(&p));
-	CHECK(WrbBindNoteConnect(&p, 1, 0) == 0 && WrbBindUse(&p));
-	CHECK(WrbBindNoteConnect(&p, 1, 0) == 1);
+	CHECK(WrbBindNoteConnect(&p, 1, 0, late) == 0 && WrbBindUse(&p));
+	CHECK(WrbBindNoteConnect(&p, 1, 0, late + 900) == 0 && WrbBindUse(&p));
+	CHECK(WrbBindNoteConnect(&p, 1, 0, late + 1800) == 1);
 	CHECK(!WrbBindUse(&p) && p.FellBack);
 	for (i = 0; i < 20; i++) {
-		CHECK(WrbBindNoteConnect(&p, 1, 0) == 0); /* bound connects that were in flight: nothing more to say */
-		CHECK(WrbBindNoteConnect(&p, 0, 0) == 0);
-		CHECK(WrbBindNoteConnect(&p, 1, 1) == 0);
-		CHECK(!WrbBindUse(&p) && p.FellBack);     /* for good: a success does not bring the binding back */
+		CHECK(WrbBindNoteConnect(&p, 1, 0, late + 2000 + i) == 0); /* bound connects that were in flight: nothing more to say */
+		CHECK(WrbBindNoteConnect(&p, 0, 0, late + 2000 + i) == 0);
+		CHECK(WrbBindNoteConnect(&p, 1, 1, late + 2000 + i) == 0);
+		CHECK(!WrbBindUse(&p) && p.FellBack);                    /* for good: a success does not bring the binding back */
 	}
 
+	/* the grace: failures younger than it are not counted, however many (the interface has no address for about 30 s of every boot) */
+	WrbBindInit(&p, 1, t0);
+	for (i = 0; i < 100; i++) {
+		CHECK(WrbBindNoteConnect(&p, 1, 0, t0 + (uint64_t)i * 450u) == 0); /* 0 to 44.55 s: 100 failures */
+	}
+	CHECK(WrbBindUse(&p) && !p.FellBack && p.Fails == 0u);
+	CHECK(WrbBindNoteConnect(&p, 1, 0, late - 1u) == 0 && p.Fails == 0u);   /* one millisecond short */
+	CHECK(WrbBindNoteConnect(&p, 1, 0, late) == 0 && p.Fails == 1u);       /* the first one that counts */
+	CHECK(WrbBindNoteConnect(&p, 1, 0, late) == 0 && p.Fails == 2u);
+	CHECK(WrbBindNoteConnect(&p, 1, 0, late) == 1 && !WrbBindUse(&p));
+
+	/* the same boot as the logs of part C: failures every 0.9 s from 3 s, the interface answers at 37 s (a success), and nothing is ever given up */
+	WrbBindInit(&p, 1, 3000u);
+	for (i = 0; i < 40; i++) {
+		CHECK(WrbBindNoteConnect(&p, 1, 0, 3000u + (uint64_t)i * 900u) == 0);
+	}
+	CHECK(WrbBindNoteConnect(&p, 1, 1, 37000u) == 0 && WrbBindUse(&p) && !p.FellBack && p.Fails == 0u);
+	for (i = 0; i < 1000; i++) {
+		CHECK(WrbBindNoteConnect(&p, 1, 1, 38000u + (uint64_t)i * 1000u) == 0); /* later successes: still bound */
+	}
+	CHECK(WrbBindUse(&p) && !p.FellBack);
+
+	/* ... and the boot whose image has another address: the failures never stop, the fallback comes with the third one after the grace (about 48 s here) */
+	WrbBindInit(&p, 1, 3000u);
+	{
+		uint64_t t;
+		int fired = 0;
+		uint64_t fired_at = 0;
+
+		for (t = 3000u; t < 120000u && !fired; t += 900u) {
+			if (WrbBindNoteConnect(&p, 1, 0, t) == 1) {
+				fired = 1;
+				fired_at = t;
+			}
+		}
+		CHECK(fired && fired_at >= 3000u + WRB_BIND_GRACE_MS && fired_at <= 3000u + WRB_BIND_GRACE_MS + 3u * 900u);
+		CHECK(!WrbBindUse(&p) && p.FellBack);
+	}
+
+	/* a clock that reads before the start (it cannot, but the arithmetic must not wrap into a huge age) counts as age 0 */
+	WrbBindInit(&p, 1, t0);
+	for (i = 0; i < 10; i++) {
+		CHECK(WrbBindNoteConnect(&p, 1, 0, t0 - 1u - i) == 0);
+	}
+	CHECK(WrbBindNoteConnect(&p, 1, 0, 0u) == 0 && WrbBindUse(&p) && p.Fails == 0u);
+
+	/* a start at a large clock reading (a machine that has been up for weeks): the grace is still 45 s */
+	WrbBindInit(&p, 1, UINT64_MAX - 100000u);
+	CHECK(WrbBindNoteConnect(&p, 1, 0, UINT64_MAX - 100000u + 44999u) == 0 && p.Fails == 0u);
+	CHECK(WrbBindNoteConnect(&p, 1, 0, UINT64_MAX - 100000u + 45000u) == 0 && p.Fails == 1u);
+
 	/* a success in between starts the count again: two, a success, two more is not a fallback */
-	WrbBindInit(&p, 1);
-	CHECK(WrbBindNoteConnect(&p, 1, 0) == 0);
-	CHECK(WrbBindNoteConnect(&p, 1, 0) == 0);
-	CHECK(WrbBindNoteConnect(&p, 1, 1) == 0 && p.Fails == 0u);
-	CHECK(WrbBindNoteConnect(&p, 1, 0) == 0);
-	CHECK(WrbBindNoteConnect(&p, 1, 0) == 0 && WrbBindUse(&p));
-	CHECK(WrbBindNoteConnect(&p, 1, 0) == 1 && !WrbBindUse(&p));
+	WrbBindInit(&p, 1, t0);
+	CHECK(WrbBindNoteConnect(&p, 1, 0, late) == 0);
+	CHECK(WrbBindNoteConnect(&p, 1, 0, late) == 0);
+	CHECK(WrbBindNoteConnect(&p, 1, 1, late) == 0 && p.Fails == 0u);
+	CHECK(WrbBindNoteConnect(&p, 1, 0, late) == 0);
+	CHECK(WrbBindNoteConnect(&p, 1, 0, late) == 0 && WrbBindUse(&p));
+	CHECK(WrbBindNoteConnect(&p, 1, 0, late) == 1 && !WrbBindUse(&p));
 
 	/* a connect made without the address (wildcard) neither counts nor resets */
-	WrbBindInit(&p, 1);
-	CHECK(WrbBindNoteConnect(&p, 1, 0) == 0);
-	CHECK(WrbBindNoteConnect(&p, 0, 1) == 0 && p.Fails == 1u);
-	CHECK(WrbBindNoteConnect(&p, 0, 0) == 0 && p.Fails == 1u);
-	CHECK(WrbBindNoteConnect(&p, 1, 0) == 0);
-	CHECK(WrbBindNoteConnect(&p, 1, 0) == 1);
+	WrbBindInit(&p, 1, t0);
+	CHECK(WrbBindNoteConnect(&p, 1, 0, late) == 0);
+	CHECK(WrbBindNoteConnect(&p, 0, 1, late) == 0 && p.Fails == 1u);
+	CHECK(WrbBindNoteConnect(&p, 0, 0, late) == 0 && p.Fails == 1u);
+	CHECK(WrbBindNoteConnect(&p, 1, 0, late) == 0);
+	CHECK(WrbBindNoteConnect(&p, 1, 0, late) == 1);
 
 	/* what a completion says: success is OK in every state; a failure while connecting, or after the slot's own timeout, is a failure; our own cancel is not */
 	CHECK(WrbBindClassify(WRB_SS_CONNECTING, 0u, 0, 0) == WRB_BC_OK);
@@ -933,9 +989,9 @@ static void test_bind_policy(void)
 	CHECK(WrbBindClassify(WRB_SS_QUARANTINED, 1u, WRB_ERR_ETIMEDOUT, ((int32_t)0xC0000120)) == WRB_BC_IGNORE);
 
 	/* the counter saturates instead of wrapping (it cannot get there, but the arithmetic must not depend on it) */
-	WrbBindInit(&p, 1);
+	WrbBindInit(&p, 1, t0);
 	p.Fails = UINT32_MAX;
-	CHECK(WrbBindNoteConnect(&p, 1, 0) == 1 && p.Fails == UINT32_MAX);
+	CHECK(WrbBindNoteConnect(&p, 1, 0, late) == 1 && p.Fails == UINT32_MAX);
 }
 
 int main(void)

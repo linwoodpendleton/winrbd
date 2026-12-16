@@ -55,6 +55,7 @@ struct WRB_ENGINE {
 	wr_addr Allow[WRB_SLOT_ALLOW_MAX];   /* the configured monitors: the one loopback exception of the shim's address policy (5.5) */
 
 	wr_host_ops Host;            /* the core copies the table; kept for the lifetime anyway */
+	WRB_RANDOM Rand;             /* the random-byte reserve the host table draws from (wrb_hostops.h): filled by its own thread, so that CNG never runs on the engine thread */
 	PVOID ArenaMem;
 	SIZE_T ArenaBytes;
 	PVOID BulkMem;
@@ -90,6 +91,7 @@ struct WRB_ENGINE {
 	WRB_IO *BacklogTail;
 	ULONGLONG BacklogDeadlineMs; /* earliest IoTimeoutMs expiry among them (monotonic ms), WR_DEADLINE_NONE if none */
 	ULONGLONG NextDeadlineMs;    /* the core's and the shim's earliest deadline of the last run */
+	ULONGLONG NextStatsMs;       /* lab builds: when the driver's counters are printed next (WrbEngLabStats) */
 	LONG LastEpoch;              /* WrbIoOrphanEpoch at the last cancel scan */
 	wr_status TroubleStatus;     /* the last cluster-trouble event while no image was open: what an open that timed out should say */
 	BOOLEAN ImageDirty;          /* WR_EV_IMAGE arrived: look at the image */

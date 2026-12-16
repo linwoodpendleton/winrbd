@@ -1,0 +1,26 @@
+# the start types of the services around the boot NIC in the base Windows 11 IoT Enterprise LTSC 2024 (26100.1742), read in the throwaway debugger guest (same base image as the guest under test)
+# (Start: 0 boot, 1 system, 2 automatic, 3 manual, 4 disabled); the images of this part changed Afd (0), the NIC miniport e1i68x64 (0) and, in the experiments of design 30.4.5, the ones named there
+NDIS                   Start=0 Type=1 Group=NDIS Wrapper
+Tcpip                  Start=0 Type=1 Group=PNP_TDI Tag=3
+Tcpip6                 Start=3 Type=1 Tag=3 Dep=Tcpip
+NetBT                  Start=1 Type=1 Group=PNP_TDI Dep=Tdx,tcpip
+Ndisuio                Start=3 Type=1 Group=NDIS
+WFPLWFS                Start=0 Type=1 Group=PNP_TDI Dep=ndis
+MsLldp                 Start=2 Type=1 Group=NDIS
+Psched                 Start=1 Type=1 Group=NDIS
+NativeWifiP            Start=3 Type=1 Group=NDIS
+vwififlt               Start=1 Type=1 Group=NDIS
+vwifibus               Start=3 Type=1
+NdisCap                Start=1 Type=1 Group=NDIS
+NdisImPlatform         Start=3 Type=1
+Wanarp                 Start=3 Type=1 Group=NDIS
+rspndr                 Start=2 Type=1 Group=NDIS
+lltdio                 Start=2 Type=1 Group=NDIS
+tcpipreg               Start=2 Type=1 Dep=tcpip
+e1i68x64               Start=3 Type=1 Group=NDIS Tag=13
+Afd                    Start=1 Type=1 Group=PNP_TDI
+Tdx                    Start=1 Type=1 Group=PNP_TDI Tag=4 Dep=tcpip
+nsiproxy               Start=1 Type=1
+ndistapi               Start=3 Type=1 Group=NDIS
+ndiswan                Start=3 Type=1
+NdisVirtualBus         Start=3 Type=1

@@ -1,0 +1,88 @@
+# the debugger's own transcript is kd-k2.log; this is what the breakpoints of winrbd/harness/lab/p5/kd/at1.txt printed (System Uptime = the debugged kernel's clock)
+==== HIT CoalesceFilterAttachDuringBoot (first call)
+Debug session time: Wed Dec 16 07:04:53.421 2026 (UTC + 0:00)
+System Uptime: 0 days 0:00:33.232
+ # Child-SP          RetAddr               Call Site
+00 fffff988`ae1b1908 fffff803`13eb0dac     ndis!Ndis::BindRules::CoalesceFilterAttachDuringBoot
+01 fffff988`ae1b1910 fffff803`13eaff43     ndis!Ndis::BindRules::Apply+0x6c
+02 fffff988`ae1b1940 fffff803`13eafeee     ndis!Ndis::BindEngine::ApplyRules+0x23
+03 fffff988`ae1b1970 fffff803`13eaa63b     ndis!Ndis::BindEngine::EndPolicyUpdates+0xe
+04 fffff988`ae1b19a0 fffff803`13e9000c     ndis!ndisMExitInitMode+0x6b
+05 fffff988`ae1b19d0 fffff803`13dcca70     ndis!ndisInitModeTimeoutWorkItem+0x6c
+06 fffff988`ae1b1a10 fffff803`80109e32     ndis!ndisWorkItemHandler+0x10
+07 fffff988`ae1b1a40 fffff803`8025904a     nt!ExpWorkerThread+0x1b2
+08 fffff988`ae1b1bf0 fffff803`804741c4     nt!PspSystemThreadStartup+0x5a
+09 fffff988`ae1b1c40 00000000`00000000     nt!KiStartSystemThread+0x34
+
+==== HIT MakeOptionalFiltersMandatoryDuringBoot (first call)
+Debug session time: Wed Dec 16 07:04:53.421 2026 (UTC + 0:00)
+System Uptime: 0 days 0:00:33.232
+ # Child-SP          RetAddr               Call Site
+00 fffff988`ae1b1908 fffff803`13eb0dce     ndis!Ndis::BindRules::MakeOptionalFiltersMandatoryDuringBoot
+01 fffff988`ae1b1910 fffff803`13eaff43     ndis!Ndis::BindRules::Apply+0x8e
+02 fffff988`ae1b1940 fffff803`13eafeee     ndis!Ndis::BindEngine::ApplyRules+0x23
+03 fffff988`ae1b1970 fffff803`13eaa63b     ndis!Ndis::BindEngine::EndPolicyUpdates+0xe
+04 fffff988`ae1b19a0 fffff803`13e9000c     ndis!ndisMExitInitMode+0x6b
+05 fffff988`ae1b19d0 fffff803`13dcca70     ndis!ndisInitModeTimeoutWorkItem+0x6c
+06 fffff988`ae1b1a10 fffff803`80109e32     ndis!ndisWorkItemHandler+0x10
+07 fffff988`ae1b1a40 fffff803`8025904a     nt!ExpWorkerThread+0x1b2
+08 fffff988`ae1b1bf0 fffff803`804741c4     nt!PspSystemThreadStartup+0x5a
+09 fffff988`ae1b1c40 00000000`00000000     nt!KiStartSystemThread+0x34
+
+==== HIT BindEngine::ApplyBindChanges (first call)
+Debug session time: Wed Dec 16 07:04:53.421 2026 (UTC + 0:00)
+System Uptime: 0 days 0:00:33.233
+ # Child-SP          RetAddr               Call Site
+00 fffff988`ae1b1998 fffff803`13eaa64c     ndis!Ndis::BindEngine::ApplyBindChanges
+01 fffff988`ae1b19a0 fffff803`13e9000c     ndis!ndisMExitInitMode+0x7c
+02 fffff988`ae1b19d0 fffff803`13dcca70     ndis!ndisInitModeTimeoutWorkItem+0x6c
+03 fffff988`ae1b1a10 fffff803`80109e32     ndis!ndisWorkItemHandler+0x10
+04 fffff988`ae1b1a40 fffff803`8025904a     nt!ExpWorkerThread+0x1b2
+05 fffff988`ae1b1bf0 fffff803`804741c4     nt!PspSystemThreadStartup+0x5a
+06 fffff988`ae1b1c40 00000000`00000000     nt!KiStartSystemThread+0x34
+
+==== HIT ndisBindProtocol (first call: a protocol is bound to a miniport)
+Debug session time: Wed Dec 16 07:05:08.800 2026 (UTC + 0:00)
+System Uptime: 0 days 0:00:33.249
+ # Child-SP          RetAddr               Call Site
+00 fffff988`ae1b16a8 fffff803`13eaf307     ndis!ndisBindProtocol
+01 fffff988`ae1b16b0 fffff803`13eab4fb     ndis!Ndis::BindEngine::Iterate+0x877
+02 fffff988`ae1b1870 fffff803`13eab40b     ndis!Ndis::BindEngine::UpdateBindings+0xab
+03 fffff988`ae1b1920 fffff803`13eab273     ndis!Ndis::BindEngine::DispatchPendingWork+0x5b
+04 fffff988`ae1b1950 fffff803`13eaa64c     ndis!Ndis::BindEngine::ApplyBindChanges+0x73
+05 fffff988`ae1b19a0 fffff803`13e9000c     ndis!ndisMExitInitMode+0x7c
+06 fffff988`ae1b19d0 fffff803`13dcca70     ndis!ndisInitModeTimeoutWorkItem+0x6c
+07 fffff988`ae1b1a10 fffff803`80109e32     ndis!ndisWorkItemHandler+0x10
+08 fffff988`ae1b1a40 fffff803`8025904a     nt!ExpWorkerThread+0x1b2
+09 fffff988`ae1b1bf0 fffff803`804741c4     nt!PspSystemThreadStartup+0x5a
+0a fffff988`ae1b1c40 00000000`00000000     nt!KiStartSystemThread+0x34
+
+==== HIT ndisBootDriverReinit (NDIS registers its boot-driver reinitialization)
+Debug session time: Wed Dec 16 07:05:21.098 2026 (UTC + 0:00)
+System Uptime: 0 days 0:00:40.220
+ # Child-SP          RetAddr               Call Site
+00 fffff988`adc06868 fffff803`809dbf41     ndis!ndisBootDriverReinit
+01 fffff988`adc06870 fffff803`809dd276     nt!IopCallBootDriverReinitializationRoutines+0x61
+02 fffff988`adc068a0 fffff803`809da06c     nt!IopInitializeBootDrivers+0x692
+03 fffff988`adc06a40 fffff803`809d90bf     nt!IoInitSystemPreDrivers+0xf40
+04 fffff988`adc06b80 fffff803`804ca72b     nt!IoInitSystem+0x17
+05 fffff988`adc06bb0 fffff803`8025904a     nt!Phase1Initialization+0x3b
+06 fffff988`adc06bf0 fffff803`804741c4     nt!PspSystemThreadStartup+0x5a
+07 fffff988`adc06c40 00000000`00000000     nt!KiStartSystemThread+0x34
+
+==== HIT IopMarkBootPartition
+Debug session time: Wed Dec 16 07:05:25.510 2026 (UTC + 0:00)
+System Uptime: 0 days 0:00:40.223
+
+==== HIT ndisDriverReinit (the reinitialization routine of NDIS runs)
+Debug session time: Wed Dec 16 07:05:57.113 2026 (UTC + 0:00)
+System Uptime: 0 days 0:00:48.149
+ # Child-SP          RetAddr               Call Site
+00 fffff988`add2a908 fffff803`808f6cac     ndis!ndisDriverReinit
+01 fffff988`add2a910 fffff803`8035f251     nt!IopCallDriverReinitializationRoutines+0xad13c
+02 fffff988`add2a940 fffff803`8023fd4f     nt!PnpCompleteSystemStartProcess+0x2d
+03 fffff988`add2a980 fffff803`80109e32     nt!PnpDeviceActionWorker+0x57f
+04 fffff988`add2aa40 fffff803`8025904a     nt!ExpWorkerThread+0x1b2
+05 fffff988`add2abf0 fffff803`804741c4     nt!PspSystemThreadStartup+0x5a
+06 fffff988`add2ac40 00000000`00000000     nt!KiStartSystemThread+0x34
+

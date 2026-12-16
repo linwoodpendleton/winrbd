@@ -1,0 +1,130 @@
+P5-LAB setup INFO time service stopped
+P5-LAB setup INFO built C:\lab\p5\wrbverify.exe, 17408 bytes, sha256 B763CC83E5BFFE2AFA2C04AC9AC3447AB2ECA2E41F87AE8B2283E811BBD19C34
+P5-LAB setup INFO built C:\lab\p5\wrbmem.exe, 10240 bytes, sha256 EC28B4706170985766882F307D4D33FE3B3675DC08E1A21C6545FDA644C277C8
+P5-LAB setup PASS
+2026-12-16T12:48:12Z drive: clock offset guest minus box: 4.621 s
+2026-12-16T12:48:14Z drive: VM clock minus box: 2 s
+P5-LAB detach PASS pid 3876
+P5-LAB detach PASS pid 5088
+2026-12-16T12:53:07Z drive: PHASE baseline begin
+2026-12-16T12:53:07Z drive: settle 120 s
+2026-12-16T12:55:19Z drive: wv: 2026-12-16T12:55:20.444Z t=132 ops 63 MB/s 9.7 slowest 286 ms errors 0 mismatches 0 mapped ops 19532 scan blocks 2870 passes 0 total errors 0 total mismatches 0
+2026-12-16T12:55:31Z drive: clock offset guest minus box: 6.172 s
+2026-12-16T12:55:31Z drive: PHASE baseline end
+2026-12-16T12:55:32Z drive: PHASE osdkill-seed7 begin
+fault_inject: start seed=7 osds=6 mon_units=1 fsid=3e2ea2d5-e750-11f1-a548-525400771201
+fault_inject: fault n=1 kind=osdkill target=osd.4 pause=30 acted=35s recovery=34s late=0 rc=0
+state: the lab matches the snapshot taken before (fi-after)
+fault_inject: summary seed=7 osdkill=1 monkill=0 monclean=0 mon_restarts=0 outin=0 upmap=0 failed=0 late=0 max_recovery_s=34 late_max_over_s=0 recovery_limit_s=600 cli_retries=0 cli_retry_max_s=0 cli_recovered=0 cli_gave_up=0 quorum_waits=0 quorum_wait_max_s=0 quorum_gave_up=0
+fault_inject: finished with exit status 0 (restore: complete; state: as-before)
+2026-12-16T12:57:23Z drive: PHASE osdkill-seed7 end
+2026-12-16T12:57:23Z drive: settle 60 s
+2026-12-16T12:58:36Z drive: wv: 2026-12-16T12:58:36.803Z t=325 ops 80 MB/s 13.3 slowest 142 ms errors 0 mismatches 0 mapped ops 21971 scan blocks 6767 passes 0 total errors 0 total mismatches 0
+2026-12-16T12:58:49Z drive: clock offset guest minus box: 6.796 s
+2026-12-16T12:58:49Z drive: PHASE osdkill-seed19 begin
+fault_inject: start seed=19 osds=6 mon_units=1 fsid=3e2ea2d5-e750-11f1-a548-525400771201
+fault_inject: fault n=1 kind=osdkill target=osd.5 pause=30 acted=35s recovery=30s late=0 rc=0
+state: the lab matches the snapshot taken before (fi-after)
+fault_inject: summary seed=19 osdkill=1 monkill=0 monclean=0 mon_restarts=0 outin=0 upmap=0 failed=0 late=0 max_recovery_s=30 late_max_over_s=0 recovery_limit_s=600 cli_retries=0 cli_retry_max_s=0 cli_recovered=0 cli_gave_up=0 quorum_waits=0 quorum_wait_max_s=0 quorum_gave_up=0
+fault_inject: finished with exit status 0 (restore: complete; state: as-before)
+2026-12-16T13:00:37Z drive: PHASE osdkill-seed19 end
+2026-12-16T13:00:37Z drive: settle 60 s
+2026-12-16T13:01:49Z drive: wv: 2026-12-16T13:01:49.763Z t=516 ops 85 MB/s 13.2 slowest 162 ms errors 0 mismatches 0 mapped ops 20221 scan blocks 11183 passes 0 total errors 0 total mismatches 0
+2026-12-16T13:02:02Z drive: clock offset guest minus box: 6.862 s
+2026-12-16T13:02:02Z drive: PHASE monclean begin
+fault_inject: start seed=1 osds=6 mon_units=1 fsid=3e2ea2d5-e750-11f1-a548-525400771201
+fault_inject: fault n=1 kind=monclean target=mon.winrbd-p2-ceph pause=0 acted=2s recovery=7s late=0 rc=0
+state: the lab matches the snapshot taken before (fi-after)
+fault_inject: summary seed=1 osdkill=0 monkill=0 monclean=1 mon_restarts=1 outin=0 upmap=0 failed=0 late=0 max_recovery_s=7 late_max_over_s=0 recovery_limit_s=600 cli_retries=0 cli_retry_max_s=0 cli_recovered=0 cli_gave_up=0 quorum_waits=0 quorum_wait_max_s=0 quorum_gave_up=0
+fault_inject: finished with exit status 0 (restore: complete; state: as-before)
+2026-12-16T13:02:54Z drive: PHASE monclean end
+2026-12-16T13:02:54Z drive: settle 60 s
+2026-12-16T13:04:06Z drive: wv: 2026-12-16T13:04:07.362Z t=652 ops 86 MB/s 13.9 slowest 144 ms errors 0 mismatches 0 mapped ops 21645 scan blocks 13930 passes 0 total errors 0 total mismatches 0
+2026-12-16T13:04:20Z drive: clock offset guest minus box: 6.834 s
+2026-12-16T13:04:20Z drive: PHASE monkill begin
+fault_inject: start seed=5 osds=6 mon_units=1 fsid=3e2ea2d5-e750-11f1-a548-525400771201
+fault_inject: fault n=1 kind=monkill target=mon.winrbd-p2-ceph pause=0 acted=12s recovery=6s late=0 rc=0
+state: the lab matches the snapshot taken before (fi-after)
+fault_inject: summary seed=5 osdkill=0 monkill=1 monclean=0 mon_restarts=1 outin=0 upmap=0 failed=0 late=0 max_recovery_s=6 late_max_over_s=0 recovery_limit_s=600 cli_retries=0 cli_retry_max_s=0 cli_recovered=0 cli_gave_up=0 quorum_waits=0 quorum_wait_max_s=0 quorum_gave_up=0
+fault_inject: finished with exit status 0 (restore: complete; state: as-before)
+2026-12-16T13:05:21Z drive: PHASE monkill end
+2026-12-16T13:05:21Z drive: settle 60 s
+2026-12-16T13:06:34Z drive: wv: 2026-12-16T13:06:34.990Z t=798 ops 74 MB/s 11.4 slowest 144 ms errors 0 mismatches 0 mapped ops 19643 scan blocks 17161 passes 0 total errors 0 total mismatches 0
+2026-12-16T13:06:47Z drive: clock offset guest minus box: 6.711 s
+2026-12-16T13:06:47Z drive: PHASE outin begin
+      |  pg_upmap_primaries []
+      |  config global//container_image=quay.io/ceph/ceph@sha256:4337ac8ac81d40df136e5eac92ca53bb52360a5e039f3d1f7935e729eb5ef42c
+      |  config global//osd_pool_default_size=2
+fault_inject: summary seed=7 osdkill=0 monkill=0 monclean=0 mon_restarts=0 outin=1 upmap=0 failed=0 late=0 max_recovery_s=92 late_max_over_s=0 recovery_limit_s=600 cli_retries=0 cli_retry_max_s=0 cli_recovered=0 cli_gave_up=0 quorum_waits=0 quorum_wait_max_s=0 quorum_gave_up=0
+fault_inject: finished with exit status 3 (restore: complete; state: CHANGED)
+2026-12-16T13:17:23Z drive: PHASE outin end
+2026-12-16T13:17:23Z drive: settle 60 s
+2026-12-16T13:18:35Z drive: wv: 2026-12-16T13:18:36.252Z t=1508 ops 68 MB/s 10.6 slowest 162 ms errors 0 mismatches 0 mapped ops 20708 scan blocks 31839 passes 0 total errors 0 total mismatches 0
+2026-12-16T13:18:49Z drive: clock offset guest minus box: 6.930 s
+2026-12-16T13:18:49Z drive: PHASE upmap begin
+fault_inject: start seed=7 osds=6 mon_units=1 fsid=3e2ea2d5-e750-11f1-a548-525400771201
+fault_inject: fault n=1 kind=upmap target=pg.3.6 pause=28 acted=33s recovery=7s late=0 rc=0
+state: the lab matches the snapshot taken before (fi-after)
+fault_inject: summary seed=7 osdkill=0 monkill=0 monclean=0 mon_restarts=0 outin=0 upmap=1 failed=0 late=0 max_recovery_s=7 late_max_over_s=0 recovery_limit_s=600 cli_retries=0 cli_retry_max_s=0 cli_recovered=0 cli_gave_up=0 quorum_waits=0 quorum_wait_max_s=0 quorum_gave_up=0
+fault_inject: finished with exit status 0 (restore: complete; state: as-before)
+2026-12-16T13:20:14Z drive: PHASE upmap end
+2026-12-16T13:20:14Z drive: settle 60 s
+2026-12-16T13:21:26Z drive: wv: 2026-12-16T13:21:27.064Z t=1677 ops 81 MB/s 12.5 slowest 240 ms errors 0 mismatches 0 mapped ops 21113 scan blocks 35465 passes 1 total errors 0 total mismatches 0
+2026-12-16T13:21:39Z drive: clock offset guest minus box: 6.655 s
+2026-12-16T13:21:39Z drive: PHASE reweight begin
+reweighted item id 2 name 'osd.2' to 0.003 in crush map
+reweighted item id 2 name 'osd.2' to 0.01169 in crush map
+reweighted item id 2 name 'osd.2' to 0.003 in crush map
+reweighted item id 2 name 'osd.2' to 0.01169 in crush map
+2026-12-16T13:25:00Z drive: PHASE reweight end
+2026-12-16T13:25:00Z drive: settle 60 s
+2026-12-16T13:26:13Z drive: wv: 2026-12-16T13:26:14.158Z t=1961 ops 81 MB/s 12.4 slowest 130 ms errors 0 mismatches 0 mapped ops 22419 scan blocks 40750 passes 1 total errors 0 total mismatches 0
+2026-12-16T13:26:26Z drive: clock offset guest minus box: 6.510 s
+2026-12-16T13:26:26Z drive: PHASE osdreplace begin
+marked out osd.5. 
+Removed osd.5 from host 'winrbd-p2-ceph'
+purged osd.5
+zap successful for /dev/vdh on winrbd-p2-ceph
+Error: Device /dev/vdh is present but unavailable for OSD creation. Reason: Has a FileSystem, Insufficient space (<10 extents) on vgs, LVM detected
+2026-12-16T13:39:16Z drive: PHASE osdreplace end
+2026-12-16T13:39:16Z drive: settle 60 s
+2026-12-16T13:40:29Z drive: wv: 2026-12-16T13:40:30.183Z t=2807 ops 80 MB/s 12.9 slowest 161 ms errors 0 mismatches 0 mapped ops 20121 scan blocks 58591 passes 1 total errors 0 total mismatches 0
+2026-12-16T13:40:42Z drive: clock offset guest minus box: 6.836 s
+2026-12-16T13:40:42Z drive: PHASE ticket begin
+60.000000
+60.000000
+3600.000000
+2026-12-16T13:48:50Z drive: PHASE ticket end
+2026-12-16T13:48:51Z drive: settle 90 s
+2026-12-16T13:50:33Z drive: wv: 2026-12-16T13:50:33.379Z t=3404 ops 75 MB/s 10.8 slowest 150 ms errors 0 mismatches 0 mapped ops 19824 scan blocks 71944 passes 2 total errors 0 total mismatches 0
+2026-12-16T13:50:46Z drive: clock offset guest minus box: 6.629 s
+2026-12-16T13:50:47Z drive: PHASE netem-delay50 begin
+2026-12-16T13:51:49Z drive: PHASE netem-delay50 end
+2026-12-16T13:51:49Z drive: settle 60 s
+2026-12-16T13:53:01Z drive: wv: 2026-12-16T13:53:02.321Z t=3543 ops 79 MB/s 11.6 slowest 162 ms errors 0 mismatches 0 mapped ops 20496 scan blocks 73881 passes 2 total errors 0 total mismatches 0
+2026-12-16T13:53:15Z drive: clock offset guest minus box: 6.898 s
+2026-12-16T13:53:15Z drive: PHASE netem-loss3 begin
+2026-12-16T13:54:17Z drive: PHASE netem-loss3 end
+2026-12-16T13:54:17Z drive: settle 60 s
+2026-12-16T13:55:29Z drive: wv: 2026-12-16T13:55:30.458Z t=3668 ops 69 MB/s 11.0 slowest 172 ms errors 0 mismatches 0 mapped ops 19669 scan blocks 75725 passes 2 total errors 0 total mismatches 0
+2026-12-16T13:55:43Z drive: clock offset guest minus box: 6.842 s
+2026-12-16T13:55:43Z drive: PHASE netem-reorder begin
+2026-12-16T13:56:45Z drive: PHASE netem-reorder end
+2026-12-16T13:56:45Z drive: settle 60 s
+2026-12-16T13:57:58Z drive: wv: 2026-12-16T13:57:59.030Z t=3815 ops 79 MB/s 12.1 slowest 128 ms errors 0 mismatches 0 mapped ops 19724 scan blocks 77810 passes 2 total errors 0 total mismatches 0
+2026-12-16T13:58:13Z drive: clock offset guest minus box: 7.523 s
+2026-12-16T13:58:13Z drive: PHASE netem-outage10 begin
+2026-12-16T13:58:25Z drive: PHASE netem-outage10 end
+2026-12-16T13:58:25Z drive: settle 60 s
+2026-12-16T13:59:38Z drive: wv: 2026-12-16T13:59:38.757Z t=3901 ops 67 MB/s 9.9 slowest 260 ms errors 0 mismatches 0 mapped ops 19771 scan blocks 79585 passes 2 total errors 0 total mismatches 0
+2026-12-16T13:59:52Z drive: clock offset guest minus box: 6.998 s
+2026-12-16T13:59:52Z drive: PHASE netem-outage20 begin
+2026-12-16T14:00:14Z drive: PHASE netem-outage20 end
+2026-12-16T14:00:14Z drive: settle 60 s
+2026-12-16T14:01:27Z drive: wv: 2026-12-16T14:01:28.379Z t=3988 ops 57 MB/s 9.6 slowest 365 ms errors 0 mismatches 0 mapped ops 20148 scan blocks 81295 passes 2 total errors 0 total mismatches 0
+2026-12-16T14:01:41Z drive: clock offset guest minus box: 6.920 s
+2026-12-16T14:01:43Z drive: PHASE finish begin
+2026-12-16T14:06:16Z drive: clock offset guest minus box: 5.299 s
+2026-12-16T14:05:01.330Z RESULT ops 294574 bytes 48225845248 blocks written 369967 blocks verified 365901 scan blocks 81834 scan passes 3 mapped ops 92345065 errors 0 mismatches 0 (mapped 0) final-check problems 0
+2026-12-16T14:06:19Z drive: PHASE finish end
+2026-12-16T14:06:19Z drive: H2 drive done

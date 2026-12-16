@@ -19,6 +19,12 @@
 #                          cold start from a cleanly stopped system; the time is in shutdown.txt. Without it the guest is stopped like a power cut)
 #            --kd-socket PATH (Phase 4 part C: COM1 is a CLIENT of this unix socket, which a second guest serves (../p3b/w11.sh with W11_KD_SOCKET, started first): the kernel debugger runs there: the guest's
 #                          BCD must have been made with `p4b-image.sh --kd`; the firmware's COM1 text then goes to the debugger, and iPXE's console is read from COM2's driver.log as usual)
+#            --login PWFILE (Phase 5 part A, design 30.3): after the facts were collected, log in AT THE CONSOLE: the screen sampler gets the key script of keys.cmd (a frame of the lock screen, a key to
+#                          leave it, a frame of the sign-in, the password typed from PWFILE (a mode-600 file on this box: it is read by the sampler, never logged or copied), Enter, a frame of the desktop, and
+#                          one more later); guest/login-facts.ps1 then says over ssh whether a console session of that user is active with a shell. The frames are in shots/ (01 to 04)
+#            --extra SCRIPT[,SCRIPT...] (Phase 5 part A) more guest scripts of this tree's harness/lab/p5/guest or p4/guest, copied into the guest and run over ssh right after the collect; each output goes to guest/<script name>.txt
+#            --drive SCRIPT [--drive-secs N] (Phase 5 part A step 2) a host-side bash script that drives the running guest for at most N seconds (workloads over ssh, faults on the lab cluster), its environment names the
+#                          way in (P5_SSH_PORT, P5_KEY, P5_GUEST_USER, P5_OUT, P5_QMP, P5_PIDF, P5_NAME, P5_SECS, P5_HERE); its output is drive.log in DIR
 #            --hold S (after the first collect, wait S seconds and collect again)  --no-shm (ivshmem mode without the shared memory device: the control)  --label TEXT
 # Output in DIR: command.txt, serial1.log (COM1), driver.log (COM2: the lab-serial driver's lines, each with the time since boot), shots/*.png,
 # shots/shots.txt, shots/qmp-events.txt, guest/ (when ssh answered). Nothing else is kept; the disk is the caller's to delete.
@@ -26,16 +32,17 @@ set -u -o pipefail
 HERE=$(cd "$(dirname "$0")" && pwd)
 . "$HERE/../p3b/lib.sh"
 p3b_need_box
-ipxe_opts=() image="" user="" keyf="" ipxe_dir="$P3B_RAM/p4/q/ipxe" ip=10.77.0.97 hold=0 shutdown=0 noshm=0 kdsock="" mode="" disk="" out="" secs=900 every=3 mem=8192 cpus=4 label=""
+extra="" login="" drive="" drivesecs=0 ipxe_opts=() image="" user="" keyf="" ipxe_dir="$P3B_RAM/p4/q/ipxe" ip=10.77.0.97 hold=0 shutdown=0 noshm=0 kdsock="" mode="" disk="" out="" secs=900 every=3 mem=8192 cpus=4 label=""
 while [ $# -gt 0 ]; do case $1 in
   --mode) mode=$2; shift 2;; --disk) disk=$2; shift 2;; --out) out=$2; shift 2;; --secs) secs=$2; shift 2;; --every) every=$2; shift 2;;
   --opt) ipxe_opts+=(--opt "$2"); shift 2;; --image) image=$2; shift 2;; --user) user=$2; shift 2;; --key-file) keyf=$2; shift 2;; --ipxe-dir) ipxe_dir=$2; shift 2;; --ip) ip=$2; shift 2;;
-  --no-shm) noshm=1; shift;; --kd-socket) kdsock=$2; shift 2;; --hold) hold=$2; shift 2;; --shutdown) shutdown=$2; shift 2;; --mem) mem=$2; shift 2;; --cpus) cpus=$2; shift 2;; --label) label=$2; shift 2;;
+  --no-shm) noshm=1; shift;; --kd-socket) kdsock=$2; shift 2;; --hold) hold=$2; shift 2;; --shutdown) shutdown=$2; shift 2;; --mem) mem=$2; shift 2;; --cpus) cpus=$2; shift 2;; --label) label=$2; shift 2;; --login) login=$2; shift 2;; --drive) drive=$2; shift 2;; --drive-secs) drivesecs=$2; shift 2;; --extra) extra=$2; shift 2;;
   *) p3b_die "unknown option $1";; esac; done
 [ -n "$mode" ] && [ -n "$out" ] && { [ -n "$disk" ] || [ "$mode" = pxe ]; } || p3b_die "usage: see the header"
 [[ $secs =~ ^[0-9]{1,6}$ && $hold =~ ^[0-9]{1,6}$ && $every =~ ^[0-9]{1,4}$ ]] || p3b_die "--secs, --hold and --every are whole numbers of seconds"
 # the cap counts everything a run can wait for: the poll (secs), the pause between the two collects (hold) and up to two 300 s collects plus the ssh probe
-[ $(( secs + hold + 700 )) -le 10800 ] || p3b_die "a guest run is capped at 3 hours: --secs + --hold + 700 s (two collects) must be at most 10800"
+[[ $drivesecs =~ ^[0-9]{1,6}$ ]] || p3b_die "--drive-secs is a whole number of seconds"
+[ $(( secs + hold + drivesecs + 700 )) -le 10800 ] || p3b_die "a guest run is capped at 3 hours: --secs + --hold + 700 s (two collects) must be at most 10800 (--drive-secs counts too)"
 [ "$mem" -le 16384 ] || p3b_die "--mem above 16384"
 if [ "$mode" != pxe ]; then
     case $(readlink -f "$disk") in "$P3B_RAM"/*) ;; *) p3b_die "the disk must be below $P3B_RAM";; esac
@@ -125,6 +132,11 @@ while p3b_pid_alive "$PIDF" "$NAME"; do
         scp -q -i "$KEY" -P "$PORT" -o IdentitiesOnly=yes -o BatchMode=yes -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null -o LogLevel=ERROR "$HERE/guest/collect.ps1" "$GUEST_USER"@127.0.0.1:C:/lab/p4/collect.ps1 2>/dev/null || true
         timeout 300 ssh "${SSH_OPTS[@]}" "$GUEST_USER"@127.0.0.1 'powershell -NoProfile -ExecutionPolicy Bypass -File C:\lab\p4\collect.ps1' > "$out/guest/collect.txt" 2>&1 || true
         echo "ssh answered at $t s; facts collected" > "$out/stop-reason.txt"
+        for x in ${extra//,/ }; do
+            xf=$HERE/guest/$x; [ -f "$xf" ] || xf=$HERE/../p5/guest/$x; [ -f "$xf" ] || continue
+            scp -q -i "$KEY" -P "$PORT" -o IdentitiesOnly=yes -o BatchMode=yes -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null -o LogLevel=ERROR "$xf" "$GUEST_USER"@127.0.0.1:C:/lab/p4/"$x" 2>/dev/null || true
+            timeout 600 ssh "${SSH_OPTS[@]}" "$GUEST_USER"@127.0.0.1 "powershell -NoProfile -ExecutionPolicy Bypass -File C:\\lab\\p4\\$x" > "$out/guest/${x%.ps1}.txt" 2>&1 || true
+        done
         if [ "$hold" -gt 0 ]; then    # a second look HOLD seconds after the first (the disk of a late attach, the address of a NIC)
             sleep "$hold"; timeout 300 ssh "${SSH_OPTS[@]}" "$GUEST_USER"@127.0.0.1 'powershell -NoProfile -ExecutionPolicy Bypass -File C:\lab\p4\collect.ps1' > "$out/guest/collect2.txt" 2>&1 || true
             echo "ssh answered at $t s; facts collected, and again $hold s later" > "$out/stop-reason.txt"
@@ -136,6 +148,26 @@ while p3b_pid_alive "$PIDF" "$NAME"; do
     fi
     sleep 3
 done
+if [ -n "$drive" ] && [ "$sshok" = 1 ] && p3b_pid_alive "$PIDF" "$NAME"; then
+    # Phase 5 part A step 2 (design 30.9): a host-side script drives the running guest (workloads over ssh, faults on the lab cluster) for at most --drive-secs; the guest is
+    # stopped as usual afterwards. The script gets the way into the guest in its environment and writes into $out; its output is $out/drive.log.
+    [ -f "$drive" ] || p3b_die "--drive: no script $drive"
+    echo "drive start $(date -u +%FT%TZ)" > "$out/drive-times.txt"
+    P5_SSH_PORT=$PORT P5_KEY=$KEY P5_GUEST_USER=$GUEST_USER P5_OUT=$out P5_QMP=$QMP P5_PIDF=$PIDF P5_NAME=$NAME P5_SECS=$drivesecs P5_HERE=$HERE \
+        timeout "$(( drivesecs + 300 ))" bash "$drive" > "$out/drive.log" 2>&1
+    drc=$?
+    echo "drive end $(date -u +%FT%TZ), exit $drc" >> "$out/drive-times.txt"
+fi
+if [ -n "$login" ] && [ "$sshok" = 1 ] && p3b_pid_alive "$PIDF" "$NAME"; then
+    [ -f "$login" ] && [ "$(stat -c %a "$login")" = 600 ] || p3b_die "--login: $login must be a mode-600 file"
+    # the frame sampler owns the one QMP connection: it takes this script (shots.py: keys.cmd) and keeps taking frames while it runs; the password file is read there
+    printf '%s\n' 'wait 3' 'shot 01-lock-screen' 'key spc' 'wait 8' 'shot 02-signin' "typefile $login" 'key ret' 'wait 40' 'shot 03-desktop' 'wait 25' 'shot 04-desktop-later' > "$out/shots/keys.cmd"
+    for _ in $(seq 1 120); do [ "$(wc -l < "$out/shots/keys.done" 2>/dev/null || echo 0)" -ge 11 ] && break; sleep 2; done
+    scp -q -i "$KEY" -P "$PORT" -o IdentitiesOnly=yes -o BatchMode=yes -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null -o LogLevel=ERROR "$HERE/guest/login-facts.ps1" "$GUEST_USER"@127.0.0.1:C:/lab/p4/login-facts.ps1 2>/dev/null || true
+    timeout 120 ssh "${SSH_OPTS[@]}" "$GUEST_USER"@127.0.0.1 'powershell -NoProfile -ExecutionPolicy Bypass -File C:\lab\p4\login-facts.ps1' > "$out/guest/login-facts.txt" 2>&1 || true
+    cp "$out/shots/keys.done" "$out/login-keys.txt" 2>/dev/null || true
+    rm -f "$out/shots/keys.cmd.taken"
+fi
 if [ "$shutdown" -gt 0 ] && [ "$sshok" = 1 ] && p3b_pid_alive "$PIDF" "$NAME"; then
     ts=$(date +%s)
     timeout 25 ssh "${SSH_OPTS[@]}" "$GUEST_USER"@127.0.0.1 'shutdown /s /t 0' >/dev/null 2>&1 || true

@@ -1,0 +1,16 @@
+run: x1-boot2
+events read: 8999
+driver log: first connect finished at 3.339 s, first successful connect at 8.639 s
+(trace clock: seconds from the first event of the AutoLogger session, which starts a little over a second after the driver's clock starts: the matching is by events, below)
+  trace    1.687 s  NDIS: the first miniport filter module Attaching           Filter {1357e00b-f926-11f1-ac91-806e6f6e6963} entering state Att
+  trace    1.803 s  NDIS: the first module Pausing again = the protocol binding starts Filter {1357e00c-f926-11f1-ac91-806e6f6e6963} entering state Pau
+  trace    1.811 s  TCPIP: Bind started (IPv4, a NIC)                          Framing: Interface change in progress. Interface: 5. Address Fam
+  trace    1.819 s  TCPIP: Address addition 10.77.0.97 (tentative: DAD starts) IP: Address addition. Address = 10.77.0.97 , Interface = 5, Comp
+  trace    5.645 s  TCPIP: Address DAD successful 10.77.0.97                   IP: Address DAD successful. Address = 10.77.0.97 , Interface = 5
+  trace    6.070 s  TCPIP: the first route lookup for the cluster 10.77.0.10 from 10.77.0.97 IP: RouteLookup - API: IppFindNextHopAtDpcHelper DstAddr: 10.77.
+  driver clock  8.639 s  first successful connect of the driver (its log; the driver's connect loop runs about once per 0.9 s)
+
+  attach -> the binding starts: 0.116 s
+  DAD of the static address: 3.826 s
+  the binding starts -> the first route lookup for the cluster: 4.267 s
+  => the trace clock + 2.57 s is about the driver's clock (first route lookup matched to the driver's first successful connect; the connect loop's period makes this good to about 1 s)

@@ -1,0 +1,12 @@
+run: c1-local
+events read: 8471
+driver log: first connect finished at None s, first successful connect at None s
+(trace clock: seconds from the first event of the AutoLogger session, which starts a little over a second after the driver's clock starts: the matching is by events, below)
+  trace    1.684 s  NDIS: the first miniport filter module Attaching           Filter {9bc616c1-f91a-11f1-ac90-806e6f6e6963} entering state Att
+  trace    5.248 s  NDIS: the first module Pausing again = the protocol binding starts Filter {9bc616c2-f91a-11f1-ac90-806e6f6e6963} entering state Pau
+  trace    5.254 s  TCPIP: Bind started (IPv4, a NIC)                          Framing: Interface change in progress. Interface: 5. Address Fam
+  trace    5.262 s  TCPIP: Address addition 10.77.0.97 (tentative: DAD starts) IP: Address addition. Address = 10.77.0.97 , Interface = 5, Comp
+  trace    8.704 s  TCPIP: Address DAD successful 10.77.0.97                   IP: Address DAD successful. Address = 10.77.0.97 , Interface = 5
+
+  attach -> the binding starts: 3.564 s
+  DAD of the static address: 3.442 s

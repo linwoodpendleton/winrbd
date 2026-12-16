@@ -1077,6 +1077,7 @@ static void table_config(WRB_CONFIG *c, int with_key)
 {
 	WrbConfigDefaults(c);
 	c->Flags |= WRB_CF_FROM_HANDOFF;
+	c->AttachWaitMs = WRB_DEFAULT_BOOT_ATTACH_WAIT_MS; /* as WrbConfigFromHandoff leaves it (design 30.1) */
 	strcpy(c->Cluster.user, "winrbd-boot");
 	strcpy(c->Pool, "winrbd-boot");
 	strcpy(c->Image, "p4-w11");
@@ -1123,7 +1124,7 @@ static void test_overlay(void)
 	table_config(&c, 0);
 	WRT_CHECK(overlay(&c, &why) == STATUS_SUCCESS);
 	WRT_CHECK((c.Flags & WRB_CF_KEY_PRESENT) != 0 && g_queries == 7 && strcmp(g_order[6], "Key") == 0);
-	WRT_CHECK(c.AttachWaitMs == 0 && c.OpenTimeoutMs == WRB_DEFAULT_OPEN_TIMEOUT_MS); /* absent options: the defaults stay */
+	WRT_CHECK(c.AttachWaitMs == WRB_DEFAULT_BOOT_ATTACH_WAIT_MS && c.OpenTimeoutMs == WRB_DEFAULT_OPEN_TIMEOUT_MS); /* absent options: the defaults stay */
 	WRT_CHECK(WrbConfigValidate(&c) == WR_OK);
 	WrbConfigWipe(&c);
 
@@ -1138,7 +1139,7 @@ static void test_overlay(void)
 	/* no Parameters key at all: nothing is read beyond Enable, the table's configuration is as it was */
 	reg_reset();
 	table_config(&c, 1);
-	WRT_CHECK(overlay(&c, &why) == STATUS_SUCCESS && g_queries == 1 && c.AttachWaitMs == 0);
+	WRT_CHECK(overlay(&c, &why) == STATUS_SUCCESS && g_queries == 1 && c.AttachWaitMs == WRB_DEFAULT_BOOT_ATTACH_WAIT_MS);
 	WrbConfigWipe(&c);
 
 	/* disabled */

@@ -1,0 +1,26 @@
+# Repo checks of the tree after the review of Phase 5 part A step 2 (Linux side of the lab box)
+== shellcheck -x -S warning on 13 changed or new scripts
+rc=0
+== windows/build/check-driver-sources.sh
+check-driver-sources: clean
+rc=0
+== python compile (py_compile)
+ok harness/lab/p4/shots.py
+ok harness/lab/p5/etw-digest.py
+ok harness/lab/p5/h-analyze.py
+ok harness/lab/p5/h-perf.py
+== markdown relative links in the changed .md files
+md files 7 broken links 0
+== git diff --check on the tracked changed files (the tree here is a copy with the repository)
+(run with git on the working tree: `git diff --check` printed nothing, exit 0; the new files are covered by the trailing-whitespace scan below)
+== trailing whitespace in new non-result files
+(none above = clean)
+== secret scan (private keys, long base64 keys, passwords, tokens) over all 576 changed or new files
+harness/test/test_win_config_reg.c:114:#define KEY_B64 "AQAA8VNlAAAAABAAAAECAwQFBgcICQoLDA0ODw=="
+(only the test vector KEY_B64 of harness/test/test_win_config_reg.c, present in the last commit, is expected above)
+== lab user, lab host addresses and host paths
+(none above = clean)
+== wording scan (assistant and process words)
+(none above = clean; one earlier hit, the word "taskbar" in a paragraph of section 30.3, is not a process word)
+== binaries (sys exe dll pdb cat msi cab etl dmp pfx cer raw qcow2) anywhere in the tree
+(none above = clean)

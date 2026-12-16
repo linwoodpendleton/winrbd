@@ -1,0 +1,25 @@
+samples: 534 in all, 451 with less than 400 MiB of free physical memory (12/16/2026 15:42:57.651 .. 12/16/2026 16:23:28.740)
+counter                                                         mean       p95       max                p.mean     p.p95     p.max
+Memory\Available MBytes                                       368.62   1808.00   2221.00                135.83    250.00    393.00
+Memory\Committed Bytes                                     5850030041.65 6978179072.00 7149395968.00             6629328428.27 7012933632.00 7149395968.00
+Memory\Commit Limit                                        11804307456.00 11804307456.00 11804307456.00             11804307456.00 11804307456.00 11804307456.00
+Memory\Pages Input/sec                                       1054.35   2525.17  19564.42               1062.55   2234.34   4816.81
+Memory\Pages Output/sec                                       169.39    825.58   2773.75                184.20    825.58   2773.75
+Memory\Page Reads/sec                                         124.60    243.95    458.39                132.14    240.10    458.39
+Memory\Page Writes/sec                                          1.28      3.80     10.83                  1.43      3.68     10.83
+Memory\Page Faults/sec                                      18212.27  32175.15  69531.90              17143.48  25804.25  69531.90
+Paging File(_Total)\% Usage                                     3.57      8.26      8.65                  4.07      8.32      8.65
+Paging File(_Total)\% Usage Peak                                7.24      8.70      8.70                  8.07      8.70      8.70
+PhysicalDisk(_Total)\Disk Reads/sec                           157.49    308.13    390.87                170.83    309.92    390.87
+PhysicalDisk(_Total)\Disk Writes/sec                           26.19     39.89    114.08                 25.75     38.03     53.80
+PhysicalDisk(_Total)\Disk Read Bytes/sec                   7997297.62 12118068.27 20601505.28             8703725.78 12243991.58 20601505.28
+PhysicalDisk(_Total)\Disk Write Bytes/sec                  4688330.25 13449832.21 19365256.24             4112212.07 6660663.38 19365256.24
+PhysicalDisk(_Total)\Avg. Disk sec/Read                         0.14      0.37      2.69                  0.08      0.16      0.70
+PhysicalDisk(_Total)\Avg. Disk sec/Write                        0.09      0.21      1.87                  0.08      0.20      1.87
+PhysicalDisk(_Total)\Current Disk Queue Length                 14.13     30.00     74.00                 15.24     30.00     74.00
+Processor(_Total)\% Processor Time                             97.46    100.00    100.00                 98.98    100.00    100.00
+
+driver, first: [3993 ms] winrbd: stats io: state 1 acquired 0 poolempty 0 backpressure 0 orphaned 0 completed 0 refused 0 free 256 of 256
+driver, last:  [3268156 ms] winrbd: stats io: state 3 acquired 576329 poolempty 0 backpressure 297457 orphaned 0 completed 576311 refused 0 free 238 of 256
+driver counters, highest (lowest for the reserve) over the run: backpressure 297457, bounce large high 8, bounce small high 61, conns high 7, orphaned 0, poolempty 0, random lowest 1808, random refused 0, refused 0
+driver: I/O contexts acquired in all: 576329

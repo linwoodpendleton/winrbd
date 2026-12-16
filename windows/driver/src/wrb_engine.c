@@ -194,6 +194,7 @@ static BOOLEAN WrbEngTeardown(WRB_ENGINE *Eng)
 		ExFreePoolWithTag(Eng->BulkMem, WRB_TAG_BULK);
 		Eng->BulkMem = NULL;
 	}
+	WrbRandomStop(&Eng->Rand); /* the client is gone: nothing draws from the reserve any more; joins the refill thread, wipes the ring */
 	return Pin;
 }
 
@@ -264,7 +265,12 @@ _Use_decl_annotations_ NTSTATUS WrbEngineCreate(PVOID HwExtension, WRB_CONFIG *C
 		Eng->Allow[Eng->AllowCount++] = Cfg->Cluster.mons[I];
 	}
 
-	WrbHostOpsInit(&Eng->Host);
+	/* The random-byte reserve, filled now; the core's creation below still draws from CNG directly (this is the attach thread, nothing pages through this disk yet). */
+	Status = WrbRandomInit(&Eng->Rand);
+	if (!NT_SUCCESS(Status)) {
+		goto fail;
+	}
+	WrbHostOpsInit(&Eng->Host, &Eng->Rand);
 
 	/* The core's two regions (design 3.4). Zero-filled, page aligned (>= 16 bytes as the core wants). */
 	Eng->ArenaBytes = Eng->Prof.CoreMem.arena;
@@ -352,6 +358,12 @@ _Use_decl_annotations_ NTSTATUS WrbEngineStart(WRB_ENGINE *Eng)
 	}
 	(VOID)InterlockedExchange(&Eng->Accepting, 1);
 	WrbEngSetState(Eng, WRB_ES_STARTING, WR_OK);
+	/* From here on the core's random bytes come out of the reserve, not out of CNG (wrb_hostops.h). A refill thread that cannot be made leaves the
+	 * old behaviour in place and says so: the paging-path risk it removes is then back, but the disk still works. */
+	Status = WrbRandomStart(&Eng->Rand);
+	if (!NT_SUCCESS(Status)) {
+		WRB_LOG_WARN("engine: the random-byte refill thread was not created, 0x%08x: random numbers come from CNG on the engine thread\n", Status);
+	}
 
 	/* A kernel handle: it lives in the system handle table whatever process the PnP start happens to run in, and no user-mode code can reach it. */
 	InitializeObjectAttributes(&Attr, NULL, OBJ_KERNEL_HANDLE, NULL, NULL);

@@ -9,7 +9,19 @@ $x = [xml]([Text.Encoding]::UTF8.GetString($r.Content).TrimStart([char]0xFEFF))
 $u = $x.AppInstaller.MainBundle.Uri; "bundle {0} {1}" -f $x.AppInstaller.MainBundle.Version, $u
 if ($u -notmatch '^https://windbg\.download\.prss\.microsoft\.com/') { throw "unexpected download host: $u" }
 $b = "$d\windbg.msixbundle"
-if (-not (Test-Path $b)) { $t0 = Get-Date; Invoke-WebRequest $u -OutFile $b -UseBasicParsing; "downloaded {0} bytes in {1:n0} s" -f (Get-Item $b).Length, ((Get-Date) - $t0).TotalSeconds }
+# Phase 5 part A: the single Invoke-WebRequest of part C died at 990 MB of 1,231 MB on this link (WebException) and left a half file that the next run took for the bundle; BITS (the system's own
+# background transfer service) resumes, and the length is checked against what the server says before the signature is.
+if (-not (Test-Path "$d\windbg.complete")) {
+    $t0 = Get-Date
+    $len = [int64](Invoke-WebRequest $u -Method Head -UseBasicParsing).Headers['Content-Length']
+    for ($try = 1; $try -le 40; $try++) {
+        try { Start-BitsTransfer -Source $u -Destination $b -DisplayName windbg -ErrorAction Stop } catch { "bits try $try : $($_.Exception.Message)"; Start-Sleep 15 }
+        if ((Test-Path $b) -and (Get-Item $b).Length -eq $len) { break }
+    }
+    if (-not (Test-Path $b) -or (Get-Item $b).Length -ne $len) { throw "the download is not complete: $((Get-Item $b -ErrorAction SilentlyContinue).Length) of $len bytes" }
+    Set-Content "$d\windbg.complete" "$len"
+    "downloaded {0} bytes in {1:n0} s" -f (Get-Item $b).Length, ((Get-Date) - $t0).TotalSeconds
+}
 $s = Get-AuthenticodeSignature $b; "bundle signature: {0}, signer {1}" -f $s.Status, $s.SignerCertificate.Subject
 if ($s.Status -ne 'Valid' -or $s.SignerCertificate.Subject -notmatch 'O=Microsoft Corporation') { throw 'the bundle is not signed by Microsoft' }
 "sha256 {0}" -f (Get-FileHash $b -Algorithm SHA256).Hash

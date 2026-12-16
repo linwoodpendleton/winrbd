@@ -1,0 +1,14 @@
+
+RUN 1  crc  core key k2  cluster as found  status FAIL
+  time: random phase 20326s planned, 0h08m13s elapsed, 1 attempt(s), seed 228842
+  order  size       tool exit       ops    reads   writes discard zeroes flushes    core wr    krbd wr    core rd    krbd rd ckpts scans diffs trans  stalls   max gap resets  stock compare
+  o12    64.0 MiB   143                                                                   -          -          -          -                               0         -         exit skipped
+  o18    1023.8 MiB 143                                                                   -          -          -          -                               0         -         exit skipped
+  o22    2.0 GiB    137                                                                   -          -          -          -                               0         -         exit skipped
+  injector: seed=236619 osdkill=0 monkill=0 monclean=1 mon_restarts=1 outin=0 upmap=0 failed=0 late=0 max_recovery_s=8 late_max_over_s=0 recovery_limit_s=600 cli_retries=0 cli_retry_max_s=0 cli_recovered=0 cli_gave_up=0 quorum_waits=0 quorum_wait_max_s=0 quorum_gave_up=0
+  largest stall: 0 ms (watchdog limit 180000 ms), injector exit 0
+  connections of the stock comparison (the core, every OSD and the monitor): conns_secure=0 conns_crc=0 sec_failures=0; of the tools: not reported by the tool
+  lab restored: yes; dmesg: quiet
+  notes: failed
+
+differences in all tools: 0

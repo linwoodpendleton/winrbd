@@ -184,6 +184,41 @@ static VOID WrbEngCheckImage(WRB_ENGINE *Eng)
 static VOID WrbEngEvents(WRB_ENGINE *Eng)
 {
 	while (wr_client_next_event(Eng->Client, &Eng->Ev) != 0) {
+#ifdef WRB_LAB_SERIAL_LOG
+		/* LAB BUILDS ONLY: one line per event that says the cluster changed under the disk (design 30.9 H2: the recovery time is read from these lines); numbers
+		 * and the core's static status name only. A release build writes none of them: a large or flapping cluster adopts many map epochs, and each line would be a
+		 * debugger-print call on the engine thread with no limit. */
+		switch (Eng->Ev.kind) {
+		case WR_EV_MON_SESSION_UP:
+			WRB_LOG_INFO("event: monitor session up\n");
+			break;
+		case WR_EV_MON_SESSION_DOWN:
+			WRB_LOG_INFO("event: monitor session down, core status %d (%s)\n", Eng->Ev.err.status, wr_status_name(Eng->Ev.err.status));
+			break;
+		case WR_EV_AUTH_FAILED:
+		case WR_EV_CLUSTER_UNREACHABLE:
+			WRB_LOG_WARN("event: %s, core status %d (%s)\n", Eng->Ev.kind == WR_EV_AUTH_FAILED ? "authentication failed" : "cluster unreachable",
+				     Eng->Ev.err.status, wr_status_name(Eng->Ev.err.status));
+			break;
+		case WR_EV_TICKETS_RENEWED:
+			WRB_LOG_INFO("event: cephx tickets renewed\n");
+			break;
+		case WR_EV_MAP:
+			WRB_LOG_INFO("event: OSD map epoch %lu adopted\n", (ULONG)Eng->Ev.epoch);
+			break;
+		case WR_EV_MAP_RESYNC:
+			WRB_LOG_INFO("event: OSD map resync, core status %d (%s)\n", Eng->Ev.err.status, wr_status_name(Eng->Ev.err.status));
+			break;
+		case WR_EV_IO_STALL:
+			WRB_LOG_INFO("event: I/O stall, core status %d (%s)\n", Eng->Ev.err.status, wr_status_name(Eng->Ev.err.status));
+			break;
+		case WR_EV_IO_RESUME:
+			WRB_LOG_INFO("event: I/O resume\n");
+			break;
+		default:
+			break;
+		}
+#endif
 		switch (Eng->Ev.kind) {
 		case WR_EV_MON_SESSION_UP:
 			Eng->TroubleStatus = WR_OK;
@@ -509,6 +544,36 @@ static ULONG WrbEngWaitMs(const WRB_ENGINE *Eng, ULONGLONG Now)
 	return (Due > Now) ? (ULONG)(Due - Now) : 0u;
 }
 
+#ifdef WRB_LAB_SERIAL_LOG
+/* LAB BUILDS ONLY (design 30.9 H1): the driver's counters, one block of lines every WRB_ENG_STATS_MS, numbers only. The I/O pool, the bounce slots, the core's pools
+ * and the random-byte reserve; with the engine state these are what a run of the paging-path or fault tests puts next to the guest's own counters. */
+#define WRB_ENG_STATS_MS 10000u
+
+static VOID WrbEngLabStats(WRB_ENGINE *Eng, ULONGLONG NowMs)
+{
+	WRB_IO_STATS Io;
+	WRB_RANDOM_STATS Rs;
+	wr_stats Cs;
+
+	if (NowMs < Eng->NextStatsMs) {
+		return;
+	}
+	Eng->NextStatsMs = NowMs + WRB_ENG_STATS_MS;
+	WrbIoPoolGetStats(Eng->IoPool, &Io);
+	WrbRandomGetStats(&Eng->Rand, &Rs);
+	wr_client_get_stats(Eng->Client, &Cs);
+	WRB_LOG_INFO("stats io: state %ld acquired %I64u poolempty %I64u backpressure %I64u orphaned %I64u completed %I64u refused %I64u free %lu of %lu\n",
+		     Eng->State, Io.Acquired, Io.PoolEmpty, Io.BounceBackpressure, Io.Orphaned, Io.Completed, Io.Refused, Io.Free, Io.Contexts);
+	WRB_LOG_INFO("stats bounce: small %lu of %lu (high %lu), large %lu of %lu (high %lu), acquired %I64u, empty %I64u\n", Io.Bounce.SlotsInUse[1], Io.Bounce.SlotsTotal[1],
+		     Io.Bounce.HighWater[1], Io.Bounce.SlotsInUse[2], Io.Bounce.SlotsTotal[2], Io.Bounce.HighWater[2], Io.Bounce.Acquired, Io.Bounce.Empty);
+	WRB_LOG_INFO("stats core: conns %lu (high %lu), handshakes %lu (high %lu), arena used %lu, bulk used %lu, secure %lu, crc %lu, secure failures %lu\n", (ULONG)Cs.conns_in_use,
+		     (ULONG)Cs.conns_hiwater, (ULONG)Cs.handshakes_in_use, (ULONG)Cs.handshakes_hiwater, (ULONG)Cs.arena_used, (ULONG)Cs.bulk_used, (ULONG)Cs.conns_secure,
+		     (ULONG)Cs.conns_crc, (ULONG)Cs.sec_failures);
+	WRB_LOG_INFO("stats random: reserve %lu bytes (lowest %lu), taken %I64u, answered from CNG while the reserve was short %I64u, refills %lu, cng failures %lu\n", Rs.Avail, Rs.MinAvail, Rs.Taken, Rs.Starved,
+		     Rs.Refills, Rs.FillFailures);
+}
+#endif
+
 static VOID WrbEngLoop(WRB_ENGINE *Eng)
 {
 	PVOID Objs[2];
@@ -528,6 +593,9 @@ static VOID WrbEngLoop(WRB_ENGINE *Eng)
 			break;
 		}
 		Again = WrbEngPass(Eng);
+#ifdef WRB_LAB_SERIAL_LOG
+		WrbEngLabStats(Eng, WrbEngNowMs());
+#endif
 	}
 }
 
@@ -555,7 +623,13 @@ _Use_decl_annotations_ VOID WrbEngineThread(PVOID Context)
 	WRB_ENGINE *Eng = (WRB_ENGINE *)Context;
 	NTSTATUS Nt;
 	wr_status St;
+	KPRIORITY Old;
 
+	/* The thread that serves every page-in and page-out of a network system disk must not wait behind ordinary threads (they run at 8 to 15, a
+	 * compute-bound one on every processor would hold the disk, and with it the memory manager's own writes, for as long as it likes): the
+	 * lowest real-time priority, as the memory manager's own writer threads run (design 30.9 H1). The loop sleeps on its events and never spins (SpinGuard). */
+	Old = KeSetPriorityThread(KeGetCurrentThread(), LOW_REALTIME_PRIORITY);
+	WRB_LOG_INFO("engine thread: priority %ld -> %ld\n", (LONG)Old, (LONG)LOW_REALTIME_PRIORITY);
 	if (KeReadStateEvent(&Eng->Stop) == 0) {
 		/* The first job (design 5.1): wait for WSK, a bounded slice at a time, for as long as it takes; never in DriverEntry. A stop ends it. */
 		Nt = WrbWskStartupWait(0, WRB_ENG_WSK_SLICE_MS, &Eng->Stop);

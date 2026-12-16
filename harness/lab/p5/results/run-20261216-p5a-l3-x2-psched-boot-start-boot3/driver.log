@@ -1,0 +1,36 @@
+[2J[01;01H[=3h[2J[01;01H
+>>Start PXE over IPv4.
+  Station IP address is 10.0.2.15
+
+  Server IP address is 10.0.2.2
+  NBP filename is ipxe.efi
+  NBP filesize is 1441280 Bytes
+ Downloading NBP file...
+
+  NBP file downloaded successfully.
+BdsDxe: loading Boot0001 "UEFI PXEv4 (MAC:525400771197)" from PciRoot(0x0)/Pci(0x3,0x0)/MAC(525400771197,0x1)/IPv4(0.0.0.0,0x0,DHCP,0.0.0.0,0.0.0.0,0.0.0.0)
+BdsDxe: starting Boot0001 "UEFI PXEv4 (MAC:525400771197)" from PciRoot(0x0)/Pci(0x3,0x0)/MAC(525400771197,0x1)/IPv4(0.0.0.0,0x0,DHCP,0.0.0.0,0.0.0.0,0.0.0.0)
+iPXE initialising devices...
+autoexec.ipxe... ok
+
+
+
+[1m[37m[40miPXE 2.0.0+[0m[37m[40m -- Open Source Network Boot Firmware -- [0m[36m[40mhttps://ipxe.org[0m[37m[40m
+Features: DNS HTTP HTTPS iSCSI TFTP VLAN SRP AoE EFI Menu
+WRRUN-BEGIN row=E-B
+Waiting for link-up on net1... ok
+WRRUN-NET-OK
+WRRUN-SAN-START sanboot
+Registered SAN device 0x80
+Booting from SAN device 0x80
+[3067 ms] winrbd: DriverEntry
+[3067 ms] winrbd: HwFindAdapter: start, irql 0
+[3070 ms] winrbd: handoff: rBFT read, 232 bytes, flags 0x06, 1 monitors, secret in table 1, nic family 4
+[3076 ms] winrbd: HwFindAdapter: configuration from the rBFT table, attach wait 60000 ms, open timeout 240000 ms
+[3153 ms] winrbd: engine state 0 -> 1, core status 0 (WR_OK)
+[3153 ms] winrbd: WSK: provider captured
+[3156 ms] winrbd: WSK: connect 1 finished, status 0xc0000207
+[7642 ms] winrbd: WSK: connect 6 finished, status 0x00000000 (after 5 connects with status 0xc0000207)
+[8841 ms] winrbd: engine state 1 -> 2, core status 0 (WR_OK)
+[8847 ms] winrbd: HwFindAdapter: attach wait ended after 5693 ms of at most 60000 ms (engine settled), engine state 2
+[8847 ms] winrbd: HwFindAdapter: done, engine 1, attach status 0x00000000

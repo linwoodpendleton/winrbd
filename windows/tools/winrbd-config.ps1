@@ -70,7 +70,7 @@
     See OpenTimeoutMs.
 
 .PARAMETER AttachWaitMs
-    How long the driver holds its PnP start for the image to open, 0 to 120000 (driver default 0).
+    How long the driver holds its PnP start for the image to open, 0 to 120000 (driver default 0 for a data disk, 60000 for a boot disk that the loader's handoff table names; an upper bound that ends the moment the image is open).
 
 .PARAMETER KeyFile
     A cephx keyring (the first and only "key = <base64>" line is used) or a file whose whole content is the base64 text.

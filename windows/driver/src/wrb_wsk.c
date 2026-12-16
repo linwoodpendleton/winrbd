@@ -384,7 +384,7 @@ _Use_decl_annotations_ NTSTATUS WrbWskCreate(const WRB_WSK_PARAMS *Params, WRB_W
 	Wsk->StageTx = WrbWskRoundStage(Params->StageTxBytes);
 	Wsk->Wake = Params->Wake;
 	KeInitializeEvent(&Wsk->Parking, SynchronizationEvent, FALSE);
-	WrbBindInit(&Wsk->Bind, Params->HaveLocalIpv4);
+	WrbBindInit(&Wsk->Bind, Params->HaveLocalIpv4, WrbWskNowMs()); /* the grace of the bound address counts from the adapter's start (design 30.2) */
 	RtlCopyMemory(Wsk->LocalIpv4, Params->LocalIpv4, sizeof(Wsk->LocalIpv4));
 	Wsk->AllowCount = Params->AllowCount;
 	for (i = 0; i < Params->AllowCount; i++) {
@@ -502,10 +502,11 @@ static BOOLEAN WrbWskReap(WRB_WSK_SLOT *Slot, wr_client *Client, ULONGLONG NowMs
 		} else {
 			Wsk->ConnRun++;
 		}
-		/* The table's address is given up after WRB_BIND_FALLBACK_FAILS failures in a row (owner decision of 2026-12-15, design 29.5): once, no address in the line. */
-		if (BindClass != WRB_BC_IGNORE && WrbBindNoteConnect(&Wsk->Bind, Slot->ConnectBound, BindClass == WRB_BC_OK)) {
-			WRB_LOG_WARN("WSK: %lu connects in a row bound to the table's address failed (last status 0x%08x): from now on connects use the wildcard local address\n",
-				     (ULONG)WRB_BIND_FALLBACK_FAILS, (ULONG)Status);
+		/* The table's address is given up after WRB_BIND_FALLBACK_FAILS failures in a row, counted only from WRB_BIND_GRACE_MS after the adapter's start (owner decisions of
+		 * 2026-12-15 and 2026-12-16, design 29.5, 30.2): once, no address in the line. */
+		if (BindClass != WRB_BC_IGNORE && WrbBindNoteConnect(&Wsk->Bind, Slot->ConnectBound, BindClass == WRB_BC_OK, NowMs)) {
+			WRB_LOG_WARN("WSK: %lu connects in a row bound to the table's address failed after the first %lu s (last status 0x%08x): from now on connects use the wildcard local address\n",
+				     (ULONG)WRB_BIND_FALLBACK_FAILS, (ULONG)(WRB_BIND_GRACE_MS / 1000u), (ULONG)Status);
 		}
 		Slot->ConnectBound = FALSE;
 		if (Slot->Sm.HaveSocket) {

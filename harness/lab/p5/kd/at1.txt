@@ -1,0 +1,17 @@
+$$ SPDX-License-Identifier: MIT
+.echo ==== winrbd!DriverEntry - ndis, tcpip and the NIC driver are loaded - one-shot breakpoints on the NDIS binding stage, each prints the kernel uptime and a short stack
+.time
+.sympath C:\lab\sym;C:\lab\pdb
+.reload ndis.sys
+bc *
+bp /1 ndis!ndisBootDriverReinit ".echo ==== HIT ndisBootDriverReinit (NDIS registers its boot-driver reinitialization); .time; kn 8; g"
+bp /1 ndis!ndisMSetMiniportReadyForBinding ".echo ==== HIT ndisMSetMiniportReadyForBinding; .time; kn 8; g"
+bp /1 ndis!Ndis::BindRules::CoalesceFilterAttachDuringBoot ".echo ==== HIT CoalesceFilterAttachDuringBoot (first call); .time; kn 10; g"
+bp /1 ndis!Ndis::BindRules::MakeOptionalFiltersMandatoryDuringBoot ".echo ==== HIT MakeOptionalFiltersMandatoryDuringBoot (first call); .time; kn 10; g"
+bp /1 ndis!ndisDriverReinit ".echo ==== HIT ndisDriverReinit (the reinitialization routine of NDIS runs); .time; kn 10; g"
+bp /1 ndis!ndisInitialBindCompleted ".echo ==== HIT ndisInitialBindCompleted; .time; kn 10; g"
+bp /1 ndis!Ndis::BindEngine::ApplyBindChanges ".echo ==== HIT BindEngine::ApplyBindChanges (first call); .time; kn 12; g"
+bp /1 ndis!ndisBindProtocol ".echo ==== HIT ndisBindProtocol (first call: a protocol is bound to a miniport); .time; kn 12; g"
+bp /1 nt!IopMarkBootPartition ".echo ==== HIT IopMarkBootPartition; .time; g"
+bl
+g

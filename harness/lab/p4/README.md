@@ -53,6 +53,10 @@ Part C closes Phase 4 in QEMU. What it found, and the numbers, are in `docs/desi
 
 **Two traps found in part C** (both cost hours): (1) `kd.exe` run with its stdout redirected into a pipe that nobody reads stops after a few KB of output and then looks "deaf" (a breakpoint was hit, the target waited, the transcript was silent); leave stdout alone. (2) A debugger over a serial line must never be asked for symbols of hundreds of modules (`.reload`, `!drvobj` flags that resolve every dispatch routine, `kn` through a module the debugger does not know): put the few `.pdb` files it needs into its cache first (`kd-symfetch.ps1`) and use `.sympath` with the cache only.
 
+## Phase 5 part A (2026-12-16): changes to the scripts of this directory
+
+The new scripts are in `../p5/` (README there). What changed here: `shots.py` takes a key script (`keys.cmd`: `shot`, `key`, `typefile`, `wait`) and `m2-run.sh --login PWFILE` / `p4b-pxe.sh --login` use it for a login at the console (`guest/login-facts.ps1` reads the session); `m2-run.sh --extra SCRIPT,...` / `p4b-pxe.sh --extra` run more guest scripts after the collect; `stage-inject.sh` also puts `../p5/guest/*.ps1` into the tool guest; `collect-results.sh` keeps the named login frames, `login-keys.txt`, `etw-*.txt`, `kd-*.txt`, `note-*.txt`, writes the guest's own account and computer names neutrally and takes `P5_NO_FRAMES=1`; `p4b-pxe.sh --attach-wait` defaults to 60000; `guest/kd-install.ps1` downloads with BITS (resumable) and checks the length, because one `Invoke-WebRequest` died at 990 MB of 1,231 MB.
+
 ## What is here (part A)
 
 | File | Purpose |

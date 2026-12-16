@@ -1,0 +1,50 @@
+<!-- SPDX-License-Identifier: MIT -->
+# Phase 5 part A lab: Phase 4's leftovers (the bind grace, a console login) and the network floor of 36 to 38 s
+
+What the runs found and what they mean: `docs/design/windows-driver.md` **section 30**; the evidence is `results/run-20261216-p5a-*` (list in `results/README.md`). The lab is the one of Phase 4 part C (`../p4/README.md`, the same rules: test signing only inside throwaway QEMU guests, a certificate per round whose key is deleted, every writable disk in the RAM disk, only the lab cluster, no Microsoft binary anywhere but in the throwaway debugger guest). Nothing here is a product tool.
+
+| File | Purpose |
+| --- | --- |
+| `../p4/shots.py` (extended), `../p4/m2-run.sh --login PWFILE`, `../p4/p4b-pxe.sh --login PWFILE`, `../p4/guest/login-facts.ps1` | **L2.** The console login: the frame sampler (which owns the guest's one QMP connection) takes a key script (`keys.cmd`): a frame of the lock screen, one key, a frame of the sign-in, the password typed from a mode-600 file of the box (read in the sampler, never logged: the record `login-keys.txt` says `typefile (the argument is not recorded)`), Enter, a frame of the desktop; `login-facts.ps1` then reads over ssh whether a console session is active with a shell |
+| `../p4/collect-results.sh` (extended) | copies the named frames (`01-lock-screen`, `03-desktop`), `login-keys.txt` and the digests `etw-*.txt`, `kd-*.txt`, `note-*.txt` of a run |
+| `p5-image.sh` | **L3.** One injected image for the network-floor experiments: the recipe of part C plus `--etw` (an ETW AutoLogger session), `--kd` (kernel debugging over COM1), `--hive 'KEY NAME VALUE'` (the ONE change of an experiment, an offline registry DWORD), `--from RAW` (a variant of an earlier image) |
+| `guest/etw-inject.ps1`, `guest/etw-collect.ps1`, `guest/etw-summary.ps1` | the AutoLogger session in the offline image (the providers of the TCP/IP stack, NDIS, the PnP manager) and its digest after the boot, with times that can be put next to the driver's log |
+| `../p4/m2-run.sh --extra SCRIPT,...` | runs more guest scripts after the collect |
+
+The order of an experiment (all on the lab box; the image of one experiment is one raw file that is copied for the next):
+
+```sh
+./p5-image.sh --out $P3B_RAM/p4/e0.raw --etw                                  # the recipe of part C, handoff mode, ETW on
+../p4/p4b-pxe.sh --name e0 --reuse-raw --keep-raw --keep-image --out RUN1 --extra etw-collect.ps1 --shutdown 120   # boot 1 (inject-free: the raw is imported)
+../p4/p4b-pxe.sh --name e0 --reuse-image --keep-image --out RUN2 --extra etw-collect.ps1 --shutdown 120            # boot 2 of the same image
+./p5-image.sh --from $P3B_RAM/p4/e0.raw --out $P3B_RAM/p4/e1.raw --hive 'Services\Tcpip6\Parameters DisabledComponents 255'   # ONE change
+../p4/cluster.sh image-delete e0; ../p4/cluster.sh delete-all                # the end
+```
+
+## Step 2 (2026-12-16): the paging path, the cluster changing under I/O, Driver Verifier
+
+What the runs found and what they mean: `docs/design/windows-driver.md` **section 30.9 to 30.13**; the evidence is `results/run-20261216-p5b-*` (list in `results/README.md`). The same lab and the same rules; the images and the runs are made with the scripts of part A and these:
+
+| File | Purpose |
+| --- | --- |
+| `../p4/m2-run.sh --drive SCRIPT --drive-secs N`, `../p4/p4b-pxe.sh --mem MB --cpus N --drive ...` | a host-side script drives the running guest (workloads over ssh, faults on the lab cluster); the guest is stopped as usual afterwards. The whole run still counts against the 3 hour cap |
+| `drive-lib.sh` | the helpers of the drive scripts: ssh / scp into the guest, a process started outside the ssh session (WMI), polling a guest log, the guest's clock against the box's, the driver's serial log with the box's clock in front |
+| `p5-image.sh --pagefile MB --verifier HEXFLAGS --storport-verify`, `guest/h-inject.ps1` | the offline image gets a fixed pagefile on C: and, for H3, the Driver Verifier settings of `winrbd.sys` (`VerifyDriverLevel`, `VerifyDrivers`) and Storport Verification (`Control\StorPort\Verifier`) |
+| `guest/wrbverify.cs` | the verified workload (a lab tool, built in the guest with the `csc.exe` every Windows has): an unbuffered write-through file and a memory-mapped file, runs of 1 to 4 blocks written at a new generation and read back against a table, a scanner thread, a line a second, a final full check; exit code 0 only without a mismatch |
+| `guest/wrbmem.cs` | the memory pressure (a lab tool): commits more than the machine has, touches it with several threads (a page that comes back from the pagefile is checked), CPU-bound threads on request |
+| `guest/h-setup.ps1`, `h-detach.ps1`, `h-has.ps1`, `h-facts.ps1`, `counters.txt` | build the tools in the guest, start a process outside the ssh session, poll a log, read the facts (memory, pagefile, disk, verifier settings), the counters `typeperf` samples every 5 s |
+| `h1-drive.sh` | **H1** and **H3**: the network system disk with the pagefile on it, 3 GiB of memory, 5.2 GiB committed, the verified workload, 35 minutes |
+| `h2-drive.sh`, `vm/netem.sh`, `../../tools/fault_inject.sh` | **H2**: OSD kill, monitor restart, `osd out/in`, pg-upmap (the Phase 1 injector, one fault of a kind per call), CRUSH reweights, an OSD removed and made again, the cephx ticket time-to-live cut to 60 s, `tc netem` loss / delay / reorder / outages on the lab layer 2 (both directions, in the lab VM) |
+| `h2t-drive.sh` | H2, the cephx ticket rollover on its own (the monitor restarted with `--force` after the time to live was cut, so that the client's new tickets are the short ones) and an OSD made again under the workload; **in the last run its test for "six OSDs" did not match the cluster's wording, so the OSD branch ran against the live OSD 5: it failed at the first command and changed nothing; the test is fixed in the script now, but the branch still wipes a disk: read it before running it** |
+| `s-drive.sh` | the shutdown matrix of design 30.11 (`S_MODE=dirty` or `pressure`; run it with `p4b-pxe.sh --shutdown 300`) |
+| `h-perf.py` | the digest of the guest's counters (`typeperf` CSV) and of the driver's counter lines |
+| `h-analyze.py` | the digest of an H2 run: per phase the errors, mismatches, the longest stall and the driver's event lines with their time |
+| `smoke-drive.sh` | a 3 minute check of the tools on a fresh guest |
+
+The driver builds of this step print, besides the lines of part A, an engine-thread priority line, and, in lab builds only (`WRB_LAB_SERIAL_LOG`), one line per event of the cluster (session lost / up, map epoch, tickets renewed, I/O stall / resume), the core's own records of level INFO and above on the serial port, and a block of counters every 10 s: the I/O pool, the bounce slots, the core's pools, the random-byte reserve.
+
+## Results
+
+See `results/README.md`.
+
+**Licences.** Everything in this directory is MIT, as the SPDX line of each script says. `guest/counters.txt` (one performance counter name per line, read by `typeperf -cf`) cannot carry a comment and is MIT as well; the two WinDbg command files `kd/early.txt` and `kd/at1.txt` start with a `$$` comment line that holds the SPDX identifier.

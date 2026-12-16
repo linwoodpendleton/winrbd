@@ -1,0 +1,13 @@
+clock offset guest minus box: 4.249 s (used: 4.249)
+workload: 1567 seconds logged, baseline (first phase) median 74 ops/s, total errors 0, total mismatches 0
+
+PHASE baseline               window 90 s + 0 s: errors 0, mismatches 0, slowest op 300 ms, longest run of seconds with no finished op 0 s, ops/s min 55 median 74, throughput never fell below half of baseline
+PHASE ticket                 window 630 s + -625 s: errors 0, mismatches 0, slowest op 239 ms, longest run of seconds with no finished op 0 s, ops/s min 68 median 70, throughput never fell below half of baseline
+PHASE mon-restart            window 21 s + 90 s: errors 0, mismatches 0, slowest op 360 ms, longest run of seconds with no finished op 0 s, ops/s min 41 median 72, throughput never fell below half of baseline
+PHASE osdadd                 window 735 s + 60 s: errors 0, mismatches 0, slowest op 5217 ms, longest run of seconds with no finished op 4 s, ops/s min 0 median 70, throughput back to half of baseline 21 s after the phase began
+      +39.9 s [1209503 ms] winrbd core: msgr2 session ready mod=3 conn=65543 st=0 a=4 5
+    OSD map: 78 epochs adopted (1250 .. 1327) between +17.8 s and +111.8 s
+PHASE finish                 window 207 s + 90 s: errors 0, mismatches 0, slowest op 459 ms, longest run of seconds with no finished op 0 s, ops/s min 40 median 75, throughput never fell below half of baseline
+
+driver lines that look like trouble over the whole run:
+  none

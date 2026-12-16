@@ -1,0 +1,30 @@
+p3b: adding /dev/vdf (winrbd-osd3) as an OSD
+Created osd(s) 3 on host 'winrbd-p2-ceph'
+p3b: adding /dev/vdg (winrbd-osd4) as an OSD
+Created osd(s) 4 on host 'winrbd-p2-ceph'
+p3b: adding /dev/vdh (winrbd-osd5) as an OSD
+Created osd(s) 5 on host 'winrbd-p2-ceph'
+p3b: osds up/in: 6 6
+ID  CLASS  WEIGHT   REWEIGHT  SIZE    RAW USE  DATA     OMAP     META     AVAIL   %USE  VAR   PGS  STATUS
+                       TOTAL  72 GiB  343 MiB   19 MiB  342 KiB  323 MiB  72 GiB  0.47                   
+MIN/MAX VAR: 0.82/1.44  STDDEV: 0.10
+33 pgs: 33 active+clean; 577 KiB data, 343 MiB used, 72 GiB / 72 GiB avail; 0 B/s, 116 objects/s recovering
+pool 'winrbd-boot' created
+set pool 3 size to 2
+set pool 3 min_size to 1
+enabled application 'rbd' on pool 'winrbd-boot'
+p3b: created client.wrtest-p4-b (caps: pool winrbd-boot only), key files in $P3B_RAM/keys (mode 600), not printed
+p3b: osd.0 bdev_enable_discard = true
+p3b: osd.1 bdev_enable_discard = true
+p3b: osd.2 bdev_enable_discard = true
+p3b: osd.3 bdev_enable_discard = true
+p3b: osd.4 bdev_enable_discard = true
+p3b: osd.5 bdev_enable_discard = true
+ID  CLASS  WEIGHT   REWEIGHT  SIZE    RAW USE  DATA     OMAP     META     AVAIL   %USE  VAR   PGS  STATUS
+                       TOTAL  72 GiB  216 MiB   21 MiB  185 KiB  194 MiB  72 GiB  0.29                   
+MIN/MAX VAR: 0.88/1.31  STDDEV: 0.04
+pool winrbd-boot id 3
+  nothing is going on
+
+client.wrtest-p4-b
+CLUSTER-UP

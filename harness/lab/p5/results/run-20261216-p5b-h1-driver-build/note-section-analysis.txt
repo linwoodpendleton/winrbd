@@ -1,0 +1,9 @@
+The section table of the LabRelease winrbd.sys (pe-sections.txt; dumpbin /headers in headers-full.txt) and what is in the two sections that are not NOT_PAGED:
+
+PAGE (0x140055000 .. 0x140055274, 629 bytes, executable, pageable)
+  dumpbin /disasm: two functions (at 0x140055000 and 0x140055100), called from .text at 0x140006535 and 0x14000659E, and 0x140006656 and 0x1400066D0, using ExAllocatePool2 (tag 0x4B787541) and an import: the static aux_klib.lib
+  wrappers (AuxKlibEnumerateSystemFirmwareTables, AuxKlibGetSystemFirmwareTable) that wrb_handoff_find.c calls at attach time (HwFindAdapter, PASSIVE_LEVEL), nothing on the I/O path.
+INIT (0x140056000 .. 0x140056693, 1,684 bytes, discardable)
+  starts with GsDriverEntry (call __security_init_cookie, then DriverEntry at 0x140003894 in .text), followed by unwind data. The driver's own DriverEntry is in .text (not discarded).
+.text .rdata .data .pdata  NOT_PAGED; .rsrc .reloc  discardable.
+The sources have no alloc_text and no code_seg("PAGE") (check-driver-sources.sh R1 is clean); the PAGE section comes from the library.

@@ -65,6 +65,7 @@ _Use_decl_annotations_ wr_status WrbConfigFromHandoff(const wr_handoff_info *Inf
 
 	WrbConfigDefaults(Cfg);
 	Cfg->Flags |= WRB_CF_FROM_HANDOFF;
+	Cfg->AttachWaitMs = WRB_DEFAULT_BOOT_ATTACH_WAIT_MS; /* a boot disk must hold the PnP start until the network is up; the registry's AttachWaitMs, when present, replaces it */
 
 	/* The core only speaks cephx, and only the head of an image (wr_image_open refuses a snapshot id). */
 	if (Info->auth != WR_HANDOFF_AUTH_CEPHX || Info->snapshot != NULL) {

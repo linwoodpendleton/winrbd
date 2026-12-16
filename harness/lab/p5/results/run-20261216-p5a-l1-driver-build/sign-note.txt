@@ -1,0 +1,11 @@
+The packages were test-signed INSIDE the throwaway tool guest (p4b-sign.sh -> guest/sign-pkg.ps1 -> ../p3b/guest/sign.ps1): a certificate made there for this round, RSA 3072, 7 days,
+in the machine store; its public part trusted in that guest's Root and TrustedPublisher stores only; the private key deleted by the script and checked deleted. The output of the signer, as printed:
+  LabRelease : winrbd.sys Valid, signer CN=winrbd lab test (throwaway), sha256 12BF4D3562BF08536C89A6CAA792F396ABF0989D6483C48886434A1669B24E01
+               winrbd.cat Valid, sha256 733D71944D9E29AFDB9959055563ECE6FEA25C633607122FE487AAC37F003BB4
+               certificate thumbprint 8944A248661AF7DD50421A58B56E333DE6F39447 (public part trusted in Root and TrustedPublisher of this guest; private key deleted)
+               P3B-LAB sign PASS signed and key deleted
+  LabBootExp : winrbd.sys Valid, sha256 31FD621A231B0C7D294BAED8AB02A2F67644FE046627945E4E9A893774663159
+               winrbd.cat Valid, sha256 78FB0824E229940DBB347BB65EDDF30A9DE3E13E7CCC49A851F6EC001B86FA5E
+               certificate thumbprint A9D23E0E7457C1BED6A30DEFBB57ED1C29E90061 (private key deleted)
+               P3B-LAB sign PASS signed and key deleted
+The company's EV key was not used and does not exist on any machine of the lab. The plain Release package was built but not signed or booted in this part (the boots ran the LabRelease flavour).

@@ -1,0 +1,73 @@
+clock offset guest minus box: 4.621, 6.172, 6.796, 6.862, 6.834, 6.711, 6.930, 6.655, 6.510, 6.836, 6.629, 6.898, 6.842, 7.523, 6.998, 6.920, 5.299 s (used: 6.590)
+workload: 4016 seconds logged, baseline (first phase) median 80 ops/s, total errors 0, total mismatches 0
+
+PHASE baseline               window 144 s + 0 s: errors 0, mismatches 0, slowest op 423 ms, longest run of seconds with no finished op 0 s, ops/s min 49 median 80, throughput never fell below half of baseline
+PHASE osdkill-seed7          window 112 s + 86 s: errors 0, mismatches 0, slowest op 1832 ms, longest run of seconds with no finished op 0 s, ops/s min 15 median 77, throughput back to half of baseline 35 s after the phase began
+      +20.6 s [684676 ms] winrbd: event: I/O stall, core status -25 (WR_E_NET_CLOSED)
+      +20.6 s [684689 ms] winrbd: engine state 2 -> 3, core status -25 (WR_E_NET_CLOSED)
+      +20.7 s [684786 ms] winrbd: event: I/O resume
+      +20.7 s [684795 ms] winrbd: engine state 3 -> 2, core status 0 (WR_OK)
+      +74.2 s [738344 ms] winrbd core: msgr2 session ready mod=3 conn=131075 st=0 a=4 4
+    OSD map: 5 epochs adopted (910 .. 914) between +21.0 s and +75.2 s
+PHASE osdkill-seed19         window 108 s + 85 s: errors 0, mismatches 0, slowest op 1591 ms, longest run of seconds with no finished op 0 s, ops/s min 1 median 84, throughput back to half of baseline 18 s after the phase began
+      +72.6 s [934645 ms] winrbd core: msgr2 session ready mod=3 conn=131078 st=0 a=4 5
+    OSD map: 5 epochs adopted (915 .. 919) between +21.0 s and +72.4 s
+PHASE monclean               window 52 s + 86 s: errors 0, mismatches 0, slowest op 496 ms, longest run of seconds with no finished op 0 s, ops/s min 46 median 76, throughput never fell below half of baseline
+      +20.9 s [1075600 ms] winrbd: event: monitor session down, core status -25 (WR_E_NET_CLOSED)
+      +22.2 s [1076922 ms] winrbd core: msgr2 session ready mod=3 conn=2686977 st=0 a=1 0
+      +22.2 s [1076929 ms] winrbd: event: monitor session up
+PHASE monkill                window 61 s + 86 s: errors 0, mismatches 0, slowest op 327 ms, longest run of seconds with no finished op 0 s, ops/s min 62 median 79, throughput never fell below half of baseline
+      +20.1 s [1212571 ms] winrbd: event: monitor session down, core status -25 (WR_E_NET_CLOSED)
+      +22.4 s [1214873 ms] winrbd: WSK: connect 50 finished, status 0xc0000236 (after 10 connects with status 0x00000000)
+      +22.5 s [1214927 ms] winrbd: event: cluster unreachable, core status -102 (WR_E_MON_UNREACHABLE)
+      +25.0 s [1217416 ms] winrbd: event: cluster unreachable, core status -102 (WR_E_MON_UNREACHABLE)
+      +27.8 s [1220282 ms] winrbd: WSK: 3 connects in a row bound to the table's address failed after the first 45 s (last status 0xc0000236): from now on connects use the wildcard local address
+      +27.9 s [1220313 ms] winrbd: event: cluster unreachable, core status -102 (WR_E_MON_UNREACHABLE)
+      +30.8 s [1223280 ms] winrbd: event: cluster unreachable, core status -102 (WR_E_MON_UNREACHABLE)
+      +31.7 s [1224110 ms] winrbd: WSK: connect 54 finished, status 0x00000000 (after 4 connects with status 0xc0000236)
+      +31.7 s [1224165 ms] winrbd core: msgr2 session ready mod=3 conn=3014657 st=0 a=1 0
+      +31.7 s [1224168 ms] winrbd: event: monitor session up
+PHASE outin                  window 636 s + 87 s: errors 0, mismatches 0, slowest op 3448 ms, longest run of seconds with no finished op 1 s, ops/s min 0 median 76, throughput back to half of baseline 37 s after the phase began
+    OSD map: 98 epochs adopted (920 .. 1017) between +22.9 s and +203.3 s
+PHASE upmap                  window 84 s + 85 s: errors 0, mismatches 0, slowest op 573 ms, longest run of seconds with no finished op 1 s, ops/s min 0 median 76, throughput back to half of baseline 54 s after the phase began
+    OSD map: 4 epochs adopted (1018 .. 1021) between +24.2 s and +55.1 s
+PHASE reweight               window 201 s + 86 s: errors 0, mismatches 0, slowest op 2763 ms, longest run of seconds with no finished op 2 s, ops/s min 0 median 74, throughput back to half of baseline 8 s after the phase began
+    OSD map: 141 epochs adopted (1022 .. 1162) between +2.5 s and +188.6 s
+PHASE osdreplace             window 770 s + 86 s: errors 0, mismatches 0, slowest op 3263 ms, longest run of seconds with no finished op 2 s, ops/s min 0 median 80, throughput back to half of baseline 12 s after the phase began
+    OSD map: 87 epochs adopted (1163 .. 1249) between +2.6 s and +113.0 s
+PHASE ticket                 window 488 s + 90 s: errors 0, mismatches 0, slowest op 1168 ms, longest run of seconds with no finished op 0 s, ops/s min 22 median 83, throughput back to half of baseline 180 s after the phase began
+     +549.3 s [3924165 ms] winrbd: event: cephx tickets renewed
+PHASE netem-delay50          window 62 s + 86 s: errors 0, mismatches 0, slowest op 14937 ms, longest run of seconds with no finished op 4 s, ops/s min 0 median 74, throughput back to half of baseline 57 s after the phase began
+PHASE netem-loss3            window 63 s + 85 s: errors 0, mismatches 0, slowest op 26428 ms, longest run of seconds with no finished op 3 s, ops/s min 0 median 74, throughput back to half of baseline 58 s after the phase began
+      +17.9 s [4145089 ms] winrbd: event: I/O stall, core status -9 (WR_E_TIMEOUT)
+      +17.9 s [4145094 ms] winrbd: engine state 2 -> 3, core status -9 (WR_E_TIMEOUT)
+      +20.9 s [4148144 ms] winrbd core: msgr2 session ready mod=3 conn=196611 st=0 a=4 4
+      +21.1 s [4148270 ms] winrbd: event: I/O resume
+      +21.1 s [4148276 ms] winrbd: engine state 3 -> 2, core status 0 (WR_OK)
+PHASE netem-reorder          window 63 s + 87 s: errors 0, mismatches 0, slowest op 1442 ms, longest run of seconds with no finished op 1 s, ops/s min 0 median 68, throughput back to half of baseline 60 s after the phase began
+PHASE netem-outage10         window 13 s + 86 s: errors 0, mismatches 0, slowest op 13385 ms, longest run of seconds with no finished op 0 s, ops/s min 6 median 72, NOT back within the window
+      +11.5 s [4437029 ms] winrbd: event: I/O stall, core status -9 (WR_E_TIMEOUT)
+      +11.5 s [4437034 ms] winrbd: engine state 2 -> 3, core status -9 (WR_E_TIMEOUT)
+      +14.5 s [4440077 ms] winrbd core: msgr2 session ready mod=3 conn=262147 st=0 a=4 4
+      +14.5 s [4440112 ms] winrbd: event: I/O resume
+      +14.6 s [4440118 ms] winrbd: engine state 3 -> 2, core status 0 (WR_OK)
+      +15.2 s [4440751 ms] winrbd core: msgr2 session ready mod=3 conn=131077 st=0 a=4 3
+      +15.2 s [4440754 ms] winrbd core: msgr2 session ready mod=3 conn=196614 st=0 a=4 2
+PHASE netem-outage20         window 22 s + 89 s: errors 0, mismatches 0, slowest op 22455 ms, longest run of seconds with no finished op 0 s, ops/s min 45 median 71, throughput never fell below half of baseline
+      +11.6 s [4535998 ms] winrbd: event: I/O stall, core status -9 (WR_E_TIMEOUT)
+      +11.6 s [4536008 ms] winrbd: engine state 2 -> 3, core status -9 (WR_E_TIMEOUT)
+      +17.6 s [4542001 ms] winrbd: WSK: connect 59 finished, status 0xc0000120 (after 5 connects with status 0x00000000)
+      +23.4 s [4547833 ms] winrbd: event: I/O resume
+      +23.4 s [4547838 ms] winrbd: engine state 3 -> 2, core status 0 (WR_OK)
+      +23.6 s [4548002 ms] winrbd: WSK: connect 63 finished, status 0x00000000 (after 4 connects with status 0xc0000120)
+      +23.7 s [4548135 ms] winrbd core: msgr2 session ready mod=3 conn=393219 st=0 a=4 0
+      +23.9 s [4548264 ms] winrbd core: msgr2 session ready mod=3 conn=262149 st=0 a=4 2
+      +23.9 s [4548274 ms] winrbd core: msgr2 session ready mod=3 conn=196612 st=0 a=4 4
+      +23.9 s [4548290 ms] winrbd core: msgr2 session ready mod=3 conn=327686 st=0 a=4 3
+      +29.9 s [4554285 ms] winrbd: event: monitor session down, core status -25 (WR_E_NET_CLOSED)
+      +30.2 s [4554575 ms] winrbd core: msgr2 session ready mod=3 conn=3080193 st=0 a=1 0
+      +30.2 s [4554583 ms] winrbd: event: monitor session up
+PHASE finish                 window 276 s + 90 s: errors 0, mismatches 0, slowest op 424 ms, longest run of seconds with no finished op 0 s, ops/s min 52 median 67, throughput never fell below half of baseline
+
+driver lines that look like trouble over the whole run:
+  none

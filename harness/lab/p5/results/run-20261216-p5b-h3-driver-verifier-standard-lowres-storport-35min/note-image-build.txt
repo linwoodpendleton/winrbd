@@ -1,0 +1,36 @@
+# image B (Driver Verifier) build, h-inject lines of p5-image.sh:
+P4-LAB inject PASS image injected (mode handoff)
+P4-LAB nic-inject PASS
+P5-LAB h-inject INFO before: PagingFiles = ?:\pagefile.sys; VerifyDriverLevel = ; VerifyDrivers = 
+P5-LAB h-inject INFO StorPort\Verifier VerifyLevel = 1
+P5-LAB h-inject INFO after:  PagingFiles = C:\pagefile.sys 8192 8192; VerifyDriverLevel = 1182143; VerifyDrivers = winrbd.sys
+P5-LAB h-inject PASS
+
+# the second h-inject (-NoAutoReboot) before the boot (h3.log):
+P5-LAB h-inject INFO CrashControl: AutoReboot 0, CrashDumpEnabled 0
+P5-LAB h-inject INFO after:  PagingFiles = C:\pagefile.sys 8192 8192; VerifyDriverLevel = 1182143; VerifyDrivers = winrbd.sys
+P5-LAB h-inject PASS
+
+# verifier /standard on this Windows build (tool guest), before it was reset:
+
+Verifier Flags: 0x001209bb
+
+  Standard Flags:
+
+    [X] 0x00000001 Special pool.
+    [X] 0x00000002 Force IRQL checking.
+    [X] 0x00000008 Pool tracking.
+    [X] 0x00000010 I/O verification.
+    [X] 0x00000020 Deadlock detection.
+    [X] 0x00000080 DMA checking.
+    [X] 0x00000100 Security checks.
+    [X] 0x00000800 Miscellaneous checks.
+    [X] 0x00020000 DDI compliance checking.
+
+  Additional Flags:
+
+    [ ] 0x00000004 Randomized low resources simulation.
+    [ ] 0x00000200 Force pending I/O requests.
+    [ ] 0x00000400 IRP logging.
+    [ ] 0x00002000 Invariant MDL checking for stack.
+    [ ] 0x00004000 Invariant MDL checking for driver.

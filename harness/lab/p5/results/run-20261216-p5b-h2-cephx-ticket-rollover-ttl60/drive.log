@@ -1,0 +1,30 @@
+P5-LAB setup INFO time service stopped
+P5-LAB setup INFO built C:\lab\p5\wrbverify.exe, 17408 bytes, sha256 7CE1A5565CD18FB0B0ED302665B4308C24E74E51119C9675B2857B60D98154AE
+P5-LAB setup INFO built C:\lab\p5\wrbmem.exe, 10240 bytes, sha256 C2FFCD685CA35EC574939755A287A17B29C0839C04250B88D0DFB58FBCB7B889
+P5-LAB setup PASS
+2026-12-16T14:53:28Z drive: clock offset guest minus box: 4.189 s
+P5-LAB detach PASS pid 4832
+2026-12-16T14:56:10Z drive: PHASE baseline begin
+2026-12-16T14:57:40Z drive: PHASE baseline end
+2026-12-16T14:57:40Z drive: PHASE ticket begin
+60.000000
+3600.000000
+2026-12-16T14:57:45Z drive: PHASE mon-restart begin
+Scheduled to restart mon.winrbd-p2-ceph on host 'winrbd-p2-ceph'
+2026-12-16T14:58:06Z drive: PHASE mon-restart end
+2026-12-16T14:58:06Z drive: client renewals so far: 0
+3600.000000
+2026-12-16T15:08:10Z drive: PHASE ticket end
+2026-12-16T15:09:12Z drive: PHASE osdadd begin
+Inferring fsid 3e2ea2d5-e750-11f1-a548-525400771201
+Inferring config /var/lib/ceph/3e2ea2d5-e750-11f1-a548-525400771201/mon.winrbd-p2-ceph/config
+-->  RuntimeError: No udev data could be retrieved for /sys/block/vda
+  File "/var/lib/ceph/3e2ea2d5-e750-11f1-a548-525400771201/cephadm.4cc603527d44ad8e753e1ed8a8e65cdcc05584fed74d1407425e0ae17ae13f55/cephadmlib/call_wrappers.py", line 310, in call_throws
+RuntimeError: Failed command: /usr/bin/podman run --rm --ipc=host --stop-signal=SIGTERM --net=host --entrypoint /usr/sbin/ceph-volume --privileged --group-add=disk --init -e CONTAINER_IMAGE=quay.io/ceph/ceph@sha256:4337ac8ac81d40df136e5eac92ca53bb52360a5e039f3d1f7935e729eb5ef42c -e NODE_NAME=winrbd-p2-ceph -e CEPH_VOLUME_SKIP_RESTORECON=yes -e CEPH_VOLUME_DEBUG=1 -v /var/run/ceph/3e2ea2d5-e750-11f1-a548-525400771201:/var/run/ceph:z -v /var/log/ceph/3e2ea2d5-e750-11f1-a548-525400771201:/var/log/ceph:z -v /var/lib/ceph/3e2ea2d5-e750-11f1-a548-525400771201/crash:/var/lib/ceph/crash:z -v /run/systemd/journal:/run/systemd/journal -v /dev:/dev -v /run/udev:/run/udev -v /sys:/sys -v /run/lvm:/run/lvm -v /run/lock/lvm:/run/lock/lvm -v /:/rootfs:rslave -v /etc/hosts:/etc/hosts:ro -v /tmp/ceph-tmpwm3ju0zf:/etc/ceph/ceph.conf:z quay.io/ceph/ceph@sha256:4337ac8ac81d40df136e5eac92ca53bb52360a5e039f3d1f7935e729eb5ef42c lvm zap --destroy /dev/vdh
+Error: Device /dev/vdh is present but unavailable for OSD creation. Reason: Has a FileSystem, Insufficient space (<10 extents) on vgs, LVM detected
+6 osds: 6 up (since 49m), 6 in (since 49m); epoch: e1327
+2026-12-16T15:20:53Z drive: PHASE osdadd end
+2026-12-16T15:21:53Z drive: PHASE finish begin
+2026-12-16T15:24:21.414Z RESULT ops 119193 bytes 19504103424 blocks written 148303 blocks verified 149306 scan blocks 33830 scan passes 2 mapped ops 36084598 errors 0 mismatches 0 (mapped 0) final-check problems 0
+2026-12-16T15:24:40Z drive: PHASE finish end
+2026-12-16T15:24:40Z drive: H2t drive done

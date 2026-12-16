@@ -1,0 +1,20 @@
+clock offset guest minus box: 4.189 s (used: 4.189)
+workload: 1500 seconds logged, baseline (first phase) median 73 ops/s, total errors 0, total mismatches 0
+
+PHASE baseline               window 90 s + 0 s: errors 0, mismatches 0, slowest op 346 ms, longest run of seconds with no finished op 0 s, ops/s min 57 median 73, throughput never fell below half of baseline
+PHASE ticket                 window 630 s + -625 s: errors 0, mismatches 0, slowest op 332 ms, longest run of seconds with no finished op 0 s, ops/s min 58 median 66, throughput never fell below half of baseline
+PHASE mon-restart            window 21 s + 90 s: errors 0, mismatches 0, slowest op 323 ms, longest run of seconds with no finished op 0 s, ops/s min 52 median 76, throughput never fell below half of baseline
+       +4.1 s [480462 ms] winrbd: event: monitor session down, core status -25 (WR_E_NET_CLOSED)
+       +5.4 s [481799 ms] winrbd core: msgr2 session ready mod=3 conn=2752513 st=0 a=1 0
+       +5.4 s [481808 ms] winrbd: event: monitor session up
+      +50.4 s [526807 ms] winrbd: event: monitor session down, core status 0 (WR_OK)
+      +50.7 s [527105 ms] winrbd core: msgr2 session ready mod=3 conn=2818049 st=0 a=1 0
+      +50.7 s [527112 ms] winrbd: event: monitor session up
+      +95.7 s [572114 ms] winrbd: event: monitor session down, core status 0 (WR_OK)
+      +96.1 s [572456 ms] winrbd core: msgr2 session ready mod=3 conn=2883585 st=0 a=1 0
+      +96.1 s [572470 ms] winrbd: event: monitor session up
+PHASE osdadd                 window 701 s + 60 s: errors 0, mismatches 0, slowest op 480 ms, longest run of seconds with no finished op 0 s, ops/s min 35 median 81, throughput back to half of baseline 319 s after the phase began
+PHASE finish: no workload line in the window
+
+driver lines that look like trouble over the whole run:
+  none

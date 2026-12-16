@@ -1,0 +1,87 @@
+# Review of Phase 5 part A step 2: the six flavours built from the changed tree (MSVC /W4 /WX, NuGet WDK 10.0.26100.6584, build host, 2026-12-16).
+# Exit codes (result.txt):
+LabRelease exit 0 
+LabBootExp exit 0 
+Release exit 0 
+Debug exit 0 
+CA-Release exit 0 
+CA-Debug exit 0 
+ALLDONE 
+
+== build-LabRelease.log: result lines
+  Errors:
+  None
+  
+  Warnings:
+  None
+  
+  Catalog generation complete.
+
+== build-LabBootExp.log: result lines
+  Errors:
+  None
+  
+  Warnings:
+  None
+  
+  Catalog generation complete.
+
+== build-Release.log: result lines
+  Errors:
+  None
+  
+  Warnings:
+  None
+  
+  Catalog generation complete.
+
+== build-Debug.log: result lines
+  Errors:
+  None
+  
+  Warnings:
+  None
+  
+  Catalog generation complete.
+
+== build-CA-Release.log: result lines
+  Errors:
+  None
+  
+  Warnings:
+  None
+  
+  Catalog generation complete.
+
+== build-CA-Debug.log: result lines
+  Errors:
+  None
+  
+  Warnings:
+  None
+  
+  Catalog generation complete.
+
+# sizes (bytes) of winrbd.sys
+340480 LabRelease
+349696 LabBootExp
+332288 Release
+530432 Debug
+332288 CA-Release
+530432 CA-Debug
+
+# SHA-256 of the unsigned winrbd.sys
+ff70516801c95486f05bb85bbc00932b95030f89b7f1c3161d02c3546fa84abd  CA-Debug/winrbd.sys
+210226c17a86071ad87bec38dfe05b8fd513d55e2221f2082e0a789eb2ed0752  CA-Release/winrbd.sys
+f168b5f885be125c2ae8a73a9add941f2ef790ec8549a619f7ff861497c2918e  Debug/winrbd.sys
+d858682834746f3dcd33ec8083eaa7d696fb46fc8bff0186a66deafa13b97b18  LabBootExp/winrbd.sys
+ec00fcd6d9da786e58795f1dccc16d3bc6bd6fecac8dfbc63ffbb6e3d0ef8145  LabRelease/winrbd.sys
+e9d3649bc69a03c012ce4651f9d63f8c396be92b40727f10024bf6d12d8dc1a8  Release/winrbd.sys
+
+# strings check (LC_ALL=C grep -c): the lab-only lines are in the lab flavours and not in the plain Release
+LabRelease: counter-line-text 1, event-line-text 1
+Release: counter-line-text 0, event-line-text 0
+
+# Code Analysis (DriverMustFixRules, warnings as errors) on Release and Debug: the logs CA-Release and CA-Debug above; the marker files:
+out/CA-Debug/winrbd.sys.lastcodeanalysissucceeded
+out/CA-Release/winrbd.sys.lastcodeanalysissucceeded

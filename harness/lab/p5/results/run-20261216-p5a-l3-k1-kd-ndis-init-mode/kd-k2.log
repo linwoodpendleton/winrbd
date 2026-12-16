@@ -1,0 +1,373 @@
+
+************* Path validation summary **************
+Response                         Time (ms)     Location
+Deferred                                       srv*C:\lab\sym*https://msdl.microsoft.com/download/symbols
+OK                                             C:\lab\pdb
+Opened log file 'C:\lab\kd-k2.log'
+
+************* Preparing the environment for Debugger Extensions Gallery repositories **************
+   ExtensionRepository : Implicit
+   UseExperimentalFeatureForNugetShare : true
+   AllowNugetExeUpdate : true
+   NonInteractiveNuget : true
+   AllowNugetMSCredentialProviderInstall : true
+   AllowParallelInitializationOfLocalRepositories : true
+
+   -- Configuring repositories
+      ----> Repository : LocalInstalled, Enabled: true
+      ----> Repository : UserExtensions, Enabled: true
+
+>>>>>>>>>>>>> Preparing the environment for Debugger Extensions Gallery repositories completed, duration 0.000 seconds
+
+************* Waiting for Debugger Extensions Gallery to Initialize **************
+
+>>>>>>>>>>>>> Waiting for Debugger Extensions Gallery to Initialize completed, duration 0.063 seconds
+   ----> Repository : UserExtensions, Enabled: true, Packages count: 0
+   ----> Repository : LocalInstalled, Enabled: true, Packages count: 46
+
+Microsoft (R) Windows Debugger Version 10.0.29708.1000 AMD64
+Copyright (c) Microsoft Corporation. All rights reserved.
+
+Opened \\.\COM1
+Waiting to reconnect...
+NatVis script successfully loaded from 'C:\lab\dbg\x64\amd64\Visualizers\atlmfc.natvis'
+NatVis script successfully loaded from 'C:\lab\dbg\x64\amd64\Visualizers\concurrency.natvis'
+NatVis script successfully loaded from 'C:\lab\dbg\x64\amd64\Visualizers\cpp_rest.natvis'
+NatVis script successfully loaded from 'C:\lab\dbg\x64\amd64\Visualizers\Kernel.natvis'
+NatVis script successfully loaded from 'C:\lab\dbg\x64\amd64\Visualizers\ObjectiveC.natvis'
+NatVis script successfully loaded from 'C:\lab\dbg\x64\amd64\Visualizers\stl.natvis'
+NatVis script successfully loaded from 'C:\lab\dbg\x64\amd64\Visualizers\Usb4Kd.natvis'
+NatVis script successfully loaded from 'C:\lab\dbg\x64\amd64\Visualizers\Windows.Data.Json.natvis'
+NatVis script successfully loaded from 'C:\lab\dbg\x64\amd64\Visualizers\Windows.Devices.Geolocation.natvis'
+NatVis script successfully loaded from 'C:\lab\dbg\x64\amd64\Visualizers\Windows.Devices.Sensors.natvis'
+NatVis script successfully loaded from 'C:\lab\dbg\x64\amd64\Visualizers\Windows.Media.natvis'
+NatVis script successfully loaded from 'C:\lab\dbg\x64\amd64\Visualizers\windows.natvis'
+NatVis script successfully loaded from 'C:\lab\dbg\x64\amd64\Visualizers\winrt.natvis'
+Connected to Windows 10 26100 x64 target at (Wed Dec 16 07:01:50.700 2026 (UTC + 0:00)), ptr64 TRUE
+Kernel Debugger connection established.
+
+************* Path validation summary **************
+Response                         Time (ms)     Location
+Deferred                                       srv*C:\lab\sym*https://msdl.microsoft.com/download/symbols
+OK                                             C:\lab\pdb
+Symbol search path is: srv*C:\lab\sym*https://msdl.microsoft.com/download/symbols;C:\lab\pdb
+Executable search path is: 
+Windows 10 Kernel Version 26100 MP (1 procs) Free x64
+Edition build lab: 26100.1.amd64fre.ge_release.240331-1435
+Kernel base = 0xfffff803`7fe00000 PsLoadedModuleList = 0xfffff803`80cf4770
+System Uptime: 0 days 0:00:00.001
+nt!DebugService2+0x5:
+fffff803`802b9965 cc              int     3
+kd> ﻿
+    ^ Syntax error in '﻿'
+kd> vertarget
+Windows 10 Kernel Version 26100 MP (1 procs) Free x64
+Edition build lab: 26100.1.amd64fre.ge_release.240331-1435
+Kernel base = 0xfffff803`7fe00000 PsLoadedModuleList = 0xfffff803`80cf4770
+System Uptime: 0 days 0:00:00.001
+kd> .echo ==== the debugger is attached at the first kernel module load - the kernel uptime now
+==== the debugger is attached at the first kernel module load - the kernel uptime now
+kd> .time
+System Uptime: 0 days 0:00:00.001
+kd> ed nt!Kd_SCSIMINIPORT_Mask 0xf
+kd> sxe ld:winrbd
+kd> g
+nt!DebugService2+0x5:
+fffff803`802b9965 cc              int     3
+kd> .echo ==== winrbd.sys is loaded by the boot loader's driver list
+==== winrbd.sys is loaded by the boot loader's driver list
+kd> .lastevent
+Last event: Load module winrbd.sys at fffff803`145f0000
+  debugger time: Wed Dec 16 07:03:02.282 2026 (UTC + 0:00)
+kd> sxd ld
+kd> bp winrbd!DriverEntry
+kd> g
+WnbdGetPersistentOpt:84 Couldn't retrieve registry key: LogLevel. Status: -1073741772
+WnbdGetPersistentOpt:84 Couldn't retrieve registry key: NewMappingsAllowed. Status: -1073741772
+WnbdGetPersistentOpt:84 Couldn't retrieve registry key: EtwLoggingEnabled. Status: -1073741772
+WnbdGetPersistentOpt:84 Couldn't retrieve registry key: WppLoggingEnabled. Status: -1073741772
+WnbdGetPersistentOpt:84 Couldn't retrieve registry key: DbgPrintEnabled. Status: -1073741772
+WnbdGetPersistentOpt:84 Couldn't retrieve registry key: MaxIOReqPerAdapter. Status: -1073741772
+WnbdGetPersistentOpt:84 Couldn't retrieve registry key: MaxIOReqPerLun. Status: -1073741772
+WnbdGetPersistentOpt:84 Couldn't retrieve registry key: RemoveStaleConnections. Status: -1073741772
+WnbdGetPersistentOpt:84 Couldn't retrieve registry key: StaleReqTimeoutMs. Status: -1073741772
+WnbdGetPersistentOpt:84 Couldn't retrieve registry key: StaleConnTimeoutMs. Status: -1073741772
+KDTARGET: Refreshing KD connection
+Breakpoint 0 hit
+winrbd!DriverEntry:
+fffff803`145f381c 48895c2418      mov     qword ptr [rsp+18h],rbx
+2: kd> .echo ==== winrbd!DriverEntry - ndis, tcpip and the NIC driver are loaded - one-shot breakpoints on the NDIS binding stage, each prints the kernel uptime and a short stack
+==== winrbd!DriverEntry - ndis, tcpip and the NIC driver are loaded - one-shot breakpoints on the NDIS binding stage, each prints the kernel uptime and a short stack
+2: kd> .time
+Debug session time: Wed Dec 16 07:03:38.055 2026 (UTC + 0:00)
+System Uptime: 0 days 0:00:03.330
+2: kd> .sympath C:\lab\sym;C:\lab\pdb
+Symbol search path is: C:\lab\sym;C:\lab\pdb
+Expanded Symbol search path is: c:\lab\sym;c:\lab\pdb
+
+************* Path validation summary **************
+Response                         Time (ms)     Location
+OK                                             C:\lab\sym
+OK                                             C:\lab\pdb
+2: kd> .reload ndis.sys
+
+
+Press ctrl-c (cdb, kd, ntsd) or ctrl-break (windbg) to abort symbol loads that take too long.
+Run !sym noisy before .reload to track down problems loading symbols.
+
+2: kd> bc *
+2: kd> bp /1 ndis!ndisBootDriverReinit ".echo ==== HIT ndisBootDriverReinit (NDIS registers its boot-driver reinitialization); .time; kn 8; g"
+2: kd> bp /1 ndis!ndisMSetMiniportReadyForBinding ".echo ==== HIT ndisMSetMiniportReadyForBinding; .time; kn 8; g"
+2: kd> bp /1 ndis!Ndis::BindRules::CoalesceFilterAttachDuringBoot ".echo ==== HIT CoalesceFilterAttachDuringBoot (first call); .time; kn 10; g"
+2: kd> bp /1 ndis!Ndis::BindRules::MakeOptionalFiltersMandatoryDuringBoot ".echo ==== HIT MakeOptionalFiltersMandatoryDuringBoot (first call); .time; kn 10; g"
+2: kd> bp /1 ndis!ndisDriverReinit ".echo ==== HIT ndisDriverReinit (the reinitialization routine of NDIS runs); .time; kn 10; g"
+2: kd> bp /1 ndis!ndisInitialBindCompleted ".echo ==== HIT ndisInitialBindCompleted; .time; kn 10; g"
+2: kd> bp /1 ndis!Ndis::BindEngine::ApplyBindChanges ".echo ==== HIT BindEngine::ApplyBindChanges (first call); .time; kn 12; g"
+2: kd> bp /1 ndis!ndisBindProtocol ".echo ==== HIT ndisBindProtocol (first call: a protocol is bound to a miniport); .time; kn 12; g"
+2: kd> bp /1 nt!IopMarkBootPartition ".echo ==== HIT IopMarkBootPartition; .time; g"
+2: kd> bl
+     0 e Disable Clear  fffff803`13deda50     /1 0001 (0001) ndis!ndisBootDriverReinit ".echo ==== HIT ndisBootDriverReinit (NDIS registers its boot-driver reinitialization); .time; kn 8; g"
+     1 e Disable Clear  fffff803`13eab030     /1 0001 (0001) ndis!ndisMSetMiniportReadyForBinding ".echo ==== HIT ndisMSetMiniportReadyForBinding; .time; kn 8; g"
+     2 e Disable Clear  fffff803`13eb2570     /1 0001 (0001) ndis!Ndis::BindRules::CoalesceFilterAttachDuringBoot ".echo ==== HIT CoalesceFilterAttachDuringBoot (first call); .time; kn 10; g"
+     3 e Disable Clear  fffff803`13eb2910     /1 0001 (0001) ndis!Ndis::BindRules::MakeOptionalFiltersMandatoryDuringBoot ".echo ==== HIT MakeOptionalFiltersMandatoryDuringBoot (first call); .time; kn 10; g"
+     4 e Disable Clear  fffff803`13deda80     /1 0001 (0001) ndis!ndisDriverReinit ".echo ==== HIT ndisDriverReinit (the reinitialization routine of NDIS runs); .time; kn 10; g"
+     5 e Disable Clear  fffff803`13ddd740     /1 0001 (0001) ndis!ndisInitialBindCompleted ".echo ==== HIT ndisInitialBindCompleted; .time; kn 10; g"
+     6 e Disable Clear  fffff803`13eab200     /1 0001 (0001) ndis!Ndis::BindEngine::ApplyBindChanges ".echo ==== HIT BindEngine::ApplyBindChanges (first call); .time; kn 12; g"
+     7 e Disable Clear  fffff803`13eae740     /1 0001 (0001) ndis!ndisBindProtocol ".echo ==== HIT ndisBindProtocol (first call: a protocol is bound to a miniport); .time; kn 12; g"
+     8 e Disable Clear  fffff803`809db490     /1 0001 (0001) nt!IopMarkBootPartition ".echo ==== HIT IopMarkBootPartition; .time; g"
+
+2: kd> g
+winrbd: DriverEntry
+winrbd: HwFindAdapter: start, irql 0
+winrbd: handoff: rBFT read, 232 bytes, flags 0x06, 1 monitors, secret in table 1, nic family 4
+winrbd: HwFindAdapter: configuration from the rBFT table, attach wait 60000 ms, open timeout 240000 ms
+winrbd: engine state 0 -> 1, core status 0 (WR_OK)
+winrbd: WSK: provider captured
+winrbd: WSK: connect 1 finished, status 0xc0000207
+winrbd core: msgr2 connection closed by the transport mod=3 conn=65537 st=-24 a=1 5 0 0
+winrbd core: monitor session ended, hunting mod=5 conn=0 st=-24 a=fa 1 0 0
+winrbd core: msgr2 connection closed by the transport mod=3 conn=131073 st=-24 a=1 5 0 0
+winrbd core: monitor session ended, hunting mod=5 conn=0 st=-24 a=1cd 1 0 0
+winrbd core: msgr2 connection closed by the transport mod=3 conn=196609 st=-24 a=1 5 0 0
+winrbd core: monitor session ended, hunting mod=5 conn=0 st=-24 a=37d 1 0 0
+winrbd core: msgr2 connection closed by the transport mod=3 conn=262145 st=-24 a=1 5 0 0
+winrbd core: monitor session ended, hunting mod=5 conn=0 st=-24 a=38a 1 0 0
+winrbd core: msgr2 connection closed by the transport mod=3 conn=327681 st=-24 a=1 5 0 0
+winrbd core: monitor session ended, hunting mod=5 conn=0 st=-24 a=35f 1 0 0
+winrbd core: msgr2 connection closed by the transport mod=3 conn=393217 st=-24 a=1 5 0 0
+winrbd core: monitor session ended, hunting mod=5 conn=0 st=-24 a=3c8 1 0 0
+winrbd core: msgr2 connection closed by the transport mod=3 conn=458753 st=-24 a=1 5 0 0
+winrbd core: monitor session ended, hunting mod=5 conn=0 st=-24 a=319 1 0 0
+winrbd core: msgr2 connection closed by the transport mod=3 conn=524289 st=-24 a=1 5 0 0
+winrbd core: monitor session ended, hunting mod=5 conn=0 st=-24 a=37c 1 0 0
+winrbd core: msgr2 connection closed by the transport mod=3 conn=589825 st=-24 a=1 5 0 0
+winrbd core: monitor session ended, hunting mod=5 conn=0 st=-24 a=304 1 0 0
+winrbd core: msgr2 connection closed by the transport mod=3 conn=655361 st=-24 a=1 5 0 0
+winrbd core: monitor session ended, hunting mod=5 conn=0 st=-24 a=3bb 1 0 0
+winrbd core: msgr2 connection closed by the transport mod=3 conn=720897 st=-24 a=1 5 0 0
+winrbd core: monitor session ended, hunting mod=5 conn=0 st=-24 a=37e 1 0 0
+winrbd core: msgr2 connection closed by the transport mod=3 conn=786433 st=-24 a=1 5 0 0
+winrbd core: monitor session ended, hunting mod=5 conn=0 st=-24 a=313 1 0 0
+winrbd core: msgr2 connection closed by the transport mod=3 conn=851969 st=-24 a=1 5 0 0
+winrbd core: monitor session ended, hunting mod=5 conn=0 st=-24 a=337 1 0 0
+winrbd core: msgr2 connection closed by the transport mod=3 conn=917505 st=-24 a=1 5 0 0
+winrbd core: monitor session ended, hunting mod=5 conn=0 st=-24 a=3d6 1 0 0
+winrbd core: msgr2 connection closed by the transport mod=3 conn=983041 st=-24 a=1 5 0 0
+winrbd core: monitor session ended, hunting mod=5 conn=0 st=-24 a=3a2 1 0 0
+winrbd core: msgr2 connection closed by the transport mod=3 conn=1048577 st=-24 a=1 5 0 0
+winrbd core: monitor session ended, hunting mod=5 conn=0 st=-24 a=3db 1 0 0
+winrbd core: msgr2 connection closed by the transport mod=3 conn=1114113 st=-24 a=1 5 0 0
+winrbd core: monitor session ended, hunting mod=5 conn=0 st=-24 a=309 1 0 0
+winrbd core: msgr2 connection closed by the transport mod=3 conn=1179649 st=-24 a=1 5 0 0
+winrbd core: monitor session ended, hunting mod=5 conn=0 st=-24 a=373 1 0 0
+winrbd core: msgr2 connection closed by the transport mod=3 conn=1245185 st=-24 a=1 5 0 0
+winrbd core: monitor session ended, hunting mod=5 conn=0 st=-24 a=339 1 0 0
+winrbd core: msgr2 connection closed by the transport mod=3 conn=1310721 st=-24 a=1 5 0 0
+winrbd core: monitor session ended, hunting mod=5 conn=0 st=-24 a=3bd 1 0 0
+winrbd core: msgr2 connection closed by the transport mod=3 conn=1376257 st=-24 a=1 5 0 0
+winrbd core: monitor session ended, hunting mod=5 conn=0 st=-24 a=32e 1 0 0
+winrbd core: msgr2 connection closed by the transport mod=3 conn=1441793 st=-24 a=1 5 0 0
+winrbd core: monitor session ended, hunting mod=5 conn=0 st=-24 a=38d 1 0 0
+winrbd core: msgr2 connection closed by the transport mod=3 conn=1507329 st=-24 a=1 5 0 0
+winrbd core: monitor session ended, hunting mod=5 conn=0 st=-24 a=328 1 0 0
+winrbd core: msgr2 connection closed by the transport mod=3 conn=1572865 st=-24 a=1 5 0 0
+winrbd core: monitor session ended, hunting mod=5 conn=0 st=-24 a=37a 1 0 0
+winrbd core: msgr2 connection closed by the transport mod=3 conn=1638401 st=-24 a=1 5 0 0
+winrbd core: monitor session ended, hunting mod=5 conn=0 st=-24 a=3e7 1 0 0
+winrbd core: msgr2 connection closed by the transport mod=3 conn=1703937 st=-24 a=1 5 0 0
+winrbd core: monitor session ended, hunting mod=5 conn=0 st=-24 a=2f8 1 0 0
+winrbd core: msgr2 connection closed by the transport mod=3 conn=1769473 st=-24 a=1 5 0 0
+winrbd core: monitor session ended, hunting mod=5 conn=0 st=-24 a=353 1 0 0
+winrbd core: msgr2 connection closed by the transport mod=3 conn=1835009 st=-24 a=1 5 0 0
+winrbd core: monitor session ended, hunting mod=5 conn=0 st=-24 a=35f 1 0 0
+winrbd core: msgr2 connection closed by the transport mod=3 conn=1900545 st=-24 a=1 5 0 0
+winrbd core: monitor session ended, hunting mod=5 conn=0 st=-24 a=3db 1 0 0
+winrbd core: msgr2 connection closed by the transport mod=3 conn=1966081 st=-24 a=1 5 0 0
+winrbd core: monitor session ended, hunting mod=5 conn=0 st=-24 a=372 1 0 0
+winrbd core: msgr2 connection closed by the transport mod=3 conn=2031617 st=-24 a=1 5 0 0
+winrbd core: monitor session ended, hunting mod=5 conn=0 st=-24 a=394 1 0 0
+winrbd core: msgr2 connection closed by the transport mod=3 conn=2097153 st=-24 a=1 5 0 0
+winrbd core: monitor session ended, hunting mod=5 conn=0 st=-24 a=356 1 0 0
+winrbd core: msgr2 connection closed by the transport mod=3 conn=2162689 st=-24 a=1 5 0 0
+winrbd core: monitor session ended, hunting mod=5 conn=0 st=-24 a=398 1 0 0
+winrbd core: msgr2 connection closed by the transport mod=3 conn=2228225 st=-24 a=1 5 0 0
+winrbd core: monitor session ended, hunting mod=5 conn=0 st=-24 a=350 1 0 0
+winrbd core: msgr2 connection closed by the transport mod=3 conn=2293761 st=-24 a=1 5 0 0
+winrbd core: monitor session ended, hunting mod=5 conn=0 st=-24 a=30e 1 0 0
+==== HIT CoalesceFilterAttachDuringBoot (first call)
+Debug session time: Wed Dec 16 07:04:53.421 2026 (UTC + 0:00)
+System Uptime: 0 days 0:00:33.232
+ # Child-SP          RetAddr               Call Site
+00 fffff988`ae1b1908 fffff803`13eb0dac     ndis!Ndis::BindRules::CoalesceFilterAttachDuringBoot
+01 fffff988`ae1b1910 fffff803`13eaff43     ndis!Ndis::BindRules::Apply+0x6c
+02 fffff988`ae1b1940 fffff803`13eafeee     ndis!Ndis::BindEngine::ApplyRules+0x23
+03 fffff988`ae1b1970 fffff803`13eaa63b     ndis!Ndis::BindEngine::EndPolicyUpdates+0xe
+04 fffff988`ae1b19a0 fffff803`13e9000c     ndis!ndisMExitInitMode+0x6b
+05 fffff988`ae1b19d0 fffff803`13dcca70     ndis!ndisInitModeTimeoutWorkItem+0x6c
+06 fffff988`ae1b1a10 fffff803`80109e32     ndis!ndisWorkItemHandler+0x10
+07 fffff988`ae1b1a40 fffff803`8025904a     nt!ExpWorkerThread+0x1b2
+08 fffff988`ae1b1bf0 fffff803`804741c4     nt!PspSystemThreadStartup+0x5a
+09 fffff988`ae1b1c40 00000000`00000000     nt!KiStartSystemThread+0x34
+==== HIT MakeOptionalFiltersMandatoryDuringBoot (first call)
+Debug session time: Wed Dec 16 07:04:53.421 2026 (UTC + 0:00)
+System Uptime: 0 days 0:00:33.232
+ # Child-SP          RetAddr               Call Site
+00 fffff988`ae1b1908 fffff803`13eb0dce     ndis!Ndis::BindRules::MakeOptionalFiltersMandatoryDuringBoot
+01 fffff988`ae1b1910 fffff803`13eaff43     ndis!Ndis::BindRules::Apply+0x8e
+02 fffff988`ae1b1940 fffff803`13eafeee     ndis!Ndis::BindEngine::ApplyRules+0x23
+03 fffff988`ae1b1970 fffff803`13eaa63b     ndis!Ndis::BindEngine::EndPolicyUpdates+0xe
+04 fffff988`ae1b19a0 fffff803`13e9000c     ndis!ndisMExitInitMode+0x6b
+05 fffff988`ae1b19d0 fffff803`13dcca70     ndis!ndisInitModeTimeoutWorkItem+0x6c
+06 fffff988`ae1b1a10 fffff803`80109e32     ndis!ndisWorkItemHandler+0x10
+07 fffff988`ae1b1a40 fffff803`8025904a     nt!ExpWorkerThread+0x1b2
+08 fffff988`ae1b1bf0 fffff803`804741c4     nt!PspSystemThreadStartup+0x5a
+09 fffff988`ae1b1c40 00000000`00000000     nt!KiStartSystemThread+0x34
+==== HIT BindEngine::ApplyBindChanges (first call)
+Debug session time: Wed Dec 16 07:04:53.421 2026 (UTC + 0:00)
+System Uptime: 0 days 0:00:33.233
+ # Child-SP          RetAddr               Call Site
+00 fffff988`ae1b1998 fffff803`13eaa64c     ndis!Ndis::BindEngine::ApplyBindChanges
+01 fffff988`ae1b19a0 fffff803`13e9000c     ndis!ndisMExitInitMode+0x7c
+02 fffff988`ae1b19d0 fffff803`13dcca70     ndis!ndisInitModeTimeoutWorkItem+0x6c
+03 fffff988`ae1b1a10 fffff803`80109e32     ndis!ndisWorkItemHandler+0x10
+04 fffff988`ae1b1a40 fffff803`8025904a     nt!ExpWorkerThread+0x1b2
+05 fffff988`ae1b1bf0 fffff803`804741c4     nt!PspSystemThreadStartup+0x5a
+06 fffff988`ae1b1c40 00000000`00000000     nt!KiStartSystemThread+0x34
+==== HIT ndisBindProtocol (first call: a protocol is bound to a miniport)
+Debug session time: Wed Dec 16 07:05:08.800 2026 (UTC + 0:00)
+System Uptime: 0 days 0:00:33.249
+ # Child-SP          RetAddr               Call Site
+00 fffff988`ae1b16a8 fffff803`13eaf307     ndis!ndisBindProtocol
+01 fffff988`ae1b16b0 fffff803`13eab4fb     ndis!Ndis::BindEngine::Iterate+0x877
+02 fffff988`ae1b1870 fffff803`13eab40b     ndis!Ndis::BindEngine::UpdateBindings+0xab
+03 fffff988`ae1b1920 fffff803`13eab273     ndis!Ndis::BindEngine::DispatchPendingWork+0x5b
+04 fffff988`ae1b1950 fffff803`13eaa64c     ndis!Ndis::BindEngine::ApplyBindChanges+0x73
+05 fffff988`ae1b19a0 fffff803`13e9000c     ndis!ndisMExitInitMode+0x7c
+06 fffff988`ae1b19d0 fffff803`13dcca70     ndis!ndisInitModeTimeoutWorkItem+0x6c
+07 fffff988`ae1b1a10 fffff803`80109e32     ndis!ndisWorkItemHandler+0x10
+08 fffff988`ae1b1a40 fffff803`8025904a     nt!ExpWorkerThread+0x1b2
+09 fffff988`ae1b1bf0 fffff803`804741c4     nt!PspSystemThreadStartup+0x5a
+0a fffff988`ae1b1c40 00000000`00000000     nt!KiStartSystemThread+0x34
+winrbd core: msgr2 connection closed by the transport mod=3 conn=2359297 st=-24 a=1 5 0 0
+winrbd core: monitor session ended, hunting mod=5 conn=0 st=-24 a=3ba 1 0 0
+winrbd core: msgr2 connection closed by the transport mod=3 conn=2424833 st=-24 a=1 5 0 0
+winrbd core: monitor session ended, hunting mod=5 conn=0 st=-24 a=311 1 0 0
+winrbd core: msgr2 connection closed by the transport mod=3 conn=2490369 st=-24 a=1 5 0 0
+winrbd core: monitor session ended, hunting mod=5 conn=0 st=-24 a=3a2 1 0 0
+winrbd core: msgr2 connection closed by the transport mod=3 conn=2555905 st=-24 a=1 5 0 0
+winrbd core: monitor session ended, hunting mod=5 conn=0 st=-24 a=31c 1 0 0
+winrbd: WSK: connect 40 finished, status 0x00000000 (after 39 connects with status 0xc0000207)
+winrbd core: msgr2 session ready mod=3 conn=2621441 st=0 a=1 0 1 1
+winrbd core: msgr2 session ready mod=3 conn=65538 st=0 a=4 3 1 1
+winrbd: engine state 1 -> 2, core status 0 (WR_OK)
+winrbd: HwFindAdapter: attach wait ended after 35597 ms of at most 60000 ms (engine settled), engine state 2
+winrbd: HwFindAdapter: done, engine 1, attach status 0x00000000
+winrbd core: msgr2 session ready mod=3 conn=65539 st=0 a=4 0 1 1
+==== HIT ndisBootDriverReinit (NDIS registers its boot-driver reinitialization)
+Debug session time: Wed Dec 16 07:05:21.098 2026 (UTC + 0:00)
+System Uptime: 0 days 0:00:40.220
+ # Child-SP          RetAddr               Call Site
+00 fffff988`adc06868 fffff803`809dbf41     ndis!ndisBootDriverReinit
+01 fffff988`adc06870 fffff803`809dd276     nt!IopCallBootDriverReinitializationRoutines+0x61
+02 fffff988`adc068a0 fffff803`809da06c     nt!IopInitializeBootDrivers+0x692
+03 fffff988`adc06a40 fffff803`809d90bf     nt!IoInitSystemPreDrivers+0xf40
+04 fffff988`adc06b80 fffff803`804ca72b     nt!IoInitSystem+0x17
+05 fffff988`adc06bb0 fffff803`8025904a     nt!Phase1Initialization+0x3b
+06 fffff988`adc06bf0 fffff803`804741c4     nt!PspSystemThreadStartup+0x5a
+07 fffff988`adc06c40 00000000`00000000     nt!KiStartSystemThread+0x34
+==== HIT IopMarkBootPartition
+Debug session time: Wed Dec 16 07:05:25.510 2026 (UTC + 0:00)
+System Uptime: 0 days 0:00:40.223
+winrbd core: msgr2 session ready mod=3 conn=65540 st=0 a=4 5 1 1
+winrbd core: msgr2 session ready mod=3 conn=65541 st=0 a=4 2 1 1
+winrbd core: msgr2 session ready mod=3 conn=65542 st=0 a=4 1 1 1
+winrbd core: msgr2 session ready mod=3 conn=65543 st=0 a=4 4 1 1
+DriverEntry failed 0xc00000bb for driver \REGISTRY\MACHINE\SYSTEM\ControlSet001\Services\uiomap
+==== HIT ndisDriverReinit (the reinitialization routine of NDIS runs)
+Debug session time: Wed Dec 16 07:05:57.113 2026 (UTC + 0:00)
+System Uptime: 0 days 0:00:48.149
+ # Child-SP          RetAddr               Call Site
+00 fffff988`add2a908 fffff803`808f6cac     ndis!ndisDriverReinit
+01 fffff988`add2a910 fffff803`8035f251     nt!IopCallDriverReinitializationRoutines+0xad13c
+02 fffff988`add2a940 fffff803`8023fd4f     nt!PnpCompleteSystemStartProcess+0x2d
+03 fffff988`add2a980 fffff803`80109e32     nt!PnpDeviceActionWorker+0x57f
+04 fffff988`add2aa40 fffff803`8025904a     nt!ExpWorkerThread+0x1b2
+05 fffff988`add2abf0 fffff803`804741c4     nt!PspSystemThreadStartup+0x5a
+06 fffff988`add2ac40 00000000`00000000     nt!KiStartSystemThread+0x34
+DriverEntry failed 0xc00000bb for driver \REGISTRY\MACHINE\SYSTEM\ControlSet001\Services\NetworkPrivacyPolicy
+winrbd core: msgr2 close requested mod=3 conn=65542 st=-9 a=7 0 0 0
+winrbd: engine state 2 -> 3, core status -9 (WR_E_TIMEOUT)
+winrbd: WSK: connect 47 finished, status 0xc000023d (after 7 connects with status 0x00000000)
+winrbd core: msgr2 connection closed by the transport mod=3 conn=131078 st=-24 a=1 76 0 0
+winrbd core: msgr2 connection closed by the transport mod=3 conn=196614 st=-24 a=1 76 0 0
+winrbd core: msgr2 connection closed by the transport mod=3 conn=2621441 st=-25 a=7 8a 0 0
+winrbd core: monitor session ended, hunting mod=5 conn=0 st=-25 a=fa 1 1 1
+winrbd: WSK: 3 connects in a row bound to the table's address failed after the first 45 s (last status 0xc000023d): from now on connects use the wildcard local address
+winrbd core: msgr2 connection closed by the transport mod=3 conn=2686977 st=-24 a=1 76 0 0
+winrbd core: monitor session ended, hunting mod=5 conn=0 st=-24 a=1e3 1 0 0
+winrbd core: msgr2 connection closed by the transport mod=3 conn=2752513 st=-24 a=1 76 0 0
+winrbd core: monitor session ended, hunting mod=5 conn=0 st=-24 a=398 1 0 0
+winrbd core: msgr2 connection closed by the transport mod=3 conn=2818049 st=-24 a=1 76 0 0
+winrbd core: msgr2 connection closed by the transport mod=3 conn=2883585 st=-24 a=1 76 0 0
+winrbd core: monitor session ended, hunting mod=5 conn=0 st=-24 a=3d4 1 0 0
+winrbd core: msgr2 connection closed by the transport mod=3 conn=2949121 st=-24 a=1 76 0 0
+winrbd core: monitor session ended, hunting mod=5 conn=0 st=-24 a=3d3 1 0 0
+winrbd core: msgr2 connection closed by the transport mod=3 conn=3014657 st=-24 a=1 76 0 0
+winrbd core: monitor session ended, hunting mod=5 conn=0 st=-24 a=2f2 1 0 0
+winrbd core: msgr2 connection closed by the transport mod=3 conn=3080193 st=-24 a=1 76 0 0
+winrbd core: monitor session ended, hunting mod=5 conn=0 st=-24 a=2fe 1 0 0
+winrbd core: msgr2 connection closed by the transport mod=3 conn=3145729 st=-24 a=1 76 0 0
+winrbd core: monitor session ended, hunting mod=5 conn=0 st=-24 a=2f9 1 0 0
+winrbd core: msgr2 connection closed by the transport mod=3 conn=3211265 st=-24 a=1 76 0 0
+winrbd core: monitor session ended, hunting mod=5 conn=0 st=-24 a=378 1 0 0
+winrbd core: msgr2 connection closed by the transport mod=3 conn=3276801 st=-24 a=1 76 0 0
+winrbd core: monitor session ended, hunting mod=5 conn=0 st=-24 a=368 1 0 0
+winrbd core: msgr2 connection closed by the transport mod=3 conn=3342337 st=-24 a=1 76 0 0
+winrbd core: monitor session ended, hunting mod=5 conn=0 st=-24 a=3ab 1 0 0
+winrbd core: msgr2 connection closed by the transport mod=3 conn=3407873 st=-24 a=1 76 0 0
+winrbd core: monitor session ended, hunting mod=5 conn=0 st=-24 a=33e 1 0 0
+winrbd core: msgr2 connection closed by the transport mod=3 conn=3473409 st=-24 a=1 76 0 0
+winrbd core: monitor session ended, hunting mod=5 conn=0 st=-24 a=372 1 0 0
+winrbd core: msgr2 connection closed by the transport mod=3 conn=3538945 st=-24 a=1 76 0 0
+winrbd core: monitor session ended, hunting mod=5 conn=0 st=-24 a=339 1 0 0
+winrbd core: msgr2 close requested mod=3 conn=65538 st=-9 a=7 0 0 0
+winrbd core: msgr2 connection closed by the transport mod=3 conn=3604481 st=-24 a=1 76 0 0
+winrbd core: monitor session ended, hunting mod=5 conn=0 st=-24 a=32c 1 0 0
+winrbd core: msgr2 connection closed by the transport mod=3 conn=3670017 st=-24 a=1 76 0 0
+winrbd core: msgr2 connection closed by the transport mod=3 conn=3735553 st=-24 a=1 76 0 0
+winrbd core: monitor session ended, hunting mod=5 conn=0 st=-24 a=33c 1 0 0
+winrbd core: msgr2 connection closed by the transport mod=3 conn=3801089 st=-24 a=1 76 0 0
+winrbd core: monitor session ended, hunting mod=5 conn=0 st=-24 a=35f 1 0 0
+winrbd core: msgr2 connection closed by the transport mod=3 conn=3866625 st=-24 a=1 76 0 0
+winrbd core: monitor session ended, hunting mod=5 conn=0 st=-24 a=3ad 1 0 0
+winrbd core: msgr2 connection closed by the transport mod=3 conn=3932161 st=-24 a=1 76 0 0
+winrbd core: msgr2 connection closed by the transport mod=3 conn=3997697 st=-24 a=1 76 0 0
+winrbd core: monitor session ended, hunting mod=5 conn=0 st=-24 a=382 1 0 0
+winrbd core: msgr2 connection closed by the transport mod=3 conn=4063233 st=-24 a=1 76 0 0
+winrbd core: monitor session ended, hunting mod=5 conn=0 st=-24 a=384 1 0 0
+winrbd core: msgr2 connection closed by the transport mod=3 conn=4128769 st=-24 a=1 76 0 0
+winrbd core: monitor session ended, hunting mod=5 conn=0 st=-24 a=35a 1 0 0
+winrbd core: msgr2 connection closed by the transport mod=3 conn=4194305 st=-24 a=1 76 0 0
+winrbd core: monitor session ended, hunting mod=5 conn=0 st=-24 a=37f 1 0 0
+Shutdown occurred at (Wed Dec 16 07:12:00.872 2026 (UTC + 0:00))...unloading all symbol tables.
+Waiting to reconnect...

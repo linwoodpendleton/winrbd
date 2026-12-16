@@ -1,0 +1,137 @@
+# e0 (the first AutoLogger image: TCPIP level 5, all keywords). Times are seconds from the first event of the trace; the trace starts about 1.2 s after the kernel.
+# the driver's first bound connect (winrbd, 10.77.0.97 -> 10.77.0.10:3300) fails 'The transport rejected the network address specified as invalid' at +1.872 s (driver log: connect 1 at 3,084 ms)
+## the miniport's filter modules attach and run at +1.687 s and +1.783 s (the two NICs), then NOTHING from NDIS or Kernel-PnP until +31.681 s:
+   1.687 NDIS 9/10312 L4 | {c86ae667-f90a-11f1-ac91-806e6f6e6963}, "Attaching ", 6, {331f3ffc-47f3-4635-8eec-317553fd
+   1.687 NDIS 9/10312 L4 | {c86ae667-f90a-11f1-ac91-806e6f6e6963}, "Paused ", 8, {331f3ffc-47f3-4635-8eec-317553fddb7
+   1.687 NDIS 9/10312 L4 | {c86ae667-f90a-11f1-ac91-806e6f6e6963}, "Restarting ", 3, {331f3ffc-47f3-4635-8eec-317553f
+   1.687 NDIS 9/10312 L4 | {c86ae667-f90a-11f1-ac91-806e6f6e6963}, "Running ", 5, {331f3ffc-47f3-4635-8eec-317553fddb
+   1.783 NDIS 9/10312 L4 | {c86ae668-f90a-11f1-ac91-806e6f6e6963}, "Attaching ", 6, {6a9166d0-5ede-4d82-b503-cbc7e7d9
+   1.783 NDIS 9/10312 L4 | {c86ae668-f90a-11f1-ac91-806e6f6e6963}, "Paused ", 8, {6a9166d0-5ede-4d82-b503-cbc7e7d967d
+   1.783 NDIS 9/10312 L4 | {c86ae668-f90a-11f1-ac91-806e6f6e6963}, "Restarting ", 3, {6a9166d0-5ede-4d82-b503-cbc7e7d
+   1.783 NDIS 9/10312 L4 | {c86ae668-f90a-11f1-ac91-806e6f6e6963}, "Running ", 5, {6a9166d0-5ede-4d82-b503-cbc7e7d967
+  31.681 NDIS 9/10312 L4 | {c86ae667-f90a-11f1-ac91-806e6f6e6963}, "Pausing ", 1, {331f3ffc-47f3-4635-8eec-317553fddb
+  31.681 NDIS 9/10312 L4 | {c86ae667-f90a-11f1-ac91-806e6f6e6963}, "Paused ", 2, {331f3ffc-47f3-4635-8eec-317553fddb7
+  31.693 NDIS 9/10312 L4 | {c86ae669-f90a-11f1-ac91-806e6f6e6963}, "Attaching ", 6, {331f3ffc-47f3-4635-8eec-317553fd
+  31.694 NDIS 9/10312 L4 | {c86ae669-f90a-11f1-ac91-806e6f6e6963}, "Paused ", 8, {331f3ffc-47f3-4635-8eec-317553fddb7
+  31.721 NDIS 9/10312 L4 | {c86ae667-f90a-11f1-ac91-806e6f6e6963}, "Restarting ", 3, {331f3ffc-47f3-4635-8eec-317553f
+  31.721 NDIS 9/10312 L4 | {c86ae667-f90a-11f1-ac91-806e6f6e6963}, "Running ", 5, {331f3ffc-47f3-4635-8eec-317553fddb
+  31.721 NDIS 9/10312 L4 | {c86ae669-f90a-11f1-ac91-806e6f6e6963}, "Restarting ", 3, {331f3ffc-47f3-4635-8eec-317553f
+  31.722 NDIS 9/10312 L4 | {c86ae669-f90a-11f1-ac91-806e6f6e6963}, "Running ", 5, {331f3ffc-47f3-4635-8eec-317553fddb
+  31.779 NDIS 9/10312 L4 | {c86ae668-f90a-11f1-ac91-806e6f6e6963}, "Pausing ", 1, {6a9166d0-5ede-4d82-b503-cbc7e7d967
+  31.779 NDIS 9/10312 L4 | {c86ae668-f90a-11f1-ac91-806e6f6e6963}, "Paused ", 2, {6a9166d0-5ede-4d82-b503-cbc7e7d967d
+  31.792 NDIS 9/10312 L4 | {c86ae66a-f90a-11f1-ac91-806e6f6e6963}, "Attaching ", 6, {6a9166d0-5ede-4d82-b503-cbc7e7d9
+  31.792 NDIS 9/10312 L4 | {c86ae66a-f90a-11f1-ac91-806e6f6e6963}, "Paused ", 8, {6a9166d0-5ede-4d82-b503-cbc7e7d967d
+  31.812 NDIS 9/10312 L4 | {c86ae668-f90a-11f1-ac91-806e6f6e6963}, "Restarting ", 3, {6a9166d0-5ede-4d82-b503-cbc7e7d
+  31.812 NDIS 9/10312 L4 | {c86ae668-f90a-11f1-ac91-806e6f6e6963}, "Running ", 5, {6a9166d0-5ede-4d82-b503-cbc7e7d967
+  31.812 NDIS 9/10312 L4 | {c86ae66a-f90a-11f1-ac91-806e6f6e6963}, "Restarting ", 3, {6a9166d0-5ede-4d82-b503-cbc7e7d
+  31.812 NDIS 9/10312 L4 | {c86ae66a-f90a-11f1-ac91-806e6f6e6963}, "Running ", 5, {6a9166d0-5ede-4d82-b503-cbc7e7d967
+  37.972 NDIS 9/10312 L4 | {c86ae66a-f90a-11f1-ac91-806e6f6e6963}, "Pausing ", 1, {6a9166d0-5ede-4d82-b503-cbc7e7d967
+  37.972 NDIS 9/10312 L4 | {c86ae66a-f90a-11f1-ac91-806e6f6e6963}, "Paused ", 2, {6a9166d0-5ede-4d82-b503-cbc7e7d967d
+  37.972 NDIS 9/10312 L4 | {c86ae668-f90a-11f1-ac91-806e6f6e6963}, "Pausing ", 1, {6a9166d0-5ede-4d82-b503-cbc7e7d967
+  37.972 NDIS 9/10312 L4 | {c86ae668-f90a-11f1-ac91-806e6f6e6963}, "Paused ", 2, {6a9166d0-5ede-4d82-b503-cbc7e7d967d
+  37.986 NDIS 9/10312 L4 | {c86ae671-f90a-11f1-ac91-806e6f6e6963}, "Attaching ", 6, {6a9166d0-5ede-4d82-b503-cbc7e7d9
+  37.987 NDIS 9/10312 L4 | {c86ae671-f90a-11f1-ac91-806e6f6e6963}, "Paused ", 8, {6a9166d0-5ede-4d82-b503-cbc7e7d967d
+  37.987 NDIS 9/10312 L4 | {c86ae668-f90a-11f1-ac91-806e6f6e6963}, "Restarting ", 3, {6a9166d0-5ede-4d82-b503-cbc7e7d
+  37.987 NDIS 9/10312 L4 | {c86ae668-f90a-11f1-ac91-806e6f6e6963}, "Running ", 5, {6a9166d0-5ede-4d82-b503-cbc7e7d967
+  37.987 NDIS 9/10312 L4 | {c86ae671-f90a-11f1-ac91-806e6f6e6963}, "Restarting ", 3, {6a9166d0-5ede-4d82-b503-cbc7e7d
+  37.988 NDIS 9/10312 L4 | {c86ae671-f90a-11f1-ac91-806e6f6e6963}, "Running ", 5, {6a9166d0-5ede-4d82-b503-cbc7e7d967
+  37.988 NDIS 9/10312 L4 | {c86ae66a-f90a-11f1-ac91-806e6f6e6963}, "Restarting ", 3, {6a9166d0-5ede-4d82-b503-cbc7e7d
+  37.988 NDIS 9/10312 L4 | {c86ae66a-f90a-11f1-ac91-806e6f6e6963}, "Running ", 5, {6a9166d0-5ede-4d82-b503-cbc7e7d967
+  37.988 NDIS 9/10312 L4 | {c86ae669-f90a-11f1-ac91-806e6f6e6963}, "Pausing ", 1, {331f3ffc-47f3-4635-8eec-317553fddb
+  37.988 NDIS 9/10312 L4 | {c86ae669-f90a-11f1-ac91-806e6f6e6963}, "Paused ", 2, {331f3ffc-47f3-4635-8eec-317553fddb7
+  37.988 NDIS 9/10312 L4 | {c86ae667-f90a-11f1-ac91-806e6f6e6963}, "Pausing ", 1, {331f3ffc-47f3-4635-8eec-317553fddb
+  37.988 NDIS 9/10312 L4 | {c86ae667-f90a-11f1-ac91-806e6f6e6963}, "Paused ", 2, {331f3ffc-47f3-4635-8eec-317553fddb7
+  38.004 NDIS 9/10312 L4 | {c86ae672-f90a-11f1-ac91-806e6f6e6963}, "Attaching ", 6, {331f3ffc-47f3-4635-8eec-317553fd
+  38.005 NDIS 9/10312 L4 | {c86ae672-f90a-11f1-ac91-806e6f6e6963}, "Paused ", 8, {331f3ffc-47f3-4635-8eec-317553fddb7
+  38.005 NDIS 9/10312 L4 | {c86ae667-f90a-11f1-ac91-806e6f6e6963}, "Restarting ", 3, {331f3ffc-47f3-4635-8eec-317553f
+  38.005 NDIS 9/10312 L4 | {c86ae667-f90a-11f1-ac91-806e6f6e6963}, "Running ", 5, {331f3ffc-47f3-4635-8eec-317553fddb
+  38.005 NDIS 9/10312 L4 | {c86ae672-f90a-11f1-ac91-806e6f6e6963}, "Restarting ", 3, {331f3ffc-47f3-4635-8eec-317553f
+  38.005 NDIS 9/10312 L4 | {c86ae672-f90a-11f1-ac91-806e6f6e6963}, "Running ", 5, {331f3ffc-47f3-4635-8eec-317553fddb
+  38.005 NDIS 9/10312 L4 | {c86ae669-f90a-11f1-ac91-806e6f6e6963}, "Restarting ", 3, {331f3ffc-47f3-4635-8eec-317553f
+  38.005 NDIS 9/10312 L4 | {c86ae669-f90a-11f1-ac91-806e6f6e6963}, "Running ", 5, {331f3ffc-47f3-4635-8eec-317553fddb
+## the protocol binding: pause, filter attach, TCPIP bind, media UP, running
+## the winrbd driver load seen by Kernel-PnP:
+P4-LAB etw-win    4.801 Kernel-PnP 900/902 L3 | 0x8, "ROOT\SCSIADAPTER\0001", "winrbd", 3015
+## the only events between +2.3 s and +31.68 s that are not TCPIP:
+## TCPIP events of the static address (neighbour / DAD) and the first successful connect, +32 to +36 s (not L5):
+## the kinds of TCPIP events that are not level 5, with the keyword bits they carry (first time, last time, count):
+P4-LAB etw-win kind first    1.408 last    1.408 n=1      1486/1516 L4 kw 0x0000000000000080
+P4-LAB etw-win kind first    1.408 last    1.408 n=1      1613/1613 L4 kw 0x0000000000000080
+P4-LAB etw-win kind first    1.408 last    1.408 n=1      1636/1636 L4 kw 0x0000000000000000
+P4-LAB etw-win kind first    1.410 last    1.410 n=1      1532/1591 L2 kw 0x0000000000000080
+P4-LAB etw-win kind first    1.411 last    1.411 n=4      1374/1372 L4 kw 0x0000000000020000
+P4-LAB etw-win kind first    1.414 last    1.414 n=1      1596/1596 L4 kw 0x0000000000000000
+P4-LAB etw-win kind first    1.414 last    1.414 n=1      1107/1107 L4 kw 0x0000000000000000
+P4-LAB etw-win kind first    1.417 last  171.938 n=2      1593/1593 L4 kw 0x0000000000000000
+P4-LAB etw-win kind first    1.417 last    1.417 n=1      1595/1595 L4 kw 0x0000000000000000
+P4-LAB etw-win kind first    1.419 last  171.938 n=2      1594/1594 L4 kw 0x0000000000000000
+P4-LAB etw-win kind first    1.422 last    1.423 n=2      1061/1061 L4 kw 0x0000000000000010
+P4-LAB etw-win kind first    1.422 last    1.423 n=2      1397/1403 L4 kw 0x0000000000000010
+P4-LAB etw-win kind first    1.423 last  179.723 n=112129 1445/1454 L4 kw 0x0000000000000080
+P4-LAB etw-win kind first    1.427 last    1.432 n=2      1418/1427 L4 kw 0x0000000000000000
+P4-LAB etw-win kind first    1.428 last   31.798 n=5      1424/1433 L4 kw 0x0000000000000010
+P4-LAB etw-win kind first    1.428 last   31.799 n=5      1226/1226 L4 kw 0x0000000000000010
+P4-LAB etw-win kind first    1.428 last   31.799 n=5      1230/1230 L4 kw 0x0000000000000890
+P4-LAB etw-win kind first    1.428 last    1.432 n=2      1240/1240 L2 kw 0x0000000000000890
+P4-LAB etw-win kind first    1.428 last   31.799 n=4      1247/1247 L4 kw 0x0000000000000890
+P4-LAB etw-win kind first    1.428 last   31.811 n=5      1321/1321 L4 kw 0x0000000000002090
+P4-LAB etw-win kind first    1.428 last   31.800 n=5      1427/1436 L4 kw 0x0000000000000010
+P4-LAB etw-win kind first    1.428 last   67.634 n=14     1435/1444 L4 kw 0x0000000000000000
+P4-LAB etw-win kind first    1.428 last   70.701 n=40     1457/1316 L4 kw 0x0000000000000000
+P4-LAB etw-win kind first    1.428 last   71.216 n=41     1127/1127 L4 kw 0x0000000000002080
+P4-LAB etw-win kind first    1.428 last   67.634 n=21     1116/1116 L4 kw 0x0000000000000000
+P4-LAB etw-win kind first    1.428 last   70.701 n=10     1114/1114 L4 kw 0x0000000000002000
+P4-LAB etw-win kind first    1.428 last   67.634 n=27     1145/1145 L4 kw 0x00000000000000A0
+P4-LAB etw-win kind first    1.872 last  132.682 n=60     1504/1549 L4 kw 0x0000000000000000
+P4-LAB etw-win kind first    1.872 last  136.520 n=176    1051/1051 L4 kw 0x0000000000000404
+P4-LAB etw-win kind first    1.872 last   35.005 n=40     1021/1021 L2 kw 0x0000000000000484
+P4-LAB etw-win kind first    1.872 last  132.683 n=60     1003/1003 L4 kw 0x0000000000000480
+P4-LAB etw-win kind first    1.872 last  136.519 n=54     1044/1044 L4 kw 0x0000000000000484
+P4-LAB etw-win kind first    1.872 last  106.887 n=41     1034/1034 L2 kw 0x0000000000000484
+P4-LAB etw-win kind first   31.694 last   31.811 n=18     1471/1521 L4 kw 0x0000000000000010
+P4-LAB etw-win kind first   31.700 last   66.371 n=58     1473/1486 L4 kw 0x0000000000000010
+P4-LAB etw-win kind first   31.701 last   67.768 n=64     1491/1524 L4 kw 0x0000000000000010
+P4-LAB etw-win kind first   31.702 last   31.799 n=2      1233/1233 L4 kw 0x0000000000000880
+P4-LAB etw-win kind first   31.702 last   31.799 n=2      1231/1231 L4 kw 0x0000000000000890
+P4-LAB etw-win kind first   31.702 last   31.799 n=2      1234/1234 L4 kw 0x0000000000000880
+P4-LAB etw-win kind first   31.702 last   31.799 n=2      1242/1242 L4 kw 0x0000000000000890
+P4-LAB etw-win kind first   31.703 last   67.768 n=27     1226/1514 L4 kw 0x0000000000000010
+P4-LAB etw-win kind first   31.703 last   71.216 n=35     1476/1497 L4 kw 0x0000000000000000
+P4-LAB etw-win kind first   31.710 last   31.802 n=2      1239/1239 L4 kw 0x0000000000000880
+P4-LAB etw-win kind first   31.710 last   35.190 n=6      1472/1485 L2 kw 0x0000000000000080
+P4-LAB etw-win kind first   31.710 last   66.371 n=21     1130/1130 L4 kw 0x0000000000000010
+P4-LAB etw-win kind first   31.713 last   86.145 n=85     1476/1491 L4 kw 0x0000000000000000
+P4-LAB etw-win kind first   31.714 last  140.909 n=121    1324/1324 L4 kw 0x0000000000000020
+P4-LAB etw-win kind first   31.715 last  126.836 n=59     1372/1466 L4 kw 0x0000000000008000
+P4-LAB etw-win kind first   31.715 last   78.348 n=46     1465/1478 L4 kw 0x0000000000000080
+P4-LAB etw-win kind first   31.721 last   68.058 n=25     1592/1592 L4 kw 0x0000000000000020
+P4-LAB etw-win kind first   31.722 last   66.373 n=15     1137/1137 L4 kw 0x0000000000000010
+P4-LAB etw-win kind first   31.722 last   66.373 n=27     1492/1526 L4 kw 0x0000000000000010
+P4-LAB etw-win kind first   32.190 last  174.728 n=129    1413/1422 L4 kw 0x0000000000000000
+P4-LAB etw-win kind first   32.191 last   35.190 n=3      1478/1498 L3 kw 0x0000000000000000
+P4-LAB etw-win kind first   32.673 last  174.728 n=198    1215/1215 L4 kw 0x0000000000000080
+P4-LAB etw-win kind first   35.807 last  132.665 n=44     1445/1455 L4 kw 0x0000000000000080
+P4-LAB etw-win kind first   35.807 last  132.665 n=42     1191/1191 L4 kw 0x0000000000000000
+P4-LAB etw-win kind first   35.807 last  132.683 n=20     1002/1002 L4 kw 0x0000000000000480
+P4-LAB etw-win kind first   35.809 last  132.683 n=20     1004/1004 L4 kw 0x0000000000000080
+P4-LAB etw-win kind first   35.809 last  132.683 n=20     1031/1031 L4 kw 0x0000000000000484
+P4-LAB etw-win kind first   35.809 last  179.723 n=85098  1073/1332 L4 kw 0x0000000000000000
+P4-LAB etw-win kind first   35.814 last  133.048 n=26     1223/1223 L4 kw 0x0000000000000000
+P4-LAB etw-win kind first   35.814 last  179.721 n=32727  1221/1229 L4 kw 0x0000000000000000
+P4-LAB etw-win kind first   35.814 last  179.723 n=64573  1074/1074 L4 kw 0x0000000000000000
+P4-LAB etw-win kind first   35.814 last  133.048 n=19     1033/1033 L4 kw 0x0000000000000484
+P4-LAB etw-win kind first   35.819 last  179.707 n=5318   1157/1157 L4 kw 0x0000000000000000
+P4-LAB etw-win kind first   35.820 last  179.723 n=40339  1156/1156 L4 kw 0x0000000000000000
+P4-LAB etw-win kind first   35.820 last  179.723 n=40344  1158/1158 L4 kw 0x0000000000000000
+P4-LAB etw-win kind first   35.821 last  179.701 n=32659  1159/1159 L4 kw 0x0000000000000000
+P4-LAB etw-win kind first   35.821 last  179.702 n=36277  1380/1386 L4 kw 0x0000000000000000
+P4-LAB etw-win kind first   35.821 last  179.721 n=32706  1637/1637 L4 kw 0x0000000000000000
+P4-LAB etw-win kind first   35.821 last  179.721 n=39532  1420/1429 L4 kw 0x0000000000000000
+P4-LAB etw-win kind first   35.821 last  179.721 n=39671  1071/1330 L4 kw 0x0000000000000000
+P4-LAB etw-win kind first   36.362 last   94.871 n=27     1097/1097 L4 kw 0x0000000000000000
+P4-LAB etw-win kind first   37.729 last  178.643 n=661    1214/1214 L4 kw 0x0000000000000080
+P4-LAB etw-win kind first   37.873 last  144.226 n=140    1385/1391 L4 kw 0x0000000000000401
+P4-LAB etw-win kind first   37.873 last  118.482 n=55     1390/1396 L4 kw 0x0000000000000409
+P4-LAB etw-win kind first   37.873 last  144.226 n=626    1498/1544 L4 kw 0x0000000000000080
+P4-LAB etw-win kind first   37.874 last  144.217 n=100    1013/1013 L4 kw 0x0000000000000401
+P4-LAB etw-win kind first   37.874 last  144.217 n=100    1001/1001 L4 kw 0x0000000000000400

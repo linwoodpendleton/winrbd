@@ -37,6 +37,9 @@
 #define WRB_DEFAULT_OPEN_TIMEOUT_MS 60000u
 #define WRB_DEFAULT_IO_TIMEOUT_MS 45000u
 #define WRB_MAX_ATTACH_WAIT_MS 120000u /* AttachWaitMs: how long HwFindAdapter may hold the PnP start for the image to open (design 3.2) */
+/* The attach wait of a boot disk (a table of the loader named it) when the registry says nothing: an upper bound that ends the moment the image is open
+ * (the least working value measured in the lab was about 7.5 s, design 29.4; owner decision of 2026-12-16: 60 s, design 30.1). A data disk keeps 0. */
+#define WRB_DEFAULT_BOOT_ATTACH_WAIT_MS 60000u
 
 /* WRB_CONFIG.Flags */
 #define WRB_CF_FROM_HANDOFF 0x1u /* filled from the rBFT table (Phase 4), not from the registry */
@@ -60,7 +63,7 @@ typedef struct WRB_CONFIG {
 	ULONG MaxTransfer;       /* largest SCSI transfer in bytes (a multiple of BlockSize) */
 	ULONG OpenTimeoutMs;     /* image open gives up after this long (the core's open_timeout_ms) */
 	ULONG IoTimeoutMs;       /* per I/O request: the core cancels it and completes it with WR_E_TIMEOUT; must be non-zero (a request must not be able to wait for ever) */
-	ULONG AttachWaitMs;      /* how long HwFindAdapter holds the PnP start for the image to open (design 3.2); 0 = do not wait (the default); at most WRB_MAX_ATTACH_WAIT_MS */
+	ULONG AttachWaitMs;      /* how long HwFindAdapter holds the PnP start for the image to open (design 3.2); 0 = do not wait (the default of a data disk; a boot disk from the handoff table starts at WRB_DEFAULT_BOOT_ATTACH_WAIT_MS); at most WRB_MAX_ATTACH_WAIT_MS */
 
 	/* The boot loader's NIC identity: carried so Phase 4 can bind the transport to the same NIC. Unused by the data disk. */
 	UCHAR NicMac[6];

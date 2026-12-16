@@ -105,27 +105,33 @@ WRB_ADDR_VERDICT WrbSlotAddrCheck(const wr_addr *a, const wr_addr *allow, uint32
 /* errno the refusal is reported with (EACCES for a policy refusal, EINVAL for a malformed address). */
 int32_t WrbSlotAddrErrno(WRB_ADDR_VERDICT v);
 
-/* ---- the bound local address, and when it is given up (Phase 4 part C, owner decision of 2026-12-15) ----------------------------- */
+/* ---- the bound local address, and when it is given up (Phase 4 part C, owner decisions of 2026-12-15 and 2026-12-16) -------------- */
 
 /*
  * A boot disk binds its IPv4 connects to the NIC address the handoff table carried (design 28.4), so the disk's traffic leaves by the NIC the
  * firmware used. If that address is not on any interface of the running system (the image's own Tcpip key differs from the table's) every bound
- * connect fails for ever (STATUS_INVALID_ADDRESS_COMPONENT, 28.4). The rule: after WRB_BIND_FALLBACK_FAILS connects in a row that were made bound
- * and failed (any failure: refused, timed out, invalid address; not a connect the slot itself cancelled, see WrbBindClassify), the shim stops binding for good (the wildcard local address: the stack
- * picks the route) and says so once. A bound connect that succeeds starts the count again. Connects made after the fallback, and bound connects
- * that were already in flight when it happened, change nothing. Engine thread only; no lock, no allocation, no log: the caller logs the one
- * line when WrbBindNoteConnect returns 1.
+ * connect fails for ever (STATUS_INVALID_ADDRESS_COMPONENT, 28.4). The rule: the interface of a boot NIC has no address for about 30 s of every boot
+ * (design 29.4, 29.5), so a bound connect that fails in the first WRB_BIND_GRACE_MS (45 s) after the adapter's start says nothing about the address
+ * and is not counted. After that, WRB_BIND_FALLBACK_FAILS connects in a row that were made bound and failed (any failure: refused, timed out,
+ * invalid address; not a connect the slot itself cancelled, see WrbBindClassify) make the shim stop binding for good (the wildcard local address:
+ * the stack picks the route) and say so once. A bound connect that succeeds starts the count again. Connects made after the fallback, and bound
+ * connects that were already in flight when it happened, change nothing. The age of a connect is the age at its COMPLETION. The clock is the
+ * caller's (the engine's monotonic milliseconds); a reading before the start counts as age 0. Engine thread only; no lock, no allocation, no log:
+ * the caller logs the one line when WrbBindNoteConnect returns 1.
  */
 #define WRB_BIND_FALLBACK_FAILS 3u
+#define WRB_BIND_GRACE_MS 45000u
 
 typedef struct WRB_BIND_POLICY {
 	uint8_t Have;       /* a table address is known and not given up: the next connect is bound */
 	uint8_t FellBack;   /* the address was given up (Have is 0 for good) */
 	uint8_t Pad[2];
-	uint32_t Fails;     /* consecutive failed bound connects since the last success */
+	uint32_t Fails;     /* consecutive failed bound connects, after the grace, since the last success */
+	uint64_t StartMs;   /* the clock reading when the policy was made (the adapter's start) */
 } WRB_BIND_POLICY;
 
-void WrbBindInit(WRB_BIND_POLICY *p, int have_address);
+/* `now_ms` is the clock reading of the adapter's start: the grace is counted from it. */
+void WrbBindInit(WRB_BIND_POLICY *p, int have_address, uint64_t now_ms);
 /* Is the next IPv4 connect bound to the table's address? */
 int WrbBindUse(const WRB_BIND_POLICY *p);
 /*
@@ -141,8 +147,9 @@ typedef enum WRB_BIND_CLASS {
 } WRB_BIND_CLASS;
 
 WRB_BIND_CLASS WrbBindClassify(uint32_t state_before, uint8_t err_set_before, int32_t err_before, int32_t ntstatus);
-/* A connect completed. `was_bound`: it was made with the bound address; `ok`: it succeeded. Returns 1 exactly once: for the completion that gave the address up. */
-int WrbBindNoteConnect(WRB_BIND_POLICY *p, int was_bound, int ok);
+/* A connect completed at `now_ms`. `was_bound`: it was made with the bound address; `ok`: it succeeded. A failure younger than WRB_BIND_GRACE_MS (counted from the
+ * start given to WrbBindInit) is not counted. Returns 1 exactly once: for the completion that gave the address up. */
+int WrbBindNoteConnect(WRB_BIND_POLICY *p, int was_bound, int ok, uint64_t now_ms);
 
 /* ---- the state machine ----------------------------------------------------------------------------------------------------------- */
 

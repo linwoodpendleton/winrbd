@@ -668,6 +668,9 @@ static void test_from_handoff(void)
 	WRT_CHECK_STATUS(WR_OK, WrbConfigValidate(&c));
 	WRT_CHECK_U64(c.Cluster.mons[0].nonce, 0);
 	WRT_CHECK(c.Cluster.key.secret != key); /* a copy, not a pointer into the table */
+	/* a boot disk's attach wait starts at the product default of 60 s (owner decision of 2026-12-16), a data disk's at 0 (test_defaults) */
+	WRT_CHECK_U64(c.AttachWaitMs, 60000);
+	WRT_CHECK_U64(c.AttachWaitMs, WRB_DEFAULT_BOOT_ATTACH_WAIT_MS);
 	WrbConfigWipe(&c);
 
 	/* unsupported by the core: refused before anything is copied, and nothing is left */

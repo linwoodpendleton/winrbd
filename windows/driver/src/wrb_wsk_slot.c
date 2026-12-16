@@ -157,13 +157,14 @@ int32_t WrbSlotAddrErrno(WRB_ADDR_VERDICT v)
 
 /* ---- the bound local address (see the header) ----------------------------------------------------------------------------------- */
 
-void WrbBindInit(WRB_BIND_POLICY *p, int have_address)
+void WrbBindInit(WRB_BIND_POLICY *p, int have_address, uint64_t now_ms)
 {
 	p->Have = have_address ? 1u : 0u;
 	p->FellBack = 0u;
 	p->Pad[0] = 0u;
 	p->Pad[1] = 0u;
 	p->Fails = 0u;
+	p->StartMs = now_ms;
 }
 
 int WrbBindUse(const WRB_BIND_POLICY *p)
@@ -185,7 +186,7 @@ WRB_BIND_CLASS WrbBindClassify(uint32_t state_before, uint8_t err_set_before, in
 	return WRB_BC_IGNORE;
 }
 
-int WrbBindNoteConnect(WRB_BIND_POLICY *p, int was_bound, int ok)
+int WrbBindNoteConnect(WRB_BIND_POLICY *p, int was_bound, int ok, uint64_t now_ms)
 {
 	if (!was_bound || p->Have == 0u) {
 		return 0; /* a wildcard connect says nothing about the table's address; after the fallback nothing is counted */
@@ -193,6 +194,9 @@ int WrbBindNoteConnect(WRB_BIND_POLICY *p, int was_bound, int ok)
 	if (ok) {
 		p->Fails = 0u;
 		return 0;
+	}
+	if (now_ms < p->StartMs || now_ms - p->StartMs < (uint64_t)WRB_BIND_GRACE_MS) {
+		return 0; /* the boot NIC has no address yet (about 30 s at every boot, design 29.4): a failure now is not evidence against the table's address */
 	}
 	if (p->Fails < UINT32_MAX) {
 		p->Fails++;

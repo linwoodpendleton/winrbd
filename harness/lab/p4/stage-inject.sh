@@ -37,7 +37,7 @@ W=$HERE/../p3b/w11.sh
 trap '"$W" stop >/dev/null 2>&1 || true; "$IMG" restore "$target" $restore' EXIT
 export W11_EXTRA="-drive if=none,id=tgt,file=$target,format=raw,discard=unmap -device ide-hd,drive=tgt,bus=ahci.1,serial=P4TARGET"
 "$W" start --reuse --wait | tail -n 1
-"$W" put "$HERE"/guest/*.ps1 "$HERE/../p3b/guest/sign.ps1" "$HERE/../../../windows/tools/winrbd-config.ps1" C:/lab/p4/    # sign-pkg.ps1 calls the sign.ps1 of part B (C:\lab\p4\sign.ps1)
+"$W" put "$HERE"/guest/*.ps1 "$HERE"/../p5/guest/*.ps1 "$HERE/../p3b/guest/sign.ps1" "$HERE/../../../windows/tools/winrbd-config.ps1" C:/lab/p4/    # sign-pkg.ps1 calls the sign.ps1 of part B (C:\lab\p4\sign.ps1)
 # P4_KEYFILE: a mode-600 file with the throwaway user's key, for `-ExtraConfig '-KeyFile C:\lab\p4\u.key'` (the key stays in this throwaway guest and its RAM-disk overlay)
 if [ -n "${P4_KEYFILE:-}" ]; then "$W" put "$P4_KEYFILE" C:/lab/p4/u.key; fi
 rc=0

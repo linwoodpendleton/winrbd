@@ -1,0 +1,28 @@
+P5-LAB setup INFO time service stopped
+P5-LAB setup INFO built C:\lab\p5\wrbverify.exe, 17408 bytes, sha256 833D4385DFDB34A9D69A0A8AB080A57EE527257DF9283359D38D35F97301F811
+P5-LAB setup INFO built C:\lab\p5\wrbmem.exe, 10240 bytes, sha256 3434F96E6D5B3D82DBA724DAB9E6EDDFB8AF4A114ED2EA655A28415B00319A76
+P5-LAB setup PASS
+2026-12-16T14:15:14Z drive: clock offset guest minus box: 4.249 s
+P5-LAB detach PASS pid 3668
+2026-12-16T14:18:03Z drive: PHASE baseline begin
+2026-12-16T14:19:33Z drive: PHASE baseline end
+2026-12-16T14:19:33Z drive: PHASE ticket begin
+60.000000
+60.000000
+2026-12-16T14:19:38Z drive: PHASE mon-restart begin
+Note: Warnings can be bypassed with the --force flag
+2026-12-16T14:19:59Z drive: PHASE mon-restart end
+3600.000000
+2026-12-16T14:30:02Z drive: PHASE ticket end
+2026-12-16T14:31:02Z drive: PHASE osdadd begin
+Inferring fsid 3e2ea2d5-e750-11f1-a548-525400771201
+Inferring config /var/lib/ceph/3e2ea2d5-e750-11f1-a548-525400771201/mon.winrbd-p2-ceph/config
+-->  RuntimeError: No udev data could be retrieved for /sys/block/vda
+zap successful for /dev/vdh on winrbd-p2-ceph
+Created osd(s) 5 on host 'winrbd-p2-ceph'
+6 osds: 6 up (since 11m), 6 in (since 11m); epoch: e1327
+2026-12-16T14:43:17Z drive: PHASE osdadd end
+2026-12-16T14:44:17Z drive: PHASE finish begin
+2026-12-16T14:47:25.143Z RESULT ops 109859 bytes 17978228736 blocks written 136591 blocks verified 137735 scan blocks 30234 scan passes 1 mapped ops 34417437 errors 0 mismatches 0 (mapped 0) final-check problems 0
+2026-12-16T14:47:44Z drive: PHASE finish end
+2026-12-16T14:47:44Z drive: H2t drive done

@@ -1,0 +1,706 @@
+[2J[01;01H[=3h[2J[01;01H
+>>Start PXE over IPv4.
+  Station IP address is 10.0.2.15
+
+  Server IP address is 10.0.2.2
+  NBP filename is ipxe.efi
+  NBP filesize is 1442304 Bytes
+ Downloading NBP file...
+
+  NBP file downloaded successfully.
+BdsDxe: loading Boot0001 "UEFI PXEv4 (MAC:525400771197)" from PciRoot(0x0)/Pci(0x3,0x0)/MAC(525400771197,0x1)/IPv4(0.0.0.0,0x0,DHCP,0.0.0.0,0.0.0.0,0.0.0.0)
+BdsDxe: starting Boot0001 "UEFI PXEv4 (MAC:525400771197)" from PciRoot(0x0)/Pci(0x3,0x0)/MAC(525400771197,0x1)/IPv4(0.0.0.0,0x0,DHCP,0.0.0.0,0.0.0.0,0.0.0.0)
+iPXE initialising devices...
+autoexec.ipxe... ok
+
+
+
+[1m[37m[40miPXE 2.0.0+[0m[37m[40m -- Open Source Network Boot Firmware -- [0m[36m[40mhttps://ipxe.org[0m[37m[40m
+Features: DNS HTTP HTTPS iSCSI TFTP VLAN SRP AoE EFI Menu
+WRRUN-BEGIN row=E-B
+Waiting for link-up on net1... ok
+WRRUN-NET-OK
+WRRUN-SAN-START sanboot
+Registered SAN device 0x80
+Booting from SAN device 0x80
+rbd: counters: 528 ops done, 0 resent, 20 failed, 0 resets, 0 reopens, 0 stall closes; heap block 2048 KiB
+rbd: counters: 1603 ops done, 0 resent, 20 failed, 0 resets, 0 reopens, 0 stall closes; heap block 2048 KiB
+rbd: counters: 2369 ops done, 0 resent, 20 failed, 0 resets, 0 reopens, 0 stall closes; heap block 2048 KiB
+[2826 ms] winrbd: DriverEntry
+[2829 ms] winrbd: HwFindAdapter: start, irql 0
+[2832 ms] winrbd: handoff: rBFT read, 234 bytes, flags 0x06, 1 monitors, secret in table 1, nic family 4
+[2835 ms] winrbd: HwFindAdapter: configuration from the rBFT table, attach wait 60000 ms, open timeout 240000 ms
+[2853 ms] winrbd: engine state 0 -> 1, core status 0 (WR_OK)
+[2856 ms] winrbd: engine thread: priority 8 -> 16
+[2856 ms] winrbd: WSK: provider captured
+[2859 ms] winrbd: WSK: connect 1 finished, status 0xc0000207
+[2862 ms] winrbd core: msgr2 connection closed by the transport mod=3 conn=65537 st=-24 a=1 5
+[2865 ms] winrbd core: monitor session ended, hunting mod=5 conn=0 st=-24 a=fa 1
+[2872 ms] winrbd: event: cluster unreachable, core status -102 (WR_E_MON_UNREACHABLE)
+[2872 ms] winrbd: stats io: state 1 acquired 0 poolempty 0 backpressure 0 orphaned 0 completed 0 refused 0 free 256 of 256
+[2879 ms] winrbd: stats bounce: small 0 of 128 (high 0), large 0 of 8 (high 0), acquired 0, empty 0
+[2883 ms] winrbd: stats core: conns 0 (high 1), handshakes 0 (high 1), arena used 1484112, bulk used 18880512, secure 0, crc 0, secure failures 0
+[2890 ms] winrbd: stats random: reserve 2044 bytes (lowest 2044), taken 4, refused 0, refills 8, cng failures 0
+[3125 ms] winrbd core: msgr2 connection closed by the transport mod=3 conn=131073 st=-24 a=1 5
+[3128 ms] winrbd core: monitor session ended, hunting mod=5 conn=0 st=-24 a=1c4 1
+[3131 ms] winrbd: event: cluster unreachable, core status -102 (WR_E_MON_UNREACHABLE)
+[3581 ms] winrbd core: msgr2 connection closed by the transport mod=3 conn=196609 st=-24 a=1 5
+[3584 ms] winrbd core: monitor session ended, hunting mod=5 conn=0 st=-24 a=3e6 1
+[3587 ms] winrbd: event: cluster unreachable, core status -102 (WR_E_MON_UNREACHABLE)
+[4583 ms] winrbd core: msgr2 connection closed by the transport mod=3 conn=262145 st=-24 a=1 5
+[4590 ms] winrbd core: monitor session ended, hunting mod=5 conn=0 st=-24 a=301 1
+[4592 ms] winrbd: event: cluster unreachable, core status -102 (WR_E_MON_UNREACHABLE)
+[5360 ms] winrbd core: msgr2 connection closed by the transport mod=3 conn=327681 st=-24 a=1 5
+[5363 ms] winrbd core: monitor session ended, hunting mod=5 conn=0 st=-24 a=32b 1
+[5366 ms] winrbd: event: cluster unreachable, core status -102 (WR_E_MON_UNREACHABLE)
+[6182 ms] winrbd core: msgr2 connection closed by the transport mod=3 conn=393217 st=-24 a=1 5
+[6188 ms] winrbd core: monitor session ended, hunting mod=5 conn=0 st=-24 a=329 1
+[6191 ms] winrbd: event: cluster unreachable, core status -102 (WR_E_MON_UNREACHABLE)
+[7003 ms] winrbd core: msgr2 connection closed by the transport mod=3 conn=458753 st=-24 a=1 5
+[7006 ms] winrbd core: monitor session ended, hunting mod=5 conn=0 st=-24 a=373 1
+[7008 ms] winrbd: event: cluster unreachable, core status -102 (WR_E_MON_UNREACHABLE)
+[7899 ms] winrbd core: msgr2 connection closed by the transport mod=3 conn=524289 st=-24 a=1 5
+[7902 ms] winrbd core: monitor session ended, hunting mod=5 conn=0 st=-24 a=393 1
+[7905 ms] winrbd: event: cluster unreachable, core status -102 (WR_E_MON_UNREACHABLE)
+[8818 ms] winrbd core: msgr2 connection closed by the transport mod=3 conn=589825 st=-24 a=1 5
+[8822 ms] winrbd core: monitor session ended, hunting mod=5 conn=0 st=-24 a=32c 1
+[8827 ms] winrbd: event: cluster unreachable, core status -102 (WR_E_MON_UNREACHABLE)
+[9642 ms] winrbd core: msgr2 connection closed by the transport mod=3 conn=655361 st=-24 a=1 5
+[9645 ms] winrbd core: monitor session ended, hunting mod=5 conn=0 st=-24 a=3cb 1
+[9648 ms] winrbd: event: cluster unreachable, core status -102 (WR_E_MON_UNREACHABLE)
+[10618 ms] winrbd core: msgr2 connection closed by the transport mod=3 conn=720897 st=-24 a=1 5
+[10621 ms] winrbd core: monitor session ended, hunting mod=5 conn=0 st=-24 a=330 1
+[10623 ms] winrbd: event: cluster unreachable, core status -102 (WR_E_MON_UNREACHABLE)
+[11438 ms] winrbd core: msgr2 connection closed by the transport mod=3 conn=786433 st=-24 a=1 5
+[11441 ms] winrbd core: monitor session ended, hunting mod=5 conn=0 st=-24 a=3b7 1
+[11443 ms] winrbd: event: cluster unreachable, core status -102 (WR_E_MON_UNREACHABLE)
+[12393 ms] winrbd core: msgr2 connection closed by the transport mod=3 conn=851969 st=-24 a=1 5
+[12396 ms] winrbd core: monitor session ended, hunting mod=5 conn=0 st=-24 a=3a1 1
+[12399 ms] winrbd: event: cluster unreachable, core status -102 (WR_E_MON_UNREACHABLE)
+[13327 ms] winrbd core: msgr2 connection closed by the transport mod=3 conn=917505 st=-24 a=1 5
+[13330 ms] winrbd core: monitor session ended, hunting mod=5 conn=0 st=-24 a=34c 1
+[13333 ms] winrbd: event: cluster unreachable, core status -102 (WR_E_MON_UNREACHABLE)
+[13336 ms] winrbd: stats io: state 1 acquired 0 poolempty 0 backpressure 0 orphaned 0 completed 0 refused 0 free 256 of 256
+[13343 ms] winrbd: stats bounce: small 0 of 128 (high 0), large 0 of 8 (high 0), acquired 0, empty 0
+[13349 ms] winrbd: stats core: conns 0 (high 1), handshakes 0 (high 1), arena used 1484112, bulk used 18880512, secure 0, crc 0, secure failures 0
+[13355 ms] winrbd: stats random: reserve 1992 bytes (lowest 1992), taken 56, refused 0, refills 8, cng failures 0
+[14174 ms] winrbd core: msgr2 connection closed by the transport mod=3 conn=983041 st=-24 a=1 5
+[14177 ms] winrbd core: monitor session ended, hunting mod=5 conn=0 st=-24 a=33e 1
+[14181 ms] winrbd: event: cluster unreachable, core status -102 (WR_E_MON_UNREACHABLE)
+[15008 ms] winrbd core: msgr2 connection closed by the transport mod=3 conn=1048577 st=-24 a=1 5
+[15011 ms] winrbd core: monitor session ended, hunting mod=5 conn=0 st=-24 a=3c2 1
+[15014 ms] winrbd: event: cluster unreachable, core status -102 (WR_E_MON_UNREACHABLE)
+[15975 ms] winrbd core: msgr2 connection closed by the transport mod=3 conn=1114113 st=-24 a=1 5
+[15978 ms] winrbd core: monitor session ended, hunting mod=5 conn=0 st=-24 a=3b4 1
+[15981 ms] winrbd: event: cluster unreachable, core status -102 (WR_E_MON_UNREACHABLE)
+[16934 ms] winrbd core: msgr2 connection closed by the transport mod=3 conn=1179649 st=-24 a=1 5
+[16939 ms] winrbd core: monitor session ended, hunting mod=5 conn=0 st=-24 a=391 1
+[16943 ms] winrbd: event: cluster unreachable, core status -102 (WR_E_MON_UNREACHABLE)
+[17857 ms] winrbd core: msgr2 connection closed by the transport mod=3 conn=1245185 st=-24 a=1 5
+[17861 ms] winrbd core: monitor session ended, hunting mod=5 conn=0 st=-24 a=341 1
+[17864 ms] winrbd: event: cluster unreachable, core status -102 (WR_E_MON_UNREACHABLE)
+[18694 ms] winrbd core: msgr2 connection closed by the transport mod=3 conn=1310721 st=-24 a=1 5
+[18697 ms] winrbd core: monitor session ended, hunting mod=5 conn=0 st=-24 a=35d 1
+[18700 ms] winrbd: event: cluster unreachable, core status -102 (WR_E_MON_UNREACHABLE)
+[19565 ms] winrbd core: msgr2 connection closed by the transport mod=3 conn=1376257 st=-24 a=1 5
+[19568 ms] winrbd core: monitor session ended, hunting mod=5 conn=0 st=-24 a=3e3 1
+[19571 ms] winrbd: event: cluster unreachable, core status -102 (WR_E_MON_UNREACHABLE)
+[20563 ms] winrbd core: msgr2 connection closed by the transport mod=3 conn=1441793 st=-24 a=1 5
+[20566 ms] winrbd core: monitor session ended, hunting mod=5 conn=0 st=-24 a=357 1
+[20570 ms] winrbd: event: cluster unreachable, core status -102 (WR_E_MON_UNREACHABLE)
+[21422 ms] winrbd core: msgr2 connection closed by the transport mod=3 conn=1507329 st=-24 a=1 5
+[21426 ms] winrbd core: monitor session ended, hunting mod=5 conn=0 st=-24 a=31f 1
+[21429 ms] winrbd: event: cluster unreachable, core status -102 (WR_E_MON_UNREACHABLE)
+[22226 ms] winrbd core: msgr2 connection closed by the transport mod=3 conn=1572865 st=-24 a=1 5
+[22229 ms] winrbd core: monitor session ended, hunting mod=5 conn=0 st=-24 a=361 1
+[22231 ms] winrbd: event: cluster unreachable, core status -102 (WR_E_MON_UNREACHABLE)
+[23103 ms] winrbd core: msgr2 connection closed by the transport mod=3 conn=1638401 st=-24 a=1 5
+[23106 ms] winrbd core: monitor session ended, hunting mod=5 conn=0 st=-24 a=354 1
+[23109 ms] winrbd: event: cluster unreachable, core status -102 (WR_E_MON_UNREACHABLE)
+[23961 ms] winrbd core: msgr2 connection closed by the transport mod=3 conn=1703937 st=-24 a=1 5
+[23965 ms] winrbd core: monitor session ended, hunting mod=5 conn=0 st=-24 a=359 1
+[23966 ms] winrbd: event: cluster unreachable, core status -102 (WR_E_MON_UNREACHABLE)
+[23971 ms] winrbd: stats io: state 1 acquired 0 poolempty 0 backpressure 0 orphaned 0 completed 0 refused 0 free 256 of 256
+[23977 ms] winrbd: stats bounce: small 0 of 128 (high 0), large 0 of 8 (high 0), acquired 0, empty 0
+[23980 ms] winrbd: stats core: conns 0 (high 1), handshakes 0 (high 1), arena used 1484112, bulk used 18880512, secure 0, crc 0, secure failures 0
+[23983 ms] winrbd: stats random: reserve 1944 bytes (lowest 1944), taken 104, refused 0, refills 8, cng failures 0
+[24823 ms] winrbd core: msgr2 connection closed by the transport mod=3 conn=1769473 st=-24 a=1 5
+[24829 ms] winrbd core: monitor session ended, hunting mod=5 conn=0 st=-24 a=36a 1
+[24832 ms] winrbd: event: cluster unreachable, core status -102 (WR_E_MON_UNREACHABLE)
+[25704 ms] winrbd core: msgr2 connection closed by the transport mod=3 conn=1835009 st=-24 a=1 5
+[25707 ms] winrbd core: monitor session ended, hunting mod=5 conn=0 st=-24 a=35b 1
+[25710 ms] winrbd: event: cluster unreachable, core status -102 (WR_E_MON_UNREACHABLE)
+[26568 ms] winrbd core: msgr2 connection closed by the transport mod=3 conn=1900545 st=-24 a=1 5
+[26571 ms] winrbd core: monitor session ended, hunting mod=5 conn=0 st=-24 a=371 1
+[26573 ms] winrbd: event: cluster unreachable, core status -102 (WR_E_MON_UNREACHABLE)
+[27459 ms] winrbd core: msgr2 connection closed by the transport mod=3 conn=1966081 st=-24 a=1 5
+[27461 ms] winrbd core: monitor session ended, hunting mod=5 conn=0 st=-24 a=386 1
+[27465 ms] winrbd: event: cluster unreachable, core status -102 (WR_E_MON_UNREACHABLE)
+[28365 ms] winrbd core: msgr2 connection closed by the transport mod=3 conn=2031617 st=-24 a=1 5
+[28368 ms] winrbd core: monitor session ended, hunting mod=5 conn=0 st=-24 a=3d9 1
+[28371 ms] winrbd: event: cluster unreachable, core status -102 (WR_E_MON_UNREACHABLE)
+[29355 ms] winrbd core: msgr2 connection closed by the transport mod=3 conn=2097153 st=-24 a=1 5
+[29355 ms] winrbd core: monitor session ended, hunting mod=5 conn=0 st=-24 a=33f 1
+[29360 ms] winrbd: event: cluster unreachable, core status -102 (WR_E_MON_UNREACHABLE)
+[30186 ms] winrbd core: msgr2 connection closed by the transport mod=3 conn=2162689 st=-24 a=1 5
+[30186 ms] winrbd core: monitor session ended, hunting mod=5 conn=0 st=-24 a=36c 1
+[30191 ms] winrbd: event: cluster unreachable, core status -102 (WR_E_MON_UNREACHABLE)
+[31062 ms] winrbd core: msgr2 connection closed by the transport mod=3 conn=2228225 st=-24 a=1 5
+[31065 ms] winrbd core: monitor session ended, hunting mod=5 conn=0 st=-24 a=362 1
+[31072 ms] winrbd: event: cluster unreachable, core status -102 (WR_E_MON_UNREACHABLE)
+[31933 ms] winrbd core: msgr2 connection closed by the transport mod=3 conn=2293761 st=-24 a=1 5
+[31936 ms] winrbd core: monitor session ended, hunting mod=5 conn=0 st=-24 a=315 1
+[31939 ms] winrbd: event: cluster unreachable, core status -102 (WR_E_MON_UNREACHABLE)
+[32733 ms] winrbd core: msgr2 connection closed by the transport mod=3 conn=2359297 st=-24 a=1 5
+[32736 ms] winrbd core: monitor session ended, hunting mod=5 conn=0 st=-24 a=3af 1
+[32739 ms] winrbd: event: cluster unreachable, core status -102 (WR_E_MON_UNREACHABLE)
+[33679 ms] winrbd core: msgr2 connection closed by the transport mod=3 conn=2424833 st=-24 a=1 5
+[33683 ms] winrbd core: monitor session ended, hunting mod=5 conn=0 st=-24 a=32f 1
+[33683 ms] winrbd: event: cluster unreachable, core status -102 (WR_E_MON_UNREACHABLE)
+[34527 ms] winrbd core: msgr2 connection closed by the transport mod=3 conn=2490369 st=-24 a=1 5
+[34530 ms] winrbd core: monitor session ended, hunting mod=5 conn=0 st=-24 a=370 1
+[34535 ms] winrbd: event: cluster unreachable, core status -102 (WR_E_MON_UNREACHABLE)
+[34538 ms] winrbd: stats io: state 1 acquired 0 poolempty 0 backpressure 0 orphaned 0 completed 0 refused 0 free 256 of 256
+[34542 ms] winrbd: stats bounce: small 0 of 128 (high 0), large 0 of 8 (high 0), acquired 0, empty 0
+[34545 ms] winrbd: stats core: conns 0 (high 1), handshakes 0 (high 1), arena used 1484112, bulk used 18880512, secure 0, crc 0, secure failures 0
+[34551 ms] winrbd: stats random: reserve 1896 bytes (lowest 1896), taken 152, refused 0, refills 8, cng failures 0
+[35412 ms] winrbd core: msgr2 connection closed by the transport mod=3 conn=2555905 st=-24 a=1 5
+[35415 ms] winrbd core: monitor session ended, hunting mod=5 conn=0 st=-24 a=30d 1
+[35420 ms] winrbd: event: cluster unreachable, core status -102 (WR_E_MON_UNREACHABLE)
+[36200 ms] winrbd: WSK: connect 40 finished, status 0x00000000 (after 39 connects with status 0xc0000207)
+[36296 ms] winrbd core: msgr2 session ready mod=3 conn=2621441 st=0 a=1 0
+[36302 ms] winrbd: event: monitor session up
+[36305 ms] winrbd: event: OSD map epoch 560 adopted
+[36397 ms] winrbd core: msgr2 session ready mod=3 conn=65538 st=0 a=4 0
+[36401 ms] winrbd: engine state 1 -> 2, core status 0 (WR_OK)
+[36404 ms] winrbd: HwFindAdapter: attach wait ended after 33548 ms of at most 60000 ms (engine settled), engine state 2
+[36410 ms] winrbd: HwFindAdapter: done, engine 1, attach status 0x00000000
+[36536 ms] winrbd core: msgr2 session ready mod=3 conn=65539 st=0 a=4 2
+[36675 ms] winrbd core: msgr2 session ready mod=3 conn=65540 st=0 a=4 5
+[36819 ms] winrbd core: msgr2 session ready mod=3 conn=65541 st=0 a=4 4
+[36862 ms] winrbd core: msgr2 session ready mod=3 conn=65542 st=0 a=4 3
+[36949 ms] winrbd core: msgr2 session ready mod=3 conn=65543 st=0 a=4 1
+[44538 ms] winrbd: stats io: state 2 acquired 1798 poolempty 0 backpressure 0 orphaned 0 completed 1797 refused 0 free 255 of 256
+[44542 ms] winrbd: stats bounce: small 1 of 128 (high 4), large 0 of 8 (high 2), acquired 1786, empty 0
+[44548 ms] winrbd: stats core: conns 7 (high 7), handshakes 0 (high 2), arena used 1484112, bulk used 18880512, secure 0, crc 7, secure failures 0
+[44554 ms] winrbd: stats random: reserve 1836 bytes (lowest 1836), taken 212, refused 0, refills 8, cng failures 0
+[54541 ms] winrbd: stats io: state 2 acquired 4887 poolempty 0 backpressure 0 orphaned 0 completed 4886 refused 0 free 255 of 256
+[54548 ms] winrbd: stats bounce: small 1 of 128 (high 5), large 0 of 8 (high 5), acquired 4873, empty 0
+[54556 ms] winrbd: stats core: conns 7 (high 7), handshakes 0 (high 2), arena used 1484112, bulk used 18880512, secure 0, crc 7, secure failures 0
+[54569 ms] winrbd: stats random: reserve 1836 bytes (lowest 1836), taken 212, refused 0, refills 8, cng failures 0
+[64541 ms] winrbd: stats io: state 2 acquired 7606 poolempty 0 backpressure 0 orphaned 0 completed 7604 refused 0 free 254 of 256
+[64563 ms] winrbd: stats bounce: small 1 of 128 (high 9), large 0 of 8 (high 5), acquired 7566, empty 0
+[64578 ms] winrbd: stats core: conns 7 (high 7), handshakes 0 (high 2), arena used 1484112, bulk used 18880512, secure 0, crc 7, secure failures 0
+[64601 ms] winrbd: stats random: reserve 1836 bytes (lowest 1836), taken 212, refused 0, refills 8, cng failures 0
+[74542 ms] winrbd: stats io: state 2 acquired 10061 poolempty 0 backpressure 0 orphaned 0 completed 10060 refused 0 free 255 of 256
+[74566 ms] winrbd: stats bounce: small 1 of 128 (high 11), large 0 of 8 (high 5), acquired 9977, empty 0
+[74582 ms] winrbd: stats core: conns 7 (high 7), handshakes 0 (high 2), arena used 1484112, bulk used 18880512, secure 0, crc 7, secure failures 0
+[74606 ms] winrbd: stats random: reserve 1836 bytes (lowest 1836), taken 212, refused 0, refills 8, cng failures 0
+[84547 ms] winrbd: stats io: state 2 acquired 14616 poolempty 0 backpressure 0 orphaned 0 completed 14612 refused 0 free 252 of 256
+[84573 ms] winrbd: stats bounce: small 1 of 128 (high 15), large 1 of 8 (high 5), acquired 14503, empty 0
+[84590 ms] winrbd: stats core: conns 7 (high 7), handshakes 0 (high 2), arena used 1484112, bulk used 18880512, secure 0, crc 7, secure failures 0
+[84616 ms] winrbd: stats random: reserve 1836 bytes (lowest 1836), taken 212, refused 0, refills 8, cng failures 0
+[94570 ms] winrbd: stats io: state 2 acquired 18300 poolempty 0 backpressure 0 orphaned 0 completed 18297 refused 0 free 253 of 256
+[94583 ms] winrbd: stats bounce: small 2 of 128 (high 15), large 1 of 8 (high 6), acquired 18137, empty 0
+[94603 ms] winrbd: stats core: conns 7 (high 7), handshakes 0 (high 2), arena used 1484112, bulk used 18880512, secure 0, crc 7, secure failures 0
+[94619 ms] winrbd: stats random: reserve 1836 bytes (lowest 1836), taken 212, refused 0, refills 8, cng failures 0
+[104571 ms] winrbd: stats io: state 2 acquired 21430 poolempty 0 backpressure 0 orphaned 0 completed 21427 refused 0 free 253 of 256
+[104578 ms] winrbd: stats bounce: small 3 of 128 (high 15), large 0 of 8 (high 6), acquired 21130, empty 0
+[104587 ms] winrbd: stats core: conns 7 (high 7), handshakes 0 (high 2), arena used 1484112, bulk used 18880512, secure 0, crc 7, secure failures 0
+[104597 ms] winrbd: stats random: reserve 1836 bytes (lowest 1836), taken 212, refused 0, refills 8, cng failures 0
+[114572 ms] winrbd: stats io: state 2 acquired 23555 poolempty 0 backpressure 0 orphaned 0 completed 23555 refused 0 free 256 of 256
+[114579 ms] winrbd: stats bounce: small 0 of 128 (high 15), large 0 of 8 (high 6), acquired 23223, empty 0
+[114582 ms] winrbd: stats core: conns 7 (high 7), handshakes 0 (high 2), arena used 1484112, bulk used 18880512, secure 0, crc 7, secure failures 0
+[114589 ms] winrbd: stats random: reserve 1836 bytes (lowest 1836), taken 212, refused 0, refills 8, cng failures 0
+[124720 ms] winrbd: stats io: state 2 acquired 24476 poolempty 0 backpressure 0 orphaned 0 completed 24475 refused 0 free 255 of 256
+[124739 ms] winrbd: stats bounce: small 1 of 128 (high 15), large 0 of 8 (high 6), acquired 24089, empty 0
+[124753 ms] winrbd: stats core: conns 7 (high 7), handshakes 0 (high 2), arena used 1484112, bulk used 18880512, secure 0, crc 7, secure failures 0
+[124773 ms] winrbd: stats random: reserve 1836 bytes (lowest 1836), taken 212, refused 0, refills 8, cng failures 0
+[134743 ms] winrbd: stats io: state 2 acquired 24916 poolempty 0 backpressure 0 orphaned 0 completed 24915 refused 0 free 255 of 256
+[134753 ms] winrbd: stats bounce: small 1 of 128 (high 15), large 0 of 8 (high 6), acquired 24498, empty 0
+[134758 ms] winrbd: stats core: conns 7 (high 7), handshakes 0 (high 2), arena used 1484112, bulk used 18880512, secure 0, crc 7, secure failures 0
+[134765 ms] winrbd: stats random: reserve 1836 bytes (lowest 1836), taken 212, refused 0, refills 8, cng failures 0
+[144761 ms] winrbd: stats io: state 2 acquired 26286 poolempty 0 backpressure 0 orphaned 0 completed 26285 refused 0 free 255 of 256
+[144771 ms] winrbd: stats bounce: small 1 of 128 (high 15), large 0 of 8 (high 6), acquired 25818, empty 0
+[144778 ms] winrbd: stats core: conns 7 (high 7), handshakes 0 (high 2), arena used 1484112, bulk used 18880512, secure 0, crc 7, secure failures 0
+[144785 ms] winrbd: stats random: reserve 1836 bytes (lowest 1836), taken 212, refused 0, refills 8, cng failures 0
+[154766 ms] winrbd: stats io: state 2 acquired 26950 poolempty 0 backpressure 0 orphaned 0 completed 26949 refused 0 free 255 of 256
+[154774 ms] winrbd: stats bounce: small 1 of 128 (high 15), large 0 of 8 (high 7), acquired 26469, empty 0
+[154781 ms] winrbd: stats core: conns 7 (high 7), handshakes 0 (high 2), arena used 1484112, bulk used 18880512, secure 0, crc 7, secure failures 0
+[154791 ms] winrbd: stats random: reserve 1836 bytes (lowest 1836), taken 212, refused 0, refills 8, cng failures 0
+[164770 ms] winrbd: stats io: state 2 acquired 27730 poolempty 0 backpressure 0 orphaned 0 completed 27730 refused 0 free 256 of 256
+[164788 ms] winrbd: stats bounce: small 0 of 128 (high 15), large 0 of 8 (high 7), acquired 27245, empty 0
+[164808 ms] winrbd: stats core: conns 7 (high 7), handshakes 0 (high 2), arena used 1484112, bulk used 18880512, secure 0, crc 7, secure failures 0
+[164829 ms] winrbd: stats random: reserve 1836 bytes (lowest 1836), taken 212, refused 0, refills 8, cng failures 0
+[174785 ms] winrbd: stats io: state 2 acquired 28214 poolempty 0 backpressure 0 orphaned 0 completed 28213 refused 0 free 255 of 256
+[174794 ms] winrbd: stats bounce: small 1 of 128 (high 15), large 0 of 8 (high 7), acquired 27723, empty 0
+[174800 ms] winrbd: stats core: conns 7 (high 7), handshakes 0 (high 2), arena used 1484112, bulk used 18880512, secure 0, crc 7, secure failures 0
+[174808 ms] winrbd: stats random: reserve 1836 bytes (lowest 1836), taken 212, refused 0, refills 8, cng failures 0
+[184850 ms] winrbd: stats io: state 2 acquired 28964 poolempty 0 backpressure 0 orphaned 0 completed 28961 refused 0 free 253 of 256
+[184860 ms] winrbd: stats bounce: small 1 of 128 (high 15), large 0 of 8 (high 7), acquired 28468, empty 0
+[184865 ms] winrbd: stats core: conns 7 (high 7), handshakes 0 (high 2), arena used 1484112, bulk used 18880512, secure 0, crc 7, secure failures 0
+[184877 ms] winrbd: stats random: reserve 1836 bytes (lowest 1836), taken 212, refused 0, refills 8, cng failures 0
+[195744 ms] winrbd: stats io: state 2 acquired 29314 poolempty 0 backpressure 0 orphaned 0 completed 29314 refused 0 free 256 of 256
+[195752 ms] winrbd: stats bounce: small 0 of 128 (high 15), large 0 of 8 (high 7), acquired 28790, empty 0
+[195758 ms] winrbd: stats core: conns 7 (high 7), handshakes 0 (high 2), arena used 1484112, bulk used 18880512, secure 0, crc 7, secure failures 0
+[195768 ms] winrbd: stats random: reserve 1836 bytes (lowest 1836), taken 212, refused 0, refills 8, cng failures 0
+[205794 ms] winrbd: stats io: state 2 acquired 30213 poolempty 0 backpressure 0 orphaned 0 completed 30212 refused 0 free 255 of 256
+[205806 ms] winrbd: stats bounce: small 1 of 128 (high 15), large 0 of 8 (high 7), acquired 29642, empty 0
+[205809 ms] winrbd: stats core: conns 7 (high 7), handshakes 0 (high 2), arena used 1484112, bulk used 18880512, secure 0, crc 7, secure failures 0
+[205822 ms] winrbd: stats random: reserve 1836 bytes (lowest 1836), taken 212, refused 0, refills 8, cng failures 0
+[215795 ms] winrbd: stats io: state 2 acquired 31396 poolempty 0 backpressure 0 orphaned 0 completed 31395 refused 0 free 255 of 256
+[215820 ms] winrbd: stats bounce: small 0 of 128 (high 15), large 0 of 8 (high 7), acquired 30783, empty 0
+[215839 ms] winrbd: stats core: conns 7 (high 7), handshakes 0 (high 2), arena used 1484112, bulk used 18880512, secure 0, crc 7, secure failures 0
+[215866 ms] winrbd: stats random: reserve 1836 bytes (lowest 1836), taken 212, refused 0, refills 8, cng failures 0
+[225801 ms] winrbd: stats io: state 2 acquired 33549 poolempty 0 backpressure 0 orphaned 0 completed 33548 refused 0 free 255 of 256
+[225807 ms] winrbd: stats bounce: small 0 of 128 (high 15), large 0 of 8 (high 7), acquired 32826, empty 0
+[225819 ms] winrbd: stats core: conns 7 (high 7), handshakes 0 (high 2), arena used 1484112, bulk used 18880512, secure 0, crc 7, secure failures 0
+[225828 ms] winrbd: stats random: reserve 1836 bytes (lowest 1836), taken 212, refused 0, refills 8, cng failures 0
+[236361 ms] winrbd: stats io: state 2 acquired 34398 poolempty 0 backpressure 0 orphaned 0 completed 34398 refused 0 free 256 of 256
+[236368 ms] winrbd: stats bounce: small 0 of 128 (high 15), large 0 of 8 (high 7), acquired 33630, empty 0
+[236375 ms] winrbd: stats core: conns 7 (high 7), handshakes 0 (high 2), arena used 1484112, bulk used 18880512, secure 0, crc 7, secure failures 0
+[236389 ms] winrbd: stats random: reserve 1836 bytes (lowest 1836), taken 212, refused 0, refills 8, cng failures 0
+[246363 ms] winrbd: stats io: state 2 acquired 34710 poolempty 0 backpressure 0 orphaned 0 completed 34710 refused 0 free 256 of 256
+[246369 ms] winrbd: stats bounce: small 0 of 128 (high 15), large 0 of 8 (high 7), acquired 33897, empty 0
+[246378 ms] winrbd: stats core: conns 7 (high 7), handshakes 0 (high 2), arena used 1484112, bulk used 18880512, secure 0, crc 7, secure failures 0
+[246388 ms] winrbd: stats random: reserve 1836 bytes (lowest 1836), taken 212, refused 0, refills 8, cng failures 0
+[256364 ms] winrbd: stats io: state 2 acquired 35852 poolempty 0 backpressure 49 orphaned 0 completed 35850 refused 0 free 254 of 256
+[256376 ms] winrbd: stats bounce: small 2 of 128 (high 15), large 0 of 8 (high 8), acquired 34866, empty 49
+[256384 ms] winrbd: stats core: conns 7 (high 7), handshakes 0 (high 2), arena used 1484112, bulk used 18880512, secure 0, crc 7, secure failures 0
+[256409 ms] winrbd: stats random: reserve 1836 bytes (lowest 1836), taken 212, refused 0, refills 8, cng failures 0
+[266375 ms] winrbd: stats io: state 2 acquired 37858 poolempty 0 backpressure 97 orphaned 0 completed 37858 refused 0 free 256 of 256
+[266383 ms] winrbd: stats bounce: small 0 of 128 (high 15), large 0 of 8 (high 8), acquired 36688, empty 97
+[266392 ms] winrbd: stats core: conns 7 (high 7), handshakes 0 (high 2), arena used 1484112, bulk used 18880512, secure 0, crc 7, secure failures 0
+[266398 ms] winrbd: stats random: reserve 1836 bytes (lowest 1836), taken 212, refused 0, refills 8, cng failures 0
+[276380 ms] winrbd: stats io: state 2 acquired 38769 poolempty 0 backpressure 97 orphaned 0 completed 38768 refused 0 free 255 of 256
+[276391 ms] winrbd: stats bounce: small 1 of 128 (high 15), large 0 of 8 (high 8), acquired 37399, empty 97
+[276400 ms] winrbd: stats core: conns 7 (high 7), handshakes 0 (high 2), arena used 1484112, bulk used 18880512, secure 0, crc 7, secure failures 0
+[276411 ms] winrbd: stats random: reserve 1836 bytes (lowest 1836), taken 212, refused 0, refills 8, cng failures 0
+[286382 ms] winrbd: stats io: state 2 acquired 39222 poolempty 0 backpressure 97 orphaned 0 completed 39221 refused 0 free 255 of 256
+[286397 ms] winrbd: stats bounce: small 0 of 128 (high 15), large 1 of 8 (high 8), acquired 37807, empty 97
+[286404 ms] winrbd: stats core: conns 7 (high 7), handshakes 0 (high 2), arena used 1484112, bulk used 18880512, secure 0, crc 7, secure failures 0
+[286423 ms] winrbd: stats random: reserve 1836 bytes (lowest 1836), taken 212, refused 0, refills 8, cng failures 0
+[296382 ms] winrbd: stats io: state 2 acquired 39620 poolempty 0 backpressure 97 orphaned 0 completed 39618 refused 0 free 254 of 256
+[296405 ms] winrbd: stats bounce: small 0 of 128 (high 15), large 2 of 8 (high 8), acquired 38199, empty 97
+[296412 ms] winrbd: stats core: conns 7 (high 7), handshakes 0 (high 2), arena used 1484112, bulk used 18880512, secure 0, crc 7, secure failures 0
+[296422 ms] winrbd: stats random: reserve 1836 bytes (lowest 1836), taken 212, refused 0, refills 8, cng failures 0
+[306383 ms] winrbd: stats io: state 2 acquired 40430 poolempty 0 backpressure 97 orphaned 0 completed 40428 refused 0 free 254 of 256
+[306399 ms] winrbd: stats bounce: small 1 of 128 (high 19), large 1 of 8 (high 8), acquired 38990, empty 97
+[306406 ms] winrbd: stats core: conns 7 (high 7), handshakes 0 (high 2), arena used 1484112, bulk used 18880512, secure 0, crc 7, secure failures 0
+[306420 ms] winrbd: stats random: reserve 1836 bytes (lowest 1836), taken 212, refused 0, refills 8, cng failures 0
+[316383 ms] winrbd: stats io: state 2 acquired 40973 poolempty 0 backpressure 97 orphaned 0 completed 40972 refused 0 free 255 of 256
+[316398 ms] winrbd: stats bounce: small 0 of 128 (high 19), large 1 of 8 (high 8), acquired 39514, empty 97
+[316408 ms] winrbd: stats core: conns 7 (high 7), handshakes 0 (high 2), arena used 1484112, bulk used 18880512, secure 0, crc 7, secure failures 0
+[316421 ms] winrbd: stats random: reserve 1836 bytes (lowest 1836), taken 212, refused 0, refills 8, cng failures 0
+[326386 ms] winrbd: stats io: state 2 acquired 41967 poolempty 0 backpressure 97 orphaned 0 completed 41964 refused 0 free 253 of 256
+[326412 ms] winrbd: stats bounce: small 1 of 128 (high 19), large 2 of 8 (high 8), acquired 40453, empty 97
+[326419 ms] winrbd: stats core: conns 7 (high 7), handshakes 0 (high 2), arena used 1484112, bulk used 18880512, secure 0, crc 7, secure failures 0
+[326429 ms] winrbd: stats random: reserve 1836 bytes (lowest 1836), taken 212, refused 0, refills 8, cng failures 0
+[336387 ms] winrbd: stats io: state 2 acquired 43386 poolempty 0 backpressure 9082 orphaned 0 completed 43386 refused 0 free 256 of 256
+[336396 ms] winrbd: stats bounce: small 0 of 128 (high 19), large 0 of 8 (high 8), acquired 41784, empty 9082
+[336405 ms] winrbd: stats core: conns 7 (high 7), handshakes 0 (high 2), arena used 1484112, bulk used 18880512, secure 0, crc 7, secure failures 0
+[336415 ms] winrbd: stats random: reserve 1836 bytes (lowest 1836), taken 212, refused 0, refills 8, cng failures 0
+[346389 ms] winrbd: stats io: state 2 acquired 44502 poolempty 0 backpressure 9693 orphaned 0 completed 44501 refused 0 free 255 of 256
+[346401 ms] winrbd: stats bounce: small 0 of 128 (high 19), large 1 of 8 (high 8), acquired 42890, empty 9693
+[346411 ms] winrbd: stats core: conns 7 (high 7), handshakes 0 (high 2), arena used 1484112, bulk used 18880512, secure 0, crc 7, secure failures 0
+[346420 ms] winrbd: stats random: reserve 1836 bytes (lowest 1836), taken 212, refused 0, refills 8, cng failures 0
+[356389 ms] winrbd: stats io: state 2 acquired 45499 poolempty 0 backpressure 9693 orphaned 0 completed 45499 refused 0 free 256 of 256
+[356412 ms] winrbd: stats bounce: small 0 of 128 (high 19), large 0 of 8 (high 8), acquired 43872, empty 9693
+[356428 ms] winrbd: stats core: conns 7 (high 7), handshakes 0 (high 2), arena used 1484112, bulk used 18880512, secure 0, crc 7, secure failures 0
+[356459 ms] winrbd: stats random: reserve 1836 bytes (lowest 1836), taken 212, refused 0, refills 8, cng failures 0
+[366392 ms] winrbd: stats io: state 2 acquired 46689 poolempty 0 backpressure 9942 orphaned 0 completed 46688 refused 0 free 255 of 256
+[366404 ms] winrbd: stats bounce: small 0 of 128 (high 19), large 1 of 8 (high 8), acquired 45053, empty 9942
+[366408 ms] winrbd: stats core: conns 7 (high 7), handshakes 0 (high 2), arena used 1484112, bulk used 18880512, secure 0, crc 7, secure failures 0
+[366418 ms] winrbd: stats random: reserve 1836 bytes (lowest 1836), taken 212, refused 0, refills 8, cng failures 0
+[376396 ms] winrbd: stats io: state 2 acquired 47921 poolempty 0 backpressure 9942 orphaned 0 completed 47920 refused 0 free 255 of 256
+[376420 ms] winrbd: stats bounce: small 1 of 128 (high 19), large 0 of 8 (high 8), acquired 46271, empty 9942
+[376429 ms] winrbd: stats core: conns 7 (high 7), handshakes 0 (high 2), arena used 1484112, bulk used 18880512, secure 0, crc 7, secure failures 0
+[376440 ms] winrbd: stats random: reserve 1836 bytes (lowest 1836), taken 212, refused 0, refills 8, cng failures 0
+[386398 ms] winrbd: stats io: state 2 acquired 48916 poolempty 0 backpressure 9942 orphaned 0 completed 48916 refused 0 free 256 of 256
+[386409 ms] winrbd: stats bounce: small 0 of 128 (high 19), large 0 of 8 (high 8), acquired 47243, empty 9942
+[386416 ms] winrbd: stats core: conns 7 (high 7), handshakes 0 (high 2), arena used 1484112, bulk used 18880512, secure 0, crc 7, secure failures 0
+[386431 ms] winrbd: stats random: reserve 1836 bytes (lowest 1836), taken 212, refused 0, refills 8, cng failures 0
+[396399 ms] winrbd: stats io: state 2 acquired 50116 poolempty 0 backpressure 9942 orphaned 0 completed 50112 refused 0 free 252 of 256
+[396410 ms] winrbd: stats bounce: small 4 of 128 (high 19), large 0 of 8 (high 8), acquired 48421, empty 9942
+[396414 ms] winrbd: stats core: conns 7 (high 7), handshakes 0 (high 2), arena used 1484112, bulk used 18880512, secure 0, crc 7, secure failures 0
+[396424 ms] winrbd: stats random: reserve 1836 bytes (lowest 1836), taken 212, refused 0, refills 8, cng failures 0
+[406406 ms] winrbd: stats io: state 2 acquired 51454 poolempty 0 backpressure 9942 orphaned 0 completed 51450 refused 0 free 252 of 256
+[406416 ms] winrbd: stats bounce: small 0 of 128 (high 19), large 1 of 8 (high 8), acquired 49747, empty 9942
+[406425 ms] winrbd: stats core: conns 7 (high 7), handshakes 0 (high 2), arena used 1484112, bulk used 18880512, secure 0, crc 7, secure failures 0
+[406433 ms] winrbd: stats random: reserve 1836 bytes (lowest 1836), taken 212, refused 0, refills 8, cng failures 0
+[416417 ms] winrbd: stats io: state 2 acquired 54677 poolempty 0 backpressure 9942 orphaned 0 completed 54665 refused 0 free 244 of 256
+[416445 ms] winrbd: stats bounce: small 10 of 128 (high 23), large 1 of 8 (high 8), acquired 52908, empty 9942
+[416462 ms] winrbd: stats core: conns 7 (high 7), handshakes 0 (high 2), arena used 1484112, bulk used 18880512, secure 0, crc 7, secure failures 0
+[416484 ms] winrbd: stats random: reserve 1836 bytes (lowest 1836), taken 212, refused 0, refills 8, cng failures 0
+[426420 ms] winrbd: stats io: state 2 acquired 58047 poolempty 0 backpressure 10713 orphaned 0 completed 58034 refused 0 free 243 of 256
+[426432 ms] winrbd: stats bounce: small 3 of 128 (high 55), large 8 of 8 (high 8), acquired 56263, empty 10713
+[426442 ms] winrbd: stats core: conns 7 (high 7), handshakes 0 (high 2), arena used 1484112, bulk used 18880512, secure 0, crc 7, secure failures 0
+[426455 ms] winrbd: stats random: reserve 1836 bytes (lowest 1836), taken 212, refused 0, refills 8, cng failures 0
+[436422 ms] winrbd: stats io: state 2 acquired 60055 poolempty 0 backpressure 10713 orphaned 0 completed 60051 refused 0 free 252 of 256
+[436436 ms] winrbd: stats bounce: small 2 of 128 (high 55), large 2 of 8 (high 8), acquired 58267, empty 10713
+[436447 ms] winrbd: stats core: conns 7 (high 7), handshakes 0 (high 2), arena used 1484112, bulk used 18880512, secure 0, crc 7, secure failures 0
+[436457 ms] winrbd: stats random: reserve 1836 bytes (lowest 1836), taken 212, refused 0, refills 8, cng failures 0
+[446425 ms] winrbd: stats io: state 2 acquired 61723 poolempty 0 backpressure 14250 orphaned 0 completed 61702 refused 0 free 235 of 256
+[446439 ms] winrbd: stats bounce: small 17 of 128 (high 55), large 2 of 8 (high 8), acquired 59931, empty 14250
+[446450 ms] winrbd: stats core: conns 7 (high 7), handshakes 0 (high 2), arena used 1484112, bulk used 18880512, secure 0, crc 7, secure failures 0
+[446463 ms] winrbd: stats random: reserve 1836 bytes (lowest 1836), taken 212, refused 0, refills 8, cng failures 0
+[456429 ms] winrbd: stats io: state 2 acquired 63495 poolempty 0 backpressure 14550 orphaned 0 completed 63484 refused 0 free 245 of 256
+[456446 ms] winrbd: stats bounce: small 9 of 128 (high 55), large 2 of 8 (high 8), acquired 61697, empty 14550
+[456457 ms] winrbd: stats core: conns 7 (high 7), handshakes 0 (high 2), arena used 1484112, bulk used 18880512, secure 0, crc 7, secure failures 0
+[456469 ms] winrbd: stats random: reserve 1836 bytes (lowest 1836), taken 212, refused 0, refills 8, cng failures 0
+[466518 ms] winrbd: stats io: state 2 acquired 66675 poolempty 0 backpressure 23368 orphaned 0 completed 66656 refused 0 free 237 of 256
+[466527 ms] winrbd: stats bounce: small 16 of 128 (high 55), large 2 of 8 (high 8), acquired 64853, empty 23368
+[466533 ms] winrbd: stats core: conns 7 (high 7), handshakes 0 (high 2), arena used 1484112, bulk used 18880512, secure 0, crc 7, secure failures 0
+[466543 ms] winrbd: stats random: reserve 1836 bytes (lowest 1836), taken 212, refused 0, refills 8, cng failures 0
+[476521 ms] winrbd: stats io: state 2 acquired 71359 poolempty 0 backpressure 23368 orphaned 0 completed 71356 refused 0 free 253 of 256
+[476535 ms] winrbd: stats bounce: small 2 of 128 (high 55), large 0 of 8 (high 8), acquired 69523, empty 23368
+[476545 ms] winrbd: stats core: conns 7 (high 7), handshakes 0 (high 2), arena used 1484112, bulk used 18880512, secure 0, crc 7, secure failures 0
+[476552 ms] winrbd: stats random: reserve 1836 bytes (lowest 1836), taken 212, refused 0, refills 8, cng failures 0
+[486529 ms] winrbd: stats io: state 2 acquired 75924 poolempty 0 backpressure 23368 orphaned 0 completed 75914 refused 0 free 246 of 256
+[486539 ms] winrbd: stats bounce: small 10 of 128 (high 55), large 0 of 8 (high 8), acquired 74085, empty 23368
+[486544 ms] winrbd: stats core: conns 7 (high 7), handshakes 0 (high 2), arena used 1484112, bulk used 18880512, secure 0, crc 7, secure failures 0
+[486556 ms] winrbd: stats random: reserve 1836 bytes (lowest 1836), taken 212, refused 0, refills 8, cng failures 0
+[496534 ms] winrbd: stats io: state 2 acquired 80385 poolempty 0 backpressure 23419 orphaned 0 completed 80383 refused 0 free 254 of 256
+[496544 ms] winrbd: stats bounce: small 2 of 128 (high 55), large 0 of 8 (high 8), acquired 78543, empty 23419
+[496555 ms] winrbd: stats core: conns 7 (high 7), handshakes 0 (high 2), arena used 1484112, bulk used 18880512, secure 0, crc 7, secure failures 0
+[496564 ms] winrbd: stats random: reserve 1836 bytes (lowest 1836), taken 212, refused 0, refills 8, cng failures 0
+[506534 ms] winrbd: stats io: state 2 acquired 83567 poolempty 0 backpressure 23450 orphaned 0 completed 83567 refused 0 free 256 of 256
+[506541 ms] winrbd: stats bounce: small 0 of 128 (high 55), large 0 of 8 (high 8), acquired 81721, empty 23450
+[506547 ms] winrbd: stats core: conns 7 (high 7), handshakes 0 (high 2), arena used 1484112, bulk used 18880512, secure 0, crc 7, secure failures 0
+[506557 ms] winrbd: stats random: reserve 1836 bytes (lowest 1836), taken 212, refused 0, refills 8, cng failures 0
+[516535 ms] winrbd: stats io: state 2 acquired 86042 poolempty 0 backpressure 23450 orphaned 0 completed 86040 refused 0 free 254 of 256
+[516561 ms] winrbd: stats bounce: small 2 of 128 (high 55), large 0 of 8 (high 8), acquired 84187, empty 23450
+[516583 ms] winrbd: stats core: conns 7 (high 7), handshakes 0 (high 2), arena used 1484112, bulk used 18880512, secure 0, crc 7, secure failures 0
+[516611 ms] winrbd: stats random: reserve 1836 bytes (lowest 1836), taken 212, refused 0, refills 8, cng failures 0
+[526543 ms] winrbd: stats io: state 2 acquired 88099 poolempty 0 backpressure 23450 orphaned 0 completed 88098 refused 0 free 255 of 256
+[526574 ms] winrbd: stats bounce: small 1 of 128 (high 55), large 0 of 8 (high 8), acquired 86232, empty 23450
+[526592 ms] winrbd: stats core: conns 7 (high 7), handshakes 0 (high 2), arena used 1484112, bulk used 18880512, secure 0, crc 7, secure failures 0
+[526626 ms] winrbd: stats random: reserve 1836 bytes (lowest 1836), taken 212, refused 0, refills 8, cng failures 0
+[536553 ms] winrbd: stats io: state 2 acquired 90024 poolempty 0 backpressure 23540 orphaned 0 completed 90023 refused 0 free 255 of 256
+[536564 ms] winrbd: stats bounce: small 1 of 128 (high 55), large 0 of 8 (high 8), acquired 88120, empty 23540
+[536573 ms] winrbd: stats core: conns 7 (high 7), handshakes 0 (high 2), arena used 1484112, bulk used 18880512, secure 0, crc 7, secure failures 0
+[536585 ms] winrbd: stats random: reserve 1836 bytes (lowest 1836), taken 212, refused 0, refills 8, cng failures 0
+[546554 ms] winrbd: stats io: state 2 acquired 91890 poolempty 0 backpressure 23540 orphaned 0 completed 91887 refused 0 free 253 of 256
+[546580 ms] winrbd: stats bounce: small 2 of 128 (high 55), large 1 of 8 (high 8), acquired 89951, empty 23540
+[546599 ms] winrbd: stats core: conns 7 (high 7), handshakes 0 (high 2), arena used 1484112, bulk used 18880512, secure 0, crc 7, secure failures 0
+[546612 ms] winrbd: stats random: reserve 1836 bytes (lowest 1836), taken 212, refused 0, refills 8, cng failures 0
+[556567 ms] winrbd: stats io: state 2 acquired 93352 poolempty 0 backpressure 23540 orphaned 0 completed 93350 refused 0 free 254 of 256
+[556577 ms] winrbd: stats bounce: small 2 of 128 (high 55), large 0 of 8 (high 8), acquired 91372, empty 23540
+[556583 ms] winrbd: stats core: conns 7 (high 7), handshakes 0 (high 2), arena used 1484112, bulk used 18880512, secure 0, crc 7, secure failures 0
+[556594 ms] winrbd: stats random: reserve 1836 bytes (lowest 1836), taken 212, refused 0, refills 8, cng failures 0
+[566567 ms] winrbd: stats io: state 2 acquired 96629 poolempty 0 backpressure 23602 orphaned 0 completed 96626 refused 0 free 253 of 256
+[566588 ms] winrbd: stats bounce: small 3 of 128 (high 55), large 0 of 8 (high 8), acquired 94575, empty 23602
+[566605 ms] winrbd: stats core: conns 7 (high 7), handshakes 0 (high 2), arena used 1484112, bulk used 18880512, secure 0, crc 7, secure failures 0
+[566632 ms] winrbd: stats random: reserve 1836 bytes (lowest 1836), taken 212, refused 0, refills 8, cng failures 0
+[576568 ms] winrbd: stats io: state 2 acquired 100872 poolempty 0 backpressure 23602 orphaned 0 completed 100872 refused 0 free 256 of 256
+[576592 ms] winrbd: stats bounce: small 0 of 128 (high 55), large 0 of 8 (high 8), acquired 98649, empty 23602
+[576610 ms] winrbd: stats core: conns 7 (high 7), handshakes 0 (high 2), arena used 1484112, bulk used 18880512, secure 0, crc 7, secure failures 0
+[576636 ms] winrbd: stats random: reserve 1836 bytes (lowest 1836), taken 212, refused 0, refills 8, cng failures 0
+[587505 ms] winrbd: stats io: state 2 acquired 102161 poolempty 0 backpressure 23602 orphaned 0 completed 102148 refused 0 free 243 of 256
+[587511 ms] winrbd: stats bounce: small 13 of 128 (high 55), large 0 of 8 (high 8), acquired 99748, empty 23602
+[587516 ms] winrbd: stats core: conns 7 (high 7), handshakes 0 (high 2), arena used 1484112, bulk used 18880512, secure 0, crc 7, secure failures 0
+[587521 ms] winrbd: stats random: reserve 1836 bytes (lowest 1836), taken 212, refused 0, refills 8, cng failures 0
+[591918 ms] winrbd: event: I/O stall, core status -9 (WR_E_TIMEOUT)
+[591922 ms] winrbd: engine state 2 -> 3, core status -9 (WR_E_TIMEOUT)
+[594932 ms] winrbd: WSK: connect 47 finished, status 0xc000023d (after 7 connects with status 0x00000000)
+[594938 ms] winrbd core: msgr2 connection closed by the transport mod=3 conn=131074 st=-24 a=1 76
+[594941 ms] winrbd core: msgr2 connection closed by the transport mod=3 conn=131075 st=-24 a=1 76
+[594948 ms] winrbd: WSK: 3 connects in a row bound to the table's address failed after the first 45 s (last status 0xc000023d): from now on connects use the wildcard local address
+[594955 ms] winrbd core: msgr2 connection closed by the transport mod=3 conn=131077 st=-24 a=1 76
+[594958 ms] winrbd core: msgr2 connection closed by the transport mod=3 conn=131078 st=-24 a=1 76
+[597506 ms] winrbd: stats io: state 3 acquired 102163 poolempty 0 backpressure 23602 orphaned 0 completed 102148 refused 0 free 241 of 256
+[597513 ms] winrbd: stats bounce: small 15 of 128 (high 55), large 0 of 8 (high 8), acquired 99750, empty 23602
+[597516 ms] winrbd: stats core: conns 3 (high 7), handshakes 0 (high 4), arena used 1484112, bulk used 18880512, secure 0, crc 7, secure failures 0
+[597525 ms] winrbd: stats random: reserve 1836 bytes (lowest 1836), taken 212, refused 0, refills 8, cng failures 0
+[600934 ms] winrbd core: msgr2 connection closed by the transport mod=3 conn=196610 st=-24 a=1 76
+[600940 ms] winrbd core: msgr2 connection closed by the transport mod=3 conn=196611 st=-24 a=1 76
+[600945 ms] winrbd core: msgr2 connection closed by the transport mod=3 conn=196613 st=-24 a=1 76
+[600950 ms] winrbd core: msgr2 connection closed by the transport mod=3 conn=196614 st=-24 a=1 76
+[605675 ms] winrbd core: msgr2 connection closed by the transport mod=3 conn=2621441 st=-25 a=7 8a
+[605686 ms] winrbd core: monitor session ended, hunting mod=5 conn=0 st=-25 a=fa 1
+[605697 ms] winrbd: event: monitor session down, core status -25 (WR_E_NET_CLOSED)
+[605945 ms] winrbd core: msgr2 connection closed by the transport mod=3 conn=2686977 st=-24 a=1 76
+[605949 ms] winrbd core: monitor session ended, hunting mod=5 conn=0 st=-24 a=1a6 1
+[605955 ms] winrbd: event: cluster unreachable, core status -102 (WR_E_MON_UNREACHABLE)
+[606386 ms] winrbd core: msgr2 connection closed by the transport mod=3 conn=2752513 st=-24 a=1 76
+[606393 ms] winrbd core: monitor session ended, hunting mod=5 conn=0 st=-24 a=335 1
+[606399 ms] winrbd: event: cluster unreachable, core status -102 (WR_E_MON_UNREACHABLE)
+[607229 ms] winrbd core: msgr2 connection closed by the transport mod=3 conn=2818049 st=-24 a=1 76
+[607239 ms] winrbd core: monitor session ended, hunting mod=5 conn=0 st=-24 a=3c2 1
+[607251 ms] winrbd: event: cluster unreachable, core status -102 (WR_E_MON_UNREACHABLE)
+[608091 ms] winrbd: stats io: state 3 acquired 102164 poolempty 0 backpressure 23602 orphaned 0 completed 102148 refused 0 free 240 of 256
+[608108 ms] winrbd: stats bounce: small 16 of 128 (high 55), large 0 of 8 (high 8), acquired 99751, empty 23602
+[608121 ms] winrbd: stats core: conns 1 (high 7), handshakes 0 (high 4), arena used 1484112, bulk used 18880512, secure 0, crc 7, secure failures 0
+[608144 ms] winrbd: stats random: reserve 1820 bytes (lowest 1820), taken 228, refused 0, refills 8, cng failures 0
+[608210 ms] winrbd core: msgr2 connection closed by the transport mod=3 conn=2883585 st=-24 a=1 76
+[608213 ms] winrbd core: monitor session ended, hunting mod=5 conn=0 st=-24 a=395 1
+[608216 ms] winrbd: event: cluster unreachable, core status -102 (WR_E_MON_UNREACHABLE)
+[609143 ms] winrbd core: msgr2 connection closed by the transport mod=3 conn=2949121 st=-24 a=1 76
+[609158 ms] winrbd core: monitor session ended, hunting mod=5 conn=0 st=-24 a=3b6 1
+[609168 ms] winrbd: event: cluster unreachable, core status -102 (WR_E_MON_UNREACHABLE)
+[610112 ms] winrbd core: msgr2 connection closed by the transport mod=3 conn=3014657 st=-24 a=1 76
+[610122 ms] winrbd core: monitor session ended, hunting mod=5 conn=0 st=-24 a=322 1
+[610137 ms] winrbd: event: cluster unreachable, core status -102 (WR_E_MON_UNREACHABLE)
+[610935 ms] winrbd core: msgr2 connection closed by the transport mod=3 conn=3080193 st=-24 a=1 76
+[610941 ms] winrbd core: msgr2 connection closed by the transport mod=3 conn=262146 st=-24 a=1 76
+[610944 ms] winrbd core: msgr2 connection closed by the transport mod=3 conn=262147 st=-24 a=1 76
+[610953 ms] winrbd core: msgr2 connection closed by the transport mod=3 conn=131076 st=-24 a=1 76
+[610959 ms] winrbd core: monitor session ended, hunting mod=5 conn=0 st=-24 a=36b 1
+[610962 ms] winrbd core: msgr2 connection closed by the transport mod=3 conn=3145729 st=-24 a=1 76
+[610965 ms] winrbd: event: cluster unreachable, core status -102 (WR_E_MON_UNREACHABLE)
+[611100 ms] winrbd core: msgr2 connection closed by the transport mod=3 conn=3211265 st=-24 a=1 76
+[611834 ms] winrbd core: msgr2 connection closed by the transport mod=3 conn=3276801 st=-24 a=1 76
+[611840 ms] winrbd core: monitor session ended, hunting mod=5 conn=0 st=-24 a=33c 1
+[611844 ms] winrbd: event: cluster unreachable, core status -102 (WR_E_MON_UNREACHABLE)
+[612674 ms] winrbd core: msgr2 connection closed by the transport mod=3 conn=3342337 st=-24 a=1 76
+[612680 ms] winrbd core: monitor session ended, hunting mod=5 conn=0 st=-24 a=3b7 1
+[612683 ms] winrbd: event: cluster unreachable, core status -102 (WR_E_MON_UNREACHABLE)
+[613640 ms] winrbd core: msgr2 connection closed by the transport mod=3 conn=3407873 st=-24 a=1 76
+[613647 ms] winrbd core: monitor session ended, hunting mod=5 conn=0 st=-24 a=3a0 1
+[613650 ms] winrbd: event: cluster unreachable, core status -102 (WR_E_MON_UNREACHABLE)
+[614587 ms] winrbd core: msgr2 connection closed by the transport mod=3 conn=3473409 st=-24 a=1 76
+[614598 ms] winrbd core: monitor session ended, hunting mod=5 conn=0 st=-24 a=35b 1
+[614610 ms] winrbd: event: cluster unreachable, core status -102 (WR_E_MON_UNREACHABLE)
+[615471 ms] winrbd core: msgr2 connection closed by the transport mod=3 conn=3538945 st=-24 a=1 76
+[615486 ms] winrbd core: monitor session ended, hunting mod=5 conn=0 st=-24 a=3c9 1
+[615498 ms] winrbd: event: cluster unreachable, core status -102 (WR_E_MON_UNREACHABLE)
+[616469 ms] winrbd core: msgr2 connection closed by the transport mod=3 conn=3604481 st=-24 a=1 76
+[616474 ms] winrbd core: monitor session ended, hunting mod=5 conn=0 st=-24 a=369 1
+[616477 ms] winrbd: event: cluster unreachable, core status -102 (WR_E_MON_UNREACHABLE)
+[617115 ms] winrbd core: msgr2 connection closed by the transport mod=3 conn=3670017 st=-24 a=1 76
+[617347 ms] winrbd core: msgr2 connection closed by the transport mod=3 conn=3735553 st=-24 a=1 76
+[617350 ms] winrbd core: monitor session ended, hunting mod=5 conn=0 st=-24 a=3de 1
+[617353 ms] winrbd: event: cluster unreachable, core status -102 (WR_E_MON_UNREACHABLE)
+[618348 ms] winrbd core: msgr2 connection closed by the transport mod=3 conn=3801089 st=-24 a=1 76
+[618352 ms] winrbd core: monitor session ended, hunting mod=5 conn=0 st=-24 a=330 1
+[618357 ms] winrbd: event: cluster unreachable, core status -102 (WR_E_MON_UNREACHABLE)
+[618361 ms] winrbd: stats io: state 3 acquired 102165 poolempty 0 backpressure 23602 orphaned 0 completed 102148 refused 0 free 239 of 256
+[618368 ms] winrbd: stats bounce: small 17 of 128 (high 55), large 0 of 8 (high 8), acquired 99752, empty 23602
+[618375 ms] winrbd: stats core: conns 1 (high 7), handshakes 0 (high 4), arena used 1484112, bulk used 18880512, secure 0, crc 7, secure failures 0
+[618381 ms] winrbd: stats random: reserve 1772 bytes (lowest 1772), taken 276, refused 0, refills 8, cng failures 0
+[619182 ms] winrbd core: msgr2 connection closed by the transport mod=3 conn=3866625 st=-24 a=1 76
+[619194 ms] winrbd core: monitor session ended, hunting mod=5 conn=0 st=-24 a=380 1
+[619205 ms] winrbd: event: cluster unreachable, core status -102 (WR_E_MON_UNREACHABLE)
+[620102 ms] winrbd core: msgr2 connection closed by the transport mod=3 conn=3932161 st=-24 a=1 76
+[620106 ms] winrbd core: monitor session ended, hunting mod=5 conn=0 st=-24 a=3c6 1
+[620109 ms] winrbd: event: cluster unreachable, core status -102 (WR_E_MON_UNREACHABLE)
+[620937 ms] winrbd core: msgr2 connection closed by the transport mod=3 conn=3997697 st=-24 a=1 76
+[620942 ms] winrbd core: msgr2 connection closed by the transport mod=3 conn=327682 st=-24 a=1 76
+[620946 ms] winrbd core: msgr2 connection closed by the transport mod=3 conn=327683 st=-24 a=1 76
+[620969 ms] winrbd core: msgr2 connection closed by the transport mod=3 conn=4063233 st=-24 a=1 76
+[621084 ms] winrbd core: msgr2 connection closed by the transport mod=3 conn=4128769 st=-24 a=1 76
+[621088 ms] winrbd core: monitor session ended, hunting mod=5 conn=0 st=-24 a=372 1
+[621098 ms] winrbd: event: cluster unreachable, core status -102 (WR_E_MON_UNREACHABLE)
+[621984 ms] winrbd core: msgr2 connection closed by the transport mod=3 conn=4194305 st=-24 a=1 76
+[621987 ms] winrbd core: monitor session ended, hunting mod=5 conn=0 st=-24 a=32e 1
+[621993 ms] winrbd: event: cluster unreachable, core status -102 (WR_E_MON_UNREACHABLE)
+[622802 ms] winrbd core: msgr2 connection closed by the transport mod=3 conn=4259841 st=-24 a=1 76
+[622802 ms] winrbd core: monitor session ended, hunting mod=5 conn=0 st=-24 a=388 1
+[622811 ms] winrbd: event: cluster unreachable, core status -102 (WR_E_MON_UNREACHABLE)
+[623722 ms] winrbd core: msgr2 connection closed by the transport mod=3 conn=4325377 st=-24 a=1 76
+[623737 ms] winrbd core: monitor session ended, hunting mod=5 conn=0 st=-24 a=357 1
+[623748 ms] winrbd: event: cluster unreachable, core status -102 (WR_E_MON_UNREACHABLE)
+[624595 ms] winrbd core: msgr2 connection closed by the transport mod=3 conn=4390913 st=-24 a=1 76
+[624598 ms] winrbd core: monitor session ended, hunting mod=5 conn=0 st=-24 a=3b5 1
+[624606 ms] winrbd: event: cluster unreachable, core status -102 (WR_E_MON_UNREACHABLE)
+[625549 ms] winrbd core: msgr2 connection closed by the transport mod=3 conn=4456449 st=-24 a=1 76
+[625552 ms] winrbd core: monitor session ended, hunting mod=5 conn=0 st=-24 a=39c 1
+[625559 ms] winrbd: event: cluster unreachable, core status -102 (WR_E_MON_UNREACHABLE)
+[626488 ms] winrbd core: msgr2 connection closed by the transport mod=3 conn=4521985 st=-24 a=1 76
+[626501 ms] winrbd core: monitor session ended, hunting mod=5 conn=0 st=-24 a=319 1
+[626511 ms] winrbd: event: cluster unreachable, core status -102 (WR_E_MON_UNREACHABLE)
+[627132 ms] winrbd core: msgr2 connection closed by the transport mod=3 conn=4587521 st=-24 a=1 76
+[627303 ms] winrbd core: msgr2 connection closed by the transport mod=3 conn=4653057 st=-24 a=1 76
+[627309 ms] winrbd core: monitor session ended, hunting mod=5 conn=0 st=-24 a=3e5 1
+[627312 ms] winrbd: event: cluster unreachable, core status -102 (WR_E_MON_UNREACHABLE)
+[628314 ms] winrbd core: msgr2 connection closed by the transport mod=3 conn=4718593 st=-24 a=1 76
+[628325 ms] winrbd core: monitor session ended, hunting mod=5 conn=0 st=-24 a=336 1
+[628336 ms] winrbd: event: cluster unreachable, core status -102 (WR_E_MON_UNREACHABLE)
+[628497 ms] winrbd: stats io: state 3 acquired 102178 poolempty 0 backpressure 23602 orphaned 0 completed 102161 refused 0 free 239 of 256
+[628503 ms] winrbd: stats bounce: small 17 of 128 (high 55), large 0 of 8 (high 8), acquired 99765, empty 23602
+[628510 ms] winrbd: stats core: conns 1 (high 7), handshakes 0 (high 4), arena used 1484112, bulk used 18880512, secure 0, crc 7, secure failures 0
+[628517 ms] winrbd: stats random: reserve 1728 bytes (lowest 1728), taken 320, refused 0, refills 8, cng failures 0
+[629160 ms] winrbd core: msgr2 connection closed by the transport mod=3 conn=4784129 st=-24 a=1 76
+[629163 ms] winrbd core: monitor session ended, hunting mod=5 conn=0 st=-24 a=3da 1
+[629167 ms] winrbd: event: cluster unreachable, core status -102 (WR_E_MON_UNREACHABLE)
+[630164 ms] winrbd core: msgr2 connection closed by the transport mod=3 conn=4849665 st=-24 a=1 76
+[630175 ms] winrbd core: monitor session ended, hunting mod=5 conn=0 st=-24 a=386 1
+[630186 ms] winrbd: event: cluster unreachable, core status -102 (WR_E_MON_UNREACHABLE)
+[630951 ms] winrbd core: msgr2 connection closed by the transport mod=3 conn=4915201 st=-24 a=1 76
+[630955 ms] winrbd core: msgr2 connection closed by the transport mod=3 conn=393218 st=-24 a=1 76
+[630961 ms] winrbd core: msgr2 connection closed by the transport mod=3 conn=393219 st=-24 a=1 76
+[630985 ms] winrbd core: msgr2 connection closed by the transport mod=3 conn=4980737 st=-24 a=1 76
+[631083 ms] winrbd core: msgr2 connection closed by the transport mod=3 conn=5046273 st=-24 a=1 76
+[631094 ms] winrbd core: monitor session ended, hunting mod=5 conn=0 st=-24 a=399 1
+[631106 ms] winrbd: event: cluster unreachable, core status -102 (WR_E_MON_UNREACHABLE)
+[632033 ms] winrbd core: msgr2 connection closed by the transport mod=3 conn=5111809 st=-24 a=1 76
+[632037 ms] winrbd core: monitor session ended, hunting mod=5 conn=0 st=-24 a=373 1
+[632040 ms] winrbd: event: cluster unreachable, core status -102 (WR_E_MON_UNREACHABLE)
+[632927 ms] winrbd core: msgr2 connection closed by the transport mod=3 conn=5177345 st=-24 a=1 76
+[632930 ms] winrbd core: monitor session ended, hunting mod=5 conn=0 st=-24 a=30a 1
+[632937 ms] winrbd: event: cluster unreachable, core status -102 (WR_E_MON_UNREACHABLE)
+[633726 ms] winrbd core: msgr2 connection closed by the transport mod=3 conn=5242881 st=-24 a=1 76
+[633732 ms] winrbd core: monitor session ended, hunting mod=5 conn=0 st=-24 a=3ab 1
+[633735 ms] winrbd: event: cluster unreachable, core status -102 (WR_E_MON_UNREACHABLE)
+[634677 ms] winrbd core: msgr2 connection closed by the transport mod=3 conn=5308417 st=-24 a=1 76
+[634689 ms] winrbd core: monitor session ended, hunting mod=5 conn=0 st=-24 a=37a 1
+[634701 ms] winrbd: event: cluster unreachable, core status -102 (WR_E_MON_UNREACHABLE)
+[635596 ms] winrbd core: msgr2 connection closed by the transport mod=3 conn=5373953 st=-24 a=1 76
+[635599 ms] winrbd core: monitor session ended, hunting mod=5 conn=0 st=-24 a=34f 1
+[635602 ms] winrbd: event: cluster unreachable, core status -102 (WR_E_MON_UNREACHABLE)
+[636458 ms] winrbd core: msgr2 connection closed by the transport mod=3 conn=5439489 st=-24 a=1 76
+[636462 ms] winrbd core: monitor session ended, hunting mod=5 conn=0 st=-24 a=323 1
+[636467 ms] winrbd: event: cluster unreachable, core status -102 (WR_E_MON_UNREACHABLE)
+[637142 ms] winrbd core: msgr2 connection closed by the transport mod=3 conn=5505025 st=-24 a=1 76
+[637278 ms] winrbd core: msgr2 connection closed by the transport mod=3 conn=5570561 st=-24 a=1 76
+[637281 ms] winrbd core: monitor session ended, hunting mod=5 conn=0 st=-24 a=3ac 1
+[637285 ms] winrbd: event: cluster unreachable, core status -102 (WR_E_MON_UNREACHABLE)
+[638223 ms] winrbd core: msgr2 connection closed by the transport mod=3 conn=5636097 st=-24 a=1 76
+[638226 ms] winrbd core: monitor session ended, hunting mod=5 conn=0 st=-24 a=3d5 1
+[638232 ms] winrbd: event: cluster unreachable, core status -102 (WR_E_MON_UNREACHABLE)
+[639218 ms] winrbd core: msgr2 connection closed by the transport mod=3 conn=5701633 st=-24 a=1 76
+[639221 ms] winrbd core: monitor session ended, hunting mod=5 conn=0 st=-24 a=313 1
+[639224 ms] winrbd: event: cluster unreachable, core status -102 (WR_E_MON_UNREACHABLE)
+[639227 ms] winrbd: stats io: state 3 acquired 102178 poolempty 0 backpressure 23602 orphaned 0 completed 102162 refused 0 free 240 of 256
+[639233 ms] winrbd: stats bounce: small 16 of 128 (high 55), large 0 of 8 (high 8), acquired 99765, empty 23602
+[639239 ms] winrbd: stats core: conns 1 (high 7), handshakes 0 (high 4), arena used 1484112, bulk used 18880512, secure 0, crc 7, secure failures 0
+[639246 ms] winrbd: stats random: reserve 1680 bytes (lowest 1680), taken 368, refused 0, refills 8, cng failures 0
+[640014 ms] winrbd core: msgr2 connection closed by the transport mod=3 conn=5767169 st=-24 a=1 76
+[640016 ms] winrbd core: monitor session ended, hunting mod=5 conn=0 st=-24 a=3d2 1
+[640022 ms] winrbd: event: cluster unreachable, core status -102 (WR_E_MON_UNREACHABLE)
+[640967 ms] winrbd core: msgr2 connection closed by the transport mod=3 conn=5832705 st=-24 a=1 76
+[640973 ms] winrbd core: msgr2 connection closed by the transport mod=3 conn=458754 st=-24 a=1 76
+[640976 ms] winrbd core: msgr2 connection closed by the transport mod=3 conn=458755 st=-24 a=1 76
+[640999 ms] winrbd core: msgr2 connection closed by the transport mod=3 conn=5898241 st=-24 a=1 76
+[641001 ms] winrbd core: msgr2 connection closed by the transport mod=3 conn=524290 st=-24 a=1 76
+[641007 ms] winrbd core: monitor session ended, hunting mod=5 conn=0 st=-24 a=330 1
+[641010 ms] winrbd: event: cluster unreachable, core status -102 (WR_E_MON_UNREACHABLE)
+[641831 ms] winrbd core: msgr2 connection closed by the transport mod=3 conn=5963777 st=-24 a=1 76
+[641837 ms] winrbd core: monitor session ended, hunting mod=5 conn=0 st=-24 a=3b3 1
+[641840 ms] winrbd: event: cluster unreachable, core status -102 (WR_E_MON_UNREACHABLE)
+[642798 ms] winrbd core: msgr2 connection closed by the transport mod=3 conn=6029313 st=-24 a=1 76
+[642804 ms] winrbd core: monitor session ended, hunting mod=5 conn=0 st=-24 a=386 1
+[642807 ms] winrbd: event: cluster unreachable, core status -102 (WR_E_MON_UNREACHABLE)
+[643722 ms] winrbd core: msgr2 connection closed by the transport mod=3 conn=6094849 st=-24 a=1 76
+[643733 ms] winrbd core: monitor session ended, hunting mod=5 conn=0 st=-24 a=37b 1
+[643744 ms] winrbd: event: cluster unreachable, core status -102 (WR_E_MON_UNREACHABLE)
+[644628 ms] winrbd core: msgr2 connection closed by the transport mod=3 conn=6160385 st=-24 a=1 76
+[644632 ms] winrbd core: monitor session ended, hunting mod=5 conn=0 st=-24 a=3bb 1
+[644635 ms] winrbd: event: cluster unreachable, core status -102 (WR_E_MON_UNREACHABLE)
+[645589 ms] winrbd core: msgr2 connection closed by the transport mod=3 conn=6225921 st=-24 a=1 76
+[645593 ms] winrbd core: monitor session ended, hunting mod=5 conn=0 st=-24 a=3e4 1
+[645598 ms] winrbd: event: cluster unreachable, core status -102 (WR_E_MON_UNREACHABLE)
+[646596 ms] winrbd core: msgr2 connection closed by the transport mod=3 conn=6291457 st=-24 a=1 76
+[646602 ms] winrbd core: monitor session ended, hunting mod=5 conn=0 st=-24 a=379 1
+[646605 ms] winrbd: event: cluster unreachable, core status -102 (WR_E_MON_UNREACHABLE)
+[647506 ms] winrbd core: msgr2 connection closed by the transport mod=3 conn=6356993 st=-24 a=1 76
+[647510 ms] winrbd core: monitor session ended, hunting mod=5 conn=0 st=-24 a=3b1 1
+[647515 ms] winrbd: event: cluster unreachable, core status -102 (WR_E_MON_UNREACHABLE)
+[648465 ms] winrbd core: msgr2 connection closed by the transport mod=3 conn=6422529 st=-24 a=1 76
+[648481 ms] winrbd core: monitor session ended, hunting mod=5 conn=0 st=-24 a=34b 1
+[648494 ms] winrbd: event: cluster unreachable, core status -102 (WR_E_MON_UNREACHABLE)
+[649337 ms] winrbd core: msgr2 connection closed by the transport mod=3 conn=6488065 st=-24 a=1 76
+[649342 ms] winrbd core: monitor session ended, hunting mod=5 conn=0 st=-24 a=35d 1
+[649345 ms] winrbd: event: cluster unreachable, core status -102 (WR_E_MON_UNREACHABLE)
+[649352 ms] winrbd: stats io: state 3 acquired 102178 poolempty 0 backpressure 23602 orphaned 0 completed 102164 refused 0 free 242 of 256
+[649358 ms] winrbd: stats bounce: small 14 of 128 (high 55), large 0 of 8 (high 8), acquired 99765, empty 23602
+[649364 ms] winrbd: stats core: conns 1 (high 7), handshakes 0 (high 4), arena used 1484112, bulk used 18880512, secure 0, crc 7, secure failures 0
+[649371 ms] winrbd: stats random: reserve 1636 bytes (lowest 1636), taken 412, refused 0, refills 8, cng failures 0
+[650204 ms] winrbd core: msgr2 connection closed by the transport mod=3 conn=6553601 st=-24 a=1 76
+[650217 ms] winrbd core: monitor session ended, hunting mod=5 conn=0 st=-24 a=304 1
+[650228 ms] winrbd: event: cluster unreachable, core status -102 (WR_E_MON_UNREACHABLE)
+[650969 ms] winrbd core: msgr2 connection closed by the transport mod=3 conn=6619137 st=-24 a=1 76
+[650975 ms] winrbd core: msgr2 connection closed by the transport mod=3 conn=589826 st=-24 a=1 76
+[650978 ms] winrbd core: msgr2 connection closed by the transport mod=3 conn=524291 st=-24 a=1 76
+[651002 ms] winrbd core: msgr2 connection closed by the transport mod=3 conn=6684673 st=-24 a=1 76
+[651005 ms] winrbd core: msgr2 connection closed by the transport mod=3 conn=655362 st=-24 a=1 76
+[651011 ms] winrbd core: monitor session ended, hunting mod=5 conn=0 st=-24 a=326 1
+[651014 ms] winrbd: event: cluster unreachable, core status -102 (WR_E_MON_UNREACHABLE)
+[651824 ms] winrbd core: msgr2 connection closed by the transport mod=3 conn=6750209 st=-24 a=1 76
+[651834 ms] winrbd core: monitor session ended, hunting mod=5 conn=0 st=-24 a=36a 1
+[651847 ms] winrbd: event: cluster unreachable, core status -102 (WR_E_MON_UNREACHABLE)
+[652726 ms] winrbd core: msgr2 connection closed by the transport mod=3 conn=6815745 st=-24 a=1 76
+[652729 ms] winrbd core: monitor session ended, hunting mod=5 conn=0 st=-24 a=39f 1
+[652735 ms] winrbd: event: cluster unreachable, core status -102 (WR_E_MON_UNREACHABLE)
+[653665 ms] winrbd core: msgr2 connection closed by the transport mod=3 conn=6881281 st=-24 a=1 76
+[653668 ms] winrbd core: monitor session ended, hunting mod=5 conn=0 st=-24 a=3b6 1
+[653674 ms] winrbd: event: cluster unreachable, core status -102 (WR_E_MON_UNREACHABLE)
+[654634 ms] winrbd core: msgr2 connection closed by the transport mod=3 conn=6946817 st=-24 a=1 76
+[654638 ms] winrbd core: monitor session ended, hunting mod=5 conn=0 st=-24 a=3b0 1
+[654641 ms] winrbd: event: cluster unreachable, core status -102 (WR_E_MON_UNREACHABLE)
+[655584 ms] winrbd core: msgr2 connection closed by the transport mod=3 conn=7012353 st=-24 a=1 76
+[655588 ms] winrbd core: monitor session ended, hunting mod=5 conn=0 st=-24 a=31d 1
+[655594 ms] winrbd: event: cluster unreachable, core status -102 (WR_E_MON_UNREACHABLE)
+[656399 ms] winrbd core: msgr2 connection closed by the transport mod=3 conn=7077889 st=-24 a=1 76
+[656404 ms] winrbd core: monitor session ended, hunting mod=5 conn=0 st=-24 a=310 1
+[656407 ms] winrbd: event: cluster unreachable, core status -102 (WR_E_MON_UNREACHABLE)
+[657190 ms] winrbd core: msgr2 connection closed by the transport mod=3 conn=7143425 st=-24 a=1 76
+[657193 ms] winrbd core: monitor session ended, hunting mod=5 conn=0 st=-24 a=370 1
+[657196 ms] winrbd: event: cluster unreachable, core status -102 (WR_E_MON_UNREACHABLE)
+[658074 ms] winrbd core: msgr2 connection closed by the transport mod=3 conn=7208961 st=-24 a=1 76
+[658078 ms] winrbd core: monitor session ended, hunting mod=5 conn=0 st=-24 a=359 1
+[658081 ms] winrbd: event: cluster unreachable, core status -102 (WR_E_MON_UNREACHABLE)
+[658950 ms] winrbd core: msgr2 connection closed by the transport mod=3 conn=7274497 st=-24 a=1 76
+[658953 ms] winrbd core: monitor session ended, hunting mod=5 conn=0 st=-24 a=2f5 1
+[658958 ms] winrbd: event: cluster unreachable, core status -102 (WR_E_MON_UNREACHABLE)
+[659711 ms] winrbd core: msgr2 connection closed by the transport mod=3 conn=7340033 st=-24 a=1 76
+[659714 ms] winrbd core: monitor session ended, hunting mod=5 conn=0 st=-24 a=391 1
+[659717 ms] winrbd: event: cluster unreachable, core status -102 (WR_E_MON_UNREACHABLE)
+[659723 ms] winrbd: stats io: state 3 acquired 102178 poolempty 0 backpressure 23602 orphaned 0 completed 102165 refused 0 free 243 of 256
+[659726 ms] winrbd: stats bounce: small 13 of 128 (high 55), large 0 of 8 (high 8), acquired 99765, empty 23602
+[659730 ms] winrbd: stats core: conns 1 (high 7), handshakes 0 (high 4), arena used 1484112, bulk used 18880512, secure 0, crc 7, secure failures 0
+[659740 ms] winrbd: stats random: reserve 1588 bytes (lowest 1588), taken 460, refused 0, refills 8, cng failures 0
+[660628 ms] winrbd core: msgr2 connection closed by the transport mod=3 conn=7405569 st=-24 a=1 76
+[660639 ms] winrbd core: monitor session ended, hunting mod=5 conn=0 st=-24 a=37f 1
+[660650 ms] winrbd: event: cluster unreachable, core status -102 (WR_E_MON_UNREACHABLE)
+[660977 ms] winrbd core: msgr2 connection closed by the transport mod=3 conn=7471105 st=-24 a=1 76
+[660983 ms] winrbd core: msgr2 connection closed by the transport mod=3 conn=720898 st=-24 a=1 76
+[660985 ms] winrbd core: msgr2 connection closed by the transport mod=3 conn=589827 st=-24 a=1 76
+[661011 ms] winrbd core: msgr2 connection closed by the transport mod=3 conn=7536641 st=-24 a=1 76
+[661543 ms] winrbd core: msgr2 connection closed by the transport mod=3 conn=7602177 st=-24 a=1 76
+[661549 ms] winrbd core: monitor session ended, hunting mod=5 conn=0 st=-24 a=2fa 1
+[661552 ms] winrbd: event: cluster unreachable, core status -102 (WR_E_MON_UNREACHABLE)
+[662312 ms] winrbd core: msgr2 connection closed by the transport mod=3 conn=7667713 st=-24 a=1 76
+[662322 ms] winrbd core: monitor session ended, hunting mod=5 conn=0 st=-24 a=37e 1
+[662337 ms] winrbd: event: cluster unreachable, core status -102 (WR_E_MON_UNREACHABLE)
+[663218 ms] winrbd core: msgr2 connection closed by the transport mod=3 conn=7733249 st=-24 a=1 76
+[663229 ms] winrbd core: monitor session ended, hunting mod=5 conn=0 st=-24 a=337 1
+[663243 ms] winrbd: event: cluster unreachable, core status -102 (WR_E_MON_UNREACHABLE)
+[664066 ms] winrbd core: msgr2 connection closed by the transport mod=3 conn=7798785 st=-24 a=1 76
+[664072 ms] winrbd core: monitor session ended, hunting mod=5 conn=0 st=-24 a=3d0 1
+[664074 ms] winrbd: event: cluster unreachable, core status -102 (WR_E_MON_UNREACHABLE)
+[665059 ms] winrbd core: msgr2 connection closed by the transport mod=3 conn=7864321 st=-24 a=1 76
+[665062 ms] winrbd core: monitor session ended, hunting mod=5 conn=0 st=-24 a=3b5 1
+[665066 ms] winrbd: event: cluster unreachable, core status -102 (WR_E_MON_UNREACHABLE)
+[666027 ms] winrbd core: msgr2 connection closed by the transport mod=3 conn=7929857 st=-24 a=1 76
+[666030 ms] winrbd core: monitor session ended, hunting mod=5 conn=0 st=-24 a=373 1
+[666034 ms] winrbd: event: cluster unreachable, core status -102 (WR_E_MON_UNREACHABLE)
+[666919 ms] winrbd core: msgr2 connection closed by the transport mod=3 conn=7995393 st=-24 a=1 76
+[666922 ms] winrbd core: monitor session ended, hunting mod=5 conn=0 st=-24 a=3cd 1
+[666928 ms] winrbd: event: cluster unreachable, core status -102 (WR_E_MON_UNREACHABLE)
+[667901 ms] winrbd core: msgr2 connection closed by the transport mod=3 conn=8060929 st=-24 a=1 76
+[667904 ms] winrbd core: monitor session ended, hunting mod=5 conn=0 st=-24 a=310 1
+[667910 ms] winrbd: event: cluster unreachable, core status -102 (WR_E_MON_UNREACHABLE)
+[668703 ms] winrbd core: msgr2 connection closed by the transport mod=3 conn=8126465 st=-24 a=1 76
+[668706 ms] winrbd core: monitor session ended, hunting mod=5 conn=0 st=-24 a=3be 1
+[668711 ms] winrbd: event: cluster unreachable, core status -102 (WR_E_MON_UNREACHABLE)
+[669666 ms] winrbd core: msgr2 connection closed by the transport mod=3 conn=8192001 st=-24 a=1 76
+[669677 ms] winrbd core: monitor session ended, hunting mod=5 conn=0 st=-24 a=3d9 1
+[669691 ms] winrbd: event: cluster unreachable, core status -102 (WR_E_MON_UNREACHABLE)
+[670676 ms] winrbd core: msgr2 connection closed by the transport mod=3 conn=8257537 st=-24 a=1 76
+[670688 ms] winrbd core: monitor session ended, hunting mod=5 conn=0 st=-24 a=3e5 1
+[670699 ms] winrbd: event: cluster unreachable, core status -102 (WR_E_MON_UNREACHABLE)
+[670710 ms] winrbd: stats io: state 3 acquired 102178 poolempty 0 backpressure 23602 orphaned 0 completed 102165 refused 0 free 243 of 256
+[670734 ms] winrbd: stats bounce: small 13 of 128 (high 55), large 0 of 8 (high 8), acquired 99765, empty 23602
+[670748 ms] winrbd: stats core: conns 1 (high 7), handshakes 0 (high 4), arena used 1484112, bulk used 18880512, secure 0, crc 7, secure failures 0
+[670768 ms] winrbd: stats random: reserve 1540 bytes (lowest 1540), taken 508, refused 0, refills 8, cng failures 0
+[670978 ms] winrbd core: msgr2 connection closed by the transport mod=3 conn=8323073 st=-24 a=1 76
+[670983 ms] winrbd core: msgr2 connection closed by the transport mod=3 conn=786434 st=-24 a=1 76
+[670988 ms] winrbd core: msgr2 connection closed by the transport mod=3 conn=655363 st=-24 a=1 76
+[671026 ms] winrbd core: msgr2 connection closed by the transport mod=3 conn=8388609 st=-24 a=1 76
+[671695 ms] winrbd core: msgr2 connection closed by the transport mod=3 conn=8454145 st=-24 a=1 76
+[671701 ms] winrbd core: monitor session ended, hunting mod=5 conn=0 st=-24 a=364 1
+[671704 ms] winrbd: event: cluster unreachable, core status -102 (WR_E_MON_UNREACHABLE)
+[672580 ms] winrbd core: msgr2 connection closed by the transport mod=3 conn=8519681 st=-24 a=1 76
+[672587 ms] winrbd core: monitor session ended, hunting mod=5 conn=0 st=-24 a=309 1
+[672594 ms] winrbd: event: cluster unreachable, core status -102 (WR_E_MON_UNREACHABLE)
