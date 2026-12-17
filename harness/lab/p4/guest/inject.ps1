@@ -15,6 +15,9 @@
 #              [-ExpValues 'ExpAttachMode=1,...']                         (lab-only DWORDs of Parameters read by the LabBootExp flavour, wrb_attachexp.c)
 #              [-KernelDebug serial]                                      (Phase 4 part C: the image's BCD gets `debug on` and `dbgsettings serial debugport:1 baudrate:115200`: a kernel
 #                                                                           debugger can attach over COM1 of the guest; lab images only, never a release)
+#              [-KernelDebug net -KdHost IP -KdPort N -KdKey KEY -KdBus B.D.F]   (Phase 5 part C, design 31.10: `dbgsettings net hostip:IP port:N key:KEY busparams:B.D.F` and `debug on`: KDNET on ONE
+#                                                                           NIC of the guest, which is not the boot NIC; a kernel debugger on another machine listens on UDP N with the same key; lab images only.
+#                                                                           The key is masked in everything this script prints)
 #              [-LoadGroup NAME] [-Tag N]                                 (the service's Group, appended to ServiceGroupOrder\List when it is not in it:
 #                                                                           the order in which boot-start drivers are loaded; design 28.5)
 #
@@ -28,7 +31,8 @@ param(
     [int]$TargetDisk = 1,
     [string]$Devcon = 'C:\lab\p4\bin\devcon.exe',
     [string]$Monitors = '', [string]$User = '', [string]$Pool = '', [string]$Image = '', [string]$KeyFile = '',
-    [ValidateSet('', 'serial')][string]$KernelDebug = '',                   # Phase 4 part C: 'serial' = kernel debugging over COM1 (the image's BCD)
+    [ValidateSet('', 'serial', 'net')][string]$KernelDebug = '',             # Phase 4 part C: 'serial' = kernel debugging over COM1 (the image's BCD); Phase 5 part C: 'net' = KDNET
+    [string]$KdHost = '', [int]$KdPort = 0, [string]$KdKey = '', [string]$KdBus = '',
     [string]$ExpValues = '',                                                 # lab experiments (wrb_attachexp.c): 'ExpAttachMode=1,ExpSettleMs=3000' = DWORDs of Parameters
     [string]$ExtraConfig = '',                                              # more `winrbd-config.ps1 Set` arguments, e.g. '-OpenTimeoutMs 240000' (mode rbd)
     [string]$Config = 'C:\lab\p4\winrbd-config.ps1',
@@ -192,6 +196,14 @@ try {
             & bcdedit /store $bcd @a 2>&1 | ForEach-Object { Say "bcdedit $($a -join ' '): $_" }
         }
         & bcdedit /store $bcd /dbgsettings 2>&1 | ForEach-Object { Say "bcd dbgsettings: $_" }
+    }
+    if ($KernelDebug -eq 'net') {
+        if ($KdHost -notmatch '^\d{1,3}(\.\d{1,3}){3}$' -or $KdPort -lt 1024 -or $KdPort -gt 65535 -or $KdKey -notmatch '^[0-9a-z]{1,13}(\.[0-9a-z]{1,13}){3}$' -or $KdBus -notmatch '^\d{1,3}\.\d{1,3}\.\d{1,3}$') { throw 'KDNET: -KdHost A.B.C.D, -KdPort 1024..65535, -KdKey four dot-separated words of [0-9a-z], -KdBus B.D.F' }
+        $mask = { param($t) ($t -replace [regex]::Escape($KdKey), '<key masked>') }
+        foreach ($a in @('/dbgsettings', 'net', "hostip:$KdHost", "port:$KdPort", "key:$KdKey", "busparams:$KdBus"), @('/set', '{default}', 'debug', 'on')) {
+            & bcdedit /store $bcd @a 2>&1 | ForEach-Object { Say ("bcdedit " + (& $mask ($a -join ' ')) + ": " + (& $mask $_)) }
+        }
+        & bcdedit /store $bcd /dbgsettings 2>&1 | ForEach-Object { Say ("bcd dbgsettings: " + (& $mask $_)) }
     }
     & bcdedit /store $bcd /enum '{default}' 2>&1 | ForEach-Object { Say "bcd: $_" }
 

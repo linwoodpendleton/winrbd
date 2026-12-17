@@ -1,0 +1,39 @@
+Thu Dec 17 06:49:22 EST 2026
+No errors were found on the image.
+p3b: ssh up after about 30 s
+2026-11-27T16:20:03.538135Z_c5ae1114-235e-4807-be50-af380b36ed7c  osd.0    *   
+2026-11-27T16:20:03.564248Z_542b7c6d-68e2-4c13-8249-6da376b15e11  osd.2    *   
+2026-11-30T00:25:43.471952Z_f6ac9766-0012-46f6-a400-58ee360022b3  osd.2        
+p3b: adding /dev/vdf (winrbd-osd3) as an OSD
+Created osd(s) 3 on host 'winrbd-p2-ceph'
+p3b: adding /dev/vdg (winrbd-osd4) as an OSD
+Created osd(s) 4 on host 'winrbd-p2-ceph'
+p3b: adding /dev/vdh (winrbd-osd5) as an OSD
+Created osd(s) 5 on host 'winrbd-p2-ceph'
+p3b: osds up/in: 6 6
+ID  CLASS  WEIGHT   REWEIGHT  SIZE    RAW USE  DATA     OMAP     META     AVAIL   %USE  VAR   PGS  STATUS
+ 0    hdd  0.01169   1.00000  12 GiB   53 MiB  3.6 MiB   63 KiB   50 MiB  12 GiB  0.43  0.93   23      up
+ 1    hdd  0.01169   1.00000  12 GiB   57 MiB  3.6 MiB   58 KiB   54 MiB  12 GiB  0.47  1.01   19      up
+ 2    hdd  0.01169   1.00000  12 GiB   56 MiB  3.0 MiB  130 KiB   53 MiB  12 GiB  0.45  0.98   15      up
+ 3    hdd  0.01169   1.00000  12 GiB   83 MiB  3.0 MiB   46 KiB   80 MiB  12 GiB  0.67  1.45   15      up
+ 4    hdd  0.01169   1.00000  12 GiB   47 MiB  3.0 MiB   25 KiB   44 MiB  12 GiB  0.38  0.82   10      up
+ 5    hdd  0.01169   1.00000  12 GiB   47 MiB  3.0 MiB   20 KiB   44 MiB  12 GiB  0.38  0.82   16      up
+                       TOTAL  72 GiB  343 MiB   19 MiB  344 KiB  323 MiB  72 GiB  0.47                   
+MIN/MAX VAR: 0.82/1.45  STDDEV: 0.10
+33 pgs: 33 active+clean; 577 KiB data, 343 MiB used, 72 GiB / 72 GiB avail
+pool 'winrbd-boot' created
+set pool 3 size to 2
+set pool 3 min_size to 1
+enabled application 'rbd' on pool 'winrbd-boot'
+p3b: created client.wrtest-p4-b (caps: pool winrbd-boot only), key files in $P3B_RAM/keys (mode 600), not printed
+p3b: osd.0 bdev_enable_discard = true
+p3b: osd.1 bdev_enable_discard = true
+p3b: osd.2 bdev_enable_discard = true
+p3b: osd.3 bdev_enable_discard = true
+p3b: osd.4 bdev_enable_discard = true
+p3b: osd.5 bdev_enable_discard = true
+pool winrbd-boot id 3
+  nothing is going on
+
+client.wrtest-p4-b
+LAB-UP

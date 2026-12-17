@@ -5,7 +5,7 @@
 # stack and the storage stack it cares about. The debugger guest has the same Windows build as the guest under test (both come from the same base image), so the binaries
 # in ITS C:\Windows\System32\drivers are the ones whose symbols are wanted. Only Microsoft's own symbol server is asked, from this throwaway guest only.
 param([string[]]$Names = @('ndis.sys', 'netio.sys', 'tcpip.sys', 'afd.sys', 'e1i68x64.sys', 'storport.sys', 'pci.sys', 'acpi.sys', 'ntfs.sys', 'partmgr.sys', 'disk.sys',
-                           'volmgr.sys', 'mountmgr.sys', 'classpnp.sys', 'fltmgr.sys', 'wdf01000.sys', 'ndisvirtualbus.sys', 'tcpipreg.sys', 'msnetio.sys'))
+                           'volmgr.sys', 'mountmgr.sys', 'classpnp.sys', 'fltmgr.sys', 'wdf01000.sys', 'ndisvirtualbus.sys', 'tcpipreg.sys', 'msnetio.sys', 'ntoskrnl.exe'))
 $ProgressPreference = 'SilentlyContinue'
 function Get-Rsds([string]$Path) {
     $b = [IO.File]::ReadAllBytes($Path)
@@ -30,7 +30,7 @@ function Get-Rsds([string]$Path) {
     $null
 }
 foreach ($n in $Names) {
-    $f = "C:\Windows\System32\drivers\$n"
+    $f = if ($n -eq 'ntoskrnl.exe') { "C:\Windows\System32\$n" } else { "C:\Windows\System32\drivers\$n" }   # Phase 5 part C: the kernel itself (ntkrnlmp.pdb) lives in System32
     if (-not (Test-Path $f)) { "{0}: not in this guest" -f $n; continue }
     $r = Get-Rsds $f
     if (-not $r) { "{0}: no CodeView record" -f $n; continue }

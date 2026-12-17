@@ -1,0 +1,23 @@
+   132161 ms  kd   HIT nt!IoShutdownSystem: the shutdown queues, in the order they are notified
+   138583 ms  kd   HIT nt!IoShutdownSystem: the shutdown queues, in the order they are notified
+   138589 ms  kd   HIT nt!IopShutdownBaseFileSystems
+   138623 ms  drv  SRB_FUNCTION_SHUTDOWN #1
+   138635 ms  drv  a write is queued (after the shutdown function; the first three)
+   138661 ms  drv  a write is queued (after the shutdown function; the first three)
+   138691 ms  drv  a READ is queued (after the shutdown function)
+   138701 ms  drv  a write is queued (after the shutdown function; the first three)
+   139471 ms  drv  SRB_FUNCTION_SHUTDOWN #2
+   139478 ms  kd   HIT winrbd!WrbEngineNoteShutdown: the adapter's own shutdown function
+   139478 ms  drv  the shutdown rule's line (requests queued from now on live at most 5000 ms)
+   139489 ms  kd   HIT nt!IopShutdownBaseFileSystems
+   139490 ms  kd   HIT nt!IopShutdownBaseFileSystems
+   139490 ms  drv  SRB_FUNCTION_SHUTDOWN #3
+   139498 ms  kd   HIT winrbd!WrbEngineNoteShutdown: the adapter's own shutdown function
+   139503 ms  kd   HIT ndis!ndisMShutdownMiniport: from the system power IRP
+   139505 ms  kd   HIT ndis!ndisMInvokeShutdown: NDIS calls a miniport's shutdown handler, rcx = the miniport block
+   139507 ms  kd   HIT ndis!ndisMShutdownMiniport: from the system power IRP
+   139507 ms  kd   HIT ndis!ndisMShutdownMiniport: from the system power IRP
+   139509 ms  kd   HIT ndis!ndisMInvokeShutdown: NDIS calls a miniport's shutdown handler, rcx = the miniport block
+   139555 ms  drv  SYNCHRONIZE CACHE
+   139561 ms  drv  the power function
+   139564 ms  drv  ScsiStopAdapter

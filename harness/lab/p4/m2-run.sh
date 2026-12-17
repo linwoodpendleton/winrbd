@@ -27,6 +27,8 @@
 #                          way in (P5_SSH_PORT, P5_KEY, P5_GUEST_USER, P5_OUT, P5_QMP, P5_PIDF, P5_NAME, P5_SECS, P5_HERE); its output is drive.log in DIR
 #            --scratch RAW (Phase 5 part C, design 31.1) a local scratch disk (a raw file below the RAM disk, an AHCI disk with the serial P5SCRATCH) for a trace file that has to survive the loss of the network system disk
 #            --mon HOSTS (Phase 5 part C, design 31.4) the monitors of the iPXE script, ip[:port][,ip[:port]...] (default 10.77.0.10:3300; three of them for the monitor failover run)
+#            --kdnet-nic (Phase 5 part C, design 31.10) a THIRD e1000e on its own user-mode network (no forward, MAC 52:54:00:77:14:97, PCI slot 6: busparams 0.6.0) for kernel debugging over the network (KDNET);
+#                          the image's BCD must have been made with `p5-image.sh --kd-net` naming that slot; the guest's UDP goes out through the host's NAT to the debugger machine
 #            --hold S (after the first collect, wait S seconds and collect again)  --no-shm (ivshmem mode without the shared memory device: the control)  --label TEXT
 # Output in DIR: command.txt, serial1.log (COM1), driver.log (COM2: the lab-serial driver's lines, each with the time since boot), shots/*.png,
 # shots/shots.txt, shots/qmp-events.txt, guest/ (when ssh answered). Nothing else is kept; the disk is the caller's to delete.
@@ -34,11 +36,11 @@ set -u -o pipefail
 HERE=$(cd "$(dirname "$0")" && pwd)
 . "$HERE/../p3b/lib.sh"
 p3b_need_box
-extra="" scratch="" mons=10.77.0.10:3300 login="" drive="" drivesecs=0 ipxe_opts=() image="" user="" keyf="" ipxe_dir="$P3B_RAM/p4/q/ipxe" ip=10.77.0.97 hold=0 shutdown=0 noshm=0 kdsock="" mode="" disk="" out="" secs=900 every=3 mem=8192 cpus=4 label=""
+kdnic=0 extra="" scratch="" mons=10.77.0.10:3300 login="" drive="" drivesecs=0 ipxe_opts=() image="" user="" keyf="" ipxe_dir="$P3B_RAM/p4/q/ipxe" ip=10.77.0.97 hold=0 shutdown=0 noshm=0 kdsock="" mode="" disk="" out="" secs=900 every=3 mem=8192 cpus=4 label=""
 while [ $# -gt 0 ]; do case $1 in
   --mode) mode=$2; shift 2;; --disk) disk=$2; shift 2;; --out) out=$2; shift 2;; --secs) secs=$2; shift 2;; --every) every=$2; shift 2;;
   --opt) ipxe_opts+=(--opt "$2"); shift 2;; --image) image=$2; shift 2;; --user) user=$2; shift 2;; --key-file) keyf=$2; shift 2;; --ipxe-dir) ipxe_dir=$2; shift 2;; --ip) ip=$2; shift 2;;
-  --no-shm) noshm=1; shift;; --kd-socket) kdsock=$2; shift 2;; --hold) hold=$2; shift 2;; --shutdown) shutdown=$2; shift 2;; --mem) mem=$2; shift 2;; --cpus) cpus=$2; shift 2;; --label) label=$2; shift 2;; --login) login=$2; shift 2;; --drive) drive=$2; shift 2;; --drive-secs) drivesecs=$2; shift 2;; --extra) extra=$2; shift 2;; --scratch) scratch=$2; shift 2;; --mon) mons=$2; shift 2;;
+  --no-shm) noshm=1; shift;; --kdnet-nic) kdnic=1; shift;; --kd-socket) kdsock=$2; shift 2;; --hold) hold=$2; shift 2;; --shutdown) shutdown=$2; shift 2;; --mem) mem=$2; shift 2;; --cpus) cpus=$2; shift 2;; --label) label=$2; shift 2;; --login) login=$2; shift 2;; --drive) drive=$2; shift 2;; --drive-secs) drivesecs=$2; shift 2;; --extra) extra=$2; shift 2;; --scratch) scratch=$2; shift 2;; --mon) mons=$2; shift 2;;
   *) p3b_die "unknown option $1";; esac; done
 [ -n "$mode" ] && [ -n "$out" ] && { [ -n "$disk" ] || [ "$mode" = pxe ]; } || p3b_die "usage: see the header"
 [[ $secs =~ ^[0-9]{1,6}$ && $hold =~ ^[0-9]{1,6}$ && $every =~ ^[0-9]{1,4}$ ]] || p3b_die "--secs, --hold and --every are whole numbers of seconds"
@@ -102,6 +104,9 @@ if [ -n "$scratch" ]; then
     case $(readlink -f "$scratch") in "$P3B_RAM"/*) ;; *) p3b_die "--scratch must be below $P3B_RAM";; esac
     [ -f "$scratch" ] || p3b_die "no scratch disk $scratch"
     args+=(-drive "if=none,id=scr,file=$scratch,format=raw" -device "ide-hd,drive=scr,bus=ahci.0,serial=P5SCRATCH")
+fi
+if [ "$kdnic" = 1 ]; then
+    args+=(-netdev "user,id=kdn" -device "e1000e,netdev=kdn,mac=52:54:00:77:14:97,addr=0x6")
 fi
 case $mode in
   ivshmem)

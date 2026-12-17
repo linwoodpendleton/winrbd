@@ -1,0 +1,209 @@
+Using NET for debugging
+Opened WinSock 2.0
+Waiting to reconnect...
+Connected to target <lan address> on port 50171 on local IP <lan address>.
+You can get the target MAC address by running .kdtargetmac command.
+Connected to Windows 10 26100 x64 target at (Thu Dec 17 07:58:34.821 2026 (UTC - 5:00)), ptr64 TRUE
+Kernel Debugger connection established.
+
+Symbol search path is: C:\wrbkd\sym;C:\wrbkd\pdb
+Executable search path is:
+Windows 10 Kernel Version 26100 MP (1 procs) Free x64
+Edition build lab: 26100.1.amd64fre.ge_release.240331-1435
+Kernel base = 0xfffff802`97400000 PsLoadedModuleList = 0xfffff802`982f4770
+System Uptime: 0 days 0:00:00.947
+nt!DebugService2+0x5:
+fffff802`978b9965 cc              int     3
+                                                                                                                                                                        ^ Syntax error in '$$ prints the debugged kernel's clock (.time: the system time and the uptime, the clock of the driver's `diag:` lines) and a short stack, and lets the guest go on; none stops it.'
+kd> .echo ==== S1 the first break of the boot: where the debugger is
+==== S1 the first break of the boot: where the debugger is
+kd> vertarget
+Windows 10 Kernel Version 26100 MP (1 procs) Free x64
+Edition build lab: 26100.1.amd64fre.ge_release.240331-1435
+Kernel base = 0xfffff802`97400000 PsLoadedModuleList = 0xfffff802`982f4770
+System Uptime: 0 days 0:00:00.947
+kd> .time
+System Uptime: 0 days 0:00:00.947
+kd> .echo ==== S2 the breakpoints (deferred: each is set when its module is loaded)
+==== S2 the breakpoints (deferred: each is set when its module is loaded)
+kd> bu ndis!ndisMInvokeShutdown ".echo ==== HIT ndis!ndisMInvokeShutdown: NDIS calls a miniport's shutdown handler; .time; kn 10; gu; .echo ==== RETURN from ndis!ndisMInvokeShutdown; .time; g"
+kd> bu ndis!ndisMShutdownMiniport ".echo ==== HIT ndis!ndisMShutdownMiniport; .time; kn 10; g"
+kd> bu ndis!ndisMInvokeHalt ".echo ==== HIT ndis!ndisMInvokeHalt: a miniport halt; .time; kn 10; g"
+kd> bu storport!RaDriverShutdownIrp ".echo ==== HIT storport!RaDriverShutdownIrp: an IRP_MJ_SHUTDOWN reaches a Storport adapter; .time; kn 8; g"
+kd> bu winrbd!WrbEngineNoteShutdown ".echo ==== HIT winrbd!WrbEngineNoteShutdown: the adapter's own shutdown function; .time; g"
+kd> bu nt!IopShutdownBaseFileSystems ".echo ==== HIT nt!IopShutdownBaseFileSystems; .time; g"
+kd> bu nt!IoShutdownSystem ".echo ==== HIT nt!IoShutdownSystem: the shutdown queues, in the order they are notified; .time; kn 8; .echo -- IoRegisterShutdownNotification; !list -m 40 -x \"du poi(poi(poi(@$extret+0x10)+0x8)+0x40)\" poi(nt!IopNotifyShutdownQueueHead); .echo -- IoRegisterLastChanceShutdownNotification; !list -m 40 -x \"du poi(poi(poi(@$extret+0x10)+0x8)+0x40)\" poi(nt!IopNotifyLastChanceShutdownQueueHead); .echo ==== end of the queues; .time; g"
+kd> bl
+     0 e Disable Clear u                      0001 (0001) (ndis!ndisMInvokeShutdown ) ".echo ==== HIT ndis!ndisMInvokeShutdown: NDIS calls a miniport's shutdown handler; .time; kn 10; gu; .echo ==== RETURN from ndis!ndisMInvokeShutdown; .time; g"
+     1 e Disable Clear u                      0001 (0001) (ndis!ndisMShutdownMiniport ) ".echo ==== HIT ndis!ndisMShutdownMiniport; .time; kn 10; g"
+     2 e Disable Clear u                      0001 (0001) (ndis!ndisMInvokeHalt ) ".echo ==== HIT ndis!ndisMInvokeHalt: a miniport halt; .time; kn 10; g"
+     3 e Disable Clear u                      0001 (0001) (storport!RaDriverShutdownIrp ) ".echo ==== HIT storport!RaDriverShutdownIrp: an IRP_MJ_SHUTDOWN reaches a Storport adapter; .time; kn 8; g"
+     4 e Disable Clear u                      0001 (0001) (winrbd!WrbEngineNoteShutdown ) ".echo ==== HIT winrbd!WrbEngineNoteShutdown: the adapter's own shutdown function; .time; g"
+     5 e Disable Clear  fffff802`97f11cc0     0001 (0001) nt!IopShutdownBaseFileSystems ".echo ==== HIT nt!IopShutdownBaseFileSystems; .time; g"
+     6 e Disable Clear  fffff802`97f11a3c     0001 (0001) nt!IoShutdownSystem ".echo ==== HIT nt!IoShutdownSystem: the shutdown queues, in the order they are notified; .time; kn 8; .echo -- IoRegisterShutdownNotification; !list -m 40 -x \"du poi(poi(poi(@$extret+0x10)+0x8)+0x40)\" poi(nt!IopNotifyShutdownQueueHead); .echo -- IoRegisterLastChanceShutdownNotification; !list -m 40 -x \"du poi(poi(poi(@$extret+0x10)+0x8)+0x40)\" poi(nt!IopNotifyLastChanceShutdownQueueHead); .echo ==== end of the queues; .time; g"
+
+kd> g
+KDTARGET: Refreshing KD connection
+DriverEntry failed 0xc00000bb for driver \REGISTRY\MACHINE\SYSTEM\ControlSet001\Services\uiomap
+DriverEntry failed 0xc00000bb for driver \REGISTRY\MACHINE\SYSTEM\ControlSet001\Services\NetworkPrivacyPolicy
+==== HIT nt!IoShutdownSystem: the shutdown queues, in the order they are notified
+Debug session time: Thu Dec 17 08:13:25.254 2026 (UTC - 5:00)
+System Uptime: 0 days 0:12:36.362
+ # Child-SP          RetAddr               Call Site
+00 ffffb00c`188bc5b8 fffff802`97f1abcb     nt!IoShutdownSystem
+01 ffffb00c`188bc5c0 fffff802`97f2b4cd     nt!PopGracefulShutdown+0x193
+02 ffffb00c`188bc620 fffff802`97f0a1e0     nt!PopTransitionSystemPowerStateEx+0x895
+03 ffffb00c`188bc740 fffff802`97e5cc8d     nt!PopTransitionSystemPowerState+0x4c
+04 ffffb00c`188bc8f0 fffff802`97e5c850     nt!PopIssueActionRequest+0x2a9
+05 ffffb00c`188bc990 fffff802`9785952e     nt!PopPolicyWorkerAction+0x80
+06 ffffb00c`188bca10 fffff802`97709e32     nt!PopPolicyWorkerThread+0x7e
+07 ffffb00c`188bca40 fffff802`9785904a     nt!ExpWorkerThread+0x1b2
+-- IoRegisterShutdownNotification
+du poi(poi(poi(@$extret+0x10)+0x8)+0x40)
+ffff8b88`9b0d0790  "\Driver\ahcache"
+
+du poi(poi(poi(@$extret+0x10)+0x8)+0x40)
+ffff8b88`979efc90  "\Driver\CSC"
+
+du poi(poi(poi(@$extret+0x10)+0x8)+0x40)
+ffff8b88`94ff5d00  "\Driver\DXGKrnl"
+
+du poi(poi(poi(@$extret+0x10)+0x8)+0x40)
+ffff8b88`94ff5d30  "\Driver\KSecDD"
+
+du poi(poi(poi(@$extret+0x10)+0x8)+0x40)
+ffff8b88`94fa5090  "\Driver\mountmgr"
+
+du poi(poi(poi(@$extret+0x10)+0x8)+0x40)
+ffff8b88`94eff350  "\FileSystem\RAW"
+
+du poi(poi(poi(@$extret+0x10)+0x8)+0x40)
+ffff8b88`948b8310  "\Driver\WMIxWDM"
+
+du poi(poi(poi(@$extret+0x10)+0x8)+0x40)
+fffff802`9838b490  "??i?.??i?.?
+
+-- IoRegisterLastChanceShutdownNotification
+du poi(poi(poi(@$extret+0x10)+0x8)+0x40)
+ffff8b88`94f823a0  "\Driver\volmgr"
+
+du poi(poi(poi(@$extret+0x10)+0x8)+0x40)
+ffff8b88`94fa5d50  "\Driver\spaceport"
+
+du poi(poi(poi(@$extret+0x10)+0x8)+0x40)
+Memory access error at ')+0x40) '
+==== end of the queues
+Debug session time: Thu Dec 17 08:13:25.254 2026 (UTC - 5:00)
+System Uptime: 0 days 0:12:36.362
+==== HIT nt!IoShutdownSystem: the shutdown queues, in the order they are notified
+Debug session time: Thu Dec 17 08:13:29.832 2026 (UTC - 5:00)
+System Uptime: 0 days 0:12:40.395
+ # Child-SP          RetAddr               Call Site
+00 ffffb00c`188bc5b8 fffff802`97f1acb1     nt!IoShutdownSystem
+01 ffffb00c`188bc5c0 fffff802`97f2b4cd     nt!PopGracefulShutdown+0x279
+02 ffffb00c`188bc620 fffff802`97f0a1e0     nt!PopTransitionSystemPowerStateEx+0x895
+03 ffffb00c`188bc740 fffff802`97e5cc8d     nt!PopTransitionSystemPowerState+0x4c
+04 ffffb00c`188bc8f0 fffff802`97e5c850     nt!PopIssueActionRequest+0x2a9
+05 ffffb00c`188bc990 fffff802`9785952e     nt!PopPolicyWorkerAction+0x80
+06 ffffb00c`188bca10 fffff802`97709e32     nt!PopPolicyWorkerThread+0x7e
+07 ffffb00c`188bca40 fffff802`9785904a     nt!ExpWorkerThread+0x1b2
+-- IoRegisterShutdownNotification
+du poi(poi(poi(@$extret+0x10)+0x8)+0x40)
+fffff802`9838b490  "??i?.??i?.?
+
+-- IoRegisterLastChanceShutdownNotification
+du poi(poi(poi(@$extret+0x10)+0x8)+0x40)
+ffff8b88`94f823a0  "\Driver\volmgr"
+
+du poi(poi(poi(@$extret+0x10)+0x8)+0x40)
+ffff8b88`94fa5d50  "\Driver\spaceport"
+
+du poi(poi(poi(@$extret+0x10)+0x8)+0x40)
+Memory access error at ')+0x40) '
+==== end of the queues
+Debug session time: Thu Dec 17 08:13:29.832 2026 (UTC - 5:00)
+System Uptime: 0 days 0:12:40.395
+==== HIT nt!IopShutdownBaseFileSystems
+Debug session time: Thu Dec 17 08:13:29.832 2026 (UTC - 5:00)
+System Uptime: 0 days 0:12:40.397
+==== HIT winrbd!WrbEngineNoteShutdown: the adapter's own shutdown function
+Debug session time: Thu Dec 17 08:13:33.284 2026 (UTC - 5:00)
+System Uptime: 0 days 0:12:43.379
+==== HIT nt!IopShutdownBaseFileSystems
+Debug session time: Thu Dec 17 08:13:33.405 2026 (UTC - 5:00)
+System Uptime: 0 days 0:12:43.397
+==== HIT nt!IopShutdownBaseFileSystems
+Debug session time: Thu Dec 17 08:13:33.455 2026 (UTC - 5:00)
+System Uptime: 0 days 0:12:43.398
+==== HIT winrbd!WrbEngineNoteShutdown: the adapter's own shutdown function
+Debug session time: Thu Dec 17 08:13:33.455 2026 (UTC - 5:00)
+System Uptime: 0 days 0:12:43.411
+==== HIT ndis!ndisMShutdownMiniport
+Debug session time: Thu Dec 17 08:13:33.806 2026 (UTC - 5:00)
+System Uptime: 0 days 0:12:43.432
+ # Child-SP          RetAddr               Call Site
+00 ffffb00c`18db19f8 fffff802`2b59ed88     ndis!ndisMShutdownMiniport
+01 ffffb00c`18db1a00 fffff802`2b4f9edf     ndis!ndisSetSystemPower+0xa4e18
+02 ffffb00c`18db1a80 fffff802`2b4f9bea     ndis!ndisSetPower+0xaf
+03 ffffb00c`18db1ae0 fffff802`977d40de     ndis!ndisPowerDispatch+0x12a
+04 ffffb00c`18db1b40 fffff802`9785904a     nt!PopIrpWorker+0x2de
+05 ffffb00c`18db1bf0 fffff802`97a741c4     nt!PspSystemThreadStartup+0x5a
+06 ffffb00c`18db1c40 00000000`00000000     nt!KiStartSystemThread+0x34
+==== HIT ndis!ndisMInvokeShutdown: NDIS calls a miniport's shutdown handler
+Debug session time: Thu Dec 17 08:13:33.806 2026 (UTC - 5:00)
+System Uptime: 0 days 0:12:43.435
+ # Child-SP          RetAddr               Call Site
+00 ffffb00c`18db19a8 fffff802`2b62a3bb     ndis!ndisMInvokeShutdown
+01 ffffb00c`18db19b0 fffff802`2b59ed88     ndis!ndisMShutdownMiniport+0xe3
+02 ffffb00c`18db1a00 fffff802`2b4f9edf     ndis!ndisSetSystemPower+0xa4e18
+03 ffffb00c`18db1a80 fffff802`2b4f9bea     ndis!ndisSetPower+0xaf
+04 ffffb00c`18db1ae0 fffff802`977d40de     ndis!ndisPowerDispatch+0x12a
+05 ffffb00c`18db1b40 fffff802`9785904a     nt!PopIrpWorker+0x2de
+06 ffffb00c`18db1bf0 fffff802`97a741c4     nt!PspSystemThreadStartup+0x5a
+07 ffffb00c`18db1c40 00000000`00000000     nt!KiStartSystemThread+0x34
+Some commands were skipped because previous commands caused target execution inside an event handler.==== RETURN from ndis!ndisMInvokeShutdown
+Debug session time: Thu Dec 17 08:13:33.806 2026 (UTC - 5:00)
+System Uptime: 0 days 0:12:43.436
+==== HIT ndis!ndisMShutdownMiniport
+Debug session time: Thu Dec 17 08:13:34.487 2026 (UTC - 5:00)
+System Uptime: 0 days 0:12:43.439
+ # Child-SP          RetAddr               Call Site
+00 ffffb00c`189419f8 fffff802`2b59ed88     ndis!ndisMShutdownMiniport
+01 ffffb00c`18941a00 fffff802`2b4f9edf     ndis!ndisSetSystemPower+0xa4e18
+02 ffffb00c`18941a80 fffff802`2b4f9bea     ndis!ndisSetPower+0xaf
+03 ffffb00c`18941ae0 fffff802`977d40de     ndis!ndisPowerDispatch+0x12a
+04 ffffb00c`18941b40 fffff802`9785904a     nt!PopIrpWorker+0x2de
+05 ffffb00c`18941bf0 fffff802`97a741c4     nt!PspSystemThreadStartup+0x5a
+06 ffffb00c`18941c40 00000000`00000000     nt!KiStartSystemThread+0x34
+==== HIT ndis!ndisMInvokeShutdown: NDIS calls a miniport's shutdown handler
+Debug session time: Thu Dec 17 08:13:34.487 2026 (UTC - 5:00)
+System Uptime: 0 days 0:12:43.441
+ # Child-SP          RetAddr               Call Site
+00 ffffb00c`1a1d89a8 fffff802`2b62a3bb     ndis!ndisMInvokeShutdown
+01 ffffb00c`1a1d89b0 fffff802`2b59ed88     ndis!ndisMShutdownMiniport+0xe3
+02 ffffb00c`1a1d8a00 fffff802`2b4f9edf     ndis!ndisSetSystemPower+0xa4e18
+03 ffffb00c`1a1d8a80 fffff802`2b4f9bea     ndis!ndisSetPower+0xaf
+04 ffffb00c`1a1d8ae0 fffff802`977d40de     ndis!ndisPowerDispatch+0x12a
+05 ffffb00c`1a1d8b40 fffff802`9785904a     nt!PopIrpWorker+0x2de
+06 ffffb00c`1a1d8bf0 fffff802`97a741c4     nt!PspSystemThreadStartup+0x5a
+07 ffffb00c`1a1d8c40 00000000`00000000     nt!KiStartSystemThread+0x34
+Some commands were skipped because previous commands caused target execution inside an event handler.==== HIT ndis!ndisMInvokeShutdown: NDIS calls a miniport's shutdown handler
+Debug session time: Thu Dec 17 08:13:34.487 2026 (UTC - 5:00)
+System Uptime: 0 days 0:12:43.443
+ # Child-SP          RetAddr               Call Site
+00 ffffb00c`189419a8 fffff802`2b62a3bb     ndis!ndisMInvokeShutdown
+01 ffffb00c`189419b0 fffff802`2b59ed88     ndis!ndisMShutdownMiniport+0xe3
+02 ffffb00c`18941a00 fffff802`2b4f9edf     ndis!ndisSetSystemPower+0xa4e18
+03 ffffb00c`18941a80 fffff802`2b4f9bea     ndis!ndisSetPower+0xaf
+04 ffffb00c`18941ae0 fffff802`977d40de     ndis!ndisPowerDispatch+0x12a
+05 ffffb00c`18941b40 fffff802`9785904a     nt!PopIrpWorker+0x2de
+06 ffffb00c`18941bf0 fffff802`97a741c4     nt!PspSystemThreadStartup+0x5a
+07 ffffb00c`18941c40 00000000`00000000     nt!KiStartSystemThread+0x34
+Some commands were skipped because previous commands caused target execution inside an event handler.==== RETURN from ndis!ndisMInvokeShutdown
+Debug session time: Thu Dec 17 08:13:35.373 2026 (UTC - 5:00)
+System Uptime: 0 days 0:12:43.503
+Shutdown occurred at (Thu Dec 17 08:11:30.759 2026 (UTC - 5:00))...unloading all symbol tables.
+Using NET for debugging
+Opened WinSock 2.0
+Waiting to reconnect...
+

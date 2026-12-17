@@ -1,0 +1,5 @@
+First debugged boot of the KDNET image (kd-excerpt.txt: the debugger's session "e1"). The guest booted, answered ssh, ran the workload (the guest side of this run was not kept: it was stopped by hand, see below) and
+was shut down; at `nt!IoShutdownSystem` the setup file's first version listed the shutdown queues with `!devobj` per entry. That printed two entries (`\Driver\ahcache`, `\Driver\CSC`) in about three minutes (each entry made
+the debugger try to load the driver's image, "Unable to load image ahcache.sys", over the link) while the guest stood at the breakpoint; the run was stopped by hand (QEMU killed, the cluster image of the run left dirty)
+and the listing was changed to `du` of the driver name (`kd/shutdown-setup.txt`). The next boot of that image (the debugger's session "e2", kd-excerpt-second-boot-e2.txt: connected, breakpoints set, `g`) reached the lock screen
+and its driver log kept printing, but ssh never answered in 15 minutes (the harness's own time-out): its run directory was deleted with the image when the image was made again.

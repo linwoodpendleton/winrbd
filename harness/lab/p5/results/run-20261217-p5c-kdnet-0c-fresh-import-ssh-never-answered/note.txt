@@ -1,0 +1,3 @@
+A FRESH import of the same raw image (cluster image deleted and imported again; debugger session "e5"): the same: lock screen, the driver's counters, no ssh answer in 900 s. So it is not a property of a reused cluster image.
+The first boot of the image (kdnet-1) had answered ssh at 193 s. The difference between that boot and these was not found; the NIC of the debugger, `debug on` and the debugger's break at the first kernel module load were
+the same in all of them. The shutdown of the next run (kdnet-2) was therefore asked for by ACPI power-down instead of over ssh.

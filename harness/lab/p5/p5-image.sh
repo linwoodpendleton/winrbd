@@ -4,6 +4,7 @@
 # the late load group, a boot-start afd.sys, the boot NIC boot-start with its static address, AttachWaitMs from the driver's default of 60 s) plus, on request,
 #   --etw        an ETW AutoLogger session (guest/etw-inject.ps1: Microsoft-Windows-TCPIP, -NDIS, -Kernel-PnP, -NetworkProfile) that records this boot
 #   --kd         kernel debugging over COM1 in the image's BCD (p4b-image.sh --kd)
+#   --kd-net "IP PORT KEYFILE B.D.F"   kernel debugging over the network (KDNET, design 31.10) on the NIC at PCI B.D.F: the host and port of the debugger, the key from a mode-600 file (p4b-image.sh --kd-net)
 #   --hive 'KEY NAME VALUE'   one DWORD of the offline SYSTEM hive (guest/hive-set.ps1 -Key KEY -Name NAME -Value VALUE), repeatable: THE ONE CHANGE of an experiment
 #   --from RAW   start from this raw image (a copy; the first stage, the injection, is skipped): a variant of an image that was made before
 #   --pagefile MB    (step 2, design 30.9) a fixed pagefile of MB MiB on C: (guest/h-inject.ps1)
@@ -15,9 +16,9 @@ HERE=$(cd "$(dirname "$0")" && pwd)
 . "$HERE/../p3b/lib.sh"
 p3b_need_box
 P4=$HERE/../p4
-out="" etw=0 kd=0 pagefile=0 verifier="" spv=0 nar=0 from="" pkg='C:\lab\p4\pkg\LabRelease' hives=()
+out="" etw=0 kd=0 kdnet="" pagefile=0 verifier="" spv=0 nar=0 from="" pkg='C:\lab\p4\pkg\LabRelease' hives=()
 while [ $# -gt 0 ]; do case $1 in
-  --out) out=$2; shift 2;; --etw) etw=1; shift;; --kd) kd=1; shift;; --hive) hives+=("$2"); shift 2;; --from) from=$2; shift 2;; --pagefile) pagefile=$2; shift 2;; --verifier) verifier=$2; shift 2;; --storport-verify) spv=1; shift;; --no-auto-reboot) nar=1; shift;; --pkg) pkg=$2; shift 2;;
+  --out) out=$2; shift 2;; --etw) etw=1; shift;; --kd) kd=1; shift;; --kd-net) kdnet=$2; shift 2;; --hive) hives+=("$2"); shift 2;; --from) from=$2; shift 2;; --pagefile) pagefile=$2; shift 2;; --verifier) verifier=$2; shift 2;; --storport-verify) spv=1; shift;; --no-auto-reboot) nar=1; shift;; --pkg) pkg=$2; shift 2;;
   *) p3b_die "unknown option $1";; esac; done
 [ -n "$out" ] || p3b_die "usage: see the header"
 case $(readlink -f "$(dirname "$out")") in "$P3B_RAM"/*) ;; *) p3b_die "--out must be below $P3B_RAM";; esac
@@ -26,6 +27,7 @@ if [ -n "$from" ]; then
 else
     a=(--prep "$P3B_RAM/p4/prep.raw" --out "$out" --mode handoff --pkg "$pkg" --attach-wait 60000 --load-group 'winrbd late' --tag 1 --nic "52:54:00:77:12:97,10.77.0.97" --svc Afd=0 --log "$out.inject.log")
     [ "$kd" = 0 ] || a+=(--kd)
+    [ -z "$kdnet" ] || a+=(--kd-net "$kdnet")
     "$P4/p4b-image.sh" "${a[@]}"
 fi
 if [ "$etw" = 1 ]; then

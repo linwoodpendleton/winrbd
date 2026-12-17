@@ -11,6 +11,7 @@
 #     --nic MAC,IP[,PREFIX]    the boot NIC: its miniport boot-start, its static address, no gateway (guest/nic-inject.ps1); --nic-boot-flags N; --nic-start 3 (control)
 #     --exp 'ExpAttachMode=1,...'  lab-only DWORDs of Parameters (the LabBootExp flavour reads them: wrb_attachexp.c)
 #     --svc 'Afd=0,...'    the start type of other services of the image (guest/nic-inject.ps1 -Services; needs --nic)
+#     --kd-net "IP PORT KEYFILE B.D.F"   (Phase 5 part C, design 31.10) kernel debugging over the network (KDNET) on the NIC at PCI B.D.F; the key is read from the mode-600 file KEYFILE
 #     --kd                 (Phase 4 part C) the image's BCD gets kernel debugging over COM1 (`debug on`, serial, 115200): inject.ps1 -KernelDebug serial
 #     --log FILE           where the output of the tool guest goes (default: next to TARGET)
 # The result is TARGET.raw (a sparse raw image, GUIDs as the prepared image has them). Nothing is printed of a key.
@@ -18,12 +19,12 @@ set -euo pipefail
 HERE=$(cd "$(dirname "$0")" && pwd)
 . "$HERE/../p3b/lib.sh"
 p3b_need_box
-prep="" out="" mode="" pkg='C:\lab\p4\pkg\LabRelease' aw=0 ot=240000 lg="" tag=0 rkey="" rbd="" nic="" nbf=0 nstart=0 log="" exp="" svc="" kd=0
+prep="" out="" mode="" pkg='C:\lab\p4\pkg\LabRelease' aw=0 ot=240000 lg="" tag=0 rkey="" rbd="" nic="" nbf=0 nstart=0 log="" exp="" svc="" kd=0 kdnet=""
 while [ $# -gt 0 ]; do case $1 in
   --prep) prep=$2; shift 2;; --out) out=$2; shift 2;; --mode) mode=$2; shift 2;; --pkg) pkg=$2; shift 2;;
   --attach-wait) aw=$2; shift 2;; --open-timeout) ot=$2; shift 2;; --load-group) lg=$2; shift 2;; --tag) tag=$2; shift 2;;
   --registry-key) rkey=$2; shift 2;; --rbd) rbd=$2; shift 2;; --nic) nic=$2; shift 2;; --nic-boot-flags) nbf=$2; shift 2;; --nic-start) nstart=$2; shift 2;;
-  --exp) exp=$2; shift 2;; --kd) kd=1; shift;; --svc) svc=$2; shift 2;; --log) log=$2; shift 2;; *) p3b_die "unknown option $1";; esac; done
+  --exp) exp=$2; shift 2;; --kd) kd=1; shift;; --kd-net) kdnet=$2; shift 2;; --svc) svc=$2; shift 2;; --log) log=$2; shift 2;; *) p3b_die "unknown option $1";; esac; done
 [ -n "$prep" ] && [ -n "$out" ] && [ -n "$mode" ] || p3b_die "usage: see the header"
 [[ $aw =~ ^[0-9]{1,6}$ && $ot =~ ^[0-9]{1,7}$ && $tag =~ ^[0-9]{1,3}$ && $nbf =~ ^[0-9]{1,3}$ && $nstart =~ ^[03]$ ]] || p3b_die "numbers expected"
 [[ -z $lg || $lg =~ ^[A-Za-z0-9\ _-]{1,40}$ ]] || p3b_die "bad group name"
@@ -37,6 +38,11 @@ extra="-AttachWaitMs $aw -OpenTimeoutMs $ot"
 args=""
 [ -z "$exp" ] || args="$args -ExpValues '$exp'"
 [ "$kd" = 0 ] || args="$args -KernelDebug serial"
+if [ -n "$kdnet" ]; then
+    read -r kh kp kf kb <<< "$kdnet"
+    [[ $kh =~ ^[0-9.]{7,15}$ && $kp =~ ^[0-9]{4,5}$ && $kb =~ ^[0-9.]{5,11}$ && -f $kf && $(stat -c %a "$kf") = 600 ]] || p3b_die "--kd-net \"IP PORT KEYFILE B.D.F\": the key file must be mode 600"
+    args="$args -KernelDebug net -KdHost $kh -KdPort $kp -KdKey $(cat "$kf") -KdBus $kb"
+fi
 [ -n "$lg" ] && args="$args -LoadGroup '$lg' -Tag $tag"
 if [ "$mode" = handoff ]; then
     [ -z "$rkey" ] || { extra="$extra -KeyFile C:\\lab\\p4\\u.key"; export P4_KEYFILE=$rkey; }

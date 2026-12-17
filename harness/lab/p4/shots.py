@@ -104,6 +104,11 @@ def main():
                 os.remove(trig)
                 with open(os.path.join(out, "qmp-events.txt"), "a") as ev:
                     ev.write("%.1f %s\n" % (time.time() - t0, json.dumps({"inject-nmi": call("inject-nmi")})))
+            ptrig = os.path.join(out, "inject-powerdown")   # Phase 5 part C (design 31.10): a file named inject-powerdown makes it send ACPI power-down (system_powerdown): the guest's own graceful shutdown, no ssh needed
+            if os.path.exists(ptrig):
+                os.remove(ptrig)
+                with open(os.path.join(out, "qmp-events.txt"), "a") as ev:
+                    ev.write("%.1f %s\n" % (time.time() - t0, json.dumps({"system_powerdown": call("system_powerdown")})))
             if not queue and os.path.exists(cmdf):
                 with open(cmdf) as cf:
                     queue = [l.strip() for l in cf if l.strip()]

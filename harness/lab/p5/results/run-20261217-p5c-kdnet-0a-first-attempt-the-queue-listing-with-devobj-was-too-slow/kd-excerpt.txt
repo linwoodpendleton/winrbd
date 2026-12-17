@@ -1,0 +1,84 @@
+Using NET for debugging
+Opened WinSock 2.0
+Waiting to reconnect...
+Connected to target <lan address> on port 50171 on local IP <lan address>.
+You can get the target MAC address by running .kdtargetmac command.
+Connected to Windows 10 26100 x64 target at (Thu Dec 17 07:12:17.289 2026 (UTC - 5:00)), ptr64 TRUE
+Kernel Debugger connection established.
+
+Symbol search path is: C:\wrbkd\sym;C:\wrbkd\pdb
+Executable search path is:
+Windows 10 Kernel Version 26100 MP (1 procs) Free x64
+Edition build lab: 26100.1.amd64fre.ge_release.240331-1435
+Kernel base = 0xfffff802`8f000000 PsLoadedModuleList = 0xfffff802`8fef4770
+System Uptime: 0 days 0:00:00.927
+nt!DebugService2+0x5:
+fffff802`8f4b9965 cc              int     3
+                                                                                                                                                                        ^ Syntax error in '$$ prints the debugged kernel's clock (.time: the system time and the uptime, the clock of the driver's `diag:` lines) and a short stack, and lets the guest go on; none stops it.'
+kd> .echo ==== S1 the first break of the boot: where the debugger is
+==== S1 the first break of the boot: where the debugger is
+kd> vertarget
+Windows 10 Kernel Version 26100 MP (1 procs) Free x64
+Edition build lab: 26100.1.amd64fre.ge_release.240331-1435
+Kernel base = 0xfffff802`8f000000 PsLoadedModuleList = 0xfffff802`8fef4770
+System Uptime: 0 days 0:00:00.927
+kd> .time
+System Uptime: 0 days 0:00:00.927
+kd> .echo ==== S2 the breakpoints (deferred: each is set when its module is loaded)
+==== S2 the breakpoints (deferred: each is set when its module is loaded)
+kd> bu ndis!ndisMInvokeShutdown ".echo ==== HIT ndis!ndisMInvokeShutdown: NDIS calls a miniport's shutdown handler; .time; kn 10; gu; .echo ==== RETURN from ndis!ndisMInvokeShutdown; .time; g"
+kd> bu ndis!ndisMShutdownMiniport ".echo ==== HIT ndis!ndisMShutdownMiniport; .time; kn 10; g"
+kd> bu ndis!ndisMInvokeHalt ".echo ==== HIT ndis!ndisMInvokeHalt: a miniport halt; .time; kn 10; g"
+kd> bu storport!RaDriverShutdownIrp ".echo ==== HIT storport!RaDriverShutdownIrp: an IRP_MJ_SHUTDOWN reaches a Storport adapter; .time; kn 8; g"
+kd> bu winrbd!WrbEngineNoteShutdown ".echo ==== HIT winrbd!WrbEngineNoteShutdown: the adapter's own shutdown function; .time; g"
+kd> bu nt!IopShutdownBaseFileSystems ".echo ==== HIT nt!IopShutdownBaseFileSystems; .time; g"
+kd> bu nt!IoShutdownSystem ".echo ==== HIT nt!IoShutdownSystem: the shutdown queues, in the order they are notified; .time; kn 8; .echo -- IoRegisterShutdownNotification; !list -m 40 -x \"!devobj poi(@$extret+0x10)\" poi(nt!IopNotifyShutdownQueueHead); .echo -- IoRegisterLastChanceShutdownNotification; !list -m 40 -x \"!devobj poi(@$extret+0x10)\" poi(nt!IopNotifyLastChanceShutdownQueueHead); .echo ==== end of the queues; .time; g"
+kd> bl
+     0 e Disable Clear u                      0001 (0001) (ndis!ndisMInvokeShutdown ) ".echo ==== HIT ndis!ndisMInvokeShutdown: NDIS calls a miniport's shutdown handler; .time; kn 10; gu; .echo ==== RETURN from ndis!ndisMInvokeShutdown; .time; g"
+     1 e Disable Clear u                      0001 (0001) (ndis!ndisMShutdownMiniport ) ".echo ==== HIT ndis!ndisMShutdownMiniport; .time; kn 10; g"
+     2 e Disable Clear u                      0001 (0001) (ndis!ndisMInvokeHalt ) ".echo ==== HIT ndis!ndisMInvokeHalt: a miniport halt; .time; kn 10; g"
+     3 e Disable Clear u                      0001 (0001) (storport!RaDriverShutdownIrp ) ".echo ==== HIT storport!RaDriverShutdownIrp: an IRP_MJ_SHUTDOWN reaches a Storport adapter; .time; kn 8; g"
+     4 e Disable Clear u                      0001 (0001) (winrbd!WrbEngineNoteShutdown ) ".echo ==== HIT winrbd!WrbEngineNoteShutdown: the adapter's own shutdown function; .time; g"
+     5 e Disable Clear  fffff802`8fb11cc0     0001 (0001) nt!IopShutdownBaseFileSystems ".echo ==== HIT nt!IopShutdownBaseFileSystems; .time; g"
+     6 e Disable Clear  fffff802`8fb11a3c     0001 (0001) nt!IoShutdownSystem ".echo ==== HIT nt!IoShutdownSystem: the shutdown queues, in the order they are notified; .time; kn 8; .echo -- IoRegisterShutdownNotification; !list -m 40 -x \"!devobj poi(@$extret+0x10)\" poi(nt!IopNotifyShutdownQueueHead); .echo -- IoRegisterLastChanceShutdownNotification; !list -m 40 -x \"!devobj poi(@$extret+0x10)\" poi(nt!IopNotifyLastChanceShutdownQueueHead); .echo ==== end of the queues; .time; g"
+
+kd> g
+KDTARGET: Refreshing KD connection
+DriverEntry failed 0xc00000bb for driver \REGISTRY\MACHINE\SYSTEM\ControlSet001\Services\uiomap
+DriverEntry failed 0xc00000bb for driver \REGISTRY\MACHINE\SYSTEM\ControlSet001\Services\NetworkPrivacyPolicy
+==== HIT nt!IoShutdownSystem: the shutdown queues, in the order they are notified
+Debug session time: Thu Dec 17 07:23:25.387 2026 (UTC - 5:00)
+System Uptime: 0 days 0:08:52.097
+ # Child-SP          RetAddr               Call Site
+00 ffff880b`66c455b8 fffff802`8fb1abcb     nt!IoShutdownSystem
+01 ffff880b`66c455c0 fffff802`8fb2b4cd     nt!PopGracefulShutdown+0x193
+02 ffff880b`66c45620 fffff802`8fb0a1e0     nt!PopTransitionSystemPowerStateEx+0x895
+03 ffff880b`66c45740 fffff802`8fa5cc8d     nt!PopTransitionSystemPowerState+0x4c
+04 ffff880b`66c458f0 fffff802`8fa5c850     nt!PopIssueActionRequest+0x2a9
+05 ffff880b`66c45990 fffff802`8f45952e     nt!PopPolicyWorkerAction+0x80
+06 ffff880b`66c45a10 fffff802`8f309e32     nt!PopPolicyWorkerThread+0x7e
+07 ffff880b`66c45a40 fffff802`8f45904a     nt!ExpWorkerThread+0x1b2
+-- IoRegisterShutdownNotification
+!devobj poi(@$extret+0x10)
+Device object (ffffc08515137de0) is for:
+ ahcacheUnable to load image ahcache.sys, Win32 error 0n2
+ \Driver\ahcache DriverObject ffffc085150dcd20
+Current Irp 00000000 RefCount 1 Type 00000022 Flags 00000840
+SecurityDescriptor ffff9d0dcf3b55e0 DevExt 00000000 DevObjExt ffffc08515137f30
+ExtensionFlags (0x00000800)  DOE_DEFAULT_SD_PRESENT
+Characteristics (0x00000100)  FILE_DEVICE_SECURE_OPEN
+Device queue is not busy.
+
+!devobj poi(@$extret+0x10)
+Device object (ffffc0851511b030) is for:
+ Unable to load image rdbss.sys, Win32 error 0n2
+Unable to load image csc.sys, Win32 error 0n2
+ \Driver\CSC DriverObject ffffc08515060b20
+Current Irp 00000000 RefCount 0 Type 00000014 Flags 00000800
+SecurityDescriptor ffff9d0dcf3271a0 DevExt ffffc0851511b180 DevObjExt ffffc0851511c318
+ExtensionFlags (0x00000800)  DOE_DEFAULT_SD_PRESENT
+Characteristics (0x00000010)  FILE_REMOTE_DEVICE
+Device queue is not busy.
+
+!devobj poi(@$extret+0x10)
+

@@ -1,0 +1,3 @@
+The boot after the good run of kdnet-1 (the same cluster image after a graceful shutdown; debugger session "e4", kd-excerpt.txt: connected, breakpoints set, `g`): lock screen, the driver's log (driver.log) printing its
+counters, but **ssh did not answer within the run's 900 s** (stop-reason.txt: "timeout after 900 s; ssh up at: never"), so no workload and no shutdown request could be made. QEMU was at 230 to 250 % of the lab box's processors.
+The cause was not found.
