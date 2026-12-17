@@ -1,0 +1,53 @@
+The lab box (the Linux side is WSL2, kernel 5.15.167.4-microsoft-standard-WSL2+, 100 virtual processors, nested virtualization with kvm_amd) had soft lockups of its own kernel from about
+10:30 UTC on 2026-12-17 on: processors "stuck" for more than 2,700 s in the work queue `rcu_gp` (`wait_rcu_exp_gp`, an expedited RCU grace period that waits for other processors) and in two
+QEMU vCPU threads inside `kvm_arch_vcpu_ioctl_run` (`npf_interception` of `kvm_amd`: a nested page fault). **The two threads named in the kernel's lines, 601154 and 601155, are the two vCPU
+threads of the debugger guest of this project** (QEMU `-name winrbd-w11kd`, 2 vCPUs, started at 02:50 EST): the shell of the lab box counts process ids 300,000 lower than the kernel's messages,
+and there the same guest's threads are 301154 and 301155 (second part of this file), each at about 81 % of a processor, in state R, **not ending on SIGKILL, and the guest's QMP socket does not answer
+(`quit` timed out)**. The debugger guest is the most likely origin of the lockup (not proven: the lines name the threads, the kernel's own state was not read further). From then on every
+new KVM guest of mine stayed at the start of QEMU (the daemonized child in a futex wait, 0 CPU) or never answered ssh, and one thread of a stopped QEMU of mine is in uninterruptible sleep in
+`static_key_slow_inc_cpuslocked` (the main thread is a zombie) and keeps its forwarded port. 35 threads of the box, mostly of the other tenants' container runtimes (runc, containerd-shim),
+were in uninterruptible sleep at the capture. The lockup began within minutes of the time a hung tool-guest stage was killed by hand (10:28 to 10:30 UTC); that is a coincidence in time
+and was not examined. No guest of the kernel-debugger step could be started after it: design 31.9.4. **Removing the stuck QEMU needs a restart of the WSL virtual machine, which stops every
+other workload of the box and is the owner's decision, not made.** The first capture was made at 11:09 UTC, the second at 11:18 UTC.
+
+# ---- first capture (11:09 UTC)
+# date and uptime of the capture
+Thu Dec 17 11:09:23 UTC 2026
+1092382.35
+5.15.167.4-microsoft-standard-WSL2+
+# first and last soft lockup lines, count
+[1090458.051879] watchdog: BUG: soft lockup - CPU#91 stuck for 444s! [qemu-system-x86:601155]
+[1090461.963874] watchdog: BUG: soft lockup - CPU#30 stuck for 391s! [kworker/30:0:1754277]
+[1090477.983879] watchdog: BUG: soft lockup - CPU#44 stuck for 443s! [kworker/44:2:1631550]
+[1092342.051876] watchdog: BUG: soft lockup - CPU#91 stuck for 2198s! [qemu-system-x86:601155]
+[1092353.951872] watchdog: BUG: soft lockup - CPU#22 stuck for 2205s! [kworker/22:1:1551892]
+[1092353.983874] watchdog: BUG: soft lockup - CPU#44 stuck for 2190s! [kworker/44:2:1631550]
+311
+# the work queue and the calls of one of them
+[1092353.953681] Workqueue: rcu_gp wait_rcu_exp_gp
+[1092342.046684]  kvm_arch_vcpu_ioctl_run+0xc67/0x1770 [kvm]
+[1092342.053702]  kvm_arch_vcpu_ioctl_run+0x1766/0x1770 [kvm]
+[1092353.953681] Workqueue: rcu_gp wait_rcu_exp_gp
+[1092353.953956]  wait_rcu_exp_gp+0x14/0x30
+# threads of the box in uninterruptible sleep (D): count, and the state of the thread that holds the QEMU port
+35
+1653491 Z 0
+1653504 D static_key_slow_inc_cpuslocked
+
+# ---- second capture (after the debugger guest was asked to stop: SIGTERM, then SIGKILL)
+Thu Dec 17 11:18:32 UTC 2026
+1092932.02
+# threads of the debugger guest's QEMU (the shell's pids; the kernel's own messages count them +300000: 601155 = 301155)
+ 301145  301145 RNl  14.8 qemu-system-x86
+ 301145  301154 RNl  81.4 qemu-system-x86
+ 301145  301155 RNl  80.8 qemu-system-x86
+qemu-system-x86_64 -name winrbd-w11kd -machine q35,accel=kvm -cpu host -smp 2 -m 6144 -rtc base=utc -display none -vga std -qmp un
+
+[1092890.043871] watchdog: BUG: soft lockup - CPU#85 stuck for 2709s! [qemu-system-x86:601154]
+[1092897.963871] watchdog: BUG: soft lockup - CPU#30 stuck for 2660s! [kworker/30:0:1754277]
+[1092905.951872] watchdog: BUG: soft lockup - CPU#22 stuck for 2719s! [kworker/22:1:1551892]
+
+# ---- third look (about 11:25 UTC): the lab VM's QEMU (killed with SIGTERM, then SIGKILL) and the tool guest's QEMU are zombies; their remaining threads are all in uninterruptible sleep in the same function
+106355 (lab VM, 3 threads): D static_key_slow_inc_cpuslocked
+1653491 (tool guest, 1 thread): D static_key_slow_inc_cpuslocked
+listening on the box: 22232 (lab VM's ssh forward), 22341 (tool guest's), 22342 (debugger guest's)

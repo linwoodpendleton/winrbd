@@ -1,0 +1,7 @@
+Run 2 of the chain (a restart asked for after 30 s of the verified workload) was never started: the boot of the cluster image that run 1's shutdown had left stopped in the
+firmware, before the driver was loaded. The driver.log has only the firmware's text (25 lines): "Registered SAN device 0x80", "Booting from SAN device 0x80", then nothing for 760 s
+(the last frame is shots/last-frame.png: the iPXE screen at that line). No ssh, no driver line, no shutdown.txt: there was nothing to shut down.
+The guest was stopped by hand at 760 s (stop-reason.txt: "the guest exited by itself" is the harness's wording for a QEMU that was killed): the run's own time-out is 900 s.
+The same stall was seen once before, in the second cold boot of an image of part A step 1 (results/README.md: l3-e0-boot2-firmware-leg-stall: iPXE at "Booting from SAN device 0x80",
+no read after it, time-out after 900 s; the repeat ran). The next boot of the same cluster image (run 3) reached its disk and ssh, so the image
+that run 1's shutdown left was readable. Whether the shutdown has any part in this stall was not examined.

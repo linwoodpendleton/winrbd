@@ -1,0 +1,14 @@
+The I/O stall of this run (driver.log: "I/O stall" at 420,367 ms of uptime, "I/O resume" at 452,718 ms, the connect failures between) began 48 s after the shutdown was asked for and
+more than 50 s BEFORE the first SRB_FUNCTION_SHUTDOWN (470,549 ms): the shutdown rule (the 5 s limit) was not involved. The lab Ceph VM's own journal for the same minutes
+(the lab VM's clock is UTC, like the guest's; ceph-mon / ceph-osd process ids and one long address field left out) shows that the VM itself stood still for about 40 s: the OSDs of one VM
+report no heartbeat reply from each other for 44 s, BlueStore operations of 10 to 42 s, and the monitor "mon delay (slow election?) of 3e+01 seconds". The lab box runs the lab VM inside nested
+virtualization and shares its processors with other work; the cause of the lab VM's stall was not examined.
+Dec 17 09:56:27 winrbd-p2-ceph ceph-osd: bluestore(/var/lib/ceph/osd/ceph-5) log_latency slow operation observed for kv_commit, latency = 9.861555099s
+Dec 17 09:56:33 winrbd-p2-ceph ceph-mon: mon.winrbd-p2-ceph@0(leader).mds e1 check_health: resetting beacon timeouts due to mon delay (slow election?) of 3e+01 seconds
+Dec 17 09:56:35 winrbd-p2-ceph ceph-osd: bluestore(/var/lib/ceph/osd/ceph-5) log_latency_fn slow operation observed for _txc_committed_kv, latency = 19.679632187s, 
+Dec 17 09:56:39 winrbd-p2-ceph ceph-osd: bluestore(/var/lib/ceph/osd/ceph-5) log_latency slow operation observed for kv_final, latency = 17.696262360s
+Dec 17 09:56:41 winrbd-p2-ceph ceph-osd: bluestore(/var/lib/ceph/osd/ceph-3) log_latency slow operation observed for kv_final, latency = 41.752784729s
+Dec 17 09:56:41 winrbd-p2-ceph ceph-osd: osd.5 1320 heartbeat_check: no reply from 10.77.0.10:6838 osd.4 since back 2026-12-17T09:55:57.808555+0000 front 2026-12-17T09:56:41.057080+0000 
+Dec 17 09:56:43 winrbd-p2-ceph ceph-osd: osd.5 1320 heartbeat_check: no reply from 10.77.0.10:6838 osd.4 since back 2026-12-17T09:55:57.808555+0000 front 2026-12-17T09:56:41.057080+0000 
+Dec 17 09:56:43 winrbd-p2-ceph ceph-osd: osd.5 1320 heartbeat_check: no reply from 10.77.0.10:6838 osd.4 since back 2026-12-17T09:55:57.808555+0000 front 2026-12-17T09:56:41.057080+0000 
+Dec 17 09:56:44 winrbd-p2-ceph ceph-osd: osd.5 1320 heartbeat_check: no reply from 10.77.0.10:6838 osd.4 since back 2026-12-17T09:55:57.808555+0000 front 2026-12-17T09:56:41.057080+0000 

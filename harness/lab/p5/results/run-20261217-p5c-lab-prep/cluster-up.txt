@@ -1,0 +1,118 @@
+  cluster:
+    id:     3e2ea2d5-e750-11f1-a548-525400771201
+    health: HEALTH_WARN
+            4 rotating auth service keys using insecure key types
+            25 pgs not deep-scrubbed in time
+            3 pgs not scrubbed in time
+            (muted: AUTH_INSECURE_CLIENT_KEY_TYPE AUTH_INSECURE_KEYS_ALLOWED AUTH_INSECURE_KEYS_CREATABLE AUTH_INSECURE_SERVICE_TICKETS BLUESTORE_SLOW_OP_ALERT)
+ 
+  services:
+    mon: 1 daemons, quorum winrbd-p2-ceph (age 52s) [leader: winrbd-p2-ceph]
+    mgr: winrbd-p2-ceph.kzhhkv(active, since 39s)
+    osd: 3 osds: 3 up (since 35s), 3 in (since 3w)
+ 
+  data:
+    pools:   2 pools, 33 pgs
+    objects: 10 objects, 577 KiB
+    usage:   112 MiB used, 36 GiB / 36 GiB avail
+    pgs:     33 active+clean
+ 
+---
+HEALTH_WARN 4 rotating auth service keys using insecure key types; 25 pgs not deep-scrubbed in time; 3 pgs not scrubbed in time; (muted: AUTH_INSECURE_CLIENT_KEY_TYPE AUTH_INSECURE_KEYS_ALLOWED AUTH_INSECURE_KEYS_CREATABLE AUTH_INSECURE_SERVICE_TICKETS BLUESTORE_SLOW_OP_ALERT)
+(MUTED, STICKY) [WRN] AUTH_INSECURE_CLIENT_KEY_TYPE: 1 auth client entities with insecure key types
+    entity client.winrbd-aes using insecure key type: aes
+(MUTED, STICKY) [WRN] AUTH_INSECURE_KEYS_ALLOWED: Monitors are configured to allow auth using insecure key types
+    insecure cipher aes allowed for auth
+(MUTED, STICKY) [WRN] AUTH_INSECURE_KEYS_CREATABLE: Monitors are configured to allow creation of insecure key types
+[WRN] AUTH_INSECURE_ROTATING_SERVICE_KEY_TYPE: 4 rotating auth service keys using insecure key types
+    rotating service keys for mon using insecure key type: aes
+    rotating service keys for mds using insecure key type: aes
+    rotating service keys for osd using insecure key type: aes
+    rotating service keys for mgr using insecure key type: aes
+(MUTED, STICKY) [ERR] AUTH_INSECURE_SERVICE_TICKETS: Monitors are configured to issue insecure service tickets
+[WRN] PG_NOT_DEEP_SCRUBBED: 25 pgs not deep-scrubbed in time
+    pg 2.1f not deep-scrubbed since 2026-11-29T19:02:57.421918+0000
+    pg 2.1e not deep-scrubbed since 2026-11-29T19:53:34.919985+0000
+    pg 2.1d not deep-scrubbed since 2026-11-30T02:26:41.460413+0000
+    pg 2.1c not deep-scrubbed since 2026-11-29T22:35:38.558016+0000
+    pg 2.b not deep-scrubbed since 2026-11-28T12:01:26.321753+0000
+    pg 2.a not deep-scrubbed since 2026-11-29T19:53:49.303179+0000
+    pg 2.8 not deep-scrubbed since 2026-11-29T19:53:46.658396+0000
+    pg 2.7 not deep-scrubbed since 2026-11-30T02:16:43.520944+0000
+    pg 2.6 not deep-scrubbed since 2026-11-30T01:35:47.857714+0000
+    pg 2.5 not deep-scrubbed since 2026-11-29T22:35:42.854025+0000
+    pg 2.4 not deep-scrubbed since 2026-11-29T19:53:40.196412+0000
+    pg 2.2 not deep-scrubbed since 2026-11-29T23:23:32.079434+0000
+    pg 2.3 not deep-scrubbed since 2026-11-28T16:54:18.063001+0000
+    pg 1.0 not deep-scrubbed since 2026-11-29T19:53:29.918201+0000
+    pg 2.d not deep-scrubbed since 2026-11-29T19:53:41.605050+0000
+    pg 2.f not deep-scrubbed since 2026-11-29T07:19:58.844601+0000
+    pg 2.11 not deep-scrubbed since 2026-11-30T00:43:18.873066+0000
+    pg 2.13 not deep-scrubbed since 2026-11-30T00:26:54.929054+0000
+    pg 2.15 not deep-scrubbed since 2026-11-28T05:08:41.123762+0000
+    pg 2.16 not deep-scrubbed since 2026-11-29T22:35:43.613821+0000
+    pg 2.17 not deep-scrubbed since 2026-11-30T00:26:57.206301+0000
+    pg 2.18 not deep-scrubbed since 2026-11-28T13:34:02.467473+0000
+    pg 2.19 not deep-scrubbed since 2026-11-29T19:53:40.950716+0000
+    pg 2.1a not deep-scrubbed since 2026-11-29T22:35:41.852325+0000
+    pg 2.1b not deep-scrubbed since 2026-11-30T00:26:58.138206+0000
+[WRN] PG_NOT_SCRUBBED: 3 pgs not scrubbed in time
+    pg 2.1d not scrubbed since 2026-11-30T02:26:41.460413+0000
+    pg 2.2 not scrubbed since 2026-11-29T23:23:32.079434+0000
+    pg 2.f not scrubbed since 2026-11-30T12:23:24.781999+0000
+---
+ID  CLASS  WEIGHT   TYPE NAME                STATUS  REWEIGHT  PRI-AFF
+-1         0.03506  root default                                      
+-3         0.03506      host winrbd-p2-ceph                           
+ 0    hdd  0.01169          osd.0                up   1.00000  1.00000
+ 1    hdd  0.01169          osd.1                up   1.00000  1.00000
+ 2    hdd  0.01169          osd.2                up   1.00000  1.00000
+---
+ID                                                                ENTITY  NEW  
+2026-11-24T01:03:38.427084Z_62050e0f-a1ff-4b79-bfd9-85d6cf49a54d  osd.1    *   
+2026-11-25T22:13:24.864707Z_d9bbfae4-d75c-4541-a601-60db0977dad9  osd.1    *   
+2026-11-27T16:20:03.538135Z_c5ae1114-235e-4807-be50-af380b36ed7c  osd.0    *   
+2026-11-27T16:20:03.564248Z_542b7c6d-68e2-4c13-8249-6da376b15e11  osd.2    *   
+2026-11-30T00:25:43.471952Z_f6ac9766-0012-46f6-a400-58ee360022b3  osd.2        
+p3b: adding /dev/vdf (winrbd-osd3) as an OSD
+Created osd(s) 3 on host 'winrbd-p2-ceph'
+p3b: adding /dev/vdg (winrbd-osd4) as an OSD
+Created osd(s) 4 on host 'winrbd-p2-ceph'
+p3b: adding /dev/vdh (winrbd-osd5) as an OSD
+Created osd(s) 5 on host 'winrbd-p2-ceph'
+p3b: osds up/in: 6 6
+ID  CLASS  WEIGHT   REWEIGHT  SIZE    RAW USE  DATA     OMAP     META     AVAIL   %USE  VAR   PGS  STATUS
+ 0    hdd  0.01169   1.00000  12 GiB   53 MiB  3.8 MiB   65 KiB   50 MiB  12 GiB  0.44  0.89   23      up
+ 1    hdd  0.01169   1.00000  12 GiB   58 MiB  3.8 MiB   74 KiB   54 MiB  12 GiB  0.47  0.96   19      up
+ 2    hdd  0.01169   1.00000  12 GiB   56 MiB  3.3 MiB  145 KiB   53 MiB  12 GiB  0.46  0.93   15      up
+ 3    hdd  0.01169   1.00000  12 GiB   82 MiB  3.3 MiB   53 KiB   79 MiB  12 GiB  0.67  1.36   15      up
+ 4    hdd  0.01169   1.00000  12 GiB   65 MiB  3.3 MiB   39 KiB   62 MiB  12 GiB  0.53  1.08   10      up
+ 5    hdd  0.01169   1.00000  12 GiB   47 MiB  3.3 MiB   25 KiB   44 MiB  12 GiB  0.38  0.78   16      up
+                       TOTAL  72 GiB  362 MiB   21 MiB  404 KiB  341 MiB  72 GiB  0.49                   
+MIN/MAX VAR: 0.78/1.36  STDDEV: 0.09
+33 pgs: 33 active+clean; 577 KiB data, 362 MiB used, 72 GiB / 72 GiB avail
+pool 'winrbd-boot' created
+set pool 3 size to 2
+set pool 3 min_size to 1
+enabled application 'rbd' on pool 'winrbd-boot'
+p3b: created client.wrtest-p4-b (caps: pool winrbd-boot only), key files in $P3B_RAM/keys (mode 600), not printed
+p3b: osd.0 bdev_enable_discard = true
+p3b: osd.1 bdev_enable_discard = true
+p3b: osd.2 bdev_enable_discard = true
+p3b: osd.3 bdev_enable_discard = true
+p3b: osd.4 bdev_enable_discard = true
+p3b: osd.5 bdev_enable_discard = true
+ID  CLASS  WEIGHT   REWEIGHT  SIZE    RAW USE  DATA     OMAP     META     AVAIL   %USE  VAR   PGS  STATUS
+ 0    hdd  0.01169   1.00000  12 GiB   35 MiB  4.3 MiB   26 KiB   31 MiB  12 GiB  0.29  0.90   33      up
+ 1    hdd  0.01169   1.00000  12 GiB   37 MiB  4.3 MiB   17 KiB   33 MiB  12 GiB  0.30  0.95   29      up
+ 2    hdd  0.01169   1.00000  12 GiB   33 MiB  3.7 MiB   77 KiB   29 MiB  12 GiB  0.27  0.85   25      up
+ 3    hdd  0.01169   1.00000  12 GiB   32 MiB  3.7 MiB   18 KiB   28 MiB  12 GiB  0.26  0.82   30      up
+ 4    hdd  0.01169   1.00000  12 GiB   33 MiB  3.7 MiB   11 KiB   29 MiB  12 GiB  0.26  0.83   20      up
+ 5    hdd  0.01169   1.00000  12 GiB   65 MiB  3.7 MiB   46 KiB   61 MiB  12 GiB  0.53  1.66    0    down
+                       TOTAL  72 GiB  236 MiB   23 MiB  200 KiB  212 MiB  72 GiB  0.32                   
+MIN/MAX VAR: 0.82/1.66  STDDEV: 0.10
+pool winrbd-boot id 3
+  nothing is going on
+
+client.wrtest-p4-b
+CLUSTER-UP

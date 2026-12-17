@@ -1,0 +1,29 @@
+$$ SPDX-License-Identifier: MIT
+$$ Design 31.9: the breakpoints of the shutdown experiment. Sent by kd-s2-drive.sh after a break-in by NMI while the guest is idle. Each breakpoint prints the debugged kernel's clock
+$$ (.time: the system time and the uptime, the same clock as the driver's `diag:` lines) and a short stack, and lets the guest go on. No breakpoint stops the guest.
+.echo ==== S1. where the debugger is, and the symbols (the debugger guest's cache only)
+vertarget
+.time
+.sympath C:\lab\sym;C:\lab\pdb
+.reload ndis.sys
+.reload storport.sys
+.reload winrbd.sys
+.reload nt
+lmm ndis
+lmm storport
+lmm winrbd
+.echo ==== S2. the kernel's two shutdown queues: the registered device objects, in the order they are notified (the driver of each is in the !devobj line)
+.echo -- IoRegisterShutdownNotification (before the file systems are flushed)
+!list -x "!devobj poi(@$extret+0x10)" poi(nt!IopNotifyShutdownQueueHead)
+.echo -- IoRegisterLastChanceShutdownNotification (after the file systems are flushed)
+!list -x "!devobj poi(@$extret+0x10)" poi(nt!IopNotifyLastChanceShutdownQueueHead)
+.echo ==== S3. the breakpoints
+bu ndis!ndisMInvokeShutdown ".echo ==== HIT ndis!ndisMInvokeShutdown (NDIS calls a miniport's MiniportShutdownEx); .time; kn 10; g"
+bu ndis!ndisMShutdownMiniport ".echo ==== HIT ndis!ndisMShutdownMiniport; .time; kn 10; g"
+bu ndis!ndisMInvokeHalt ".echo ==== HIT ndis!ndisMInvokeHalt (a miniport halt); .time; kn 10; g"
+bu storport!RaDriverShutdownIrp ".echo ==== HIT storport!RaDriverShutdownIrp (an IRP_MJ_SHUTDOWN reaches a Storport adapter); .time; kn 8; g"
+bu winrbd!WrbEngineNoteShutdown ".echo ==== HIT winrbd!WrbEngineNoteShutdown (the adapter's own shutdown function); .time; g"
+bu nt!IoShutdownSystem ".echo ==== HIT nt!IoShutdownSystem; .time; kn 8; g"
+bu nt!IopShutdownBaseFileSystems ".echo ==== HIT nt!IopShutdownBaseFileSystems; .time; g"
+bl
+g

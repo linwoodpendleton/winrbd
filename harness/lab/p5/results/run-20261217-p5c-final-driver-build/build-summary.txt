@@ -1,0 +1,86 @@
+# Follow-up of Phase 5 part C (2026-12-17, design 31.9): the six flavours of the final tree, built on the build host (MSVC /W4 /WX, NuGet WDK 10.0.26100.6584).
+# The tree is the one of the commit "Phase 5 part C" (the two review changes of design 31.2.4 and the lab serial sink of 512 bytes, design 31.9): the sources under windows/driver of
+# the build copy have the SHA-256 of the committed files (compared file by file). LabRelease is the build that was test-signed in the throwaway tool guest (a certificate made there
+# for the session, its private key deleted: lab-prep/sign.txt) and booted in the runs of this follow-up; the others were built only.
+# Exit codes (result.txt):
+LabRelease exit 0
+LabBootExp exit 0
+Release exit 0
+Debug exit 0
+CA-Release exit 0
+CA-Debug exit 0
+ALLDONE
+
+# Each build log ends with "Errors: None" and "Warnings: None" (Code Analysis builds: the WDK's DriverMustFixRules, warnings as errors); winrbd.sys.lastcodeanalysissucceeded is present
+# in the output of both CA-Release and CA-Debug.
+== LabRelease
+  Errors:
+  None
+--
+  Warnings:
+  None
+== LabBootExp
+  Errors:
+  None
+--
+  Warnings:
+  None
+== Release
+  Errors:
+  None
+--
+  Warnings:
+  None
+== Debug
+  Errors:
+  None
+--
+  Warnings:
+  None
+== CA-Release
+  Errors:
+  None
+--
+  Warnings:
+  None
+== CA-Debug
+  Errors:
+  None
+--
+  Warnings:
+  None
+
+# Sizes of the driver files
+LabRelease 343040 bytes
+LabBootExp 351744 bytes
+Release 332800 bytes
+Debug 530944 bytes
+
+# SHA-256 of the build outputs (out/<flavour> was copied right after each build, so the Release and Debug files are those of the plain builds, not of the Code Analysis rebuilds;
+# the file hashes of two builds of one tree differ by the PE time stamp)
+64345be1501a7606f5bc317938047ef463b841703ed642aea892d5aa26ab0045  out/Debug/winrbd.inf
+69151004cb5e595b0f229ac7fe86d29010172fcc7b1b0ffe4df091dda393cbb4  out/Debug/winrbd.sys
+2a554f94a853810dc7d4c1dab9df874751fc357df714cd36fffc9471e7044422  out/Debug/winrbd/winrbd.cat
+64345be1501a7606f5bc317938047ef463b841703ed642aea892d5aa26ab0045  out/Debug/winrbd/winrbd.inf
+69151004cb5e595b0f229ac7fe86d29010172fcc7b1b0ffe4df091dda393cbb4  out/Debug/winrbd/winrbd.sys
+64345be1501a7606f5bc317938047ef463b841703ed642aea892d5aa26ab0045  out/LabBootExp/winrbd.inf
+02d12d2bc1bded02729376c8d6fcccb706e0c597fc0d1e85cfe0b20c7a42acc5  out/LabBootExp/winrbd.sys
+8f5ecca05ef49b92c76e066df098cd9817289b44168900f91f01cc5ac712f277  out/LabBootExp/winrbd/winrbd.cat
+64345be1501a7606f5bc317938047ef463b841703ed642aea892d5aa26ab0045  out/LabBootExp/winrbd/winrbd.inf
+02d12d2bc1bded02729376c8d6fcccb706e0c597fc0d1e85cfe0b20c7a42acc5  out/LabBootExp/winrbd/winrbd.sys
+64345be1501a7606f5bc317938047ef463b841703ed642aea892d5aa26ab0045  out/LabRelease/winrbd.inf
+29c1f83eb3c78204bff16af659a3d180e1ccb547d55ccd9b2c9fee7860656e01  out/LabRelease/winrbd.sys
+e2e1dda3663641f3e157873c19609d4e377afc75651a7eeb6c0276f558bfd649  out/LabRelease/winrbd/winrbd.cat
+64345be1501a7606f5bc317938047ef463b841703ed642aea892d5aa26ab0045  out/LabRelease/winrbd/winrbd.inf
+29c1f83eb3c78204bff16af659a3d180e1ccb547d55ccd9b2c9fee7860656e01  out/LabRelease/winrbd/winrbd.sys
+64345be1501a7606f5bc317938047ef463b841703ed642aea892d5aa26ab0045  out/Release/winrbd.inf
+f8287ba59e16921c91942dc454060b901d96a3aea4d25b31b145aec6d9420b57  out/Release/winrbd.sys
+d15d9580aee1cf07e4d8b20fcb25fa4031e624dccb97b88314808cc9a6a515e2  out/Release/winrbd/winrbd.cat
+64345be1501a7606f5bc317938047ef463b841703ed642aea892d5aa26ab0045  out/Release/winrbd/winrbd.inf
+f8287ba59e16921c91942dc454060b901d96a3aea4d25b31b145aec6d9420b57  out/Release/winrbd/winrbd.sys
+282ff232c35fcb82dad2fdae56c775523409494b175a5a83d7441b5fa65cb3f9  out/tools/devcon.exe
+
+# Strings check: the log line of the shutdown limit ("requests queued from now on live at most") is in the file: LabRelease and Release 1 each. The two review changes add no string,
+# so this check shows only that the limit is linked; what shows the changes is the boot (design 31.9).
+LabRelease: 1
+Release: 1

@@ -1,0 +1,12 @@
+== 4-restart
+asked -> QEMU's event: power-off or reset event after 88 s
+SRB_FUNCTION_SHUTDOWN lines: 3  (utc ms of day: 36271981, 36279764, 36279788)
+rule line (once): 1
+ScsiStopAdapter lines: 1, ScsiRestartAdapter lines: 0
+second line at 36279764, third at 36279788 (24 ms apart); reads (cdb 0x28 lines) from the second line on: 5
+ScsiStopAdapter at 36284861: 5.097 s after the second line, 5.073 s after the third
+driver events from the first shutdown line on: 0
+from the request (+-1 s): first shutdown line 68.3 s, second 76.1 s, ScsiStopAdapter 81.2 s
+this boot: disk 0: WINRBD RBD DISK, 34359738368 bytes, bus Fibre Channel, boot True, system True, serial 408a6891d335d, guid {eec6c6f0-5e7a-4abd-8d59-9a5fe647527
+ssh answered at 165 s after the guest's start
+

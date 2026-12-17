@@ -1,0 +1,47 @@
+# Public symbol names (the Microsoft symbol server's public PDBs, read with cdb.exe of the WinDbg bundle on the image FILES in the throwaway debugger guest: nothing was executed or patched;
+# the addresses are the file's preferred base, not a running system's). Only names that matter for the order of a shutdown: the NDIS shutdown / halt entry points of a miniport (ndis.sys),
+# the shutdown notification queues and registration functions (ntoskrnl.exe) and the shutdown IRP handler of Storport's adapter object (storport.sys). Microsoft's instruction listing
+# is not kept. The ndis and storport lists are copied from the console output of the first run of the query (its file was overwritten by the second run, ntoskrnl alone; the
+# telemetry class of ndis.sys, `AzTelemetry::MiniportHaltTelemetry`, is left out).
+# ---- ndis.sys
+00000001`c00ff1c0 ndis!PowerShutdownMiniport = <no type information>
+00000001`c017a2d8 ndis!ndisMShutdownMiniport (long __cdecl __based(PAGENPNP) ndisMShutdownMiniport(struct _NDIS_MINIPORT_BLOCK *))
+00000001`c009ba60 ndis!NdisMDeregisterAdapterShutdownHandler (NdisMDeregisterAdapterShutdownHandler)
+00000001`c009c0d0 ndis!NdisMRegisterAdapterShutdownHandler (NdisMRegisterAdapterShutdownHandler)
+00000001`c00a3524 ndis!ndisMInvokeShutdown (void __cdecl ndisMInvokeShutdown(struct _NDIS_MINIPORT_BLOCK *,enum _NDIS_SHUTDOWN_ACTION))
+00000001`c00ff320 ndis!PowerHibernateOrShutdown = <no type information>
+00000001`c016f910 ndis!ndisMInvokeHalt (void __cdecl ndisMInvokeHalt(struct _NDIS_MINIPORT_BLOCK *,enum _NDIS_HALT_ACTION))
+00000001`c0183dc0 ndis!ndisMCommonHaltMiniport (void __cdecl ndisMCommonHaltMiniport(struct _NDIS_MINIPORT_BLOCK *,unsigned long))
+00000001`c00fec50 ndis!PowerHaltMiniport = <no type information>
+00000001`c0096b50 ndis!ndisMHaltMiniport (void __cdecl ndisMHaltMiniport(struct _NDIS_MINIPORT_BLOCK *))
+00000001`c0183c00 ndis!ndisPmHaltMiniport (void __cdecl __based(PAGENPNP) ndisPmHaltMiniport(struct _NDIS_MINIPORT_BLOCK *))
+# ---- storport.sys
+00000001`c006a970 storport!StorpShutdownRegistryWatch (StorpShutdownRegistryWatch)
+00000001`c0066a70 storport!RaDriverShutdownIrp (RaDriverShutdownIrp)
+00000001`c00e7ae0 storport!NvmeNamespaceShutdownIrp (NvmeNamespaceShutdownIrp)
+# ---- ntoskrnl.exe
+00000001`406e1d40 ntoskrnl!IoRegisterLastChanceShutdownNotification (IoRegisterLastChanceShutdownNotification)
+00000001`405e8000 ntoskrnl!DifIoRegisterShutdownNotificationWrapper (DifIoRegisterShutdownNotificationWrapper)
+00000001`40b4d7d0 ntoskrnl!VerifierIoRegisterLastChanceShutdownNotification (VerifierIoRegisterLastChanceShutdownNotification)
+00000001`405e8f10 ntoskrnl!DifIoUnregisterShutdownNotificationWrapper (DifIoUnregisterShutdownNotificationWrapper)
+00000001`40ffcbb0 ntoskrnl!pXdvIoRegisterLastChanceShutdownNotification = <no type information>
+00000001`40b4d830 ntoskrnl!VerifierIoRegisterShutdownNotification (VerifierIoRegisterShutdownNotification)
+00000001`40f07670 ntoskrnl!PopShutdownNotificationCallbackList = <no type information>
+00000001`40f07680 ntoskrnl!PopShutdownNotificationCallbackLock = <no type information>
+00000001`40ffcbc0 ntoskrnl!pXdvIoRegisterShutdownNotification = <no type information>
+00000001`40b2c640 ntoskrnl!IoUnregisterShutdownNotification (IoUnregisterShutdownNotification)
+00000001`400210d8 ntoskrnl!KERNEL_AUDIT_API_IOREGISTERSHUTDOWNNOTIFICATION = <no type information>
+00000001`406e1dc0 ntoskrnl!IoRegisterShutdownNotification (IoRegisterShutdownNotification)
+00000001`40ffcc50 ntoskrnl!pXdvIoUnregisterShutdownNotification = <no type information>
+00000001`40020508 ntoskrnl!KERNEL_AUDIT_API_IOREGISTERLASTCHANCESHUTDOWNNOTIFICATION = <no type information>
+00000001`40b4dac0 ntoskrnl!VerifierIoUnregisterShutdownNotification (VerifierIoUnregisterShutdownNotification)
+00000001`40f8b440 ntoskrnl!IopNotifyShutdownQueueHead = <no type information>
+00000001`406e2794 ntoskrnl!IopNotifyAlreadyRegisteredFileSystems (IopNotifyAlreadyRegisteredFileSystems)
+00000001`40f8b470 ntoskrnl!IopNotifyLastChanceShutdownQueueHead = <no type information>
+00000001`40b11a3c ntoskrnl!IoShutdownSystem (IoShutdownSystem)
+00000001`40b11cc0 ntoskrnl!IopShutdownBaseFileSystems (IopShutdownBaseFileSystems)
+00000001`406e1d40 ntoskrnl!IoRegisterLastChanceShutdownNotification (IoRegisterLastChanceShutdownNotification)
+00000001`406e1dc0 ntoskrnl!IoRegisterShutdownNotification (IoRegisterShutdownNotification)
+00000001`c006a970 storport!StorpShutdownRegistryWatch (StorpShutdownRegistryWatch)
+00000001`c0066a70 storport!RaDriverShutdownIrp (RaDriverShutdownIrp)
+00000001`c00e7ae0 storport!NvmeNamespaceShutdownIrp (NvmeNamespaceShutdownIrp)

@@ -1,0 +1,32 @@
+# Follow-up of Phase 5 part C (2026-12-17, design 31.9): the host tests of the committed tree on the Linux side of the lab box (gcc 11.4, -O0 / -O2, plain and ASan + UBSan = 4 builds each; a clean PATH).
+# The driver sources of the lab sink and the shutdown rule are not part of these tests (the pure functions are); the tests show that the pure functions did not change.
+== run_engine_shutdown_test
+run_engine_shutdown_test: gcc -O0 
+wrb_engine_shutdown_test: 12000021 checks, 0 failed
+run_engine_shutdown_test: gcc -O0 sanitizers
+wrb_engine_shutdown_test: 12000021 checks, 0 failed
+run_engine_shutdown_test: gcc -O2 
+wrb_engine_shutdown_test: 12000021 checks, 0 failed
+run_engine_shutdown_test: gcc -O2 sanitizers
+wrb_engine_shutdown_test: 12000021 checks, 0 failed
+== run_wsk_slot_test
+run_wsk_slot_test: gcc -O0 
+wrb_wsk_slot_test: 3960978 checks, 0 failed
+run_wsk_slot_test: gcc -O0 sanitizers
+wrb_wsk_slot_test: 3960978 checks, 0 failed
+run_wsk_slot_test: gcc -O2 
+wrb_wsk_slot_test: 3960978 checks, 0 failed
+run_wsk_slot_test: gcc -O2 sanitizers
+wrb_wsk_slot_test: 3960978 checks, 0 failed
+== run_entropy_test
+run_entropy_test: gcc -O0 
+wrb_entropy_test: 737627 checks, 0 failed
+run_entropy_test: gcc -O0 sanitizers
+wrb_entropy_test: 737627 checks, 0 failed
+run_entropy_test: gcc -O2 
+wrb_entropy_test: 737627 checks, 0 failed
+run_entropy_test: gcc -O2 sanitizers
+wrb_entropy_test: 737627 checks, 0 failed
+== check-driver-sources
+check-driver-sources: clean
+gcc (Ubuntu 11.4.0-1ubuntu1~22.04.5) 11.4.0
