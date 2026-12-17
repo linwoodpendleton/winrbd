@@ -18,7 +18,8 @@
  *     dump mode, which is refused before anything is touched [nc-storport-hw_find_adapter]
  *   HwInitialize: runs at DIRQL [nc-storport-hw_initialize]: one interlocked store inside WrbEngineSetPortReady
  *   HwAdapterControl: ScsiStopAdapter / ScsiRestartAdapter run at DIRQL with the InterruptLock held [nc-storport-hw_adapter_control]: one interlocked
- *     store inside WrbEngineSetPaused; ScsiQuerySupportedControlTypes at PASSIVE_LEVEL
+ *     store inside WrbEngineSetPaused (a restart: two more, the shutdown count and the engine's shutdown mark); lab builds only: one log line, see the call;
+ *     ScsiQuerySupportedControlTypes at PASSIVE_LEVEL
  *   HwResetBus (DISPATCH_LEVEL, StartIo lock held) and HwStartIo (<= DISPATCH_LEVEL, no lock held for a virtual miniport): the engine calls of
  *     wrb_engine.h, which only take per-context spin locks, pop and push interlocked lists and set an event (KeSetEvent with Wait FALSE)
  *   HwFreeAdapterResources: PASSIVE_LEVEL [nc-storport-hw_free_adapter_resources]: WrbEngineDestroy, which waits for its thread
@@ -251,6 +252,16 @@ _Use_decl_annotations_ VOID WrbHwFreeAdapterResources(PVOID DeviceExtension)
 	}
 }
 
+#ifdef WRB_LAB_SERIAL_LOG
+static ULONG WrbDiagWall(VOID) /* the system clock as milliseconds of the UTC day: the lines can be put next to an ETW trace of the same guest */
+{
+	LARGE_INTEGER T;
+
+	KeQuerySystemTime(&T);
+	return (ULONG)(((ULONGLONG)T.QuadPart / 10000ull) % 86400000ull);
+}
+#endif
+
 static VOID WrbSupportedControlTypes(PSCSI_SUPPORTED_CONTROL_TYPE_LIST List)
 {
 	ULONG i;
@@ -279,9 +290,20 @@ _Use_decl_annotations_ SCSI_ADAPTER_CONTROL_STATUS WrbHwAdapterControl(PVOID Dev
 		return ScsiAdapterControlSuccess;
 	case ScsiStopAdapter:
 	case ScsiRestartAdapter:
+#ifdef WRB_LAB_SERIAL_LOG
+		/* LAB BUILDS ONLY, and the one place that does what the rule below forbids: it logs at DIRQL with the InterruptLock held (the lab serial sink takes no lock above
+		 * DISPATCH_LEVEL and may wait on the port for a few ms; a line of another CPU can be interleaved with it). The time stamps of the line are taken before the
+		 * write, so the shutdown timing (seconds) is not affected; design 31.2.1 says so and results/README.md notes that the runs had it. No release build has it. */
+		WRB_LOG_INFO("diag: %s, utc ms of day %lu\n", ControlType == ScsiStopAdapter ? "HwAdapterControl ScsiStopAdapter" : "HwAdapterControl ScsiRestartAdapter", WrbDiagWall());
+#endif
 		/* Both run at DIRQL with the InterruptLock held (Microsoft: HW_ADAPTER_CONTROL): nothing but an interlocked store is possible. The engine
-		 * thread notices the flag at its next pass, admits no new request while it is set, and resumes on the restart (design 3.6). */
+		 * thread notices the flag at its next pass, admits no new request while it is set, and resumes on the restart (design 3.6). A restart also takes the
+		 * shutdown marks back (WrbEngineSetPaused FALSE clears the engine's, this the count of shutdown functions): a stop that is not followed by the end of the
+		 * system must not leave every later request on the 5 s limit of design 31.2.4. */
 		if (Ext->Engine != NULL) {
+			if (ControlType == ScsiRestartAdapter) {
+				(VOID)InterlockedExchange(&Ext->ShutdownSrbs, 0);
+			}
 			WrbEngineSetPaused(Ext->Engine, (BOOLEAN)(ControlType == ScsiStopAdapter));
 		}
 		return ScsiAdapterControlSuccess;
@@ -320,6 +342,9 @@ static UCHAR WrbPnpFunction(PVOID Srb)
 		Action = SrbPnp->PnPAction;
 	}
 
+#ifdef WRB_LAB_SERIAL_LOG
+	WRB_LOG_INFO("diag: pnp action %lu flags 0x%lx, utc ms of day %lu\n", (ULONG)Action, (ULONG)Flags, WrbDiagWall());
+#endif
 	if (Action == StorQueryCapabilities && !(Flags & SRB_PNP_FLAGS_ADAPTER_REQUEST) &&
 	    SrbGetDataTransferLength(Srb) >= sizeof(STOR_DEVICE_CAPABILITIES_EX) && SrbGetDataBuffer(Srb) != NULL) {
 		/* The buffer may be unmapped (NULL) when Storport is short of memory (design 3.3 P3): then the request is refused, not dereferenced. */
@@ -442,12 +467,62 @@ static BOOLEAN WrbHoldSrb(PWRB_EXTENSION Ext, PVOID Srb)
 }
 #endif
 
+#ifdef WRB_LAB_SERIAL_LOG
+/* LAB BUILDS ONLY (design 31.1, the shutdown hang): one log line for every SRB that is not a plain read or write, and for every SRB after the first shutdown
+ * function, up to a cap, so that the log says which requests are still in flight when the network goes. No key, no data. */
+static volatile LONG WrbDiagAfterShutdown;
+static volatile LONG WrbDiagLines;
+static volatile LONG WrbDiagRwLines;
+static volatile LONG WrbDiagRareLines;
+static VOID WrbDiagNoteSrb(PVOID Srb)
+{
+	UCHAR Fn = (UCHAR)SrbGetSrbFunction(Srb);
+	UCHAR Op = 0;
+	BOOLEAN Rw = FALSE;
+	LONG N;
+
+	if (Fn == SRB_FUNCTION_EXECUTE_SCSI) {
+		const UCHAR *Cdb = (const UCHAR *)SrbGetCdb(Srb);
+		if (Cdb != NULL) {
+			Op = Cdb[0];
+			Rw = (Op == 0x08 || Op == 0x0A || Op == 0x28 || Op == 0x2A || Op == 0x88 || Op == 0x8A || Op == 0xA8 || Op == 0xAA);
+		}
+	} else if (Fn == SRB_FUNCTION_SHUTDOWN) {
+		(VOID)InterlockedExchange(&WrbDiagAfterShutdown, 1);
+	}
+	if (Rw && InterlockedCompareExchange(&WrbDiagAfterShutdown, 0, 0) == 0) {
+		return;
+	}
+	if (Rw) {
+		N = InterlockedIncrement(&WrbDiagRwLines);
+		if (N > 3000) {
+			return;
+		}
+	} else if (Fn == SRB_FUNCTION_SHUTDOWN || Fn == SRB_FUNCTION_PNP || Op == 0x35 || Op == 0x1B || Fn == 0x24) {
+		/* the rare ones that matter at the end of a shutdown: their own count, so that the flood of flushes and unmaps of a busy disk cannot use up the cap before the shutdown */
+		N = InterlockedIncrement(&WrbDiagRareLines);
+		if (N > 1000) {
+			return;
+		}
+	} else {
+		N = InterlockedIncrement(&WrbDiagLines);
+		if (N > 800) {
+			return;
+		}
+	}
+	WRB_LOG_INFO("diag: srb function 0x%02x cdb 0x%02x%s, utc ms of day %lu\n", (ULONG)Fn, (ULONG)Op, Rw ? " (rw, after the shutdown function)" : "", WrbDiagWall());
+}
+#endif
+
 _Use_decl_annotations_ BOOLEAN WrbHwStartIo(PVOID DeviceExtension, PVOID Srb)
 {
 	PWRB_EXTENSION Ext = (PWRB_EXTENSION)DeviceExtension;
 	UCHAR SrbStatus = SRB_STATUS_INVALID_REQUEST;
 	BOOLEAN Pending = FALSE;
 
+#ifdef WRB_LAB_SERIAL_LOG
+	WrbDiagNoteSrb(Srb);
+#endif
 	switch (SrbGetSrbFunction(Srb)) {
 	case SRB_FUNCTION_EXECUTE_SCSI:
 		if (SrbGetPathId(Srb) != WRB_BUS || SrbGetTargetId(Srb) != WRB_TARGET || SrbGetLun(Srb) != WRB_LUN) {
@@ -493,6 +568,11 @@ _Use_decl_annotations_ BOOLEAN WrbHwStartIo(PVOID DeviceExtension, PVOID Srb)
 
 	case SRB_FUNCTION_FLUSH:
 	case SRB_FUNCTION_SHUTDOWN:
+		/* The first shutdown function of a system shutdown or restart is the disk's (the file systems flush behind it); the second is the adapter's own, after which NDIS may
+		 * quiesce the NIC at any moment (design 31.2): from then on a request waits at most WRB_ENG_SHUTDOWN_IO_MS, not the whole IoTimeoutMs. */
+		if (SrbGetSrbFunction(Srb) == SRB_FUNCTION_SHUTDOWN && InterlockedIncrement(&Ext->ShutdownSrbs) >= 2 && Ext->Engine != NULL) {
+			WrbEngineNoteShutdown(Ext->Engine);
+		}
 		/* A write that completed is durable (7.4), so there is nothing to flush; what Windows may still rely on is the barrier: this completes
 		 * when every write accepted before it has completed (WR_IO_FLUSH, review finding F12). */
 		SrbStatus = WrbAdapterBarrier(Ext, Srb, &Pending);

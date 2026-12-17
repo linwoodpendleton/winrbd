@@ -19,6 +19,7 @@ struct WRB_BOOTEXP; /* lab builds only (wrb_bootexp.h) */
 typedef struct WRB_EXTENSION {
 	WRB_ENGINE *Engine; /* NULL = no configuration, or it failed: the adapter exists and shows no disk */
 	NTSTATUS AttachStatus;
+	volatile LONG ShutdownSrbs; /* SRB_FUNCTION_SHUTDOWN seen so far: the first is the disk's, the second is the adapter's own (design 31.2) */
 	struct WRB_BOOTEXP *Exp; /* lab builds only (WRB_BOOT_EXPERIMENT): a local disk instead of the engine; NULL in every other build */
 #ifdef WRB_BOOT_EXPERIMENT
 	/* attach mode 2 (wrb_attachexp.h): the SRBs of the LUN scan that arrive before the image is open are held here and answered when it is */

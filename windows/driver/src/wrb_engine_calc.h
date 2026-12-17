@@ -41,6 +41,20 @@ FORCEINLINE ULONG WrbEngCalcTotalMs(_In_ ULONG IoTimeoutMs, _In_ ULONG SrbSec)
 	return (Clamp < (ULONGLONG)IoTimeoutMs) ? (ULONG)Clamp : IoTimeoutMs;
 }
 
+/* After the adapter's own shutdown function (the second SRB_FUNCTION_SHUTDOWN: design 31.2) the NIC may be quiesced by NDIS at any moment, and a request that is queued
+ * from then on can wait for an answer that will never come: it would hold the shutdown for the whole IoTimeoutMs (45 s). Such a request lives at most this long. */
+#define WRB_ENG_SHUTDOWN_IO_MS 5000u
+
+/* The lifetime of a request that StartIo saw at QueuedMs, given its ordinary lifetime `Total`, and ShutdownAtMs, the clock reading at which the adapter's shutdown
+ * function was seen (0 = not seen): the ordinary one for a request that was queued before it, at most WRB_ENG_SHUTDOWN_IO_MS for one queued at or after it. Never 0 for a non-zero Total. */
+FORCEINLINE ULONG WrbEngCalcShutdownTotalMs(_In_ ULONG Total, _In_ ULONGLONG QueuedMs, _In_ ULONGLONG ShutdownAtMs)
+{
+	if (ShutdownAtMs == 0ull || QueuedMs < ShutdownAtMs) {
+		return Total;
+	}
+	return (Total < WRB_ENG_SHUTDOWN_IO_MS) ? Total : WRB_ENG_SHUTDOWN_IO_MS;
+}
+
 /*
  * The flush barrier of design 7.4: a SYNCHRONIZE CACHE, flush or shutdown completes when every write ACCEPTED before it (the order StartIo saw them in) has
  * completed. The core's FLUSH waits for the writes submitted before it, so the engine must not submit a FLUSH while an earlier request of the same drain is

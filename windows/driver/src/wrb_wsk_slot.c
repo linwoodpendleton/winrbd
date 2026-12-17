@@ -172,16 +172,18 @@ int WrbBindUse(const WRB_BIND_POLICY *p)
 	return p->Have != 0u;
 }
 
-WRB_BIND_CLASS WrbBindClassify(uint32_t state_before, uint8_t err_set_before, int32_t err_before, int32_t ntstatus)
+int WrbBindIsAddressStatus(int32_t ntstatus)
+{
+	return ntstatus == WRB_NTS_INVALID_ADDRESS_COMPONENT;
+}
+
+WRB_BIND_CLASS WrbBindClassify(int32_t ntstatus)
 {
 	if (nts_ok(ntstatus)) {
 		return WRB_BC_OK;
 	}
-	if (state_before == WRB_SS_CONNECTING) {
+	if (WrbBindIsAddressStatus(ntstatus)) {
 		return WRB_BC_FAIL;
-	}
-	if (state_before == WRB_SS_CLOSING && err_set_before != 0u && err_before == WRB_ERR_ETIMEDOUT) {
-		return WRB_BC_FAIL; /* the slot's own connect deadline passed and cancelled the connect: the address did not answer */
 	}
 	return WRB_BC_IGNORE;
 }

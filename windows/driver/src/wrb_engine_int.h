@@ -74,6 +74,7 @@ struct WRB_ENGINE {
 	volatile LONG Accepting;     /* WrbEngineQueueIo takes work */
 	volatile LONG QueueBusy;     /* callers inside WrbEngineQueueIo: Destroy waits for it to reach 0 */
 	volatile LONG Paused;        /* ScsiStopAdapter .. ScsiRestartAdapter */
+	volatile LONG64 ShutdownAtMs; /* the clock reading (ms) at which the adapter's shutdown function was seen, 0 = not seen (design 31.2) */
 	volatile LONG PortReady;     /* HwInitialize has run (3.3 P1) */
 	PKTHREAD ThreadObj;          /* referenced thread object (joined in Destroy); NULL if not started */
 

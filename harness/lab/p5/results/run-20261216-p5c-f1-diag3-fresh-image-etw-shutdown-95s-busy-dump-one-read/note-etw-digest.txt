@@ -1,0 +1,60 @@
+ETW trace of the run, decoded in the tool guest (s-etw-read.sh): 11389 events, first 01:47:33.285, last 01:53:18.779 (UTC)
+the driver's first SRB_FUNCTION_SHUTDOWN of this run is at 6799647 ms (UTC ms of day, 01:53:19.647) and its second and third at 6800488 / 6800534: the trace ends BEFORE them (its disk is shut down first)
+count by provider and event id (top 30):
+  8018  Kernel-Power 557
+   670  Kernel-Power 312
+   536  Kernel-Power 317
+   269  Kernel-Power 309
+   239  Kernel-Power 330
+   239  Kernel-Power 331
+   205  Kernel-PnP 503
+   203  Kernel-PnP 500
+   160  Kernel-PnP 702
+   160  Kernel-PnP 703
+   124  Kernel-PnP 501
+   124  Kernel-PnP 502
+    82  Kernel-PnP 700
+    82  Kernel-PnP 701
+    48  Kernel-Power 550
+    35  Kernel-Power 333
+    15  Kernel-Power 93
+    12  Kernel-Power 549
+    12  Kernel-Power 541
+    11  Kernel-Power 75
+    11  Kernel-Power 76
+     9  Kernel-Power 181
+     8  Kernel-Power 182
+     7  Kernel-Power 146
+     7  Kernel-Power 112
+     7  Kernel-Power 147
+     6  TCPIP 1202
+     6  Kernel-Power 94
+     5  Kernel-PnP 1190
+     5  Kernel-PnP 1191
+NDIS events in the trace: 0; TCPIP events: 17
+last 25 events:
+ ev 6797577 01:53:17.577 Kernel-Power 557 L4 | A driver is attempting to update the system timer resolution to a value of 0x2710.
+ ev 6797747 01:53:17.747 Kernel-Power 557 L4 | A driver is attempting to update the system timer resolution to a value of 0x2710.
+ ev 6797765 01:53:17.764 Kernel-Power 557 L4 | A driver is attempting to update the system timer resolution to a value of 0x3A98.
+ ev 6797898 01:53:17.898 Kernel-Power 557 L4 | A driver is attempting to update the system timer resolution to a value of 0x3A98.
+ ev 6797990 01:53:17.989 Kernel-Power 557 L4 | A driver is attempting to update the system timer resolution to a value of 0x3A98.
+ ev 6797998 01:53:17.997 Kernel-Power 557 L4 | A driver is attempting to update the system timer resolution to a value of 0x2710.
+ ev 6798016 01:53:18.015 Kernel-Power 557 L4 | A driver is attempting to update the system timer resolution to a value of 0x2710.
+ ev 6798076 01:53:18.075 Kernel-Power 557 L4 | A driver is attempting to update the system timer resolution to a value of 0x2710.
+ ev 6798094 01:53:18.093 Kernel-Power 557 L4 | A driver is attempting to update the system timer resolution to a value of 0x3A98.
+ ev 6798161 01:53:18.160 Kernel-Power 557 L4 | A driver is attempting to update the system timer resolution to a value of 0x2710.
+ ev 6798179 01:53:18.178 Kernel-Power 557 L4 | A driver is attempting to update the system timer resolution to a value of 0x2710.
+ ev 6798196 01:53:18.196 Kernel-Power 557 L4 | A driver is attempting to update the system timer resolution to a value of 0x2710.
+ ev 6798270 01:53:18.269 Kernel-Power 557 L4 | A driver is attempting to update the system timer resolution to a value of 0x3A98.
+ ev 6798345 01:53:18.345 Kernel-Power 557 L4 | A driver is attempting to update the system timer resolution to a value of 0x1388.
+ ev 6798451 01:53:18.451 Kernel-Power 557 L4 | A driver is attempting to update the system timer resolution to a value of 0x3A98.
+ ev 6798480 01:53:18.479 Kernel-Power 557 L4 | A driver is attempting to update the system timer resolution to a value of 0x2710.
+ ev 6798562 01:53:18.562 Kernel-Power 557 L4 | A driver is attempting to update the system timer resolution to a value of 0x2710.
+ ev 6798581 01:53:18.580 Kernel-Power 557 L4 | A driver is attempting to update the system timer resolution to a value of 0x3A98.
+ ev 6798680 01:53:18.679 Kernel-Power 557 L4 | A driver is attempting to update the system timer resolution to a value of 0x2710.
+ ev 6798718 01:53:18.718 Kernel-Power 557 L4 | A driver is attempting to update the system timer resolution to a value of 0x2710.
+ ev 6798739 01:53:18.739 Kernel-Power 557 L4 | A driver is attempting to update the system timer resolution to a value of 0x2710.
+ ev 6798748 01:53:18.748 Kernel-Power 56 L4 |
+ ev 6798749 01:53:18.748 Kernel-Power 48 L4 |
+ ev 6798770 01:53:18.769 Kernel-Power 557 L4 | A driver is attempting to update the system timer resolution to a value of 0x3A98.
+ ev 6798780 01:53:18.779 Kernel-Power 557 L4 | A driver is attempting to update the system timer resolution to a value of 0x1388.

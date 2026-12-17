@@ -977,16 +977,58 @@ static void test_bind_policy(void)
 	CHECK(WrbBindNoteConnect(&p, 1, 0, late) == 0);
 	CHECK(WrbBindNoteConnect(&p, 1, 0, late) == 1);
 
-	/* what a completion says: success is OK in every state; a failure while connecting, or after the slot's own timeout, is a failure; our own cancel is not */
-	CHECK(WrbBindClassify(WRB_SS_CONNECTING, 0u, 0, 0) == WRB_BC_OK);
-	CHECK(WrbBindClassify(WRB_SS_QUARANTINED, 1u, WRB_ERR_EIO, 0) == WRB_BC_OK);
-	CHECK(WrbBindClassify(WRB_SS_CLOSING, 1u, 0, 0) == WRB_BC_OK);
-	CHECK(WrbBindClassify(WRB_SS_CONNECTING, 0u, 0, WRB_NTS_CONNECTION_REFUSED) == WRB_BC_FAIL);
-	CHECK(WrbBindClassify(WRB_SS_CONNECTING, 0u, 0, WRB_NTS_TIMEOUT) == WRB_BC_FAIL);
-	CHECK(WrbBindClassify(WRB_SS_CLOSING, 1u, WRB_ERR_ETIMEDOUT, ((int32_t)0xC0000120)) == WRB_BC_FAIL);
-	CHECK(WrbBindClassify(WRB_SS_CLOSING, 1u, WRB_ERR_ECONNABORTED, ((int32_t)0xC0000120)) == WRB_BC_IGNORE);
-	CHECK(WrbBindClassify(WRB_SS_CLOSING, 0u, 0, ((int32_t)0xC0000120)) == WRB_BC_IGNORE);
-	CHECK(WrbBindClassify(WRB_SS_QUARANTINED, 1u, WRB_ERR_ETIMEDOUT, ((int32_t)0xC0000120)) == WRB_BC_IGNORE);
+	/* what a completion says: success is OK; only the stack's refusal of the local address is a failure that counts; every other failure is ignored */
+	CHECK(WrbBindClassify(0) == WRB_BC_OK);
+	CHECK(WrbBindClassify(WRB_NTS_INVALID_ADDRESS_COMPONENT) == WRB_BC_FAIL);
+	CHECK(WrbBindIsAddressStatus(WRB_NTS_INVALID_ADDRESS_COMPONENT) && WRB_NTS_INVALID_ADDRESS_COMPONENT == (int32_t)0xC0000207);
+	CHECK(WrbBindClassify(WRB_NTS_CONNECTION_REFUSED) == WRB_BC_IGNORE);
+	CHECK(WrbBindClassify(WRB_NTS_TIMEOUT) == WRB_BC_IGNORE);
+	CHECK(WrbBindClassify(WRB_NTS_IO_TIMEOUT) == WRB_BC_IGNORE);
+	CHECK(WrbBindClassify(WRB_NTS_NETWORK_UNREACHABLE) == WRB_BC_IGNORE);
+	CHECK(WrbBindClassify(WRB_NTS_HOST_UNREACHABLE) == WRB_BC_IGNORE);
+	CHECK(WrbBindClassify(WRB_NTS_CANCELLED) == WRB_BC_IGNORE);
+	CHECK(WrbBindClassify(WRB_NTS_CONNECTION_RESET) == WRB_BC_IGNORE);
+	CHECK(WrbBindClassify(WRB_NTS_CONNECTION_ABORTED) == WRB_BC_IGNORE);
+	CHECK(WrbBindClassify(WRB_NTS_INSUFFICIENT_RESOURCES) == WRB_BC_IGNORE);
+	CHECK(WrbBindClassify((int32_t)0xC0000141) == WRB_BC_IGNORE); /* STATUS_INVALID_ADDRESS: a bad address handle */
+	CHECK(WrbBindClassify((int32_t)0xC0000208) == WRB_BC_IGNORE); /* STATUS_INVALID_ADDRESS_WILDCARD */
+	CHECK(WrbBindClassify((int32_t)0xC000020A) == WRB_BC_IGNORE); /* STATUS_ADDRESS_ALREADY_EXISTS */
+	CHECK(WrbBindClassify((int32_t)0xC000020B) == WRB_BC_IGNORE); /* STATUS_ADDRESS_CLOSED */
+	CHECK(WrbBindClassify((int32_t)0xC0000239) == WRB_BC_IGNORE); /* STATUS_ADDRESS_NOT_ASSOCIATED */
+	{
+		/* the two boots of owner decision 2 of 2026-12-16, as the shim drives the policy (classify, then note only what is not ignored):
+		 * (a) a monitor that is dead for ever: refusals, time-outs and unreachables from 3 s on never give the address up; (b) the image's address is wrong:
+		 * the stack refuses the local address every time, and the fallback fires with the third failure after the grace. */
+		static const int32_t dead[] = { WRB_NTS_CONNECTION_REFUSED, WRB_NTS_TIMEOUT, WRB_NTS_HOST_UNREACHABLE, WRB_NTS_NETWORK_UNREACHABLE, WRB_NTS_IO_TIMEOUT };
+		uint64_t t;
+		int fired = 0, n = 0;
+		uint64_t fired_at = 0;
+
+		WrbBindInit(&p, 1, 3000u);
+		for (t = 3000u; t < 3600000u; t += 700u, n++) {         /* an hour of a dead monitor */
+			WRB_BIND_CLASS c = WrbBindClassify(dead[n % 5]);
+			if (c != WRB_BC_IGNORE && WrbBindNoteConnect(&p, 1, c == WRB_BC_OK, t) == 1) {
+				fired = 1;
+			}
+		}
+		CHECK(!fired && WrbBindUse(&p) && !p.FellBack && p.Fails == 0u);
+		/* (b) the image's address is wrong: the stack refuses the local address every time */
+		WrbBindInit(&p, 1, 3000u);
+		fired = 0;
+		for (t = 3000u; t < 120000u && !fired; t += 900u) {
+			WRB_BIND_CLASS c = WrbBindClassify(WRB_NTS_INVALID_ADDRESS_COMPONENT);
+			if (c != WRB_BC_IGNORE && WrbBindNoteConnect(&p, 1, c == WRB_BC_OK, t) == 1) {
+				fired = 1;
+				fired_at = t;
+			}
+		}
+		CHECK(fired && fired_at >= 3000u + WRB_BIND_GRACE_MS && fired_at <= 3000u + WRB_BIND_GRACE_MS + 3u * 900u && !WrbBindUse(&p));
+		/* a refusal between two address failures neither counts nor resets: two, a refusal, one more is the third */
+		WrbBindInit(&p, 1, t0);
+		CHECK(WrbBindNoteConnect(&p, 1, 0, late) == 0 && WrbBindNoteConnect(&p, 1, 0, late) == 0);
+		CHECK(WrbBindClassify(WRB_NTS_CONNECTION_REFUSED) == WRB_BC_IGNORE && p.Fails == 2u);
+		CHECK(WrbBindNoteConnect(&p, 1, 0, late) == 1);
+	}
 
 	/* the counter saturates instead of wrapping (it cannot get there, but the arithmetic must not depend on it) */
 	WrbBindInit(&p, 1, t0);

@@ -1,0 +1,2029 @@
+[2J[01;01H[=3h[2J[01;01H
+>>Start PXE over IPv4.
+  Station IP address is 10.0.2.15
+
+  Server IP address is 10.0.2.2
+  NBP filename is ipxe.efi
+  NBP filesize is 1442304 Bytes
+ Downloading NBP file...
+
+  NBP file downloaded successfully.
+BdsDxe: loading Boot0001 "UEFI PXEv4 (MAC:525400771197)" from PciRoot(0x0)/Pci(0x3,0x0)/MAC(525400771197,0x1)/IPv4(0.0.0.0,0x0,DHCP,0.0.0.0,0.0.0.0,0.0.0.0)
+BdsDxe: starting Boot0001 "UEFI PXEv4 (MAC:525400771197)" from PciRoot(0x0)/Pci(0x3,0x0)/MAC(525400771197,0x1)/IPv4(0.0.0.0,0x0,DHCP,0.0.0.0,0.0.0.0,0.0.0.0)
+iPXE initialising devices...
+autoexec.ipxe... ok
+
+
+
+[1m[37m[40miPXE 2.0.0+[0m[37m[40m -- Open Source Network Boot Firmware -- [0m[36m[40mhttps://ipxe.org[0m[37m[40m
+Features: DNS HTTP HTTPS iSCSI TFTP VLAN SRP AoE EFI Menu
+WRRUN-BEGIN row=E-B
+Waiting for link-up on net1... ok
+WRRUN-NET-OK
+WRRUN-SAN-START sanboot
+Registered SAN device 0x80
+Booting from SAN device 0x80
+rbd: counters: 690 ops done, 0 resent, 20 failed, 0 resets, 0 reopens, 0 stall closes; heap block 2048 KiB
+rbd: counters: 1922 ops done, 0 resent, 20 failed, 0 resets, 0 reopens, 0 stall closes; heap block 2048 KiB
+rbd: counters: 2858 ops done, 0 resent, 20 failed, 6 resets, 0 reopens, 0 stall closes; heap block 2048 KiB
+[2911 ms] winrbd: DriverEntry
+[2915 ms] winrbd: HwFindAdapter: start, irql 0
+[2918 ms] winrbd: handoff: rBFT read, 232 bytes, flags 0x06, 1 monitors, secret in table 1, nic family 4
+[2920 ms] winrbd: HwFindAdapter: configuration from the rBFT table, attach wait 60000 ms, open timeout 240000 ms
+[2936 ms] winrbd: engine state 0 -> 1, core status 0 (WR_OK)
+[2939 ms] winrbd: engine thread: priority 8 -> 16
+[2942 ms] winrbd: WSK: provider captured
+[2942 ms] winrbd: WSK: connect 1 finished, status 0xc0000207
+[2945 ms] winrbd core: msgr2 connection closed by the transport mod=3 conn=65537 st=-24 a=1 5
+[2950 ms] winrbd core: monitor session ended, hunting mod=5 conn=0 st=-24 a=fa 1
+[2953 ms] winrbd: event: cluster unreachable, core status -102 (WR_E_MON_UNREACHABLE)
+[2956 ms] winrbd: stats io: state 1 acquired 0 poolempty 0 backpressure 0 orphaned 0 completed 0 refused 0 free 256 of 256
+[2959 ms] winrbd: stats bounce: small 0 of 128 (high 0), large 0 of 8 (high 0), acquired 0, empty 0
+[2962 ms] winrbd: stats core: conns 0 (high 1), handshakes 0 (high 1), arena used 1484112, bulk used 18880512, secure 0, crc 0, secure failures 0
+[2962 ms] winrbd: stats random: reserve 2044 bytes (lowest 2044), taken 4, answered from CNG while the reserve was short 0, refills 8, cng failures 0
+[3200 ms] winrbd core: msgr2 connection closed by the transport mod=3 conn=131073 st=-24 a=1 5
+[3203 ms] winrbd core: monitor session ended, hunting mod=5 conn=0 st=-24 a=1e3 1
+[3206 ms] winrbd: event: cluster unreachable, core status -102 (WR_E_MON_UNREACHABLE)
+[3688 ms] winrbd core: msgr2 connection closed by the transport mod=3 conn=196609 st=-24 a=1 5
+[3691 ms] winrbd core: monitor session ended, hunting mod=5 conn=0 st=-24 a=2f7 1
+[3695 ms] winrbd: event: cluster unreachable, core status -102 (WR_E_MON_UNREACHABLE)
+[4451 ms] winrbd core: msgr2 connection closed by the transport mod=3 conn=262145 st=-24 a=1 5
+[4454 ms] winrbd core: monitor session ended, hunting mod=5 conn=0 st=-24 a=3bc 1
+[4460 ms] winrbd: event: cluster unreachable, core status -102 (WR_E_MON_UNREACHABLE)
+[5411 ms] winrbd core: msgr2 connection closed by the transport mod=3 conn=327681 st=-24 a=1 5
+[5414 ms] winrbd core: monitor session ended, hunting mod=5 conn=0 st=-24 a=373 1
+[5417 ms] winrbd: event: cluster unreachable, core status -102 (WR_E_MON_UNREACHABLE)
+[6298 ms] winrbd core: msgr2 connection closed by the transport mod=3 conn=393217 st=-24 a=1 5
+[6301 ms] winrbd core: monitor session ended, hunting mod=5 conn=0 st=-24 a=3a6 1
+[6303 ms] winrbd: event: cluster unreachable, core status -102 (WR_E_MON_UNREACHABLE)
+[7236 ms] winrbd core: msgr2 connection closed by the transport mod=3 conn=458753 st=-24 a=1 5
+[7240 ms] winrbd core: monitor session ended, hunting mod=5 conn=0 st=-24 a=35f 1
+[7243 ms] winrbd: event: cluster unreachable, core status -102 (WR_E_MON_UNREACHABLE)
+[8104 ms] winrbd core: msgr2 connection closed by the transport mod=3 conn=524289 st=-24 a=1 5
+[8108 ms] winrbd core: monitor session ended, hunting mod=5 conn=0 st=-24 a=37f 1
+[8111 ms] winrbd: event: cluster unreachable, core status -102 (WR_E_MON_UNREACHABLE)
+[9007 ms] winrbd core: msgr2 connection closed by the transport mod=3 conn=589825 st=-24 a=1 5
+[9011 ms] winrbd core: monitor session ended, hunting mod=5 conn=0 st=-24 a=359 1
+[9014 ms] winrbd: event: cluster unreachable, core status -102 (WR_E_MON_UNREACHABLE)
+[9868 ms] winrbd core: msgr2 connection closed by the transport mod=3 conn=655361 st=-24 a=1 5
+[9871 ms] winrbd core: monitor session ended, hunting mod=5 conn=0 st=-24 a=3d0 1
+[9877 ms] winrbd: event: cluster unreachable, core status -102 (WR_E_MON_UNREACHABLE)
+[10849 ms] winrbd core: msgr2 connection closed by the transport mod=3 conn=720897 st=-24 a=1 5
+[10853 ms] winrbd core: monitor session ended, hunting mod=5 conn=0 st=-24 a=39f 1
+[10856 ms] winrbd: event: cluster unreachable, core status -102 (WR_E_MON_UNREACHABLE)
+[11783 ms] winrbd core: msgr2 connection closed by the transport mod=3 conn=786433 st=-24 a=1 5
+[11786 ms] winrbd core: monitor session ended, hunting mod=5 conn=0 st=-24 a=3c0 1
+[11788 ms] winrbd: event: cluster unreachable, core status -102 (WR_E_MON_UNREACHABLE)
+[12746 ms] winrbd core: msgr2 connection closed by the transport mod=3 conn=851969 st=-24 a=1 5
+[12749 ms] winrbd core: monitor session ended, hunting mod=5 conn=0 st=-24 a=3a0 1
+[12751 ms] winrbd: event: cluster unreachable, core status -102 (WR_E_MON_UNREACHABLE)
+[13679 ms] winrbd core: msgr2 connection closed by the transport mod=3 conn=917505 st=-24 a=1 5
+[13681 ms] winrbd core: monitor session ended, hunting mod=5 conn=0 st=-24 a=334 1
+[13684 ms] winrbd: event: cluster unreachable, core status -102 (WR_E_MON_UNREACHABLE)
+[13687 ms] winrbd: stats io: state 1 acquired 0 poolempty 0 backpressure 0 orphaned 0 completed 0 refused 0 free 256 of 256
+[13693 ms] winrbd: stats bounce: small 0 of 128 (high 0), large 0 of 8 (high 0), acquired 0, empty 0
+[13696 ms] winrbd: stats core: conns 0 (high 1), handshakes 0 (high 1), arena used 1484112, bulk used 18880512, secure 0, crc 0, secure failures 0
+[13700 ms] winrbd: stats random: reserve 1992 bytes (lowest 1992), taken 56, answered from CNG while the reserve was short 0, refills 8, cng failures 0
+[14509 ms] winrbd core: msgr2 connection closed by the transport mod=3 conn=983041 st=-24 a=1 5
+[14512 ms] winrbd core: monitor session ended, hunting mod=5 conn=0 st=-24 a=3cd 1
+[14515 ms] winrbd: event: cluster unreachable, core status -102 (WR_E_MON_UNREACHABLE)
+[15485 ms] winrbd core: msgr2 connection closed by the transport mod=3 conn=1048577 st=-24 a=1 5
+[15490 ms] winrbd core: monitor session ended, hunting mod=5 conn=0 st=-24 a=3bf 1
+[15490 ms] winrbd: event: cluster unreachable, core status -102 (WR_E_MON_UNREACHABLE)
+[16450 ms] winrbd core: msgr2 connection closed by the transport mod=3 conn=1114113 st=-24 a=1 5
+[16453 ms] winrbd core: monitor session ended, hunting mod=5 conn=0 st=-24 a=3c7 1
+[16456 ms] winrbd: event: cluster unreachable, core status -102 (WR_E_MON_UNREACHABLE)
+[17421 ms] winrbd core: msgr2 connection closed by the transport mod=3 conn=1179649 st=-24 a=1 5
+[17424 ms] winrbd core: monitor session ended, hunting mod=5 conn=0 st=-24 a=2fa 1
+[17427 ms] winrbd: event: cluster unreachable, core status -102 (WR_E_MON_UNREACHABLE)
+[18202 ms] winrbd core: msgr2 connection closed by the transport mod=3 conn=1245185 st=-24 a=1 5
+[18205 ms] winrbd core: monitor session ended, hunting mod=5 conn=0 st=-24 a=37b 1
+[18205 ms] winrbd: event: cluster unreachable, core status -102 (WR_E_MON_UNREACHABLE)
+[19098 ms] winrbd core: msgr2 connection closed by the transport mod=3 conn=1310721 st=-24 a=1 5
+[19100 ms] winrbd core: monitor session ended, hunting mod=5 conn=0 st=-24 a=2f6 1
+[19106 ms] winrbd: event: cluster unreachable, core status -102 (WR_E_MON_UNREACHABLE)
+[19860 ms] winrbd core: msgr2 connection closed by the transport mod=3 conn=1376257 st=-24 a=1 5
+[19862 ms] winrbd core: monitor session ended, hunting mod=5 conn=0 st=-24 a=3bd 1
+[19865 ms] winrbd: event: cluster unreachable, core status -102 (WR_E_MON_UNREACHABLE)
+[20827 ms] winrbd core: msgr2 connection closed by the transport mod=3 conn=1441793 st=-24 a=1 5
+[20830 ms] winrbd core: monitor session ended, hunting mod=5 conn=0 st=-24 a=3cd 1
+[20833 ms] winrbd: event: cluster unreachable, core status -102 (WR_E_MON_UNREACHABLE)
+[21805 ms] winrbd core: msgr2 connection closed by the transport mod=3 conn=1507329 st=-24 a=1 5
+[21807 ms] winrbd core: monitor session ended, hunting mod=5 conn=0 st=-24 a=3b4 1
+[21811 ms] winrbd: event: cluster unreachable, core status -102 (WR_E_MON_UNREACHABLE)
+[22760 ms] winrbd core: msgr2 connection closed by the transport mod=3 conn=1572865 st=-24 a=1 5
+[22763 ms] winrbd core: monitor session ended, hunting mod=5 conn=0 st=-24 a=30a 1
+[22766 ms] winrbd: event: cluster unreachable, core status -102 (WR_E_MON_UNREACHABLE)
+[23543 ms] winrbd core: msgr2 connection closed by the transport mod=3 conn=1638401 st=-24 a=1 5
+[23546 ms] winrbd core: monitor session ended, hunting mod=5 conn=0 st=-24 a=32e 1
+[23549 ms] winrbd: event: cluster unreachable, core status -102 (WR_E_MON_UNREACHABLE)
+[24361 ms] winrbd core: msgr2 connection closed by the transport mod=3 conn=1703937 st=-24 a=1 5
+[24364 ms] winrbd core: monitor session ended, hunting mod=5 conn=0 st=-24 a=2f4 1
+[24367 ms] winrbd: event: cluster unreachable, core status -102 (WR_E_MON_UNREACHABLE)
+[24370 ms] winrbd: stats io: state 1 acquired 0 poolempty 0 backpressure 0 orphaned 0 completed 0 refused 0 free 256 of 256
+[24377 ms] winrbd: stats bounce: small 0 of 128 (high 0), large 0 of 8 (high 0), acquired 0, empty 0
+[24380 ms] winrbd: stats core: conns 0 (high 1), handshakes 0 (high 1), arena used 1484112, bulk used 18880512, secure 0, crc 0, secure failures 0
+[24386 ms] winrbd: stats random: reserve 1944 bytes (lowest 1944), taken 104, answered from CNG while the reserve was short 0, refills 8, cng failures 0
+[25121 ms] winrbd core: msgr2 connection closed by the transport mod=3 conn=1769473 st=-24 a=1 5
+[25124 ms] winrbd core: monitor session ended, hunting mod=5 conn=0 st=-24 a=33b 1
+[25127 ms] winrbd: event: cluster unreachable, core status -102 (WR_E_MON_UNREACHABLE)
+[25953 ms] winrbd core: msgr2 connection closed by the transport mod=3 conn=1835009 st=-24 a=1 5
+[25956 ms] winrbd core: monitor session ended, hunting mod=5 conn=0 st=-24 a=39d 1
+[25958 ms] winrbd: event: cluster unreachable, core status -102 (WR_E_MON_UNREACHABLE)
+[26881 ms] winrbd core: msgr2 connection closed by the transport mod=3 conn=1900545 st=-24 a=1 5
+[26884 ms] winrbd core: monitor session ended, hunting mod=5 conn=0 st=-24 a=398 1
+[26887 ms] winrbd: event: cluster unreachable, core status -102 (WR_E_MON_UNREACHABLE)
+[27805 ms] winrbd core: msgr2 connection closed by the transport mod=3 conn=1966081 st=-24 a=1 5
+[27808 ms] winrbd core: monitor session ended, hunting mod=5 conn=0 st=-24 a=3df 1
+[27811 ms] winrbd: event: cluster unreachable, core status -102 (WR_E_MON_UNREACHABLE)
+[28799 ms] winrbd core: msgr2 connection closed by the transport mod=3 conn=2031617 st=-24 a=1 5
+[28802 ms] winrbd core: monitor session ended, hunting mod=5 conn=0 st=-24 a=317 1
+[28805 ms] winrbd: event: cluster unreachable, core status -102 (WR_E_MON_UNREACHABLE)
+[29593 ms] winrbd core: msgr2 connection closed by the transport mod=3 conn=2097153 st=-24 a=1 5
+[29597 ms] winrbd core: monitor session ended, hunting mod=5 conn=0 st=-24 a=37a 1
+[29600 ms] winrbd: event: cluster unreachable, core status -102 (WR_E_MON_UNREACHABLE)
+[30497 ms] winrbd core: msgr2 connection closed by the transport mod=3 conn=2162689 st=-24 a=1 5
+[30500 ms] winrbd core: monitor session ended, hunting mod=5 conn=0 st=-24 a=3b2 1
+[30503 ms] winrbd: event: cluster unreachable, core status -102 (WR_E_MON_UNREACHABLE)
+[31451 ms] winrbd core: msgr2 connection closed by the transport mod=3 conn=2228225 st=-24 a=1 5
+[31454 ms] winrbd core: monitor session ended, hunting mod=5 conn=0 st=-24 a=3bf 1
+[31457 ms] winrbd: event: cluster unreachable, core status -102 (WR_E_MON_UNREACHABLE)
+[32416 ms] winrbd core: msgr2 connection closed by the transport mod=3 conn=2293761 st=-24 a=1 5
+[32420 ms] winrbd core: monitor session ended, hunting mod=5 conn=0 st=-24 a=303 1
+[32422 ms] winrbd: event: cluster unreachable, core status -102 (WR_E_MON_UNREACHABLE)
+[33200 ms] winrbd core: msgr2 connection closed by the transport mod=3 conn=2359297 st=-24 a=1 5
+[33203 ms] winrbd core: monitor session ended, hunting mod=5 conn=0 st=-24 a=32e 1
+[33208 ms] winrbd: event: cluster unreachable, core status -102 (WR_E_MON_UNREACHABLE)
+[34022 ms] winrbd core: msgr2 connection closed by the transport mod=3 conn=2424833 st=-24 a=1 5
+[34025 ms] winrbd core: monitor session ended, hunting mod=5 conn=0 st=-24 a=3c5 1
+[34028 ms] winrbd: event: cluster unreachable, core status -102 (WR_E_MON_UNREACHABLE)
+[34993 ms] winrbd core: msgr2 connection closed by the transport mod=3 conn=2490369 st=-24 a=1 5
+[34996 ms] winrbd core: monitor session ended, hunting mod=5 conn=0 st=-24 a=3cf 1
+[34999 ms] winrbd: event: cluster unreachable, core status -102 (WR_E_MON_UNREACHABLE)
+[35002 ms] winrbd: stats io: state 1 acquired 0 poolempty 0 backpressure 0 orphaned 0 completed 0 refused 0 free 256 of 256
+[35008 ms] winrbd: stats bounce: small 0 of 128 (high 0), large 0 of 8 (high 0), acquired 0, empty 0
+[35011 ms] winrbd: stats core: conns 0 (high 1), handshakes 0 (high 1), arena used 1484112, bulk used 18880512, secure 0, crc 0, secure failures 0
+[35018 ms] winrbd: stats random: reserve 1896 bytes (lowest 1896), taken 152, answered from CNG while the reserve was short 0, refills 8, cng failures 0
+[35972 ms] winrbd core: msgr2 connection closed by the transport mod=3 conn=2555905 st=-24 a=1 5
+[35975 ms] winrbd core: monitor session ended, hunting mod=5 conn=0 st=-24 a=35e 1
+[35978 ms] winrbd: event: cluster unreachable, core status -102 (WR_E_MON_UNREACHABLE)
+[36838 ms] winrbd: WSK: connect 40 finished, status 0x00000000 (after 39 connects with status 0xc0000207)
+[36888 ms] winrbd core: msgr2 session ready mod=3 conn=2621441 st=0 a=1 0
+[36892 ms] winrbd: event: monitor session up
+[36892 ms] winrbd: event: OSD map epoch 2087 adopted
+[36990 ms] winrbd core: msgr2 session ready mod=3 conn=65538 st=0 a=4 2
+[36993 ms] winrbd: engine state 1 -> 2, core status 0 (WR_OK)
+[36995 ms] winrbd: HwFindAdapter: attach wait ended after 34056 ms of at most 60000 ms (engine settled), engine state 2
+[37000 ms] winrbd: HwFindAdapter: done, engine 1, attach status 0x00000000
+[37005 ms] winrbd: diag: srb function 0x25 cdb 0x00, utc ms of day 74411737
+[37009 ms] winrbd: diag: pnp action 9 flags 0x1, utc ms of day 74411741
+[37014 ms] winrbd: diag: srb function 0x00 cdb 0xa0, utc ms of day 74411746
+[37017 ms] winrbd: diag: srb function 0x00 cdb 0x12, utc ms of day 74411749
+[37019 ms] winrbd: diag: srb function 0x00 cdb 0x12, utc ms of day 74411751
+[37022 ms] winrbd: diag: srb function 0x00 cdb 0x12, utc ms of day 74411754
+[37025 ms] winrbd: diag: srb function 0x00 cdb 0x12, utc ms of day 74411757
+[37028 ms] winrbd: diag: srb function 0x00 cdb 0x12, utc ms of day 74411760
+[37033 ms] winrbd: diag: srb function 0x25 cdb 0x00, utc ms of day 74411765
+[37035 ms] winrbd: diag: pnp action 9 flags 0x1, utc ms of day 74411767
+[37039 ms] winrbd: diag: srb function 0x25 cdb 0x00, utc ms of day 74411771
+[37042 ms] winrbd: diag: pnp action 9 flags 0x0, utc ms of day 74411774
+[37075 ms] winrbd: diag: srb function 0x00 cdb 0x25, utc ms of day 74411807
+[37078 ms] winrbd: diag: srb function 0x02 cdb 0x00, utc ms of day 74411810
+[37078 ms] winrbd: diag: srb function 0x00 cdb 0x12, utc ms of day 74411810
+[37081 ms] winrbd: diag: srb function 0x00 cdb 0x1a, utc ms of day 74411813
+[37084 ms] winrbd: diag: srb function 0x00 cdb 0x12, utc ms of day 74411816
+[37090 ms] winrbd: diag: srb function 0x00 cdb 0x12, utc ms of day 74411822
+[37090 ms] winrbd: diag: srb function 0x00 cdb 0x12, utc ms of day 74411822
+[37095 ms] winrbd: diag: srb function 0x00 cdb 0x1a, utc ms of day 74411827
+[37097 ms] winrbd: diag: srb function 0x00 cdb 0x1a, utc ms of day 74411829
+[37102 ms] winrbd: diag: srb function 0x00 cdb 0x1a, utc ms of day 74411834
+[37106 ms] winrbd: diag: srb function 0x02 cdb 0x00, utc ms of day 74411838
+[37108 ms] winrbd: diag: srb function 0x02 cdb 0x00, utc ms of day 74411840
+[37111 ms] winrbd: diag: srb function 0x00 cdb 0x35, utc ms of day 74411843
+[37111 ms] winrbd: diag: srb function 0x00 cdb 0x1a, utc ms of day 74411843
+[37118 ms] winrbd: diag: srb function 0x00 cdb 0x1a, utc ms of day 74411850
+[37118 ms] winrbd: diag: srb function 0x00 cdb 0x9e, utc ms of day 74411850
+[37122 ms] winrbd: diag: srb function 0x00 cdb 0x12, utc ms of day 74411854
+[37126 ms] winrbd: diag: srb function 0x02 cdb 0x00, utc ms of day 74411858
+[37129 ms] winrbd: diag: srb function 0x25 cdb 0x00, utc ms of day 74411861
+[37132 ms] winrbd: diag: pnp action 9 flags 0x1, utc ms of day 74411864
+[37136 ms] winrbd: diag: srb function 0x25 cdb 0x00, utc ms of day 74411868
+[37136 ms] winrbd: diag: pnp action 9 flags 0x0, utc ms of day 74411868
+[37139 ms] winrbd: diag: srb function 0x00 cdb 0x25, utc ms of day 74411871
+[37235 ms] winrbd core: msgr2 session ready mod=3 conn=65539 st=0 a=4 0
+[37246 ms] winrbd: diag: srb function 0x25 cdb 0x00, utc ms of day 74411978
+[37249 ms] winrbd: diag: pnp action 9 flags 0x1, utc ms of day 74411981
+[37255 ms] winrbd: diag: srb function 0x25 cdb 0x00, utc ms of day 74411987
+[37258 ms] winrbd: diag: pnp action 9 flags 0x0, utc ms of day 74411990
+[37262 ms] winrbd: diag: srb function 0x00 cdb 0x25, utc ms of day 74411994
+[37264 ms] winrbd: diag: srb function 0x00 cdb 0x25, utc ms of day 74411996
+[37270 ms] winrbd: diag: srb function 0x02 cdb 0x00, utc ms of day 74412002
+[37287 ms] winrbd: diag: srb function 0x00 cdb 0x1a, utc ms of day 74412019
+[37290 ms] winrbd: diag: srb function 0x00 cdb 0x12, utc ms of day 74412022
+[37293 ms] winrbd: diag: srb function 0x00 cdb 0x12, utc ms of day 74412025
+[37299 ms] winrbd: diag: srb function 0x00 cdb 0x9e, utc ms of day 74412031
+[37308 ms] winrbd: diag: srb function 0x00 cdb 0x1a, utc ms of day 74412040
+[37311 ms] winrbd: diag: srb function 0x00 cdb 0x12, utc ms of day 74412043
+[37315 ms] winrbd: diag: srb function 0x00 cdb 0x12, utc ms of day 74412047
+[37317 ms] winrbd: diag: srb function 0x00 cdb 0x9e, utc ms of day 74412049
+[37328 ms] winrbd: diag: srb function 0x00 cdb 0x1a, utc ms of day 74412060
+[37331 ms] winrbd: diag: srb function 0x00 cdb 0x12, utc ms of day 74412063
+[37337 ms] winrbd: diag: srb function 0x00 cdb 0x12, utc ms of day 74412069
+[37340 ms] winrbd: diag: srb function 0x00 cdb 0x9e, utc ms of day 74412072
+[38400 ms] winrbd core: msgr2 session ready mod=3 conn=65540 st=0 a=4 5
+[38408 ms] winrbd: diag: srb function 0x00 cdb 0x1a, utc ms of day 74413140
+[38411 ms] winrbd: diag: srb function 0x00 cdb 0x12, utc ms of day 74413143
+[38509 ms] winrbd core: msgr2 session ready mod=3 conn=65541 st=0 a=4 1
+[38682 ms] winrbd core: msgr2 session ready mod=3 conn=65542 st=0 a=4 4
+[38688 ms] winrbd: diag: srb function 0x08 cdb 0x00, utc ms of day 74413420
+[38701 ms] winrbd: diag: srb function 0x08 cdb 0x00, utc ms of day 74413433
+[38719 ms] winrbd: diag: srb function 0x08 cdb 0x00, utc ms of day 74413451
+[39798 ms] winrbd core: msgr2 session ready mod=3 conn=65543 st=0 a=4 3
+[40602 ms] winrbd: event: OSD map epoch 2088 adopted
+[41611 ms] winrbd: event: OSD map epoch 2089 adopted
+[42622 ms] winrbd: event: OSD map epoch 2090 adopted
+[44110 ms] winrbd: diag: srb function 0x08 cdb 0x00, utc ms of day 74418842
+[44134 ms] winrbd: diag: srb function 0x08 cdb 0x00, utc ms of day 74418866
+[44150 ms] winrbd: diag: srb function 0x08 cdb 0x00, utc ms of day 74418882
+[44235 ms] winrbd: diag: srb function 0x26 cdb 0x00, utc ms of day 74418967
+[44241 ms] winrbd: diag: srb function 0x2a cdb 0x00, utc ms of day 74418973
+[44674 ms] winrbd: event: OSD map epoch 2091 adopted
+[44915 ms] winrbd: diag: srb function 0x08 cdb 0x00, utc ms of day 74419647
+[44933 ms] winrbd: diag: srb function 0x08 cdb 0x00, utc ms of day 74419665
+[44963 ms] winrbd: diag: srb function 0x08 cdb 0x00, utc ms of day 74419695
+[44988 ms] winrbd: diag: srb function 0x08 cdb 0x00, utc ms of day 74419720
+[45002 ms] winrbd: stats io: state 2 acquired 1131 poolempty 0 backpressure 0 orphaned 0 completed 1130 refused 0 free 255 of 256
+[45007 ms] winrbd: stats bounce: small 1 of 128 (high 3), large 0 of 8 (high 1), acquired 1120, empty 0
+[45012 ms] winrbd: stats core: conns 7 (high 7), handshakes 0 (high 1), arena used 1484112, bulk used 18880512, secure 0, crc 7, secure failures 0
+[45019 ms] winrbd: stats random: reserve 1836 bytes (lowest 1836), taken 212, answered from CNG while the reserve was short 0, refills 8, cng failures 0
+[45694 ms] winrbd: event: OSD map epoch 2092 adopted
+[46718 ms] winrbd: event: OSD map epoch 2093 adopted
+[47729 ms] winrbd: event: OSD map epoch 2094 adopted
+[48388 ms] winrbd: diag: srb function 0x08 cdb 0x00, utc ms of day 74423120
+[48739 ms] winrbd: event: OSD map epoch 2095 adopted
+[49756 ms] winrbd: event: OSD map epoch 2096 adopted
+[50773 ms] winrbd: event: OSD map epoch 2097 adopted
+[51785 ms] winrbd: event: OSD map epoch 2098 adopted
+[52795 ms] winrbd: event: OSD map epoch 2099 adopted
+[53817 ms] winrbd: event: OSD map epoch 2100 adopted
+[54852 ms] winrbd: event: OSD map epoch 2101 adopted
+[55003 ms] winrbd: stats io: state 2 acquired 3278 poolempty 0 backpressure 0 orphaned 0 completed 3277 refused 0 free 255 of 256
+[55010 ms] winrbd: stats bounce: small 1 of 128 (high 3), large 0 of 8 (high 4), acquired 3266, empty 0
+[55017 ms] winrbd: stats core: conns 7 (high 7), handshakes 0 (high 1), arena used 1484112, bulk used 18880512, secure 0, crc 7, secure failures 0
+[55027 ms] winrbd: stats random: reserve 1836 bytes (lowest 1836), taken 212, answered from CNG while the reserve was short 0, refills 8, cng failures 0
+[55855 ms] winrbd: event: OSD map epoch 2102 adopted
+[58447 ms] winrbd: diag: srb function 0x08 cdb 0x00, utc ms of day 74433179
+[59413 ms] winrbd: diag: srb function 0x08 cdb 0x00, utc ms of day 74434145
+[63428 ms] winrbd: diag: srb function 0x00 cdb 0x1a, utc ms of day 74438160
+[63431 ms] winrbd: diag: srb function 0x00 cdb 0x12, utc ms of day 74438163
+[63495 ms] winrbd: diag: srb function 0x08 cdb 0x00, utc ms of day 74438227
+[63511 ms] winrbd: diag: srb function 0x00 cdb 0x1a, utc ms of day 74438243
+[63569 ms] winrbd: diag: srb function 0x08 cdb 0x00, utc ms of day 74438301
+[63583 ms] winrbd: diag: srb function 0x08 cdb 0x00, utc ms of day 74438315
+[63651 ms] winrbd: diag: srb function 0x08 cdb 0x00, utc ms of day 74438383
+[63684 ms] winrbd: diag: srb function 0x08 cdb 0x00, utc ms of day 74438416
+[63911 ms] winrbd: diag: srb function 0x08 cdb 0x00, utc ms of day 74438643
+[64081 ms] winrbd: diag: srb function 0x08 cdb 0x00, utc ms of day 74438813
+[64295 ms] winrbd: diag: srb function 0x08 cdb 0x00, utc ms of day 74439027
+[64318 ms] winrbd: diag: srb function 0x08 cdb 0x00, utc ms of day 74439050
+[64340 ms] winrbd: diag: srb function 0x08 cdb 0x00, utc ms of day 74439072
+[64390 ms] winrbd: diag: srb function 0x08 cdb 0x00, utc ms of day 74439122
+[64417 ms] winrbd: diag: srb function 0x08 cdb 0x00, utc ms of day 74439149
+[64441 ms] winrbd: diag: srb function 0x08 cdb 0x00, utc ms of day 74439173
+[64466 ms] winrbd: diag: srb function 0x08 cdb 0x00, utc ms of day 74439198
+[64488 ms] winrbd: diag: srb function 0x08 cdb 0x00, utc ms of day 74439220
+[64546 ms] winrbd: diag: srb function 0x00 cdb 0x42, utc ms of day 74439278
+[64623 ms] winrbd: diag: srb function 0x00 cdb 0x42, utc ms of day 74439355
+[64800 ms] winrbd: diag: srb function 0x00 cdb 0x42, utc ms of day 74439532
+[64912 ms] winrbd: diag: srb function 0x00 cdb 0x42, utc ms of day 74439644
+[65004 ms] winrbd: stats io: state 2 acquired 6413 poolempty 0 backpressure 0 orphaned 0 completed 6410 refused 0 free 253 of 256
+[65020 ms] winrbd: stats bounce: small 2 of 128 (high 10), large 0 of 8 (high 4), acquired 6380, empty 0
+[65026 ms] winrbd: stats core: conns 7 (high 7), handshakes 0 (high 1), arena used 1484112, bulk used 18880512, secure 0, crc 7, secure failures 0
+[65035 ms] winrbd: stats random: reserve 1836 bytes (lowest 1836), taken 212, answered from CNG while the reserve was short 0, refills 8, cng failures 0
+[65049 ms] winrbd: diag: srb function 0x00 cdb 0x42, utc ms of day 74439781
+[65168 ms] winrbd: diag: srb function 0x00 cdb 0x42, utc ms of day 74439900
+[65237 ms] winrbd: diag: srb function 0x00 cdb 0x42, utc ms of day 74439969
+[65326 ms] winrbd: diag: srb function 0x00 cdb 0x42, utc ms of day 74440058
+[65404 ms] winrbd: diag: srb function 0x08 cdb 0x00, utc ms of day 74440136
+[65484 ms] winrbd: diag: srb function 0x00 cdb 0x42, utc ms of day 74440216
+[65545 ms] winrbd: diag: srb function 0x02 cdb 0x00, utc ms of day 74440277
+[65589 ms] winrbd: diag: srb function 0x26 cdb 0x00, utc ms of day 74440321
+[65613 ms] winrbd: diag: srb function 0x2a cdb 0x00, utc ms of day 74440345
+[65622 ms] winrbd: diag: srb function 0x00 cdb 0x42, utc ms of day 74440354
+[65680 ms] winrbd: diag: srb function 0x02 cdb 0x00, utc ms of day 74440412
+[66635 ms] winrbd: diag: srb function 0x08 cdb 0x00, utc ms of day 74441367
+[67093 ms] winrbd: diag: srb function 0x00 cdb 0x25, utc ms of day 74441825
+[68009 ms] winrbd: diag: srb function 0x08 cdb 0x00, utc ms of day 74442741
+[68791 ms] winrbd: diag: srb function 0x08 cdb 0x00, utc ms of day 74443523
+[68848 ms] winrbd: diag: srb function 0x08 cdb 0x00, utc ms of day 74443580
+[69335 ms] winrbd: diag: srb function 0x08 cdb 0x00, utc ms of day 74444067
+[69415 ms] winrbd: diag: srb function 0x08 cdb 0x00, utc ms of day 74444147
+[69440 ms] winrbd: diag: srb function 0x08 cdb 0x00, utc ms of day 74444172
+[70783 ms] winrbd: diag: srb function 0x08 cdb 0x00, utc ms of day 74445515
+[71195 ms] winrbd: diag: srb function 0x08 cdb 0x00, utc ms of day 74445927
+[71246 ms] winrbd: diag: srb function 0x08 cdb 0x00, utc ms of day 74445978
+[71809 ms] winrbd: diag: srb function 0x08 cdb 0x00, utc ms of day 74446541
+[71860 ms] winrbd: diag: srb function 0x08 cdb 0x00, utc ms of day 74446592
+[72149 ms] winrbd: diag: srb function 0x08 cdb 0x00, utc ms of day 74446881
+[72318 ms] winrbd: diag: srb function 0x00 cdb 0x1a, utc ms of day 74447050
+[72342 ms] winrbd: diag: srb function 0x00 cdb 0x12, utc ms of day 74447074
+[72656 ms] winrbd: diag: srb function 0x00 cdb 0x1a, utc ms of day 74447388
+[72660 ms] winrbd: diag: srb function 0x00 cdb 0x12, utc ms of day 74447392
+[72823 ms] winrbd: diag: srb function 0x00 cdb 0x1a, utc ms of day 74447555
+[72827 ms] winrbd: diag: srb function 0x00 cdb 0x12, utc ms of day 74447559
+[73490 ms] winrbd: diag: srb function 0x08 cdb 0x00, utc ms of day 74448222
+[73554 ms] winrbd: diag: srb function 0x08 cdb 0x00, utc ms of day 74448286
+[73591 ms] winrbd: diag: srb function 0x00 cdb 0x42, utc ms of day 74448323
+[73624 ms] winrbd: diag: srb function 0x00 cdb 0x42, utc ms of day 74448356
+[73641 ms] winrbd: diag: srb function 0x00 cdb 0x42, utc ms of day 74448373
+[73658 ms] winrbd: diag: srb function 0x00 cdb 0x42, utc ms of day 74448390
+[73691 ms] winrbd: diag: srb function 0x00 cdb 0x42, utc ms of day 74448423
+[73706 ms] winrbd: diag: srb function 0x00 cdb 0x42, utc ms of day 74448438
+[73762 ms] winrbd: diag: srb function 0x00 cdb 0x42, utc ms of day 74448494
+[73772 ms] winrbd: diag: srb function 0x00 cdb 0x42, utc ms of day 74448504
+[73810 ms] winrbd: diag: srb function 0x00 cdb 0x42, utc ms of day 74448542
+[73829 ms] winrbd: diag: srb function 0x00 cdb 0x42, utc ms of day 74448561
+[73851 ms] winrbd: diag: srb function 0x00 cdb 0x42, utc ms of day 74448583
+[73892 ms] winrbd: diag: srb function 0x00 cdb 0x42, utc ms of day 74448624
+[73903 ms] winrbd: diag: srb function 0x00 cdb 0x42, utc ms of day 74448635
+[73916 ms] winrbd: diag: srb function 0x00 cdb 0x42, utc ms of day 74448648
+[73929 ms] winrbd: diag: srb function 0x00 cdb 0x42, utc ms of day 74448661
+[73942 ms] winrbd: diag: srb function 0x00 cdb 0x42, utc ms of day 74448674
+[73958 ms] winrbd: diag: srb function 0x00 cdb 0x42, utc ms of day 74448690
+[73996 ms] winrbd: diag: srb function 0x00 cdb 0x42, utc ms of day 74448728
+[74016 ms] winrbd: diag: srb function 0x00 cdb 0x42, utc ms of day 74448748
+[74026 ms] winrbd: diag: srb function 0x00 cdb 0x42, utc ms of day 74448758
+[74037 ms] winrbd: diag: srb function 0x00 cdb 0x42, utc ms of day 74448769
+[74050 ms] winrbd: diag: srb function 0x00 cdb 0x42, utc ms of day 74448782
+[74074 ms] winrbd: diag: srb function 0x00 cdb 0x42, utc ms of day 74448806
+[74086 ms] winrbd: diag: srb function 0x00 cdb 0x42, utc ms of day 74448818
+[74097 ms] winrbd: diag: srb function 0x00 cdb 0x42, utc ms of day 74448829
+[74112 ms] winrbd: diag: srb function 0x00 cdb 0x42, utc ms of day 74448844
+[74122 ms] winrbd: diag: srb function 0x00 cdb 0x42, utc ms of day 74448854
+[74133 ms] winrbd: diag: srb function 0x00 cdb 0x42, utc ms of day 74448865
+[74144 ms] winrbd: diag: srb function 0x00 cdb 0x42, utc ms of day 74448876
+[74155 ms] winrbd: diag: srb function 0x00 cdb 0x42, utc ms of day 74448887
+[74182 ms] winrbd: diag: srb function 0x00 cdb 0x42, utc ms of day 74448914
+[74880 ms] winrbd: diag: srb function 0x08 cdb 0x00, utc ms of day 74449612
+[75006 ms] winrbd: stats io: state 2 acquired 9284 poolempty 0 backpressure 0 orphaned 0 completed 9280 refused 0 free 252 of 256
+[75047 ms] winrbd: stats bounce: small 1 of 128 (high 10), large 2 of 8 (high 4), acquired 9196, empty 0
+[75065 ms] winrbd: stats core: conns 7 (high 7), handshakes 0 (high 1), arena used 1484112, bulk used 18880512, secure 0, crc 7, secure failures 0
+[75094 ms] winrbd: stats random: reserve 1836 bytes (lowest 1836), taken 212, answered from CNG while the reserve was short 0, refills 8, cng failures 0
+[76234 ms] winrbd: diag: srb function 0x08 cdb 0x00, utc ms of day 74450966
+[77595 ms] winrbd: diag: srb function 0x08 cdb 0x00, utc ms of day 74452327
+[78818 ms] winrbd: diag: srb function 0x08 cdb 0x00, utc ms of day 74453550
+[78997 ms] winrbd: diag: srb function 0x08 cdb 0x00, utc ms of day 74453729
+[79136 ms] winrbd: diag: srb function 0x00 cdb 0x42, utc ms of day 74453868
+[79154 ms] winrbd: diag: srb function 0x00 cdb 0x42, utc ms of day 74453886
+[79176 ms] winrbd: diag: srb function 0x00 cdb 0x42, utc ms of day 74453908
+[79258 ms] winrbd: diag: srb function 0x00 cdb 0x42, utc ms of day 74453990
+[80408 ms] winrbd: diag: srb function 0x08 cdb 0x00, utc ms of day 74455140
+[81100 ms] winrbd: diag: srb function 0x00 cdb 0x00, utc ms of day 74455832
+[81105 ms] winrbd: diag: srb function 0x00 cdb 0x1a, utc ms of day 74455837
+[81338 ms] winrbd: diag: srb function 0x08 cdb 0x00, utc ms of day 74456070
+[81807 ms] winrbd: diag: srb function 0x08 cdb 0x00, utc ms of day 74456539
+[83159 ms] winrbd: diag: srb function 0x08 cdb 0x00, utc ms of day 74457891
+[84572 ms] winrbd: diag: srb function 0x08 cdb 0x00, utc ms of day 74459304
+[84688 ms] winrbd: diag: srb function 0x08 cdb 0x00, utc ms of day 74459420
+[84782 ms] winrbd: diag: srb function 0x08 cdb 0x00, utc ms of day 74459514
+[85019 ms] winrbd: stats io: state 2 acquired 13747 poolempty 0 backpressure 0 orphaned 0 completed 13744 refused 0 free 253 of 256
+[85031 ms] winrbd: stats bounce: small 3 of 128 (high 17), large 0 of 8 (high 4), acquired 13645, empty 0
+[85034 ms] winrbd: stats core: conns 7 (high 7), handshakes 0 (high 1), arena used 1484112, bulk used 18880512, secure 0, crc 7, secure failures 0
+[85044 ms] winrbd: stats random: reserve 1836 bytes (lowest 1836), taken 212, answered from CNG while the reserve was short 0, refills 8, cng failures 0
+[85378 ms] winrbd: diag: srb function 0x08 cdb 0x00, utc ms of day 74460110
+[85420 ms] winrbd: diag: srb function 0x08 cdb 0x00, utc ms of day 74460152
+[85499 ms] winrbd: diag: srb function 0x08 cdb 0x00, utc ms of day 74460231
+[85521 ms] winrbd: diag: srb function 0x08 cdb 0x00, utc ms of day 74460253
+[85648 ms] winrbd: diag: srb function 0x08 cdb 0x00, utc ms of day 74460380
+[86009 ms] winrbd: diag: srb function 0x08 cdb 0x00, utc ms of day 74460741
+[87217 ms] winrbd: diag: srb function 0x08 cdb 0x00, utc ms of day 74461949
+[87238 ms] winrbd: diag: srb function 0x00 cdb 0x42, utc ms of day 74461970
+[87259 ms] winrbd: diag: srb function 0x00 cdb 0x42, utc ms of day 74461991
+[87274 ms] winrbd: diag: srb function 0x00 cdb 0x42, utc ms of day 74462006
+[87294 ms] winrbd: diag: srb function 0x00 cdb 0x42, utc ms of day 74462026
+[87300 ms] winrbd: diag: srb function 0x08 cdb 0x00, utc ms of day 74462032
+[87327 ms] winrbd: diag: srb function 0x00 cdb 0x42, utc ms of day 74462059
+[87343 ms] winrbd: diag: srb function 0x00 cdb 0x42, utc ms of day 74462075
+[87350 ms] winrbd: diag: srb function 0x08 cdb 0x00, utc ms of day 74462082
+[87362 ms] winrbd: diag: srb function 0x00 cdb 0x42, utc ms of day 74462094
+[88724 ms] winrbd: diag: srb function 0x08 cdb 0x00, utc ms of day 74463456
+[90049 ms] winrbd: diag: srb function 0x08 cdb 0x00, utc ms of day 74464781
+[90364 ms] winrbd: diag: srb function 0x08 cdb 0x00, utc ms of day 74465096
+[90377 ms] winrbd: diag: srb function 0x00 cdb 0x42, utc ms of day 74465109
+[90390 ms] winrbd: diag: srb function 0x00 cdb 0x42, utc ms of day 74465122
+[90400 ms] winrbd: diag: srb function 0x00 cdb 0x42, utc ms of day 74465132
+[90411 ms] winrbd: diag: srb function 0x00 cdb 0x42, utc ms of day 74465143
+[90424 ms] winrbd: diag: srb function 0x00 cdb 0x42, utc ms of day 74465156
+[90442 ms] winrbd: diag: srb function 0x00 cdb 0x42, utc ms of day 74465174
+[90463 ms] winrbd: diag: srb function 0x00 cdb 0x42, utc ms of day 74465195
+[90483 ms] winrbd: diag: srb function 0x00 cdb 0x42, utc ms of day 74465215
+[90493 ms] winrbd: diag: srb function 0x00 cdb 0x42, utc ms of day 74465225
+[90510 ms] winrbd: diag: srb function 0x00 cdb 0x42, utc ms of day 74465242
+[90525 ms] winrbd: diag: srb function 0x00 cdb 0x42, utc ms of day 74465257
+[90535 ms] winrbd: diag: srb function 0x00 cdb 0x42, utc ms of day 74465267
+[90552 ms] winrbd: diag: srb function 0x00 cdb 0x42, utc ms of day 74465284
+[90564 ms] winrbd: diag: srb function 0x00 cdb 0x42, utc ms of day 74465296
+[90576 ms] winrbd: diag: srb function 0x00 cdb 0x42, utc ms of day 74465308
+[90600 ms] winrbd: diag: srb function 0x00 cdb 0x42, utc ms of day 74465332
+[91424 ms] winrbd: diag: srb function 0x08 cdb 0x00, utc ms of day 74466156
+[91840 ms] winrbd: diag: srb function 0x08 cdb 0x00, utc ms of day 74466572
+[91849 ms] winrbd: diag: srb function 0x08 cdb 0x00, utc ms of day 74466581
+[92644 ms] winrbd: diag: srb function 0x00 cdb 0x25, utc ms of day 74467376
+[92784 ms] winrbd: diag: srb function 0x08 cdb 0x00, utc ms of day 74467516
+[92850 ms] winrbd: diag: srb function 0x08 cdb 0x00, utc ms of day 74467582
+[92871 ms] winrbd: diag: srb function 0x08 cdb 0x00, utc ms of day 74467603
+[92898 ms] winrbd: diag: srb function 0x08 cdb 0x00, utc ms of day 74467630
+[92933 ms] winrbd: diag: srb function 0x08 cdb 0x00, utc ms of day 74467665
+[93363 ms] winrbd: diag: srb function 0x08 cdb 0x00, utc ms of day 74468095
+[94128 ms] winrbd: diag: srb function 0x08 cdb 0x00, utc ms of day 74468860
+[94507 ms] winrbd: diag: srb function 0x02 cdb 0x00, utc ms of day 74469239
+[94519 ms] winrbd: diag: srb function 0x08 cdb 0x00, utc ms of day 74469251
+[94772 ms] winrbd: diag: srb function 0x08 cdb 0x00, utc ms of day 74469504
+[95022 ms] winrbd: stats io: state 2 acquired 18143 poolempty 0 backpressure 0 orphaned 0 completed 18141 refused 0 free 254 of 256
+[95033 ms] winrbd: stats bounce: small 1 of 128 (high 17), large 0 of 8 (high 4), acquired 17993, empty 0
+[95036 ms] winrbd: stats core: conns 7 (high 7), handshakes 0 (high 1), arena used 1484112, bulk used 18880512, secure 0, crc 7, secure failures 0
+[95047 ms] winrbd: stats random: reserve 1836 bytes (lowest 1836), taken 212, answered from CNG while the reserve was short 0, refills 8, cng failures 0
+[95492 ms] winrbd: diag: srb function 0x08 cdb 0x00, utc ms of day 74470224
+[95563 ms] winrbd: diag: srb function 0x08 cdb 0x00, utc ms of day 74470295
+[95616 ms] winrbd: diag: srb function 0x08 cdb 0x00, utc ms of day 74470348
+[95752 ms] winrbd: diag: srb function 0x08 cdb 0x00, utc ms of day 74470484
+[95831 ms] winrbd: diag: srb function 0x08 cdb 0x00, utc ms of day 74470563
+[95967 ms] winrbd: diag: srb function 0x08 cdb 0x00, utc ms of day 74470699
+[96266 ms] winrbd: diag: srb function 0x08 cdb 0x00, utc ms of day 74470998
+[96479 ms] winrbd: diag: srb function 0x08 cdb 0x00, utc ms of day 74471211
+[96884 ms] winrbd: diag: srb function 0x08 cdb 0x00, utc ms of day 74471616
+[97177 ms] winrbd: diag: srb function 0x08 cdb 0x00, utc ms of day 74471909
+[97248 ms] winrbd: diag: srb function 0x08 cdb 0x00, utc ms of day 74471980
+[97887 ms] winrbd: diag: srb function 0x08 cdb 0x00, utc ms of day 74472619
+[97957 ms] winrbd: diag: srb function 0x08 cdb 0x00, utc ms of day 74472689
+[97992 ms] winrbd: diag: srb function 0x08 cdb 0x00, utc ms of day 74472724
+[98023 ms] winrbd: diag: srb function 0x08 cdb 0x00, utc ms of day 74472755
+[98036 ms] winrbd: diag: srb function 0x08 cdb 0x00, utc ms of day 74472768
+[98240 ms] winrbd: diag: srb function 0x08 cdb 0x00, utc ms of day 74472972
+[98436 ms] winrbd: diag: srb function 0x08 cdb 0x00, utc ms of day 74473168
+[98468 ms] winrbd: diag: srb function 0x08 cdb 0x00, utc ms of day 74473200
+[98507 ms] winrbd: diag: srb function 0x08 cdb 0x00, utc ms of day 74473239
+[98516 ms] winrbd: diag: srb function 0x08 cdb 0x00, utc ms of day 74473248
+[98552 ms] winrbd: diag: srb function 0x08 cdb 0x00, utc ms of day 74473284
+[98575 ms] winrbd: diag: srb function 0x08 cdb 0x00, utc ms of day 74473307
+[98622 ms] winrbd: diag: srb function 0x08 cdb 0x00, utc ms of day 74473354
+[98635 ms] winrbd: diag: srb function 0x08 cdb 0x00, utc ms of day 74473367
+[98780 ms] winrbd: diag: srb function 0x08 cdb 0x00, utc ms of day 74473512
+[98819 ms] winrbd: diag: srb function 0x08 cdb 0x00, utc ms of day 74473551
+[98867 ms] winrbd: diag: srb function 0x08 cdb 0x00, utc ms of day 74473599
+[98880 ms] winrbd: diag: srb function 0x08 cdb 0x00, utc ms of day 74473612
+[99593 ms] winrbd: diag: srb function 0x08 cdb 0x00, utc ms of day 74474325
+[99911 ms] winrbd: diag: srb function 0x08 cdb 0x00, utc ms of day 74474643
+[99939 ms] winrbd: diag: srb function 0x08 cdb 0x00, utc ms of day 74474671
+[99954 ms] winrbd: diag: srb function 0x08 cdb 0x00, utc ms of day 74474686
+[99991 ms] winrbd: diag: srb function 0x08 cdb 0x00, utc ms of day 74474723
+[100004 ms] winrbd: diag: srb function 0x08 cdb 0x00, utc ms of day 74474736
+[100052 ms] winrbd: diag: srb function 0x08 cdb 0x00, utc ms of day 74474784
+[100081 ms] winrbd: diag: srb function 0x08 cdb 0x00, utc ms of day 74474813
+[100101 ms] winrbd: diag: srb function 0x08 cdb 0x00, utc ms of day 74474833
+[100133 ms] winrbd: diag: srb function 0x08 cdb 0x00, utc ms of day 74474865
+[100153 ms] winrbd: diag: srb function 0x08 cdb 0x00, utc ms of day 74474885
+[100228 ms] winrbd: diag: srb function 0x08 cdb 0x00, utc ms of day 74474960
+[100250 ms] winrbd: diag: srb function 0x08 cdb 0x00, utc ms of day 74474982
+[100275 ms] winrbd: diag: srb function 0x08 cdb 0x00, utc ms of day 74475007
+[100323 ms] winrbd: diag: srb function 0x08 cdb 0x00, utc ms of day 74475055
+[100353 ms] winrbd: diag: srb function 0x08 cdb 0x00, utc ms of day 74475085
+[100391 ms] winrbd: diag: srb function 0x08 cdb 0x00, utc ms of day 74475123
+[100430 ms] winrbd: diag: srb function 0x08 cdb 0x00, utc ms of day 74475162
+[100457 ms] winrbd: diag: srb function 0x08 cdb 0x00, utc ms of day 74475189
+[100495 ms] winrbd: diag: srb function 0x08 cdb 0x00, utc ms of day 74475227
+[100504 ms] winrbd: diag: srb function 0x08 cdb 0x00, utc ms of day 74475236
+[100544 ms] winrbd: diag: srb function 0x08 cdb 0x00, utc ms of day 74475276
+[100576 ms] winrbd: diag: srb function 0x08 cdb 0x00, utc ms of day 74475308
+[100601 ms] winrbd: diag: srb function 0x08 cdb 0x00, utc ms of day 74475333
+[100633 ms] winrbd: diag: srb function 0x08 cdb 0x00, utc ms of day 74475365
+[100649 ms] winrbd: diag: srb function 0x08 cdb 0x00, utc ms of day 74475381
+[100674 ms] winrbd: diag: srb function 0x08 cdb 0x00, utc ms of day 74475406
+[100712 ms] winrbd: diag: srb function 0x08 cdb 0x00, utc ms of day 74475444
+[100737 ms] winrbd: diag: srb function 0x08 cdb 0x00, utc ms of day 74475469
+[100796 ms] winrbd: diag: srb function 0x08 cdb 0x00, utc ms of day 74475527
+[100811 ms] winrbd: diag: srb function 0x08 cdb 0x00, utc ms of day 74475543
+[100906 ms] winrbd: diag: srb function 0x08 cdb 0x00, utc ms of day 74475638
+[100939 ms] winrbd: diag: srb function 0x08 cdb 0x00, utc ms of day 74475671
+[100962 ms] winrbd: diag: srb function 0x08 cdb 0x00, utc ms of day 74475694
+[100995 ms] winrbd: diag: srb function 0x08 cdb 0x00, utc ms of day 74475727
+[101039 ms] winrbd: diag: srb function 0x08 cdb 0x00, utc ms of day 74475771
+[101071 ms] winrbd: diag: srb function 0x08 cdb 0x00, utc ms of day 74475803
+[101120 ms] winrbd: diag: srb function 0x08 cdb 0x00, utc ms of day 74475852
+[101148 ms] winrbd: diag: srb function 0x08 cdb 0x00, utc ms of day 74475880
+[101174 ms] winrbd: diag: srb function 0x08 cdb 0x00, utc ms of day 74475906
+[101265 ms] winrbd: diag: srb function 0x08 cdb 0x00, utc ms of day 74475997
+[101280 ms] winrbd: diag: srb function 0x08 cdb 0x00, utc ms of day 74476012
+[101320 ms] winrbd: diag: srb function 0x08 cdb 0x00, utc ms of day 74476052
+[101342 ms] winrbd: diag: srb function 0x08 cdb 0x00, utc ms of day 74476074
+[101360 ms] winrbd: diag: srb function 0x08 cdb 0x00, utc ms of day 74476092
+[101391 ms] winrbd: diag: srb function 0x08 cdb 0x00, utc ms of day 74476123
+[101417 ms] winrbd: diag: srb function 0x08 cdb 0x00, utc ms of day 74476149
+[101547 ms] winrbd: diag: srb function 0x00 cdb 0x42, utc ms of day 74476279
+[101547 ms] winrbd: diag: srb function 0x08 cdb 0x00, utc ms of day 74476279
+[101567 ms] winrbd: diag: srb function 0x00 cdb 0x42, utc ms of day 74476299
+[101594 ms] winrbd: diag: srb function 0x08 cdb 0x00, utc ms of day 74476326
+[101606 ms] winrbd: diag: srb function 0x00 cdb 0x42, utc ms of day 74476338
+[101623 ms] winrbd: diag: srb function 0x08 cdb 0x00, utc ms of day 74476355
+[101641 ms] winrbd: diag: srb function 0x00 cdb 0x42, utc ms of day 74476373
+[101652 ms] winrbd: diag: srb function 0x00 cdb 0x42, utc ms of day 74476384
+[101666 ms] winrbd: diag: srb function 0x00 cdb 0x42, utc ms of day 74476398
+[101676 ms] winrbd: diag: srb function 0x08 cdb 0x00, utc ms of day 74476408
+[101685 ms] winrbd: diag: srb function 0x00 cdb 0x42, utc ms of day 74476417
+[101694 ms] winrbd: diag: srb function 0x00 cdb 0x42, utc ms of day 74476426
+[101702 ms] winrbd: diag: srb function 0x08 cdb 0x00, utc ms of day 74476434
+[101732 ms] winrbd: diag: srb function 0x08 cdb 0x00, utc ms of day 74476464
+[101757 ms] winrbd: diag: srb function 0x08 cdb 0x00, utc ms of day 74476489
+[101778 ms] winrbd: diag: srb function 0x08 cdb 0x00, utc ms of day 74476510
+[101811 ms] winrbd: diag: srb function 0x08 cdb 0x00, utc ms of day 74476543
+[101828 ms] winrbd: diag: srb function 0x08 cdb 0x00, utc ms of day 74476560
+[101852 ms] winrbd: diag: srb function 0x08 cdb 0x00, utc ms of day 74476584
+[101886 ms] winrbd: diag: srb function 0x08 cdb 0x00, utc ms of day 74476618
+[101903 ms] winrbd: diag: srb function 0x08 cdb 0x00, utc ms of day 74476635
+[101937 ms] winrbd: diag: srb function 0x08 cdb 0x00, utc ms of day 74476669
+[101952 ms] winrbd: diag: srb function 0x08 cdb 0x00, utc ms of day 74476684
+[102029 ms] winrbd: diag: srb function 0x08 cdb 0x00, utc ms of day 74476761
+[102062 ms] winrbd: diag: srb function 0x08 cdb 0x00, utc ms of day 74476794
+[102124 ms] winrbd: diag: srb function 0x08 cdb 0x00, utc ms of day 74476856
+[102162 ms] winrbd: diag: srb function 0x08 cdb 0x00, utc ms of day 74476894
+[102187 ms] winrbd: diag: srb function 0x08 cdb 0x00, utc ms of day 74476919
+[102213 ms] winrbd: diag: srb function 0x08 cdb 0x00, utc ms of day 74476945
+[102245 ms] winrbd: diag: srb function 0x08 cdb 0x00, utc ms of day 74476977
+[102270 ms] winrbd: diag: srb function 0x08 cdb 0x00, utc ms of day 74477002
+[102312 ms] winrbd: diag: srb function 0x08 cdb 0x00, utc ms of day 74477044
+[102340 ms] winrbd: diag: srb function 0x08 cdb 0x00, utc ms of day 74477072
+[102385 ms] winrbd: diag: srb function 0x08 cdb 0x00, utc ms of day 74477117
+[102418 ms] winrbd: diag: srb function 0x08 cdb 0x00, utc ms of day 74477150
+[102441 ms] winrbd: diag: srb function 0x08 cdb 0x00, utc ms of day 74477173
+[102491 ms] winrbd: diag: srb function 0x08 cdb 0x00, utc ms of day 74477223
+[102515 ms] winrbd: diag: srb function 0x08 cdb 0x00, utc ms of day 74477247
+[102597 ms] winrbd: diag: srb function 0x08 cdb 0x00, utc ms of day 74477329
+[102660 ms] winrbd: diag: srb function 0x08 cdb 0x00, utc ms of day 74477392
+[102686 ms] winrbd: diag: srb function 0x08 cdb 0x00, utc ms of day 74477418
+[102720 ms] winrbd: diag: srb function 0x08 cdb 0x00, utc ms of day 74477452
+[102731 ms] winrbd: diag: srb function 0x08 cdb 0x00, utc ms of day 74477463
+[102770 ms] winrbd: diag: srb function 0x08 cdb 0x00, utc ms of day 74477502
+[102804 ms] winrbd: diag: srb function 0x08 cdb 0x00, utc ms of day 74477536
+[102821 ms] winrbd: diag: srb function 0x08 cdb 0x00, utc ms of day 74477553
+[102848 ms] winrbd: diag: srb function 0x08 cdb 0x00, utc ms of day 74477580
+[102870 ms] winrbd: diag: srb function 0x08 cdb 0x00, utc ms of day 74477602
+[103692 ms] winrbd: diag: srb function 0x08 cdb 0x00, utc ms of day 74478424
+[105023 ms] winrbd: stats io: state 2 acquired 21164 poolempty 0 backpressure 0 orphaned 0 completed 21161 refused 0 free 253 of 256
+[105033 ms] winrbd: stats bounce: small 2 of 128 (high 17), large 0 of 8 (high 6), acquired 20889, empty 0
+[105040 ms] winrbd: stats core: conns 7 (high 7), handshakes 0 (high 1), arena used 1484112, bulk used 18880512, secure 0, crc 7, secure failures 0
+[105046 ms] winrbd: stats random: reserve 1836 bytes (lowest 1836), taken 212, answered from CNG while the reserve was short 0, refills 8, cng failures 0
+[105078 ms] winrbd: diag: srb function 0x08 cdb 0x00, utc ms of day 74479810
+[105485 ms] winrbd: diag: srb function 0x08 cdb 0x00, utc ms of day 74480217
+[105514 ms] winrbd: diag: srb function 0x08 cdb 0x00, utc ms of day 74480246
+[105533 ms] winrbd: diag: srb function 0x08 cdb 0x00, utc ms of day 74480265
+[105574 ms] winrbd: diag: srb function 0x08 cdb 0x00, utc ms of day 74480306
+[105585 ms] winrbd: diag: srb function 0x08 cdb 0x00, utc ms of day 74480317
+[105610 ms] winrbd: diag: srb function 0x08 cdb 0x00, utc ms of day 74480342
+[105641 ms] winrbd: diag: srb function 0x08 cdb 0x00, utc ms of day 74480373
+[105662 ms] winrbd: diag: srb function 0x08 cdb 0x00, utc ms of day 74480394
+[105701 ms] winrbd: diag: srb function 0x08 cdb 0x00, utc ms of day 74480433
+[105715 ms] winrbd: diag: srb function 0x08 cdb 0x00, utc ms of day 74480447
+[106404 ms] winrbd: diag: srb function 0x08 cdb 0x00, utc ms of day 74481136
+[106564 ms] winrbd: diag: srb function 0x08 cdb 0x00, utc ms of day 74481296
+[106595 ms] winrbd: diag: srb function 0x00 cdb 0x42, utc ms of day 74481327
+[106617 ms] winrbd: diag: srb function 0x00 cdb 0x42, utc ms of day 74481349
+[106635 ms] winrbd: diag: srb function 0x00 cdb 0x42, utc ms of day 74481367
+[106651 ms] winrbd: diag: srb function 0x00 cdb 0x42, utc ms of day 74481383
+[106661 ms] winrbd: diag: srb function 0x00 cdb 0x42, utc ms of day 74481393
+[106674 ms] winrbd: diag: srb function 0x00 cdb 0x42, utc ms of day 74481406
+[106688 ms] winrbd: diag: srb function 0x00 cdb 0x42, utc ms of day 74481420
+[106698 ms] winrbd: diag: srb function 0x00 cdb 0x42, utc ms of day 74481430
+[106709 ms] winrbd: diag: srb function 0x00 cdb 0x42, utc ms of day 74481441
+[107758 ms] winrbd: diag: srb function 0x08 cdb 0x00, utc ms of day 74482490
+[108735 ms] winrbd: diag: srb function 0x08 cdb 0x00, utc ms of day 74483467
+[108765 ms] winrbd: diag: srb function 0x08 cdb 0x00, utc ms of day 74483497
+[108782 ms] winrbd: diag: srb function 0x08 cdb 0x00, utc ms of day 74483514
+[108814 ms] winrbd: diag: srb function 0x08 cdb 0x00, utc ms of day 74483546
+[108828 ms] winrbd: diag: srb function 0x08 cdb 0x00, utc ms of day 74483560
+[109124 ms] winrbd: diag: srb function 0x08 cdb 0x00, utc ms of day 74483856
+[110488 ms] winrbd: diag: srb function 0x08 cdb 0x00, utc ms of day 74485220
+[111860 ms] winrbd: diag: srb function 0x08 cdb 0x00, utc ms of day 74486592
+[112169 ms] winrbd: diag: srb function 0x00 cdb 0x42, utc ms of day 74486901
+[112180 ms] winrbd: diag: srb function 0x00 cdb 0x42, utc ms of day 74486912
+[112189 ms] winrbd: diag: srb function 0x00 cdb 0x42, utc ms of day 74486921
+[112199 ms] winrbd: diag: srb function 0x00 cdb 0x42, utc ms of day 74486931
+[112210 ms] winrbd: diag: srb function 0x00 cdb 0x42, utc ms of day 74486942
+[112228 ms] winrbd: diag: srb function 0x00 cdb 0x42, utc ms of day 74486960
+[112240 ms] winrbd: diag: srb function 0x00 cdb 0x42, utc ms of day 74486972
+[112251 ms] winrbd: diag: srb function 0x00 cdb 0x42, utc ms of day 74486983
+[112274 ms] winrbd: diag: srb function 0x00 cdb 0x42, utc ms of day 74487006
+[112286 ms] winrbd: diag: srb function 0x00 cdb 0x42, utc ms of day 74487018
+[112301 ms] winrbd: diag: srb function 0x00 cdb 0x42, utc ms of day 74487033
+[112310 ms] winrbd: diag: srb function 0x00 cdb 0x42, utc ms of day 74487042
+[112319 ms] winrbd: diag: srb function 0x00 cdb 0x42, utc ms of day 74487051
+[112517 ms] winrbd: diag: srb function 0x08 cdb 0x00, utc ms of day 74487249
+[112559 ms] winrbd: diag: srb function 0x08 cdb 0x00, utc ms of day 74487291
+[112576 ms] winrbd: diag: srb function 0x08 cdb 0x00, utc ms of day 74487308
+[112607 ms] winrbd: diag: srb function 0x08 cdb 0x00, utc ms of day 74487339
+[112623 ms] winrbd: diag: srb function 0x08 cdb 0x00, utc ms of day 74487355
+[112819 ms] winrbd: diag: srb function 0x08 cdb 0x00, utc ms of day 74487551
+[112865 ms] winrbd: diag: srb function 0x08 cdb 0x00, utc ms of day 74487597
+[112885 ms] winrbd: diag: srb function 0x08 cdb 0x00, utc ms of day 74487617
+[112918 ms] winrbd: diag: srb function 0x08 cdb 0x00, utc ms of day 74487650
+[112933 ms] winrbd: diag: srb function 0x08 cdb 0x00, utc ms of day 74487665
+[113235 ms] winrbd: diag: srb function 0x08 cdb 0x00, utc ms of day 74487967
+[113495 ms] winrbd: diag: srb function 0x08 cdb 0x00, utc ms of day 74488227
+[113527 ms] winrbd: diag: srb function 0x08 cdb 0x00, utc ms of day 74488259
+[113553 ms] winrbd: diag: srb function 0x08 cdb 0x00, utc ms of day 74488285
+[113579 ms] winrbd: diag: srb function 0x08 cdb 0x00, utc ms of day 74488311
+[114588 ms] winrbd: diag: srb function 0x08 cdb 0x00, utc ms of day 74489320
+[115025 ms] winrbd: stats io: state 2 acquired 23378 poolempty 0 backpressure 0 orphaned 0 completed 23377 refused 0 free 255 of 256
+[115035 ms] winrbd: stats bounce: small 1 of 128 (high 18), large 0 of 8 (high 6), acquired 23044, empty 0
+[115038 ms] winrbd: stats core: conns 7 (high 7), handshakes 0 (high 1), arena used 1484112, bulk used 18880512, secure 0, crc 7, secure failures 0
+[115044 ms] winrbd: stats random: reserve 1836 bytes (lowest 1836), taken 212, answered from CNG while the reserve was short 0, refills 8, cng failures 0
+[115942 ms] winrbd: diag: srb function 0x08 cdb 0x00, utc ms of day 74490674
+[117191 ms] winrbd: diag: srb function 0x08 cdb 0x00, utc ms of day 74491923
+[117301 ms] winrbd: diag: srb function 0x08 cdb 0x00, utc ms of day 74492033
+[118677 ms] winrbd: diag: srb function 0x08 cdb 0x00, utc ms of day 74493409
+[120015 ms] winrbd: diag: srb function 0x08 cdb 0x00, utc ms of day 74494747
+[120128 ms] winrbd: diag: srb function 0x00 cdb 0x1a, utc ms of day 74494860
+[120152 ms] winrbd: diag: srb function 0x00 cdb 0x12, utc ms of day 74494884
+[120286 ms] winrbd: diag: srb function 0x02 cdb 0x00, utc ms of day 74495018
+[121389 ms] winrbd: diag: srb function 0x08 cdb 0x00, utc ms of day 74496121
+[122228 ms] winrbd: diag: srb function 0x00 cdb 0x42, utc ms of day 74496960
+[122247 ms] winrbd: diag: srb function 0x00 cdb 0x42, utc ms of day 74496979
+[122260 ms] winrbd: diag: srb function 0x00 cdb 0x42, utc ms of day 74496992
+[122272 ms] winrbd: diag: srb function 0x00 cdb 0x42, utc ms of day 74497004
+[122477 ms] winrbd: diag: srb function 0x08 cdb 0x00, utc ms of day 74497209
+[122500 ms] winrbd: diag: srb function 0x08 cdb 0x00, utc ms of day 74497232
+[122525 ms] winrbd: diag: srb function 0x08 cdb 0x00, utc ms of day 74497257
+[122561 ms] winrbd: diag: srb function 0x08 cdb 0x00, utc ms of day 74497293
+[122576 ms] winrbd: diag: srb function 0x08 cdb 0x00, utc ms of day 74497308
+[122998 ms] winrbd: diag: srb function 0x08 cdb 0x00, utc ms of day 74497730
+[123086 ms] winrbd: diag: srb function 0x08 cdb 0x00, utc ms of day 74497818
+[123333 ms] winrbd: diag: srb function 0x08 cdb 0x00, utc ms of day 74498065
+[123356 ms] winrbd: diag: srb function 0x08 cdb 0x00, utc ms of day 74498088
+[123393 ms] winrbd: diag: srb function 0x08 cdb 0x00, utc ms of day 74498125
+[123425 ms] winrbd: diag: srb function 0x08 cdb 0x00, utc ms of day 74498157
+[123670 ms] winrbd: diag: srb function 0x08 cdb 0x00, utc ms of day 74498402
+[123733 ms] winrbd: diag: srb function 0x08 cdb 0x00, utc ms of day 74498465
+[123765 ms] winrbd: diag: srb function 0x08 cdb 0x00, utc ms of day 74498497
+[123797 ms] winrbd: diag: srb function 0x08 cdb 0x00, utc ms of day 74498529
+[124126 ms] winrbd: diag: srb function 0x08 cdb 0x00, utc ms of day 74498858
+[125027 ms] winrbd: stats io: state 2 acquired 25032 poolempty 0 backpressure 2941 orphaned 0 completed 25032 refused 0 free 256 of 256
+[125048 ms] winrbd: stats bounce: small 0 of 128 (high 18), large 0 of 8 (high 8), acquired 24672, empty 2941
+[125065 ms] winrbd: stats core: conns 7 (high 7), handshakes 0 (high 1), arena used 1484112, bulk used 18880512, secure 0, crc 7, secure failures 0
+[125085 ms] winrbd: stats random: reserve 1836 bytes (lowest 1836), taken 212, answered from CNG while the reserve was short 0, refills 8, cng failures 0
+[125227 ms] winrbd: diag: srb function 0x08 cdb 0x00, utc ms of day 74499959
+[125264 ms] winrbd: diag: srb function 0x08 cdb 0x00, utc ms of day 74499996
+[126146 ms] winrbd: diag: srb function 0x08 cdb 0x00, utc ms of day 74500878
+[126188 ms] winrbd: diag: srb function 0x08 cdb 0x00, utc ms of day 74500920
+[126231 ms] winrbd: diag: srb function 0x08 cdb 0x00, utc ms of day 74500963
+[126275 ms] winrbd: diag: srb function 0x08 cdb 0x00, utc ms of day 74501007
+[126298 ms] winrbd: diag: srb function 0x08 cdb 0x00, utc ms of day 74501030
+[126325 ms] winrbd: diag: srb function 0x08 cdb 0x00, utc ms of day 74501057
+[126358 ms] winrbd: diag: srb function 0x08 cdb 0x00, utc ms of day 74501090
+[126373 ms] winrbd: diag: srb function 0x08 cdb 0x00, utc ms of day 74501105
+[126449 ms] winrbd: diag: srb function 0x08 cdb 0x00, utc ms of day 74501181
+[126665 ms] winrbd: diag: srb function 0x08 cdb 0x00, utc ms of day 74501397
+[126705 ms] winrbd: diag: srb function 0x08 cdb 0x00, utc ms of day 74501437
+[126754 ms] winrbd: diag: srb function 0x08 cdb 0x00, utc ms of day 74501486
+[127268 ms] winrbd: diag: srb function 0x08 cdb 0x00, utc ms of day 74502000
+[127279 ms] winrbd: diag: srb function 0x00 cdb 0x42, utc ms of day 74502011
+[127315 ms] winrbd: diag: srb function 0x00 cdb 0x42, utc ms of day 74502047
+[127329 ms] winrbd: diag: srb function 0x00 cdb 0x42, utc ms of day 74502061
+[127406 ms] winrbd: diag: srb function 0x00 cdb 0x42, utc ms of day 74502138
+[127457 ms] winrbd: diag: srb function 0x00 cdb 0x42, utc ms of day 74502189
+[127468 ms] winrbd: diag: srb function 0x00 cdb 0x42, utc ms of day 74502200
+[127520 ms] winrbd: diag: srb function 0x00 cdb 0x42, utc ms of day 74502252
+[127563 ms] winrbd: diag: srb function 0x00 cdb 0x42, utc ms of day 74502295
+[127587 ms] winrbd: diag: srb function 0x00 cdb 0x42, utc ms of day 74502319
+[127613 ms] winrbd: diag: srb function 0x00 cdb 0x42, utc ms of day 74502345
+[127627 ms] winrbd: diag: srb function 0x00 cdb 0x42, utc ms of day 74502359
+[127642 ms] winrbd: diag: srb function 0x00 cdb 0x42, utc ms of day 74502374
+[127653 ms] winrbd: diag: srb function 0x00 cdb 0x42, utc ms of day 74502385
+[127673 ms] winrbd: diag: srb function 0x00 cdb 0x42, utc ms of day 74502405
+[127681 ms] winrbd: diag: srb function 0x00 cdb 0x42, utc ms of day 74502413
+[128163 ms] winrbd: diag: srb function 0x00 cdb 0x42, utc ms of day 74502895
+[128208 ms] winrbd: diag: srb function 0x08 cdb 0x00, utc ms of day 74502940
+[128420 ms] winrbd: diag: srb function 0x00 cdb 0x42, utc ms of day 74503152
+[128431 ms] winrbd: diag: srb function 0x00 cdb 0x42, utc ms of day 74503163
+[129620 ms] winrbd: diag: srb function 0x08 cdb 0x00, utc ms of day 74504352
+[129905 ms] winrbd: diag: srb function 0x08 cdb 0x00, utc ms of day 74504637
+[130991 ms] winrbd: diag: srb function 0x08 cdb 0x00, utc ms of day 74505723
+[132293 ms] winrbd: diag: srb function 0x00 cdb 0x42, utc ms of day 74507025
+[132303 ms] winrbd: diag: srb function 0x00 cdb 0x42, utc ms of day 74507035
+[132314 ms] winrbd: diag: srb function 0x00 cdb 0x42, utc ms of day 74507046
+[132328 ms] winrbd: diag: srb function 0x08 cdb 0x00, utc ms of day 74507060
+[132334 ms] winrbd: diag: srb function 0x00 cdb 0x42, utc ms of day 74507066
+[133694 ms] winrbd: diag: srb function 0x08 cdb 0x00, utc ms of day 74508426
+[134005 ms] winrbd: diag: srb function 0x08 cdb 0x00, utc ms of day 74508737
+[134024 ms] winrbd: diag: srb function 0x08 cdb 0x00, utc ms of day 74508756
+[134043 ms] winrbd: diag: srb function 0x08 cdb 0x00, utc ms of day 74508775
+[134061 ms] winrbd: diag: srb function 0x08 cdb 0x00, utc ms of day 74508793
+[135055 ms] winrbd: stats io: state 2 acquired 25943 poolempty 0 backpressure 6916 orphaned 0 completed 25942 refused 0 free 255 of 256
+[135065 ms] winrbd: stats bounce: small 1 of 128 (high 18), large 0 of 8 (high 8), acquired 25536, empty 6916
+[135071 ms] winrbd: stats core: conns 7 (high 7), handshakes 0 (high 1), arena used 1484112, bulk used 18880512, secure 0, crc 7, secure failures 0
+[135080 ms] winrbd: stats random: reserve 1836 bytes (lowest 1836), taken 212, answered from CNG while the reserve was short 0, refills 8, cng failures 0
+[136658 ms] winrbd: diag: srb function 0x08 cdb 0x00, utc ms of day 74511390
+[137328 ms] winrbd: diag: srb function 0x08 cdb 0x00, utc ms of day 74512060
+[137353 ms] winrbd: diag: srb function 0x00 cdb 0x42, utc ms of day 74512085
+[137374 ms] winrbd: diag: srb function 0x00 cdb 0x42, utc ms of day 74512106
+[137383 ms] winrbd: diag: srb function 0x00 cdb 0x42, utc ms of day 74512115
+[137395 ms] winrbd: diag: srb function 0x00 cdb 0x42, utc ms of day 74512127
+[137789 ms] winrbd: diag: srb function 0x08 cdb 0x00, utc ms of day 74512521
+[138551 ms] winrbd: diag: srb function 0x08 cdb 0x00, utc ms of day 74513283
+[138568 ms] winrbd: diag: srb function 0x08 cdb 0x00, utc ms of day 74513300
+[138675 ms] winrbd: diag: srb function 0x08 cdb 0x00, utc ms of day 74513407
+[138826 ms] winrbd: diag: srb function 0x08 cdb 0x00, utc ms of day 74513558
+[138925 ms] winrbd: diag: srb function 0x08 cdb 0x00, utc ms of day 74513657
+[138968 ms] winrbd: diag: srb function 0x08 cdb 0x00, utc ms of day 74513700
+[139075 ms] winrbd: diag: srb function 0x08 cdb 0x00, utc ms of day 74513807
+[139812 ms] winrbd: diag: srb function 0x08 cdb 0x00, utc ms of day 74514544
+[140527 ms] winrbd: diag: srb function 0x08 cdb 0x00, utc ms of day 74515259
+[140620 ms] winrbd: diag: srb function 0x08 cdb 0x00, utc ms of day 74515352
+[141206 ms] winrbd: diag: srb function 0x08 cdb 0x00, utc ms of day 74515938
+[141231 ms] winrbd: diag: srb function 0x08 cdb 0x00, utc ms of day 74515963
+[141431 ms] winrbd: diag: srb function 0x08 cdb 0x00, utc ms of day 74516163
+[141585 ms] winrbd: diag: srb function 0x08 cdb 0x00, utc ms of day 74516317
+[141714 ms] winrbd: diag: srb function 0x08 cdb 0x00, utc ms of day 74516446
+[141905 ms] winrbd: diag: srb function 0x08 cdb 0x00, utc ms of day 74516637
+[142003 ms] winrbd: diag: srb function 0x08 cdb 0x00, utc ms of day 74516735
+[142091 ms] winrbd: diag: srb function 0x08 cdb 0x00, utc ms of day 74516823
+[142118 ms] winrbd: diag: srb function 0x08 cdb 0x00, utc ms of day 74516850
+[142138 ms] winrbd: diag: srb function 0x08 cdb 0x00, utc ms of day 74516870
+[142192 ms] winrbd: diag: srb function 0x08 cdb 0x00, utc ms of day 74516924
+[142264 ms] winrbd: diag: srb function 0x08 cdb 0x00, utc ms of day 74516996
+[142330 ms] winrbd: diag: srb function 0x08 cdb 0x00, utc ms of day 74517062
+[142451 ms] winrbd: diag: srb function 0x08 cdb 0x00, utc ms of day 74517183
+[143000 ms] winrbd: diag: srb function 0x08 cdb 0x00, utc ms of day 74517732
+[143157 ms] winrbd: diag: srb function 0x08 cdb 0x00, utc ms of day 74517889
+[143356 ms] winrbd: diag: srb function 0x08 cdb 0x00, utc ms of day 74518088
+[143599 ms] winrbd: diag: srb function 0x08 cdb 0x00, utc ms of day 74518331
+[143792 ms] winrbd: diag: srb function 0x08 cdb 0x00, utc ms of day 74518524
+[143805 ms] winrbd: diag: srb function 0x08 cdb 0x00, utc ms of day 74518537
+[143824 ms] winrbd: diag: srb function 0x08 cdb 0x00, utc ms of day 74518556
+[143837 ms] winrbd: diag: srb function 0x08 cdb 0x00, utc ms of day 74518569
+[144023 ms] winrbd: diag: srb function 0x08 cdb 0x00, utc ms of day 74518755
+[144089 ms] winrbd: diag: srb function 0x08 cdb 0x00, utc ms of day 74518821
+[144325 ms] winrbd: diag: srb function 0x08 cdb 0x00, utc ms of day 74519057
+[144694 ms] winrbd: diag: srb function 0x08 cdb 0x00, utc ms of day 74519426
+[145058 ms] winrbd: stats io: state 2 acquired 27132 poolempty 0 backpressure 6916 orphaned 0 completed 27131 refused 0 free 255 of 256
+[145067 ms] winrbd: stats bounce: small 1 of 128 (high 18), large 0 of 8 (high 8), acquired 26682, empty 6916
+[145073 ms] winrbd: stats core: conns 7 (high 7), handshakes 0 (high 1), arena used 1484112, bulk used 18880512, secure 0, crc 7, secure failures 0
+[145079 ms] winrbd: stats random: reserve 1836 bytes (lowest 1836), taken 212, answered from CNG while the reserve was short 0, refills 8, cng failures 0
+[145459 ms] winrbd: diag: srb function 0x08 cdb 0x00, utc ms of day 74520191
+[145605 ms] winrbd: diag: srb function 0x08 cdb 0x00, utc ms of day 74520337
+[145623 ms] winrbd: diag: srb function 0x08 cdb 0x00, utc ms of day 74520355
+[145745 ms] winrbd: diag: srb function 0x08 cdb 0x00, utc ms of day 74520477
+[145777 ms] winrbd: diag: srb function 0x08 cdb 0x00, utc ms of day 74520509
+[145844 ms] winrbd: diag: srb function 0x08 cdb 0x00, utc ms of day 74520576
+[145890 ms] winrbd: diag: srb function 0x08 cdb 0x00, utc ms of day 74520622
+[145987 ms] winrbd: diag: srb function 0x08 cdb 0x00, utc ms of day 74520719
+[146950 ms] winrbd: diag: srb function 0x08 cdb 0x00, utc ms of day 74521682
+[147096 ms] winrbd: diag: srb function 0x08 cdb 0x00, utc ms of day 74521828
+[147168 ms] winrbd: diag: srb function 0x08 cdb 0x00, utc ms of day 74521900
+[147247 ms] winrbd: diag: srb function 0x08 cdb 0x00, utc ms of day 74521979
+[147817 ms] winrbd: diag: srb function 0x08 cdb 0x00, utc ms of day 74522549
+[147977 ms] winrbd: diag: srb function 0x08 cdb 0x00, utc ms of day 74522709
+[148061 ms] winrbd: diag: srb function 0x08 cdb 0x00, utc ms of day 74522793
+[148361 ms] winrbd: diag: srb function 0x08 cdb 0x00, utc ms of day 74523093
+[148370 ms] winrbd: diag: srb function 0x08 cdb 0x00, utc ms of day 74523102
+[148474 ms] winrbd: diag: srb function 0x08 cdb 0x00, utc ms of day 74523206
+[148521 ms] winrbd: diag: srb function 0x08 cdb 0x00, utc ms of day 74523253
+[148712 ms] winrbd: diag: srb function 0x08 cdb 0x00, utc ms of day 74523444
+[149163 ms] winrbd: diag: srb function 0x08 cdb 0x00, utc ms of day 74523895
+[150078 ms] winrbd: diag: srb function 0x08 cdb 0x00, utc ms of day 74524810
+[151194 ms] winrbd: diag: srb function 0x08 cdb 0x00, utc ms of day 74525926
+[151216 ms] winrbd: diag: srb function 0x08 cdb 0x00, utc ms of day 74525948
+[152789 ms] winrbd: diag: srb function 0x08 cdb 0x00, utc ms of day 74527521
+[153583 ms] winrbd: diag: srb function 0x00 cdb 0x42, utc ms of day 74528315
+[153595 ms] winrbd: diag: srb function 0x00 cdb 0x42, utc ms of day 74528327
+[153604 ms] winrbd: diag: srb function 0x00 cdb 0x42, utc ms of day 74528336
+[153615 ms] winrbd: diag: srb function 0x00 cdb 0x42, utc ms of day 74528347
+[153618 ms] winrbd: diag: srb function 0x08 cdb 0x00, utc ms of day 74528350
+[153630 ms] winrbd: diag: srb function 0x00 cdb 0x42, utc ms of day 74528362
+[153630 ms] winrbd: diag: srb function 0x08 cdb 0x00, utc ms of day 74528362
+[155059 ms] winrbd: stats io: state 2 acquired 28453 poolempty 0 backpressure 7422 orphaned 0 completed 28453 refused 0 free 256 of 256
+[155076 ms] winrbd: stats bounce: small 0 of 128 (high 18), large 0 of 8 (high 8), acquired 27971, empty 7422
+[155090 ms] winrbd: stats core: conns 7 (high 7), handshakes 0 (high 1), arena used 1484112, bulk used 18880512, secure 0, crc 7, secure failures 0
+[155112 ms] winrbd: stats random: reserve 1836 bytes (lowest 1836), taken 212, answered from CNG while the reserve was short 0, refills 8, cng failures 0
+[157016 ms] winrbd: diag: srb function 0x08 cdb 0x00, utc ms of day 74531748
+[157032 ms] winrbd: diag: srb function 0x08 cdb 0x00, utc ms of day 74531764
+[157486 ms] winrbd: diag: srb function 0x08 cdb 0x00, utc ms of day 74532218
+[158611 ms] winrbd: diag: srb function 0x08 cdb 0x00, utc ms of day 74533343
+[165056 ms] winrbd: diag: srb function 0x08 cdb 0x00, utc ms of day 74539788
+[165059 ms] winrbd: stats io: state 2 acquired 29060 poolempty 0 backpressure 7422 orphaned 0 completed 29059 refused 0 free 255 of 256
+[165068 ms] winrbd: stats bounce: small 1 of 128 (high 18), large 0 of 8 (high 8), acquired 28574, empty 7422
+[165074 ms] winrbd: stats core: conns 7 (high 7), handshakes 0 (high 1), arena used 1484112, bulk used 18880512, secure 0, crc 7, secure failures 0
+[165081 ms] winrbd: stats random: reserve 1836 bytes (lowest 1836), taken 212, answered from CNG while the reserve was short 0, refills 8, cng failures 0
+[167791 ms] winrbd: diag: srb function 0x08 cdb 0x00, utc ms of day 74542523
+[168481 ms] winrbd: diag: srb function 0x08 cdb 0x00, utc ms of day 74543213
+[168674 ms] winrbd: diag: srb function 0x08 cdb 0x00, utc ms of day 74543406
+[168688 ms] winrbd: diag: srb function 0x00 cdb 0x42, utc ms of day 74543420
+[168715 ms] winrbd: diag: srb function 0x00 cdb 0x42, utc ms of day 74543447
+[169163 ms] winrbd: diag: srb function 0x08 cdb 0x00, utc ms of day 74543895
+[170519 ms] winrbd: diag: srb function 0x08 cdb 0x00, utc ms of day 74545251
+[171870 ms] winrbd: diag: srb function 0x08 cdb 0x00, utc ms of day 74546602
+[173249 ms] winrbd: diag: srb function 0x08 cdb 0x00, utc ms of day 74547981
+[173706 ms] winrbd: diag: srb function 0x00 cdb 0x42, utc ms of day 74548438
+[173715 ms] winrbd: diag: srb function 0x00 cdb 0x42, utc ms of day 74548447
+[174645 ms] winrbd: diag: srb function 0x08 cdb 0x00, utc ms of day 74549377
+[175080 ms] winrbd: stats io: state 2 acquired 29760 poolempty 0 backpressure 7422 orphaned 0 completed 29759 refused 0 free 255 of 256
+[175089 ms] winrbd: stats bounce: small 1 of 128 (high 18), large 0 of 8 (high 8), acquired 29261, empty 7422
+[175094 ms] winrbd: stats core: conns 7 (high 7), handshakes 0 (high 1), arena used 1484112, bulk used 18880512, secure 0, crc 7, secure failures 0
+[175100 ms] winrbd: stats random: reserve 1836 bytes (lowest 1836), taken 212, answered from CNG while the reserve was short 0, refills 8, cng failures 0
+[175972 ms] winrbd: diag: srb function 0x08 cdb 0x00, utc ms of day 74550704
+[177332 ms] winrbd: diag: srb function 0x08 cdb 0x00, utc ms of day 74552064
+[178703 ms] winrbd: diag: srb function 0x08 cdb 0x00, utc ms of day 74553435
+[178738 ms] winrbd: diag: srb function 0x08 cdb 0x00, utc ms of day 74553470
+[178751 ms] winrbd: diag: srb function 0x00 cdb 0x42, utc ms of day 74553483
+[178768 ms] winrbd: diag: srb function 0x00 cdb 0x42, utc ms of day 74553500
+[178786 ms] winrbd: diag: srb function 0x00 cdb 0x42, utc ms of day 74553518
+[180082 ms] winrbd: diag: srb function 0x08 cdb 0x00, utc ms of day 74554814
+[181417 ms] winrbd: diag: srb function 0x08 cdb 0x00, utc ms of day 74556149
+[181667 ms] winrbd: diag: srb function 0x08 cdb 0x00, utc ms of day 74556399
+[181678 ms] winrbd: diag: srb function 0x08 cdb 0x00, utc ms of day 74556410
+[181983 ms] winrbd: diag: srb function 0x08 cdb 0x00, utc ms of day 74556715
+[182791 ms] winrbd: diag: srb function 0x08 cdb 0x00, utc ms of day 74557523
+[184155 ms] winrbd: diag: srb function 0x08 cdb 0x00, utc ms of day 74558887
+[184317 ms] winrbd: diag: srb function 0x00 cdb 0x42, utc ms of day 74559049
+[184344 ms] winrbd: diag: srb function 0x00 cdb 0x42, utc ms of day 74559076
+[184367 ms] winrbd: diag: srb function 0x00 cdb 0x42, utc ms of day 74559099
+[185081 ms] winrbd: stats io: state 2 acquired 30307 poolempty 0 backpressure 7422 orphaned 0 completed 30306 refused 0 free 255 of 256
+[185097 ms] winrbd: stats bounce: small 1 of 128 (high 18), large 0 of 8 (high 8), acquired 29791, empty 7422
+[185108 ms] winrbd: stats core: conns 7 (high 7), handshakes 0 (high 1), arena used 1484112, bulk used 18880512, secure 0, crc 7, secure failures 0
+[185123 ms] winrbd: stats random: reserve 1836 bytes (lowest 1836), taken 212, answered from CNG while the reserve was short 0, refills 8, cng failures 0
+[186888 ms] winrbd: diag: srb function 0x08 cdb 0x00, utc ms of day 74561620
+[187960 ms] winrbd: diag: srb function 0x02 cdb 0x00, utc ms of day 74562692
+[187966 ms] winrbd: diag: srb function 0x02 cdb 0x00, utc ms of day 74562698
+[187969 ms] winrbd: diag: srb function 0x00 cdb 0x1a, utc ms of day 74562701
+[187972 ms] winrbd: diag: srb function 0x00 cdb 0x25, utc ms of day 74562704
+[187978 ms] winrbd: diag: srb function 0x00 cdb 0x12, utc ms of day 74562710
+[188241 ms] winrbd: diag: srb function 0x08 cdb 0x00, utc ms of day 74562973
+[188705 ms] winrbd: diag: srb function 0x02 cdb 0x00, utc ms of day 74563437
+[188709 ms] winrbd: diag: srb function 0x02 cdb 0x00, utc ms of day 74563441
+[188712 ms] winrbd: diag: srb function 0x00 cdb 0x1a, utc ms of day 74563444
+[188746 ms] winrbd: diag: srb function 0x02 cdb 0x00, utc ms of day 74563478
+[188749 ms] winrbd: diag: srb function 0x02 cdb 0x00, utc ms of day 74563481
+[188752 ms] winrbd: diag: srb function 0x00 cdb 0x1a, utc ms of day 74563484
+[188878 ms] winrbd: diag: srb function 0x08 cdb 0x00, utc ms of day 74563610
+[188904 ms] winrbd: diag: srb function 0x08 cdb 0x00, utc ms of day 74563636
+[189590 ms] winrbd: diag: srb function 0x08 cdb 0x00, utc ms of day 74564322
+[190969 ms] winrbd: diag: srb function 0x08 cdb 0x00, utc ms of day 74565701
+[192890 ms] winrbd: diag: srb function 0x08 cdb 0x00, utc ms of day 74567622
+[192909 ms] winrbd: diag: srb function 0x08 cdb 0x00, utc ms of day 74567641
+[192927 ms] winrbd: diag: srb function 0x08 cdb 0x00, utc ms of day 74567659
+[192944 ms] winrbd: diag: srb function 0x08 cdb 0x00, utc ms of day 74567676
+[192956 ms] winrbd: diag: srb function 0x08 cdb 0x00, utc ms of day 74567688
+[192975 ms] winrbd: diag: srb function 0x08 cdb 0x00, utc ms of day 74567707
+[193013 ms] winrbd: diag: srb function 0x08 cdb 0x00, utc ms of day 74567745
+[193029 ms] winrbd: diag: srb function 0x08 cdb 0x00, utc ms of day 74567761
+[193047 ms] winrbd: diag: srb function 0x08 cdb 0x00, utc ms of day 74567779
+[193739 ms] winrbd: diag: srb function 0x08 cdb 0x00, utc ms of day 74568471
+[195081 ms] winrbd: stats io: state 2 acquired 31034 poolempty 0 backpressure 7422 orphaned 0 completed 31032 refused 0 free 254 of 256
+[195106 ms] winrbd: stats bounce: small 2 of 128 (high 18), large 0 of 8 (high 8), acquired 30502, empty 7422
+[195115 ms] winrbd: stats core: conns 7 (high 7), handshakes 0 (high 1), arena used 1484112, bulk used 18880512, secure 0, crc 7, secure failures 0
+[195122 ms] winrbd: stats random: reserve 1836 bytes (lowest 1836), taken 212, answered from CNG while the reserve was short 0, refills 8, cng failures 0
+[195138 ms] winrbd: diag: srb function 0x08 cdb 0x00, utc ms of day 74569870
+[195422 ms] winrbd: diag: srb function 0x08 cdb 0x00, utc ms of day 74570154
+[195458 ms] winrbd: diag: srb function 0x08 cdb 0x00, utc ms of day 74570190
+[199179 ms] winrbd: diag: srb function 0x08 cdb 0x00, utc ms of day 74573911
+[199371 ms] winrbd: diag: srb function 0x00 cdb 0x42, utc ms of day 74574103
+[199381 ms] winrbd: diag: srb function 0x00 cdb 0x42, utc ms of day 74574113
+[199392 ms] winrbd: diag: srb function 0x00 cdb 0x42, utc ms of day 74574124
+[199413 ms] winrbd: diag: srb function 0x00 cdb 0x42, utc ms of day 74574145
+[199423 ms] winrbd: diag: srb function 0x00 cdb 0x42, utc ms of day 74574155
+[199432 ms] winrbd: diag: srb function 0x00 cdb 0x42, utc ms of day 74574164
+[199446 ms] winrbd: diag: srb function 0x00 cdb 0x42, utc ms of day 74574178
+[200537 ms] winrbd: diag: srb function 0x08 cdb 0x00, utc ms of day 74575269
+[201895 ms] winrbd: diag: srb function 0x08 cdb 0x00, utc ms of day 74576627
+[203361 ms] winrbd: diag: srb function 0x08 cdb 0x00, utc ms of day 74578092
+[203791 ms] winrbd: diag: srb function 0x08 cdb 0x00, utc ms of day 74578523
+[203813 ms] winrbd: diag: srb function 0x08 cdb 0x00, utc ms of day 74578545
+[203855 ms] winrbd: diag: srb function 0x08 cdb 0x00, utc ms of day 74578587
+[203882 ms] winrbd: diag: srb function 0x08 cdb 0x00, utc ms of day 74578614
+[203901 ms] winrbd: diag: srb function 0x08 cdb 0x00, utc ms of day 74578633
+[204049 ms] winrbd: diag: srb function 0x08 cdb 0x00, utc ms of day 74578781
+[204068 ms] winrbd: diag: srb function 0x08 cdb 0x00, utc ms of day 74578800
+[204091 ms] winrbd: diag: srb function 0x08 cdb 0x00, utc ms of day 74578823
+[204107 ms] winrbd: diag: srb function 0x08 cdb 0x00, utc ms of day 74578839
+[204379 ms] winrbd: diag: srb function 0x00 cdb 0x42, utc ms of day 74579111
+[204713 ms] winrbd: diag: srb function 0x08 cdb 0x00, utc ms of day 74579445
+[205495 ms] winrbd: stats io: state 2 acquired 31689 poolempty 0 backpressure 7422 orphaned 0 completed 31688 refused 0 free 255 of 256
+[205518 ms] winrbd: stats bounce: small 1 of 128 (high 18), large 0 of 8 (high 8), acquired 31132, empty 7422
+[205536 ms] winrbd: stats core: conns 7 (high 7), handshakes 0 (high 1), arena used 1484112, bulk used 18880512, secure 0, crc 7, secure failures 0
+[205562 ms] winrbd: stats random: reserve 1836 bytes (lowest 1836), taken 212, answered from CNG while the reserve was short 0, refills 8, cng failures 0
+[206062 ms] winrbd: diag: srb function 0x08 cdb 0x00, utc ms of day 74580794
+[206514 ms] winrbd: diag: srb function 0x08 cdb 0x00, utc ms of day 74581246
+[206540 ms] winrbd: diag: srb function 0x08 cdb 0x00, utc ms of day 74581272
+[208747 ms] winrbd: diag: srb function 0x08 cdb 0x00, utc ms of day 74583479
+[208767 ms] winrbd: diag: srb function 0x08 cdb 0x00, utc ms of day 74583499
+[208808 ms] winrbd: diag: srb function 0x08 cdb 0x00, utc ms of day 74583540
+[208829 ms] winrbd: diag: srb function 0x08 cdb 0x00, utc ms of day 74583561
+[209386 ms] winrbd: diag: srb function 0x00 cdb 0x42, utc ms of day 74584118
+[209399 ms] winrbd: diag: srb function 0x00 cdb 0x42, utc ms of day 74584131
+[209422 ms] winrbd: diag: srb function 0x00 cdb 0x42, utc ms of day 74584154
+[209435 ms] winrbd: diag: srb function 0x00 cdb 0x42, utc ms of day 74584167
+[209445 ms] winrbd: diag: srb function 0x00 cdb 0x42, utc ms of day 74584177
+[209456 ms] winrbd: diag: srb function 0x00 cdb 0x42, utc ms of day 74584188
+[209466 ms] winrbd: diag: srb function 0x00 cdb 0x42, utc ms of day 74584198
+[209480 ms] winrbd: diag: srb function 0x00 cdb 0x42, utc ms of day 74584212
+[209502 ms] winrbd: diag: srb function 0x00 cdb 0x42, utc ms of day 74584234
+[209512 ms] winrbd: diag: srb function 0x00 cdb 0x42, utc ms of day 74584244
+[209525 ms] winrbd: diag: srb function 0x00 cdb 0x42, utc ms of day 74584257
+[209534 ms] winrbd: diag: srb function 0x00 cdb 0x42, utc ms of day 74584266
+[209544 ms] winrbd: diag: srb function 0x00 cdb 0x42, utc ms of day 74584276
+[209554 ms] winrbd: diag: srb function 0x00 cdb 0x42, utc ms of day 74584286
+[209581 ms] winrbd: diag: srb function 0x00 cdb 0x42, utc ms of day 74584313
+[209592 ms] winrbd: diag: srb function 0x00 cdb 0x42, utc ms of day 74584324
+[209614 ms] winrbd: diag: srb function 0x00 cdb 0x42, utc ms of day 74584346
+[209628 ms] winrbd: diag: srb function 0x00 cdb 0x42, utc ms of day 74584360
+[209639 ms] winrbd: diag: srb function 0x00 cdb 0x42, utc ms of day 74584371
+[209649 ms] winrbd: diag: srb function 0x00 cdb 0x42, utc ms of day 74584381
+[209664 ms] winrbd: diag: srb function 0x00 cdb 0x42, utc ms of day 74584396
+[209675 ms] winrbd: diag: srb function 0x00 cdb 0x42, utc ms of day 74584407
+[209686 ms] winrbd: diag: srb function 0x00 cdb 0x42, utc ms of day 74584418
+[209951 ms] winrbd: diag: srb function 0x08 cdb 0x00, utc ms of day 74584683
+[210140 ms] winrbd: diag: srb function 0x08 cdb 0x00, utc ms of day 74584872
+[210156 ms] winrbd: diag: srb function 0x08 cdb 0x00, utc ms of day 74584888
+[210246 ms] winrbd: diag: srb function 0x08 cdb 0x00, utc ms of day 74584978
+[211237 ms] winrbd: diag: srb function 0x08 cdb 0x00, utc ms of day 74585969
+[211261 ms] winrbd: diag: srb function 0x08 cdb 0x00, utc ms of day 74585993
+[211292 ms] winrbd: diag: srb function 0x08 cdb 0x00, utc ms of day 74586024
+[212713 ms] winrbd: diag: srb function 0x08 cdb 0x00, utc ms of day 74587445
+[214232 ms] winrbd: diag: srb function 0x08 cdb 0x00, utc ms of day 74588964
+[214387 ms] winrbd: diag: srb function 0x00 cdb 0x42, utc ms of day 74589119
+[214399 ms] winrbd: diag: srb function 0x00 cdb 0x42, utc ms of day 74589131
+[214414 ms] winrbd: diag: srb function 0x00 cdb 0x42, utc ms of day 74589146
+[214432 ms] winrbd: diag: srb function 0x00 cdb 0x42, utc ms of day 74589164
+[214446 ms] winrbd: diag: srb function 0x00 cdb 0x42, utc ms of day 74589178
+[214474 ms] winrbd: diag: srb function 0x00 cdb 0x42, utc ms of day 74589206
+[214502 ms] winrbd: diag: srb function 0x00 cdb 0x42, utc ms of day 74589234
+[214528 ms] winrbd: diag: srb function 0x00 cdb 0x42, utc ms of day 74589260
+[215501 ms] winrbd: stats io: state 2 acquired 32831 poolempty 0 backpressure 7422 orphaned 0 completed 32831 refused 0 free 256 of 256
+[215511 ms] winrbd: stats bounce: small 0 of 128 (high 18), large 0 of 8 (high 8), acquired 32227, empty 7422
+[215517 ms] winrbd: stats core: conns 7 (high 7), handshakes 0 (high 1), arena used 1484112, bulk used 18880512, secure 0, crc 7, secure failures 0
+[215527 ms] winrbd: stats random: reserve 1836 bytes (lowest 1836), taken 212, answered from CNG while the reserve was short 0, refills 8, cng failures 0
+[215633 ms] winrbd: diag: srb function 0x08 cdb 0x00, utc ms of day 74590365
+[216401 ms] winrbd: diag: srb function 0x08 cdb 0x00, utc ms of day 74591133
+[216543 ms] winrbd: diag: srb function 0x08 cdb 0x00, utc ms of day 74591275
+[216975 ms] winrbd: diag: srb function 0x08 cdb 0x00, utc ms of day 74591707
+[218332 ms] winrbd: diag: srb function 0x08 cdb 0x00, utc ms of day 74593064
+[219401 ms] winrbd: diag: srb function 0x00 cdb 0x42, utc ms of day 74594133
+[219474 ms] winrbd: diag: srb function 0x00 cdb 0x25, utc ms of day 74594206
+[219696 ms] winrbd: diag: srb function 0x08 cdb 0x00, utc ms of day 74594428
+[220237 ms] winrbd: diag: srb function 0x08 cdb 0x00, utc ms of day 74594969
+[220276 ms] winrbd: diag: srb function 0x08 cdb 0x00, utc ms of day 74595008
+[220371 ms] winrbd: diag: srb function 0x08 cdb 0x00, utc ms of day 74595103
+[220394 ms] winrbd: diag: srb function 0x08 cdb 0x00, utc ms of day 74595126
+[221049 ms] winrbd: diag: srb function 0x08 cdb 0x00, utc ms of day 74595781
+[222422 ms] winrbd: diag: srb function 0x08 cdb 0x00, utc ms of day 74597154
+[223147 ms] winrbd: diag: srb function 0x08 cdb 0x00, utc ms of day 74597879
+[223162 ms] winrbd: diag: srb function 0x08 cdb 0x00, utc ms of day 74597894
+[223232 ms] winrbd: diag: srb function 0x08 cdb 0x00, utc ms of day 74597964
+[223256 ms] winrbd: diag: srb function 0x08 cdb 0x00, utc ms of day 74597988
+[223271 ms] winrbd: diag: srb function 0x08 cdb 0x00, utc ms of day 74598003
+[223283 ms] winrbd: diag: srb function 0x08 cdb 0x00, utc ms of day 74598015
+[223471 ms] winrbd: diag: srb function 0x08 cdb 0x00, utc ms of day 74598203
+[223491 ms] winrbd: diag: srb function 0x08 cdb 0x00, utc ms of day 74598223
+[223514 ms] winrbd: diag: srb function 0x08 cdb 0x00, utc ms of day 74598246
+[223542 ms] winrbd: diag: srb function 0x08 cdb 0x00, utc ms of day 74598274
+[223579 ms] winrbd: diag: srb function 0x08 cdb 0x00, utc ms of day 74598311
+[223601 ms] winrbd: diag: srb function 0x08 cdb 0x00, utc ms of day 74598333
+[223627 ms] winrbd: diag: srb function 0x08 cdb 0x00, utc ms of day 74598359
+[223646 ms] winrbd: diag: srb function 0x08 cdb 0x00, utc ms of day 74598378
+[223701 ms] winrbd: diag: srb function 0x08 cdb 0x00, utc ms of day 74598433
+[223709 ms] winrbd: diag: srb function 0x08 cdb 0x00, utc ms of day 74598441
+[223731 ms] winrbd: diag: srb function 0x08 cdb 0x00, utc ms of day 74598463
+[223746 ms] winrbd: diag: srb function 0x08 cdb 0x00, utc ms of day 74598478
+[223765 ms] winrbd: diag: srb function 0x08 cdb 0x00, utc ms of day 74598497
+[223788 ms] winrbd: diag: srb function 0x08 cdb 0x00, utc ms of day 74598520
+[223799 ms] winrbd: diag: srb function 0x08 cdb 0x00, utc ms of day 74598531
+[223810 ms] winrbd: diag: srb function 0x08 cdb 0x00, utc ms of day 74598542
+[223837 ms] winrbd: diag: srb function 0x08 cdb 0x00, utc ms of day 74598569
+[223856 ms] winrbd: diag: srb function 0x08 cdb 0x00, utc ms of day 74598588
+[223888 ms] winrbd: diag: srb function 0x08 cdb 0x00, utc ms of day 74598620
+[223914 ms] winrbd: diag: srb function 0x08 cdb 0x00, utc ms of day 74598646
+[223936 ms] winrbd: diag: srb function 0x08 cdb 0x00, utc ms of day 74598668
+[223964 ms] winrbd: diag: srb function 0x08 cdb 0x00, utc ms of day 74598696
+[223974 ms] winrbd: diag: srb function 0x08 cdb 0x00, utc ms of day 74598706
+[223992 ms] winrbd: diag: srb function 0x08 cdb 0x00, utc ms of day 74598724
+[224007 ms] winrbd: diag: srb function 0x08 cdb 0x00, utc ms of day 74598739
+[224028 ms] winrbd: diag: srb function 0x08 cdb 0x00, utc ms of day 74598760
+[224040 ms] winrbd: diag: srb function 0x08 cdb 0x00, utc ms of day 74598772
+[224054 ms] winrbd: diag: srb function 0x08 cdb 0x00, utc ms of day 74598786
+[224067 ms] winrbd: diag: srb function 0x08 cdb 0x00, utc ms of day 74598799
+[224077 ms] winrbd: diag: srb function 0x08 cdb 0x00, utc ms of day 74598809
+[224104 ms] winrbd: diag: srb function 0x08 cdb 0x00, utc ms of day 74598836
+[224130 ms] winrbd: diag: srb function 0x08 cdb 0x00, utc ms of day 74598862
+[224145 ms] winrbd: diag: srb function 0x08 cdb 0x00, utc ms of day 74598877
+[224211 ms] winrbd: diag: srb function 0x08 cdb 0x00, utc ms of day 74598943
+[224229 ms] winrbd: diag: srb function 0x08 cdb 0x00, utc ms of day 74598961
+[224249 ms] winrbd: diag: srb function 0x08 cdb 0x00, utc ms of day 74598981
+[224273 ms] winrbd: diag: srb function 0x08 cdb 0x00, utc ms of day 74599005
+[224285 ms] winrbd: diag: srb function 0x08 cdb 0x00, utc ms of day 74599017
+[224297 ms] winrbd: diag: srb function 0x08 cdb 0x00, utc ms of day 74599029
+[224321 ms] winrbd: diag: srb function 0x08 cdb 0x00, utc ms of day 74599053
+[224330 ms] winrbd: diag: srb function 0x08 cdb 0x00, utc ms of day 74599062
+[224360 ms] winrbd: diag: srb function 0x08 cdb 0x00, utc ms of day 74599092
+[224380 ms] winrbd: diag: srb function 0x08 cdb 0x00, utc ms of day 74599112
+[224397 ms] winrbd: diag: srb function 0x08 cdb 0x00, utc ms of day 74599129
+[224403 ms] winrbd: diag: srb function 0x00 cdb 0x42, utc ms of day 74599135
+[224412 ms] winrbd: diag: srb function 0x08 cdb 0x00, utc ms of day 74599144
+[224423 ms] winrbd: diag: srb function 0x08 cdb 0x00, utc ms of day 74599155
+[224439 ms] winrbd: diag: srb function 0x08 cdb 0x00, utc ms of day 74599171
+[224448 ms] winrbd: diag: srb function 0x08 cdb 0x00, utc ms of day 74599180
+[224457 ms] winrbd: diag: srb function 0x08 cdb 0x00, utc ms of day 74599189
+[224478 ms] winrbd: diag: srb function 0x08 cdb 0x00, utc ms of day 74599210
+[224491 ms] winrbd: diag: srb function 0x08 cdb 0x00, utc ms of day 74599223
+[224511 ms] winrbd: diag: srb function 0x08 cdb 0x00, utc ms of day 74599243
+[224521 ms] winrbd: diag: srb function 0x08 cdb 0x00, utc ms of day 74599253
+[224543 ms] winrbd: diag: srb function 0x08 cdb 0x00, utc ms of day 74599275
+[224579 ms] winrbd: diag: srb function 0x08 cdb 0x00, utc ms of day 74599311
+[224602 ms] winrbd: diag: srb function 0x08 cdb 0x00, utc ms of day 74599334
+[224623 ms] winrbd: diag: srb function 0x08 cdb 0x00, utc ms of day 74599355
+[224649 ms] winrbd: diag: srb function 0x08 cdb 0x00, utc ms of day 74599381
+[224675 ms] winrbd: diag: srb function 0x08 cdb 0x00, utc ms of day 74599407
+[224695 ms] winrbd: diag: srb function 0x08 cdb 0x00, utc ms of day 74599427
+[224709 ms] winrbd: diag: srb function 0x08 cdb 0x00, utc ms of day 74599441
+[224732 ms] winrbd: diag: srb function 0x08 cdb 0x00, utc ms of day 74599464
+[224757 ms] winrbd: diag: srb function 0x08 cdb 0x00, utc ms of day 74599489
+[224783 ms] winrbd: diag: srb function 0x08 cdb 0x00, utc ms of day 74599515
+[224805 ms] winrbd: diag: srb function 0x08 cdb 0x00, utc ms of day 74599537
+[224827 ms] winrbd: diag: srb function 0x08 cdb 0x00, utc ms of day 74599559
+[224858 ms] winrbd: diag: srb function 0x08 cdb 0x00, utc ms of day 74599590
+[224874 ms] winrbd: diag: srb function 0x08 cdb 0x00, utc ms of day 74599606
+[224898 ms] winrbd: diag: srb function 0x08 cdb 0x00, utc ms of day 74599630
+[224939 ms] winrbd: diag: srb function 0x08 cdb 0x00, utc ms of day 74599671
+[224972 ms] winrbd: diag: srb function 0x08 cdb 0x00, utc ms of day 74599704
+[224998 ms] winrbd: diag: srb function 0x08 cdb 0x00, utc ms of day 74599729
+[225160 ms] winrbd: diag: srb function 0x08 cdb 0x00, utc ms of day 74599892
+[225502 ms] winrbd: stats io: state 2 acquired 34367 poolempty 0 backpressure 7422 orphaned 0 completed 34366 refused 0 free 255 of 256
+[225513 ms] winrbd: stats bounce: small 1 of 128 (high 18), large 0 of 8 (high 8), acquired 33670, empty 7422
+[225520 ms] winrbd: stats core: conns 7 (high 7), handshakes 0 (high 1), arena used 1484112, bulk used 18880512, secure 0, crc 7, secure failures 0
+[225526 ms] winrbd: stats random: reserve 1836 bytes (lowest 1836), taken 212, answered from CNG while the reserve was short 0, refills 8, cng failures 0
+[225657 ms] winrbd: diag: srb function 0x08 cdb 0x00, utc ms of day 74600389
+[225664 ms] winrbd: diag: srb function 0x08 cdb 0x00, utc ms of day 74600396
+[225738 ms] winrbd: diag: srb function 0x08 cdb 0x00, utc ms of day 74600470
+[225754 ms] winrbd: diag: srb function 0x08 cdb 0x00, utc ms of day 74600486
+[226517 ms] winrbd: diag: srb function 0x08 cdb 0x00, utc ms of day 74601249
+[226759 ms] winrbd: diag: srb function 0x08 cdb 0x00, utc ms of day 74601491
+[226790 ms] winrbd: diag: srb function 0x08 cdb 0x00, utc ms of day 74601521
+[226812 ms] winrbd: diag: srb function 0x08 cdb 0x00, utc ms of day 74601544
+[226846 ms] winrbd: diag: srb function 0x08 cdb 0x00, utc ms of day 74601578
+[226859 ms] winrbd: diag: srb function 0x08 cdb 0x00, utc ms of day 74601591
+[227527 ms] winrbd: diag: srb function 0x08 cdb 0x00, utc ms of day 74602259
+[227534 ms] winrbd: diag: srb function 0x08 cdb 0x00, utc ms of day 74602266
+[227727 ms] winrbd: diag: srb function 0x08 cdb 0x00, utc ms of day 74602459
+[227742 ms] winrbd: diag: srb function 0x08 cdb 0x00, utc ms of day 74602474
+[227873 ms] winrbd: diag: srb function 0x08 cdb 0x00, utc ms of day 74602605
+[228473 ms] winrbd: diag: srb function 0x08 cdb 0x00, utc ms of day 74603205
+[229252 ms] winrbd: diag: srb function 0x08 cdb 0x00, utc ms of day 74603984
+[229404 ms] winrbd: diag: srb function 0x00 cdb 0x42, utc ms of day 74604136
+[229419 ms] winrbd: diag: srb function 0x00 cdb 0x42, utc ms of day 74604151
+[229800 ms] winrbd: diag: srb function 0x08 cdb 0x00, utc ms of day 74604532
+[229819 ms] winrbd: diag: srb function 0x08 cdb 0x00, utc ms of day 74604551
+[229859 ms] winrbd: diag: srb function 0x08 cdb 0x00, utc ms of day 74604591
+[230625 ms] winrbd: diag: srb function 0x08 cdb 0x00, utc ms of day 74605357
+[230888 ms] winrbd: diag: srb function 0x08 cdb 0x00, utc ms of day 74605620
+[231162 ms] winrbd: diag: srb function 0x08 cdb 0x00, utc ms of day 74605894
+[231233 ms] winrbd: diag: srb function 0x08 cdb 0x00, utc ms of day 74605965
+[231327 ms] winrbd: diag: srb function 0x08 cdb 0x00, utc ms of day 74606059
+[231379 ms] winrbd: diag: srb function 0x08 cdb 0x00, utc ms of day 74606111
+[231453 ms] winrbd: diag: srb function 0x08 cdb 0x00, utc ms of day 74606185
+[231663 ms] winrbd: diag: srb function 0x08 cdb 0x00, utc ms of day 74606395
+[231685 ms] winrbd: diag: srb function 0x08 cdb 0x00, utc ms of day 74606417
+[231794 ms] winrbd: diag: srb function 0x08 cdb 0x00, utc ms of day 74606526
+[231806 ms] winrbd: diag: srb function 0x08 cdb 0x00, utc ms of day 74606538
+[231978 ms] winrbd: diag: srb function 0x08 cdb 0x00, utc ms of day 74606710
+[232808 ms] winrbd: diag: srb function 0x08 cdb 0x00, utc ms of day 74607540
+[232832 ms] winrbd: diag: srb function 0x08 cdb 0x00, utc ms of day 74607564
+[232855 ms] winrbd: diag: srb function 0x08 cdb 0x00, utc ms of day 74607587
+[232879 ms] winrbd: diag: srb function 0x08 cdb 0x00, utc ms of day 74607611
+[233363 ms] winrbd: diag: srb function 0x08 cdb 0x00, utc ms of day 74608095
+[233653 ms] winrbd: diag: srb function 0x08 cdb 0x00, utc ms of day 74608385
+[233700 ms] winrbd: diag: srb function 0x08 cdb 0x00, utc ms of day 74608432
+[234410 ms] winrbd: diag: srb function 0x00 cdb 0x42, utc ms of day 74609142
+[234419 ms] winrbd: diag: srb function 0x00 cdb 0x42, utc ms of day 74609151
+[234431 ms] winrbd: diag: srb function 0x00 cdb 0x42, utc ms of day 74609163
+[234441 ms] winrbd: diag: srb function 0x00 cdb 0x42, utc ms of day 74609173
+[234452 ms] winrbd: diag: srb function 0x00 cdb 0x42, utc ms of day 74609184
+[234466 ms] winrbd: diag: srb function 0x00 cdb 0x42, utc ms of day 74609198
+[234475 ms] winrbd: diag: srb function 0x00 cdb 0x42, utc ms of day 74609207
+[234485 ms] winrbd: diag: srb function 0x00 cdb 0x42, utc ms of day 74609217
+[234497 ms] winrbd: diag: srb function 0x00 cdb 0x42, utc ms of day 74609229
+[234507 ms] winrbd: diag: srb function 0x00 cdb 0x42, utc ms of day 74609239
+[234518 ms] winrbd: diag: srb function 0x00 cdb 0x42, utc ms of day 74609250
+[234746 ms] winrbd: diag: srb function 0x08 cdb 0x00, utc ms of day 74609478
+[235269 ms] winrbd: diag: srb function 0x08 cdb 0x00, utc ms of day 74610001
+[235294 ms] winrbd: diag: srb function 0x08 cdb 0x00, utc ms of day 74610026
+[236063 ms] winrbd: stats io: state 2 acquired 35495 poolempty 0 backpressure 7422 orphaned 0 completed 35492 refused 0 free 253 of 256
+[236092 ms] winrbd: stats bounce: small 2 of 128 (high 18), large 0 of 8 (high 8), acquired 34742, empty 7422
+[236112 ms] winrbd: stats core: conns 7 (high 7), handshakes 0 (high 1), arena used 1484112, bulk used 18880512, secure 0, crc 7, secure failures 0
+[236136 ms] winrbd: stats random: reserve 1836 bytes (lowest 1836), taken 212, answered from CNG while the reserve was short 0, refills 8, cng failures 0
+[237462 ms] winrbd: diag: srb function 0x08 cdb 0x00, utc ms of day 74612194
+[237573 ms] winrbd: diag: srb function 0x08 cdb 0x00, utc ms of day 74612305
+[237592 ms] winrbd: diag: srb function 0x08 cdb 0x00, utc ms of day 74612324
+[237621 ms] winrbd: diag: srb function 0x08 cdb 0x00, utc ms of day 74612353
+[237640 ms] winrbd: diag: srb function 0x08 cdb 0x00, utc ms of day 74612372
+[238805 ms] winrbd: diag: srb function 0x08 cdb 0x00, utc ms of day 74613537
+[239411 ms] winrbd: diag: srb function 0x00 cdb 0x42, utc ms of day 74614143
+[239428 ms] winrbd: diag: srb function 0x00 cdb 0x42, utc ms of day 74614160
+[239441 ms] winrbd: diag: srb function 0x00 cdb 0x42, utc ms of day 74614173
+[239493 ms] winrbd: diag: srb function 0x00 cdb 0x42, utc ms of day 74614225
+[239512 ms] winrbd: diag: srb function 0x00 cdb 0x42, utc ms of day 74614244
+[239522 ms] winrbd: diag: srb function 0x00 cdb 0x42, utc ms of day 74614254
+[239543 ms] winrbd: diag: srb function 0x00 cdb 0x42, utc ms of day 74614275
+[239556 ms] winrbd: diag: srb function 0x00 cdb 0x42, utc ms of day 74614288
+[239566 ms] winrbd: diag: srb function 0x00 cdb 0x42, utc ms of day 74614298
+[239585 ms] winrbd: diag: srb function 0x00 cdb 0x42, utc ms of day 74614317
+[239595 ms] winrbd: diag: srb function 0x00 cdb 0x42, utc ms of day 74614327
+[239613 ms] winrbd: diag: srb function 0x00 cdb 0x42, utc ms of day 74614345
+[239629 ms] winrbd: diag: srb function 0x00 cdb 0x42, utc ms of day 74614361
+[239648 ms] winrbd: diag: srb function 0x00 cdb 0x42, utc ms of day 74614380
+[240029 ms] winrbd: diag: srb function 0x08 cdb 0x00, utc ms of day 74614761
+[240054 ms] winrbd: diag: srb function 0x08 cdb 0x00, utc ms of day 74614786
+[240980 ms] winrbd: diag: srb function 0x08 cdb 0x00, utc ms of day 74615712
+[241012 ms] winrbd: diag: srb function 0x08 cdb 0x00, utc ms of day 74615744
+[241034 ms] winrbd: diag: srb function 0x08 cdb 0x00, utc ms of day 74615766
+[241082 ms] winrbd: diag: srb function 0x08 cdb 0x00, utc ms of day 74615814
+[241098 ms] winrbd: diag: srb function 0x08 cdb 0x00, utc ms of day 74615830
+[241558 ms] winrbd: diag: srb function 0x08 cdb 0x00, utc ms of day 74616290
+[242930 ms] winrbd: diag: srb function 0x08 cdb 0x00, utc ms of day 74617662
+[244434 ms] winrbd: diag: srb function 0x00 cdb 0x42, utc ms of day 74619166
+[244452 ms] winrbd: diag: srb function 0x00 cdb 0x42, utc ms of day 74619184
+[244475 ms] winrbd: diag: srb function 0x00 cdb 0x42, utc ms of day 74619207
+[244485 ms] winrbd: diag: srb function 0x00 cdb 0x42, utc ms of day 74619217
+[244500 ms] winrbd: diag: srb function 0x00 cdb 0x42, utc ms of day 74619232
+[244518 ms] winrbd: diag: srb function 0x00 cdb 0x42, utc ms of day 74619250
+[244531 ms] winrbd: diag: srb function 0x00 cdb 0x42, utc ms of day 74619263
+[244547 ms] winrbd: diag: srb function 0x00 cdb 0x42, utc ms of day 74619279
+[244559 ms] winrbd: diag: srb function 0x00 cdb 0x42, utc ms of day 74619291
+[244569 ms] winrbd: diag: srb function 0x00 cdb 0x42, utc ms of day 74619301
+[244584 ms] winrbd: diag: srb function 0x00 cdb 0x42, utc ms of day 74619316
+[245652 ms] winrbd: diag: srb function 0x08 cdb 0x00, utc ms of day 74620384
+[246441 ms] winrbd: stats io: state 2 acquired 35731 poolempty 0 backpressure 7422 orphaned 0 completed 35730 refused 0 free 255 of 256
+[246452 ms] winrbd: stats bounce: small 1 of 128 (high 18), large 0 of 8 (high 8), acquired 34938, empty 7422
+[246461 ms] winrbd: stats core: conns 7 (high 7), handshakes 0 (high 1), arena used 1484112, bulk used 18880512, secure 0, crc 7, secure failures 0
+[246473 ms] winrbd: stats random: reserve 1836 bytes (lowest 1836), taken 212, answered from CNG while the reserve was short 0, refills 8, cng failures 0
+[246568 ms] winrbd: diag: srb function 0x08 cdb 0x00, utc ms of day 74621300
+[246601 ms] winrbd: diag: srb function 0x08 cdb 0x00, utc ms of day 74621333
+[248112 ms] winrbd: diag: srb function 0x08 cdb 0x00, utc ms of day 74622844
+[251291 ms] winrbd: diag: srb function 0x02 cdb 0x00, utc ms of day 74626023
+[251297 ms] winrbd: diag: srb function 0x02 cdb 0x00, utc ms of day 74626029
+[251301 ms] winrbd: diag: srb function 0x00 cdb 0x1a, utc ms of day 74626033
+[251307 ms] winrbd: diag: srb function 0x00 cdb 0x25, utc ms of day 74626039
+[251311 ms] winrbd: diag: srb function 0x00 cdb 0x12, utc ms of day 74626043
+[252116 ms] winrbd: diag: srb function 0x02 cdb 0x00, utc ms of day 74626848
+[252122 ms] winrbd: diag: srb function 0x02 cdb 0x00, utc ms of day 74626854
+[252126 ms] winrbd: diag: srb function 0x00 cdb 0x1a, utc ms of day 74626858
+[252133 ms] winrbd: diag: srb function 0x00 cdb 0x25, utc ms of day 74626865
+[252140 ms] winrbd: diag: srb function 0x00 cdb 0x12, utc ms of day 74626872
+[253554 ms] winrbd: diag: srb function 0x02 cdb 0x00, utc ms of day 74628286
+[253560 ms] winrbd: diag: srb function 0x02 cdb 0x00, utc ms of day 74628292
+[253566 ms] winrbd: diag: srb function 0x00 cdb 0x1a, utc ms of day 74628298
+[253569 ms] winrbd: diag: srb function 0x00 cdb 0x25, utc ms of day 74628301
+[253575 ms] winrbd: diag: srb function 0x00 cdb 0x12, utc ms of day 74628307
+[253804 ms] winrbd: diag: srb function 0x00 cdb 0x1a, utc ms of day 74628536
+[253808 ms] winrbd: diag: srb function 0x00 cdb 0x12, utc ms of day 74628540
+[253844 ms] winrbd: diag: srb function 0x08 cdb 0x00, utc ms of day 74628576
+[253858 ms] winrbd: diag: srb function 0x00 cdb 0x1a, utc ms of day 74628590
+[253865 ms] winrbd: diag: srb function 0x00 cdb 0x12, utc ms of day 74628597
+[253974 ms] winrbd: diag: srb function 0x00 cdb 0x1a, utc ms of day 74628706
+[253981 ms] winrbd: diag: srb function 0x00 cdb 0x12, utc ms of day 74628713
+[254213 ms] winrbd: diag: srb function 0x02 cdb 0x00, utc ms of day 74628945
+[254216 ms] winrbd: diag: srb function 0x02 cdb 0x00, utc ms of day 74628948
+[254222 ms] winrbd: diag: srb function 0x00 cdb 0x1a, utc ms of day 74628954
+[254229 ms] winrbd: diag: srb function 0x02 cdb 0x00, utc ms of day 74628961
+[254235 ms] winrbd: diag: srb function 0x02 cdb 0x00, utc ms of day 74628967
+[254238 ms] winrbd: diag: srb function 0x00 cdb 0x1a, utc ms of day 74628970
+[254451 ms] winrbd: diag: srb function 0x00 cdb 0x42, utc ms of day 74629183
+[254473 ms] winrbd: diag: srb function 0x00 cdb 0x42, utc ms of day 74629205
+[254493 ms] winrbd: diag: srb function 0x00 cdb 0x42, utc ms of day 74629225
+[254520 ms] winrbd: diag: srb function 0x00 cdb 0x42, utc ms of day 74629252
+[254529 ms] winrbd: diag: srb function 0x00 cdb 0x42, utc ms of day 74629261
+[254552 ms] winrbd: diag: srb function 0x00 cdb 0x42, utc ms of day 74629284
+[254562 ms] winrbd: diag: srb function 0x00 cdb 0x42, utc ms of day 74629294
+[255130 ms] winrbd: diag: srb function 0x00 cdb 0x1a, utc ms of day 74629862
+[255138 ms] winrbd: diag: srb function 0x00 cdb 0x12, utc ms of day 74629870
+[255218 ms] winrbd: diag: srb function 0x08 cdb 0x00, utc ms of day 74629950
+[256471 ms] winrbd: stats io: state 2 acquired 36042 poolempty 0 backpressure 7422 orphaned 0 completed 36041 refused 0 free 255 of 256
+[256481 ms] winrbd: stats bounce: small 1 of 128 (high 18), large 0 of 8 (high 8), acquired 35237, empty 7422
+[256487 ms] winrbd: stats core: conns 7 (high 7), handshakes 0 (high 1), arena used 1484112, bulk used 18880512, secure 0, crc 7, secure failures 0
+[256501 ms] winrbd: stats random: reserve 1836 bytes (lowest 1836), taken 212, answered from CNG while the reserve was short 0, refills 8, cng failures 0
+[256535 ms] winrbd: diag: srb function 0x08 cdb 0x00, utc ms of day 74631267
+[259277 ms] winrbd: diag: srb function 0x08 cdb 0x00, utc ms of day 74634009
+[259451 ms] winrbd: diag: srb function 0x00 cdb 0x42, utc ms of day 74634183
+[259467 ms] winrbd: diag: srb function 0x00 cdb 0x42, utc ms of day 74634199
+[259481 ms] winrbd: diag: srb function 0x00 cdb 0x42, utc ms of day 74634213
+[262023 ms] winrbd: diag: srb function 0x08 cdb 0x00, utc ms of day 74636755
+[263069 ms] winrbd: diag: srb function 0x08 cdb 0x00, utc ms of day 74637801
+[263088 ms] winrbd: diag: srb function 0x08 cdb 0x00, utc ms of day 74637820
+[263115 ms] winrbd: diag: srb function 0x08 cdb 0x00, utc ms of day 74637847
+[263129 ms] winrbd: diag: srb function 0x08 cdb 0x00, utc ms of day 74637861
+[264474 ms] winrbd: diag: srb function 0x00 cdb 0x42, utc ms of day 74639206
+[264483 ms] winrbd: diag: srb function 0x00 cdb 0x42, utc ms of day 74639215
+[264495 ms] winrbd: diag: srb function 0x00 cdb 0x42, utc ms of day 74639227
+[264501 ms] winrbd: diag: srb function 0x00 cdb 0x42, utc ms of day 74639233
+[264514 ms] winrbd: diag: srb function 0x00 cdb 0x42, utc ms of day 74639246
+[264525 ms] winrbd: diag: srb function 0x00 cdb 0x42, utc ms of day 74639257
+[264740 ms] winrbd: diag: srb function 0x08 cdb 0x00, utc ms of day 74639472
+[266495 ms] winrbd: stats io: state 2 acquired 36536 poolempty 0 backpressure 7422 orphaned 0 completed 36535 refused 0 free 255 of 256
+[266505 ms] winrbd: stats bounce: small 1 of 128 (high 18), large 0 of 8 (high 8), acquired 35714, empty 7422
+[266512 ms] winrbd: stats core: conns 7 (high 7), handshakes 0 (high 1), arena used 1484112, bulk used 18880512, secure 0, crc 7, secure failures 0
+[266519 ms] winrbd: stats random: reserve 1836 bytes (lowest 1836), taken 212, answered from CNG while the reserve was short 0, refills 8, cng failures 0
+[266539 ms] winrbd: diag: srb function 0x08 cdb 0x00, utc ms of day 74641271
+[266553 ms] winrbd: diag: srb function 0x08 cdb 0x00, utc ms of day 74641285
+[266570 ms] winrbd: diag: srb function 0x08 cdb 0x00, utc ms of day 74641302
+[266579 ms] winrbd: diag: srb function 0x08 cdb 0x00, utc ms of day 74641311
+[269499 ms] winrbd: diag: srb function 0x00 cdb 0x42, utc ms of day 74644231
+[269519 ms] winrbd: diag: srb function 0x00 cdb 0x42, utc ms of day 74644251
+[269532 ms] winrbd: diag: srb function 0x00 cdb 0x42, utc ms of day 74644264
+[269551 ms] winrbd: diag: srb function 0x00 cdb 0x42, utc ms of day 74644283
+[270187 ms] winrbd: diag: srb function 0x08 cdb 0x00, utc ms of day 74644919
+[275631 ms] winrbd: diag: srb function 0x08 cdb 0x00, utc ms of day 74650363
+[276499 ms] winrbd: stats io: state 2 acquired 36920 poolempty 0 backpressure 7422 orphaned 0 completed 36919 refused 0 free 255 of 256
+[276531 ms] winrbd: stats bounce: small 0 of 128 (high 18), large 1 of 8 (high 8), acquired 36088, empty 7422
+[276538 ms] winrbd: stats core: conns 7 (high 7), handshakes 0 (high 1), arena used 1484112, bulk used 18880512, secure 0, crc 7, secure failures 0
+[276550 ms] winrbd: stats random: reserve 1836 bytes (lowest 1836), taken 212, answered from CNG while the reserve was short 0, refills 8, cng failures 0
+[277012 ms] winrbd: diag: srb function 0x08 cdb 0x00, utc ms of day 74651744
+[278364 ms] winrbd: diag: srb function 0x08 cdb 0x00, utc ms of day 74653096
+[279523 ms] winrbd: diag: srb function 0x00 cdb 0x42, utc ms of day 74654255
+[279726 ms] winrbd: diag: srb function 0x08 cdb 0x00, utc ms of day 74654458
+[281088 ms] winrbd: diag: srb function 0x08 cdb 0x00, utc ms of day 74655820
+[282456 ms] winrbd: diag: srb function 0x08 cdb 0x00, utc ms of day 74657188
+[283810 ms] winrbd: diag: srb function 0x08 cdb 0x00, utc ms of day 74658542
+[284161 ms] winrbd: diag: srb function 0x08 cdb 0x00, utc ms of day 74658893
+[284289 ms] winrbd: diag: srb function 0x08 cdb 0x00, utc ms of day 74659021
+[284528 ms] winrbd: diag: srb function 0x08 cdb 0x00, utc ms of day 74659260
+[284560 ms] winrbd: diag: srb function 0x08 cdb 0x00, utc ms of day 74659292
+[285202 ms] winrbd: diag: srb function 0x08 cdb 0x00, utc ms of day 74659934
+[286504 ms] winrbd: stats io: state 2 acquired 38482 poolempty 0 backpressure 7422 orphaned 0 completed 38482 refused 0 free 256 of 256
+[286516 ms] winrbd: stats bounce: small 0 of 128 (high 18), large 0 of 8 (high 8), acquired 37638, empty 7422
+[286521 ms] winrbd: stats core: conns 7 (high 7), handshakes 0 (high 1), arena used 1484112, bulk used 18880512, secure 0, crc 7, secure failures 0
+[286531 ms] winrbd: stats random: reserve 1836 bytes (lowest 1836), taken 212, answered from CNG while the reserve was short 0, refills 8, cng failures 0
+[286565 ms] winrbd: diag: srb function 0x08 cdb 0x00, utc ms of day 74661297
+[286735 ms] winrbd: diag: srb function 0x08 cdb 0x00, utc ms of day 74661467
+[286749 ms] winrbd: diag: srb function 0x08 cdb 0x00, utc ms of day 74661481
+[287892 ms] winrbd: diag: srb function 0x08 cdb 0x00, utc ms of day 74662624
+[289288 ms] winrbd: diag: srb function 0x08 cdb 0x00, utc ms of day 74664020
+[290637 ms] winrbd: diag: srb function 0x08 cdb 0x00, utc ms of day 74665369
+[292000 ms] winrbd: diag: srb function 0x08 cdb 0x00, utc ms of day 74666732
+[292579 ms] winrbd: diag: srb function 0x08 cdb 0x00, utc ms of day 74667311
+[293348 ms] winrbd: diag: srb function 0x08 cdb 0x00, utc ms of day 74668080
+[293693 ms] winrbd: diag: srb function 0x08 cdb 0x00, utc ms of day 74668425
+[294723 ms] winrbd: diag: srb function 0x08 cdb 0x00, utc ms of day 74669455
+[295127 ms] winrbd: diag: srb function 0x00 cdb 0x42, utc ms of day 74669859
+[295148 ms] winrbd: diag: srb function 0x00 cdb 0x42, utc ms of day 74669880
+[295165 ms] winrbd: diag: srb function 0x00 cdb 0x42, utc ms of day 74669897
+[295178 ms] winrbd: diag: srb function 0x00 cdb 0x42, utc ms of day 74669911
+[295195 ms] winrbd: diag: srb function 0x00 cdb 0x42, utc ms of day 74669927
+[295209 ms] winrbd: diag: srb function 0x00 cdb 0x42, utc ms of day 74669941
+[295221 ms] winrbd: diag: srb function 0x00 cdb 0x42, utc ms of day 74669953
+[295242 ms] winrbd: diag: srb function 0x00 cdb 0x42, utc ms of day 74669974
+[295270 ms] winrbd: diag: srb function 0x00 cdb 0x42, utc ms of day 74670002
+[295290 ms] winrbd: diag: srb function 0x00 cdb 0x42, utc ms of day 74670022
+[295306 ms] winrbd: diag: srb function 0x00 cdb 0x42, utc ms of day 74670038
+[295332 ms] winrbd: diag: srb function 0x00 cdb 0x42, utc ms of day 74670064
+[295347 ms] winrbd: diag: srb function 0x00 cdb 0x42, utc ms of day 74670079
+[295371 ms] winrbd: diag: srb function 0x00 cdb 0x42, utc ms of day 74670103
+[295384 ms] winrbd: diag: srb function 0x00 cdb 0x42, utc ms of day 74670116
+[295398 ms] winrbd: diag: srb function 0x00 cdb 0x42, utc ms of day 74670130
+[295412 ms] winrbd: diag: srb function 0x00 cdb 0x42, utc ms of day 74670144
+[295429 ms] winrbd: diag: srb function 0x00 cdb 0x42, utc ms of day 74670162
+[295442 ms] winrbd: diag: srb function 0x00 cdb 0x42, utc ms of day 74670174
+[295473 ms] winrbd: diag: srb function 0x00 cdb 0x42, utc ms of day 74670205
+[295486 ms] winrbd: diag: srb function 0x00 cdb 0x42, utc ms of day 74670218
+[295503 ms] winrbd: diag: srb function 0x00 cdb 0x42, utc ms of day 74670235
+[295520 ms] winrbd: diag: srb function 0x00 cdb 0x42, utc ms of day 74670252
+[295532 ms] winrbd: diag: srb function 0x00 cdb 0x42, utc ms of day 74670264
+[295553 ms] winrbd: diag: srb function 0x00 cdb 0x42, utc ms of day 74670285
+[295567 ms] winrbd: diag: srb function 0x00 cdb 0x42, utc ms of day 74670299
+[295577 ms] winrbd: diag: srb function 0x00 cdb 0x42, utc ms of day 74670309
+[295591 ms] winrbd: diag: srb function 0x00 cdb 0x42, utc ms of day 74670323
+[295608 ms] winrbd: diag: srb function 0x00 cdb 0x42, utc ms of day 74670340
+[295638 ms] winrbd: diag: srb function 0x00 cdb 0x42, utc ms of day 74670370
+[295659 ms] winrbd: diag: srb function 0x00 cdb 0x42, utc ms of day 74670391
+[295672 ms] winrbd: diag: srb function 0x00 cdb 0x42, utc ms of day 74670404
+[295687 ms] winrbd: diag: srb function 0x00 cdb 0x42, utc ms of day 74670419
+[295705 ms] winrbd: diag: srb function 0x00 cdb 0x42, utc ms of day 74670437
+[295727 ms] winrbd: diag: srb function 0x00 cdb 0x42, utc ms of day 74670459
+[295741 ms] winrbd: diag: srb function 0x00 cdb 0x42, utc ms of day 74670473
+[295757 ms] winrbd: diag: srb function 0x00 cdb 0x42, utc ms of day 74670489
+[295773 ms] winrbd: diag: srb function 0x00 cdb 0x42, utc ms of day 74670506
+[295780 ms] winrbd: diag: srb function 0x00 cdb 0x42, utc ms of day 74670512
+[295810 ms] winrbd: diag: srb function 0x00 cdb 0x42, utc ms of day 74670542
+[295823 ms] winrbd: diag: srb function 0x00 cdb 0x42, utc ms of day 74670555
+[295840 ms] winrbd: diag: srb function 0x00 cdb 0x42, utc ms of day 74670572
+[295850 ms] winrbd: diag: srb function 0x00 cdb 0x42, utc ms of day 74670582
+[295860 ms] winrbd: diag: srb function 0x00 cdb 0x42, utc ms of day 74670592
+[295870 ms] winrbd: diag: srb function 0x00 cdb 0x42, utc ms of day 74670602
+[295882 ms] winrbd: diag: srb function 0x00 cdb 0x42, utc ms of day 74670614
+[295898 ms] winrbd: diag: srb function 0x00 cdb 0x42, utc ms of day 74670630
+[295913 ms] winrbd: diag: srb function 0x00 cdb 0x42, utc ms of day 74670645
+[295927 ms] winrbd: diag: srb function 0x00 cdb 0x42, utc ms of day 74670659
+[295939 ms] winrbd: diag: srb function 0x00 cdb 0x42, utc ms of day 74670671
+[295962 ms] winrbd: diag: srb function 0x00 cdb 0x42, utc ms of day 74670694
+[295981 ms] winrbd: diag: srb function 0x00 cdb 0x42, utc ms of day 74670713
+[295991 ms] winrbd: diag: srb function 0x00 cdb 0x42, utc ms of day 74670723
+[296007 ms] winrbd: diag: srb function 0x00 cdb 0x42, utc ms of day 74670739
+[296018 ms] winrbd: diag: srb function 0x00 cdb 0x42, utc ms of day 74670750
+[296031 ms] winrbd: diag: srb function 0x00 cdb 0x42, utc ms of day 74670763
+[296091 ms] winrbd: diag: srb function 0x00 cdb 0x42, utc ms of day 74670823
+[296094 ms] winrbd: diag: srb function 0x08 cdb 0x00, utc ms of day 74670826
+[296125 ms] winrbd: diag: srb function 0x00 cdb 0x42, utc ms of day 74670857
+[296140 ms] winrbd: diag: srb function 0x00 cdb 0x42, utc ms of day 74670872
+[296160 ms] winrbd: diag: srb function 0x00 cdb 0x42, utc ms of day 74670892
+[296178 ms] winrbd: diag: srb function 0x00 cdb 0x42, utc ms of day 74670910
+[296193 ms] winrbd: diag: srb function 0x00 cdb 0x42, utc ms of day 74670925
+[296208 ms] winrbd: diag: srb function 0x00 cdb 0x42, utc ms of day 74670940
+[296225 ms] winrbd: diag: srb function 0x00 cdb 0x42, utc ms of day 74670957
+[296246 ms] winrbd: diag: srb function 0x00 cdb 0x42, utc ms of day 74670978
+[296279 ms] winrbd: diag: srb function 0x00 cdb 0x42, utc ms of day 74671011
+[296293 ms] winrbd: diag: srb function 0x00 cdb 0x42, utc ms of day 74671025
+[296306 ms] winrbd: diag: srb function 0x00 cdb 0x42, utc ms of day 74671038
+[296321 ms] winrbd: diag: srb function 0x00 cdb 0x42, utc ms of day 74671053
+[296340 ms] winrbd: diag: srb function 0x00 cdb 0x42, utc ms of day 74671072
+[296350 ms] winrbd: diag: srb function 0x00 cdb 0x42, utc ms of day 74671082
+[296364 ms] winrbd: diag: srb function 0x00 cdb 0x42, utc ms of day 74671096
+[296379 ms] winrbd: diag: srb function 0x00 cdb 0x42, utc ms of day 74671111
+[296420 ms] winrbd: diag: srb function 0x00 cdb 0x42, utc ms of day 74671152
+[296460 ms] winrbd: diag: srb function 0x00 cdb 0x42, utc ms of day 74671192
+[296474 ms] winrbd: diag: srb function 0x00 cdb 0x42, utc ms of day 74671206
+[296505 ms] winrbd: stats io: state 2 acquired 39788 poolempty 0 backpressure 7422 orphaned 0 completed 39786 refused 0 free 254 of 256
+[296541 ms] winrbd: stats bounce: small 0 of 128 (high 18), large 1 of 8 (high 8), acquired 38856, empty 7422
+[296553 ms] winrbd: stats core: conns 7 (high 7), handshakes 0 (high 1), arena used 1484112, bulk used 18880512, secure 0, crc 7, secure failures 0
+[296559 ms] winrbd: stats random: reserve 1836 bytes (lowest 1836), taken 212, answered from CNG while the reserve was short 0, refills 8, cng failures 0
+[296591 ms] winrbd: diag: srb function 0x00 cdb 0x42, utc ms of day 74671323
+[296610 ms] winrbd: diag: srb function 0x00 cdb 0x42, utc ms of day 74671342
+[296633 ms] winrbd: diag: srb function 0x00 cdb 0x42, utc ms of day 74671365
+[296650 ms] winrbd: diag: srb function 0x00 cdb 0x42, utc ms of day 74671382
+[296679 ms] winrbd: diag: srb function 0x00 cdb 0x42, utc ms of day 74671411
+[296699 ms] winrbd: diag: srb function 0x00 cdb 0x42, utc ms of day 74671431
+[296752 ms] winrbd: diag: srb function 0x00 cdb 0x42, utc ms of day 74671484
+[296769 ms] winrbd: diag: srb function 0x00 cdb 0x42, utc ms of day 74671501
+[297439 ms] winrbd: diag: srb function 0x08 cdb 0x00, utc ms of day 74672171
+[298818 ms] winrbd: diag: srb function 0x08 cdb 0x00, utc ms of day 74673550
+[300134 ms] winrbd: diag: srb function 0x00 cdb 0x42, utc ms of day 74674866
+[300159 ms] winrbd: diag: srb function 0x00 cdb 0x42, utc ms of day 74674891
+[300201 ms] winrbd: diag: srb function 0x08 cdb 0x00, utc ms of day 74674933
+[300201 ms] winrbd: diag: srb function 0x00 cdb 0x42, utc ms of day 74674933
+[300239 ms] winrbd: diag: srb function 0x00 cdb 0x42, utc ms of day 74674971
+[300260 ms] winrbd: diag: srb function 0x00 cdb 0x42, utc ms of day 74674992
+[300278 ms] winrbd: diag: srb function 0x00 cdb 0x42, utc ms of day 74675010
+[300414 ms] winrbd: diag: srb function 0x00 cdb 0x42, utc ms of day 74675146
+[300424 ms] winrbd: diag: srb function 0x00 cdb 0x42, utc ms of day 74675156
+[300450 ms] winrbd: diag: srb function 0x00 cdb 0x42, utc ms of day 74675182
+[300467 ms] winrbd: diag: srb function 0x00 cdb 0x42, utc ms of day 74675199
+[300481 ms] winrbd: diag: srb function 0x00 cdb 0x42, utc ms of day 74675213
+[300501 ms] winrbd: diag: srb function 0x00 cdb 0x42, utc ms of day 74675233
+[300524 ms] winrbd: diag: srb function 0x00 cdb 0x42, utc ms of day 74675256
+[300577 ms] winrbd: diag: srb function 0x00 cdb 0x42, utc ms of day 74675309
+[300594 ms] winrbd: diag: srb function 0x00 cdb 0x42, utc ms of day 74675326
+[300648 ms] winrbd: diag: srb function 0x00 cdb 0x42, utc ms of day 74675380
+[300685 ms] winrbd: diag: srb function 0x00 cdb 0x42, utc ms of day 74675417
+[300739 ms] winrbd: diag: srb function 0x00 cdb 0x42, utc ms of day 74675471
+[300753 ms] winrbd: diag: srb function 0x00 cdb 0x42, utc ms of day 74675485
+[300780 ms] winrbd: diag: srb function 0x00 cdb 0x42, utc ms of day 74675512
+[300794 ms] winrbd: diag: srb function 0x00 cdb 0x42, utc ms of day 74675526
+[300808 ms] winrbd: diag: srb function 0x00 cdb 0x42, utc ms of day 74675540
+[300821 ms] winrbd: diag: srb function 0x00 cdb 0x42, utc ms of day 74675553
+[300835 ms] winrbd: diag: srb function 0x00 cdb 0x42, utc ms of day 74675567
+[300853 ms] winrbd: diag: srb function 0x00 cdb 0x42, utc ms of day 74675585
+[300883 ms] winrbd: diag: srb function 0x00 cdb 0x42, utc ms of day 74675615
+[300900 ms] winrbd: diag: srb function 0x00 cdb 0x42, utc ms of day 74675632
+[300920 ms] winrbd: diag: srb function 0x00 cdb 0x42, utc ms of day 74675652
+[300940 ms] winrbd: diag: srb function 0x00 cdb 0x42, utc ms of day 74675672
+[300963 ms] winrbd: diag: srb function 0x00 cdb 0x42, utc ms of day 74675695
+[300980 ms] winrbd: diag: srb function 0x00 cdb 0x42, utc ms of day 74675712
+[301000 ms] winrbd: diag: srb function 0x00 cdb 0x42, utc ms of day 74675732
+[301020 ms] winrbd: diag: srb function 0x00 cdb 0x42, utc ms of day 74675752
+[301055 ms] winrbd: diag: srb function 0x00 cdb 0x42, utc ms of day 74675787
+[301097 ms] winrbd: diag: srb function 0x00 cdb 0x42, utc ms of day 74675829
+[301117 ms] winrbd: diag: srb function 0x00 cdb 0x42, utc ms of day 74675849
+[301486 ms] winrbd: diag: srb function 0x08 cdb 0x00, utc ms of day 74676218
+[301573 ms] winrbd: diag: srb function 0x08 cdb 0x00, utc ms of day 74676305
+[302925 ms] winrbd: diag: srb function 0x08 cdb 0x00, utc ms of day 74677657
+[303641 ms] winrbd: diag: srb function 0x08 cdb 0x00, utc ms of day 74678373
+[304293 ms] winrbd: diag: srb function 0x08 cdb 0x00, utc ms of day 74679025
+[305668 ms] winrbd: diag: srb function 0x08 cdb 0x00, utc ms of day 74680400
+[306506 ms] winrbd: stats io: state 2 acquired 41002 poolempty 0 backpressure 7422 orphaned 0 completed 41001 refused 0 free 255 of 256
+[306526 ms] winrbd: stats bounce: small 1 of 128 (high 18), large 0 of 8 (high 8), acquired 40017, empty 7422
+[306545 ms] winrbd: stats core: conns 7 (high 7), handshakes 0 (high 1), arena used 1484112, bulk used 18880512, secure 0, crc 7, secure failures 0
+[306568 ms] winrbd: stats random: reserve 1836 bytes (lowest 1836), taken 212, answered from CNG while the reserve was short 0, refills 8, cng failures 0
+[307011 ms] winrbd: diag: srb function 0x08 cdb 0x00, utc ms of day 74681743
+[308427 ms] winrbd: diag: srb function 0x08 cdb 0x00, utc ms of day 74683159
+[309748 ms] winrbd: diag: srb function 0x08 cdb 0x00, utc ms of day 74684480
+[310151 ms] winrbd: diag: srb function 0x00 cdb 0x42, utc ms of day 74684883
+[310192 ms] winrbd: diag: srb function 0x00 cdb 0x42, utc ms of day 74684924
+[310230 ms] winrbd: diag: srb function 0x00 cdb 0x42, utc ms of day 74684962
+[310243 ms] winrbd: diag: srb function 0x00 cdb 0x42, utc ms of day 74684975
+[310266 ms] winrbd: diag: srb function 0x00 cdb 0x42, utc ms of day 74684998
+[310280 ms] winrbd: diag: srb function 0x00 cdb 0x42, utc ms of day 74685012
+[310292 ms] winrbd: diag: srb function 0x00 cdb 0x42, utc ms of day 74685024
+[311110 ms] winrbd: diag: srb function 0x08 cdb 0x00, utc ms of day 74685842
+[311241 ms] winrbd: diag: srb function 0x00 cdb 0x25, utc ms of day 74685973
+[311893 ms] winrbd: diag: srb function 0x08 cdb 0x00, utc ms of day 74686625
+[312086 ms] winrbd: diag: srb function 0x08 cdb 0x00, utc ms of day 74686818
+[312465 ms] winrbd: diag: srb function 0x08 cdb 0x00, utc ms of day 74687197
+[313449 ms] winrbd: diag: srb function 0x08 cdb 0x00, utc ms of day 74688181
+[313469 ms] winrbd: diag: srb function 0x08 cdb 0x00, utc ms of day 74688201
+[313867 ms] winrbd: diag: srb function 0x08 cdb 0x00, utc ms of day 74688599
+[314770 ms] winrbd: diag: srb function 0x08 cdb 0x00, utc ms of day 74689502
+[314776 ms] winrbd: diag: srb function 0x08 cdb 0x00, utc ms of day 74689509
+[314797 ms] winrbd: diag: srb function 0x08 cdb 0x00, utc ms of day 74689529
+[314812 ms] winrbd: diag: srb function 0x08 cdb 0x00, utc ms of day 74689544
+[315164 ms] winrbd: diag: srb function 0x00 cdb 0x42, utc ms of day 74689896
+[315178 ms] winrbd: diag: srb function 0x00 cdb 0x42, utc ms of day 74689910
+[315208 ms] winrbd: diag: srb function 0x08 cdb 0x00, utc ms of day 74689940
+[315671 ms] winrbd: diag: srb function 0x08 cdb 0x00, utc ms of day 74690403
+[315700 ms] winrbd: diag: srb function 0x08 cdb 0x00, utc ms of day 74690432
+[315737 ms] winrbd: diag: srb function 0x08 cdb 0x00, utc ms of day 74690469
+[315750 ms] winrbd: diag: srb function 0x08 cdb 0x00, utc ms of day 74690482
+[315771 ms] winrbd: diag: srb function 0x08 cdb 0x00, utc ms of day 74690503
+[315803 ms] winrbd: diag: srb function 0x08 cdb 0x00, utc ms of day 74690535
+[315836 ms] winrbd: diag: srb function 0x08 cdb 0x00, utc ms of day 74690568
+[315848 ms] winrbd: diag: srb function 0x08 cdb 0x00, utc ms of day 74690580
+[316186 ms] winrbd: diag: srb function 0x08 cdb 0x00, utc ms of day 74690918
+[316507 ms] winrbd: stats io: state 2 acquired 42344 poolempty 0 backpressure 7422 orphaned 0 completed 42343 refused 0 free 255 of 256
+[316529 ms] winrbd: stats bounce: small 1 of 128 (high 18), large 0 of 8 (high 8), acquired 41326, empty 7422
+[316549 ms] winrbd: stats core: conns 7 (high 7), handshakes 0 (high 1), arena used 1484112, bulk used 18880512, secure 0, crc 7, secure failures 0
+[316578 ms] winrbd: stats random: reserve 1836 bytes (lowest 1836), taken 212, answered from CNG while the reserve was short 0, refills 8, cng failures 0
+[316630 ms] winrbd: diag: srb function 0x08 cdb 0x00, utc ms of day 74691362
+[318033 ms] winrbd: diag: srb function 0x08 cdb 0x00, utc ms of day 74692765
+[318793 ms] winrbd: diag: srb function 0x08 cdb 0x00, utc ms of day 74693525
+[319200 ms] winrbd: diag: srb function 0x08 cdb 0x00, utc ms of day 74693932
+[319939 ms] winrbd: diag: srb function 0x08 cdb 0x00, utc ms of day 74694671
+[320266 ms] winrbd: diag: srb function 0x08 cdb 0x00, utc ms of day 74694998
+[320650 ms] winrbd: diag: srb function 0x08 cdb 0x00, utc ms of day 74695382
+[320996 ms] winrbd: diag: srb function 0x08 cdb 0x00, utc ms of day 74695728
+[321829 ms] winrbd: diag: srb function 0x08 cdb 0x00, utc ms of day 74696561
+[322003 ms] winrbd: diag: srb function 0x08 cdb 0x00, utc ms of day 74696735
+[322206 ms] winrbd: diag: srb function 0x08 cdb 0x00, utc ms of day 74696938
+[322237 ms] winrbd: diag: srb function 0x08 cdb 0x00, utc ms of day 74696969
+[322262 ms] winrbd: diag: srb function 0x08 cdb 0x00, utc ms of day 74696994
+[322287 ms] winrbd: diag: srb function 0x08 cdb 0x00, utc ms of day 74697019
+[323416 ms] winrbd: diag: srb function 0x08 cdb 0x00, utc ms of day 74698148
+[324669 ms] winrbd: diag: srb function 0x08 cdb 0x00, utc ms of day 74699401
+[325009 ms] winrbd: diag: srb function 0x08 cdb 0x00, utc ms of day 74699741
+[325041 ms] winrbd: diag: srb function 0x08 cdb 0x00, utc ms of day 74699773
+[325064 ms] winrbd: diag: srb function 0x08 cdb 0x00, utc ms of day 74699796
+[325108 ms] winrbd: diag: srb function 0x08 cdb 0x00, utc ms of day 74699840
+[325122 ms] winrbd: diag: srb function 0x08 cdb 0x00, utc ms of day 74699854
+[325180 ms] winrbd: diag: srb function 0x00 cdb 0x42, utc ms of day 74699912
+[325195 ms] winrbd: diag: srb function 0x08 cdb 0x00, utc ms of day 74699927
+[325204 ms] winrbd: diag: srb function 0x00 cdb 0x42, utc ms of day 74699936
+[325224 ms] winrbd: diag: srb function 0x00 cdb 0x42, utc ms of day 74699956
+[325243 ms] winrbd: diag: srb function 0x00 cdb 0x42, utc ms of day 74699975
+[325253 ms] winrbd: diag: srb function 0x00 cdb 0x42, utc ms of day 74699985
+[325281 ms] winrbd: diag: srb function 0x00 cdb 0x42, utc ms of day 74700013
+[325295 ms] winrbd: diag: srb function 0x00 cdb 0x42, utc ms of day 74700027
+[325305 ms] winrbd: diag: srb function 0x00 cdb 0x42, utc ms of day 74700037
+[325319 ms] winrbd: diag: srb function 0x00 cdb 0x42, utc ms of day 74700051
+[325332 ms] winrbd: diag: srb function 0x00 cdb 0x42, utc ms of day 74700064
+[325342 ms] winrbd: diag: srb function 0x00 cdb 0x42, utc ms of day 74700074
+[325352 ms] winrbd: diag: srb function 0x00 cdb 0x42, utc ms of day 74700084
+[325363 ms] winrbd: diag: srb function 0x00 cdb 0x42, utc ms of day 74700095
+[325375 ms] winrbd: diag: srb function 0x00 cdb 0x42, utc ms of day 74700107
+[325389 ms] winrbd: diag: srb function 0x00 cdb 0x42, utc ms of day 74700121
+[325409 ms] winrbd: diag: srb function 0x00 cdb 0x42, utc ms of day 74700141
+[325429 ms] winrbd: diag: srb function 0x00 cdb 0x42, utc ms of day 74700161
+[325458 ms] winrbd: diag: srb function 0x00 cdb 0x42, utc ms of day 74700190
+[325481 ms] winrbd: diag: srb function 0x00 cdb 0x42, utc ms of day 74700213
+[325496 ms] winrbd: diag: srb function 0x00 cdb 0x42, utc ms of day 74700228
+[325509 ms] winrbd: diag: srb function 0x00 cdb 0x42, utc ms of day 74700241
+[325528 ms] winrbd: diag: srb function 0x00 cdb 0x42, utc ms of day 74700260
+[325551 ms] winrbd: diag: srb function 0x00 cdb 0x42, utc ms of day 74700283
+[325567 ms] winrbd: diag: srb function 0x00 cdb 0x42, utc ms of day 74700299
+[325590 ms] winrbd: diag: srb function 0x00 cdb 0x42, utc ms of day 74700322
+[325993 ms] winrbd: diag: srb function 0x08 cdb 0x00, utc ms of day 74700725
+[326025 ms] winrbd: diag: srb function 0x08 cdb 0x00, utc ms of day 74700757
+[326043 ms] winrbd: diag: srb function 0x08 cdb 0x00, utc ms of day 74700775
+[326090 ms] winrbd: diag: srb function 0x08 cdb 0x00, utc ms of day 74700822
+[326177 ms] winrbd: diag: srb function 0x08 cdb 0x00, utc ms of day 74700909
+[326509 ms] winrbd: stats io: state 2 acquired 43380 poolempty 0 backpressure 7422 orphaned 0 completed 43378 refused 0 free 254 of 256
+[326534 ms] winrbd: stats bounce: small 1 of 128 (high 18), large 1 of 8 (high 8), acquired 42310, empty 7422
+[326553 ms] winrbd: stats core: conns 7 (high 7), handshakes 0 (high 1), arena used 1484112, bulk used 18880512, secure 0, crc 7, secure failures 0
+[326580 ms] winrbd: stats random: reserve 1836 bytes (lowest 1836), taken 212, answered from CNG while the reserve was short 0, refills 8, cng failures 0
+[327085 ms] winrbd: diag: srb function 0x08 cdb 0x00, utc ms of day 74701817
+[327272 ms] winrbd: diag: srb function 0x08 cdb 0x00, utc ms of day 74702004
+[327456 ms] winrbd: diag: srb function 0x08 cdb 0x00, utc ms of day 74702188
+[327544 ms] winrbd: diag: srb function 0x08 cdb 0x00, utc ms of day 74702276
+[327609 ms] winrbd: diag: srb function 0x08 cdb 0x00, utc ms of day 74702341
+[327634 ms] winrbd: diag: srb function 0x08 cdb 0x00, utc ms of day 74702366
+[327682 ms] winrbd: diag: srb function 0x08 cdb 0x00, utc ms of day 74702414
+[327819 ms] winrbd: diag: srb function 0x08 cdb 0x00, utc ms of day 74702551
+[327914 ms] winrbd: diag: srb function 0x08 cdb 0x00, utc ms of day 74702646
+[327954 ms] winrbd: diag: srb function 0x08 cdb 0x00, utc ms of day 74702686
+[327992 ms] winrbd: diag: srb function 0x08 cdb 0x00, utc ms of day 74702724
+[328015 ms] winrbd: diag: srb function 0x08 cdb 0x00, utc ms of day 74702747
+[328051 ms] winrbd: diag: srb function 0x08 cdb 0x00, utc ms of day 74702783
+[328111 ms] winrbd: diag: srb function 0x08 cdb 0x00, utc ms of day 74702843
+[328147 ms] winrbd: diag: srb function 0x08 cdb 0x00, utc ms of day 74702879
+[328176 ms] winrbd: diag: srb function 0x08 cdb 0x00, utc ms of day 74702908
+[328214 ms] winrbd: diag: srb function 0x08 cdb 0x00, utc ms of day 74702946
+[328249 ms] winrbd: diag: srb function 0x08 cdb 0x00, utc ms of day 74702981
+[328269 ms] winrbd: diag: srb function 0x08 cdb 0x00, utc ms of day 74703001
+[328342 ms] winrbd: diag: srb function 0x08 cdb 0x00, utc ms of day 74703074
+[328374 ms] winrbd: diag: srb function 0x08 cdb 0x00, utc ms of day 74703106
+[328409 ms] winrbd: diag: srb function 0x08 cdb 0x00, utc ms of day 74703141
+[328442 ms] winrbd: diag: srb function 0x08 cdb 0x00, utc ms of day 74703174
+[328484 ms] winrbd: diag: srb function 0x08 cdb 0x00, utc ms of day 74703216
+[328515 ms] winrbd: diag: srb function 0x08 cdb 0x00, utc ms of day 74703247
+[328738 ms] winrbd: diag: srb function 0x08 cdb 0x00, utc ms of day 74703470
+[328766 ms] winrbd: diag: srb function 0x08 cdb 0x00, utc ms of day 74703498
+[328823 ms] winrbd: diag: srb function 0x08 cdb 0x00, utc ms of day 74703555
+[328969 ms] winrbd: diag: srb function 0x08 cdb 0x00, utc ms of day 74703701
+[329020 ms] winrbd: diag: srb function 0x08 cdb 0x00, utc ms of day 74703752
+[329413 ms] winrbd: diag: srb function 0x08 cdb 0x00, utc ms of day 74704145
+[329448 ms] winrbd: diag: srb function 0x08 cdb 0x00, utc ms of day 74704180
+[329522 ms] winrbd: diag: srb function 0x08 cdb 0x00, utc ms of day 74704254
+[329544 ms] winrbd: diag: srb function 0x08 cdb 0x00, utc ms of day 74704276
+[329954 ms] winrbd: diag: srb function 0x08 cdb 0x00, utc ms of day 74704686
+[330059 ms] winrbd: diag: srb function 0x08 cdb 0x00, utc ms of day 74704791
+[330079 ms] winrbd: diag: srb function 0x08 cdb 0x00, utc ms of day 74704811
+[330123 ms] winrbd: diag: srb function 0x08 cdb 0x00, utc ms of day 74704855
+[330148 ms] winrbd: diag: srb function 0x08 cdb 0x00, utc ms of day 74704881
+[330178 ms] winrbd: diag: srb function 0x08 cdb 0x00, utc ms of day 74704910
+[330228 ms] winrbd: diag: srb function 0x08 cdb 0x00, utc ms of day 74704960
+[330242 ms] winrbd: diag: srb function 0x00 cdb 0x42, utc ms of day 74704974
+[330265 ms] winrbd: diag: srb function 0x00 cdb 0x42, utc ms of day 74704997
+[330281 ms] winrbd: diag: srb function 0x00 cdb 0x42, utc ms of day 74705013
+[330294 ms] winrbd: diag: srb function 0x00 cdb 0x42, utc ms of day 74705026
+[330306 ms] winrbd: diag: srb function 0x00 cdb 0x42, utc ms of day 74705038
+[330316 ms] winrbd: diag: srb function 0x00 cdb 0x42, utc ms of day 74705048
+[330330 ms] winrbd: diag: srb function 0x00 cdb 0x42, utc ms of day 74705062
+[330342 ms] winrbd: diag: srb function 0x00 cdb 0x42, utc ms of day 74705074
+[330354 ms] winrbd: diag: srb function 0x00 cdb 0x42, utc ms of day 74705086
+[330364 ms] winrbd: diag: srb function 0x00 cdb 0x42, utc ms of day 74705096
+[330383 ms] winrbd: diag: srb function 0x00 cdb 0x42, utc ms of day 74705115
+[330397 ms] winrbd: diag: srb function 0x00 cdb 0x42, utc ms of day 74705129
+[330567 ms] winrbd: diag: srb function 0x08 cdb 0x00, utc ms of day 74705299
+[330591 ms] winrbd: diag: srb function 0x08 cdb 0x00, utc ms of day 74705323
+[330646 ms] winrbd: diag: srb function 0x08 cdb 0x00, utc ms of day 74705378
+[330712 ms] winrbd: diag: srb function 0x08 cdb 0x00, utc ms of day 74705444
+[331541 ms] winrbd: diag: srb function 0x08 cdb 0x00, utc ms of day 74706273
+[331619 ms] winrbd: diag: srb function 0x08 cdb 0x00, utc ms of day 74706351
+[331672 ms] winrbd: diag: srb function 0x08 cdb 0x00, utc ms of day 74706404
+[331727 ms] winrbd: diag: srb function 0x08 cdb 0x00, utc ms of day 74706459
+[331763 ms] winrbd: diag: srb function 0x08 cdb 0x00, utc ms of day 74706495
+[332089 ms] winrbd: diag: srb function 0x08 cdb 0x00, utc ms of day 74706821
+[332128 ms] winrbd: diag: srb function 0x08 cdb 0x00, utc ms of day 74706860
+[332222 ms] winrbd: diag: srb function 0x08 cdb 0x00, utc ms of day 74706954
+[332259 ms] winrbd: diag: srb function 0x08 cdb 0x00, utc ms of day 74706992
+[332581 ms] winrbd: diag: srb function 0x08 cdb 0x00, utc ms of day 74707313
+[332624 ms] winrbd: diag: srb function 0x08 cdb 0x00, utc ms of day 74707356
+[332641 ms] winrbd: diag: srb function 0x08 cdb 0x00, utc ms of day 74707373
+[332685 ms] winrbd: diag: srb function 0x08 cdb 0x00, utc ms of day 74707417
+[332703 ms] winrbd: diag: srb function 0x08 cdb 0x00, utc ms of day 74707435
+[332730 ms] winrbd: diag: srb function 0x08 cdb 0x00, utc ms of day 74707462
+[332931 ms] winrbd: diag: srb function 0x08 cdb 0x00, utc ms of day 74707663
+[333203 ms] winrbd: diag: srb function 0x08 cdb 0x00, utc ms of day 74707935
+[333245 ms] winrbd: diag: srb function 0x08 cdb 0x00, utc ms of day 74707977
+[333305 ms] winrbd: diag: srb function 0x08 cdb 0x00, utc ms of day 74708037
+[333337 ms] winrbd: diag: srb function 0x08 cdb 0x00, utc ms of day 74708069
+[333675 ms] winrbd: diag: srb function 0x08 cdb 0x00, utc ms of day 74708407
+[333700 ms] winrbd: diag: srb function 0x08 cdb 0x00, utc ms of day 74708432
+[333737 ms] winrbd: diag: srb function 0x08 cdb 0x00, utc ms of day 74708469
+[333773 ms] winrbd: diag: srb function 0x08 cdb 0x00, utc ms of day 74708505
+[334125 ms] winrbd: diag: srb function 0x08 cdb 0x00, utc ms of day 74708857
+[334155 ms] winrbd: diag: srb function 0x08 cdb 0x00, utc ms of day 74708887
+[334220 ms] winrbd: diag: srb function 0x08 cdb 0x00, utc ms of day 74708952
+[334257 ms] winrbd: diag: srb function 0x08 cdb 0x00, utc ms of day 74708989
+[334271 ms] winrbd: diag: srb function 0x08 cdb 0x00, utc ms of day 74709003
+[334617 ms] winrbd: diag: srb function 0x08 cdb 0x00, utc ms of day 74709349
+[334646 ms] winrbd: diag: srb function 0x08 cdb 0x00, utc ms of day 74709378
+[334677 ms] winrbd: diag: srb function 0x08 cdb 0x00, utc ms of day 74709409
+[334729 ms] winrbd: diag: srb function 0x08 cdb 0x00, utc ms of day 74709461
+[334760 ms] winrbd: diag: srb function 0x08 cdb 0x00, utc ms of day 74709492
+[334775 ms] winrbd: diag: srb function 0x08 cdb 0x00, utc ms of day 74709507
+[334803 ms] winrbd: diag: srb function 0x08 cdb 0x00, utc ms of day 74709535
+[334939 ms] winrbd: diag: srb function 0x08 cdb 0x00, utc ms of day 74709671
+[334966 ms] winrbd: diag: srb function 0x08 cdb 0x00, utc ms of day 74709698
+[335005 ms] winrbd: diag: srb function 0x08 cdb 0x00, utc ms of day 74709737
+[335024 ms] winrbd: diag: srb function 0x08 cdb 0x00, utc ms of day 74709756
+[335083 ms] winrbd: diag: srb function 0x08 cdb 0x00, utc ms of day 74709815
+[335139 ms] winrbd: diag: srb function 0x08 cdb 0x00, utc ms of day 74709871
+[335160 ms] winrbd: diag: srb function 0x08 cdb 0x00, utc ms of day 74709892
+[335193 ms] winrbd: diag: srb function 0x08 cdb 0x00, utc ms of day 74709925
+[335253 ms] winrbd: diag: srb function 0x08 cdb 0x00, utc ms of day 74709985
+[335285 ms] winrbd: diag: srb function 0x08 cdb 0x00, utc ms of day 74710017
+[335296 ms] winrbd: diag: srb function 0x00 cdb 0x42, utc ms of day 74710028
+[335317 ms] winrbd: diag: srb function 0x00 cdb 0x42, utc ms of day 74710049
+[335331 ms] winrbd: diag: srb function 0x00 cdb 0x42, utc ms of day 74710063
+[335343 ms] winrbd: diag: srb function 0x00 cdb 0x42, utc ms of day 74710075
+[335357 ms] winrbd: diag: srb function 0x00 cdb 0x42, utc ms of day 74710089
+[335370 ms] winrbd: diag: srb function 0x00 cdb 0x42, utc ms of day 74710102
+[335383 ms] winrbd: diag: srb function 0x00 cdb 0x42, utc ms of day 74710115
+[335394 ms] winrbd: diag: srb function 0x00 cdb 0x42, utc ms of day 74710126
+[335407 ms] winrbd: diag: srb function 0x00 cdb 0x42, utc ms of day 74710139
+[335420 ms] winrbd: diag: srb function 0x00 cdb 0x42, utc ms of day 74710152
+[335432 ms] winrbd: diag: srb function 0x00 cdb 0x42, utc ms of day 74710164
+[335446 ms] winrbd: diag: srb function 0x00 cdb 0x42, utc ms of day 74710178
+[335460 ms] winrbd: diag: srb function 0x00 cdb 0x42, utc ms of day 74710192
+[335476 ms] winrbd: diag: srb function 0x08 cdb 0x00, utc ms of day 74710208
+[335487 ms] winrbd: diag: srb function 0x00 cdb 0x42, utc ms of day 74710219
+[335508 ms] winrbd: diag: srb function 0x00 cdb 0x42, utc ms of day 74710240
+[335535 ms] winrbd: diag: srb function 0x00 cdb 0x42, utc ms of day 74710267
+[335551 ms] winrbd: diag: srb function 0x00 cdb 0x42, utc ms of day 74710283
+[335561 ms] winrbd: diag: srb function 0x00 cdb 0x42, utc ms of day 74710293
+[335572 ms] winrbd: diag: srb function 0x00 cdb 0x42, utc ms of day 74710304
+[335585 ms] winrbd: diag: srb function 0x00 cdb 0x42, utc ms of day 74710317
+[335594 ms] winrbd: diag: srb function 0x00 cdb 0x42, utc ms of day 74710326
+[335607 ms] winrbd: diag: srb function 0x00 cdb 0x42, utc ms of day 74710339
+[335617 ms] winrbd: diag: srb function 0x00 cdb 0x42, utc ms of day 74710349
+[335631 ms] winrbd: diag: srb function 0x00 cdb 0x42, utc ms of day 74710363
+[335641 ms] winrbd: diag: srb function 0x00 cdb 0x42, utc ms of day 74710373
+[335672 ms] winrbd: diag: srb function 0x00 cdb 0x42, utc ms of day 74710404
+[335686 ms] winrbd: diag: srb function 0x00 cdb 0x42, utc ms of day 74710418
+[335700 ms] winrbd: diag: srb function 0x00 cdb 0x42, utc ms of day 74710432
+[335715 ms] winrbd: diag: srb function 0x00 cdb 0x42, utc ms of day 74710447
+[335798 ms] winrbd: diag: srb function 0x08 cdb 0x00, utc ms of day 74710530
+[335831 ms] winrbd: diag: srb function 0x08 cdb 0x00, utc ms of day 74710563
+[335866 ms] winrbd: diag: srb function 0x08 cdb 0x00, utc ms of day 74710598
+[335896 ms] winrbd: diag: srb function 0x08 cdb 0x00, utc ms of day 74710628
+[336580 ms] winrbd: stats io: state 2 acquired 44391 poolempty 0 backpressure 7422 orphaned 0 completed 44390 refused 0 free 255 of 256
+[336601 ms] winrbd: stats bounce: small 1 of 128 (high 18), large 0 of 8 (high 8), acquired 43184, empty 7422
+[336615 ms] winrbd: stats core: conns 7 (high 7), handshakes 0 (high 1), arena used 1484112, bulk used 18880512, secure 0, crc 7, secure failures 0
+[336644 ms] winrbd: stats random: reserve 1836 bytes (lowest 1836), taken 212, answered from CNG while the reserve was short 0, refills 8, cng failures 0
+[337032 ms] winrbd: diag: srb function 0x08 cdb 0x00, utc ms of day 74711764
+[340908 ms] winrbd: diag: srb function 0x08 cdb 0x00, utc ms of day 74715640
+[340919 ms] winrbd: diag: srb function 0x00 cdb 0x42, utc ms of day 74715651
+[340933 ms] winrbd: diag: srb function 0x00 cdb 0x42, utc ms of day 74715665
+[340942 ms] winrbd: diag: srb function 0x00 cdb 0x42, utc ms of day 74715674
+[340955 ms] winrbd: diag: srb function 0x00 cdb 0x42, utc ms of day 74715687
+[340966 ms] winrbd: diag: srb function 0x00 cdb 0x42, utc ms of day 74715698
+[340980 ms] winrbd: diag: srb function 0x00 cdb 0x42, utc ms of day 74715712
+[340994 ms] winrbd: diag: srb function 0x00 cdb 0x42, utc ms of day 74715726
+[341005 ms] winrbd: diag: srb function 0x00 cdb 0x42, utc ms of day 74715737
+[341020 ms] winrbd: diag: srb function 0x00 cdb 0x42, utc ms of day 74715752
+[341025 ms] winrbd: diag: srb function 0x02 cdb 0x00, utc ms of day 74715757
+[341040 ms] winrbd: diag: srb function 0x02 cdb 0x00, utc ms of day 74715772
+[341040 ms] winrbd: diag: srb function 0x00 cdb 0x42, utc ms of day 74715772
+[341047 ms] winrbd: diag: srb function 0x00 cdb 0x1a, utc ms of day 74715779
+[341057 ms] winrbd: diag: srb function 0x00 cdb 0x42, utc ms of day 74715789
+[341062 ms] winrbd: diag: srb function 0x00 cdb 0x25, utc ms of day 74715794
+[341077 ms] winrbd: diag: srb function 0x00 cdb 0x12, utc ms of day 74715809
+[341077 ms] winrbd: diag: srb function 0x00 cdb 0x42, utc ms of day 74715809
+[341617 ms] winrbd: diag: srb function 0x02 cdb 0x00, utc ms of day 74716349
+[341623 ms] winrbd: diag: srb function 0x02 cdb 0x00, utc ms of day 74716355
+[341636 ms] winrbd: diag: srb function 0x00 cdb 0x1a, utc ms of day 74716368
+[341656 ms] winrbd: diag: srb function 0x02 cdb 0x00, utc ms of day 74716388
+[341662 ms] winrbd: diag: srb function 0x02 cdb 0x00, utc ms of day 74716394
+[341678 ms] winrbd: diag: srb function 0x00 cdb 0x1a, utc ms of day 74716410
+[342482 ms] winrbd: diag: srb function 0x08 cdb 0x00, utc ms of day 74717214
+[343827 ms] winrbd: diag: srb function 0x08 cdb 0x00, utc ms of day 74718559
+[345944 ms] winrbd: diag: srb function 0x00 cdb 0x42, utc ms of day 74720676
+[345970 ms] winrbd: diag: srb function 0x00 cdb 0x42, utc ms of day 74720702
+[346536 ms] winrbd: diag: srb function 0x08 cdb 0x00, utc ms of day 74721268
+[346580 ms] winrbd: stats io: state 2 acquired 44703 poolempty 0 backpressure 7422 orphaned 0 completed 44701 refused 0 free 254 of 256
+[346593 ms] winrbd: stats bounce: small 2 of 128 (high 18), large 0 of 8 (high 8), acquired 43477, empty 7422
+[346601 ms] winrbd: stats core: conns 7 (high 7), handshakes 0 (high 1), arena used 1484112, bulk used 18880512, secure 0, crc 7, secure failures 0
+[346615 ms] winrbd: stats random: reserve 1836 bytes (lowest 1836), taken 212, answered from CNG while the reserve was short 0, refills 8, cng failures 0
+[347913 ms] winrbd: diag: srb function 0x08 cdb 0x00, utc ms of day 74722645
+[349282 ms] winrbd: diag: srb function 0x08 cdb 0x00, utc ms of day 74724014
+[350566 ms] winrbd: diag: srb function 0x08 cdb 0x00, utc ms of day 74725298
+[350639 ms] winrbd: diag: srb function 0x08 cdb 0x00, utc ms of day 74725371
+[350976 ms] winrbd: diag: srb function 0x08 cdb 0x00, utc ms of day 74725708
+[350988 ms] winrbd: diag: srb function 0x00 cdb 0x42, utc ms of day 74725720
+[350999 ms] winrbd: diag: srb function 0x00 cdb 0x42, utc ms of day 74725731
+[351013 ms] winrbd: diag: srb function 0x00 cdb 0x42, utc ms of day 74725745
+[351030 ms] winrbd: diag: srb function 0x00 cdb 0x42, utc ms of day 74725762
+[351043 ms] winrbd: diag: srb function 0x00 cdb 0x42, utc ms of day 74725775
+[351055 ms] winrbd: diag: srb function 0x00 cdb 0x42, utc ms of day 74725787
+[351066 ms] winrbd: diag: srb function 0x00 cdb 0x42, utc ms of day 74725798
+[351075 ms] winrbd: diag: srb function 0x00 cdb 0x42, utc ms of day 74725807
+[352013 ms] winrbd: diag: srb function 0x08 cdb 0x00, utc ms of day 74726745
+[352477 ms] winrbd: diag: srb function 0x08 cdb 0x00, utc ms of day 74727209
+[352488 ms] winrbd: diag: srb function 0x08 cdb 0x00, utc ms of day 74727220
+[352510 ms] winrbd: diag: srb function 0x08 cdb 0x00, utc ms of day 74727242
+[352524 ms] winrbd: diag: srb function 0x08 cdb 0x00, utc ms of day 74727256
+[353008 ms] winrbd: diag: srb function 0x08 cdb 0x00, utc ms of day 74727740
+[353042 ms] winrbd: diag: srb function 0x08 cdb 0x00, utc ms of day 74727774
+[353380 ms] winrbd: diag: srb function 0x08 cdb 0x00, utc ms of day 74728112
+[354688 ms] winrbd: diag: srb function 0x08 cdb 0x00, utc ms of day 74729420
+[354708 ms] winrbd: diag: srb function 0x08 cdb 0x00, utc ms of day 74729440
+[354727 ms] winrbd: diag: srb function 0x08 cdb 0x00, utc ms of day 74729459
+[354751 ms] winrbd: diag: srb function 0x08 cdb 0x00, utc ms of day 74729483
+[354773 ms] winrbd: diag: srb function 0x08 cdb 0x00, utc ms of day 74729505
+[355804 ms] winrbd: diag: srb function 0x08 cdb 0x00, utc ms of day 74730536
+[355834 ms] winrbd: diag: srb function 0x08 cdb 0x00, utc ms of day 74730566
+[355864 ms] winrbd: diag: srb function 0x08 cdb 0x00, utc ms of day 74730596
+[355900 ms] winrbd: diag: srb function 0x08 cdb 0x00, utc ms of day 74730632
+[355919 ms] winrbd: diag: srb function 0x08 cdb 0x00, utc ms of day 74730651
+[356102 ms] winrbd: diag: srb function 0x08 cdb 0x00, utc ms of day 74730834
+[356580 ms] winrbd: stats io: state 2 acquired 45202 poolempty 0 backpressure 8828 orphaned 0 completed 45201 refused 0 free 255 of 256
+[356591 ms] winrbd: stats bounce: small 1 of 128 (high 33), large 0 of 8 (high 8), acquired 43944, empty 8828
+[356598 ms] winrbd: stats core: conns 7 (high 7), handshakes 0 (high 1), arena used 1484112, bulk used 18880512, secure 0, crc 7, secure failures 0
+[356611 ms] winrbd: stats random: reserve 1836 bytes (lowest 1836), taken 212, answered from CNG while the reserve was short 0, refills 8, cng failures 0
+[356630 ms] winrbd: diag: srb function 0x00 cdb 0x42, utc ms of day 74731362
+[356651 ms] winrbd: diag: srb function 0x00 cdb 0x42, utc ms of day 74731383
+[356667 ms] winrbd: diag: srb function 0x00 cdb 0x42, utc ms of day 74731399
+[356682 ms] winrbd: diag: srb function 0x00 cdb 0x42, utc ms of day 74731414
+[356696 ms] winrbd: diag: srb function 0x00 cdb 0x42, utc ms of day 74731428
+[356706 ms] winrbd: diag: srb function 0x00 cdb 0x42, utc ms of day 74731438
+[356720 ms] winrbd: diag: srb function 0x00 cdb 0x42, utc ms of day 74731452
+[356742 ms] winrbd: diag: srb function 0x00 cdb 0x42, utc ms of day 74731474
+[356756 ms] winrbd: diag: srb function 0x00 cdb 0x42, utc ms of day 74731488
+[356769 ms] winrbd: diag: srb function 0x00 cdb 0x42, utc ms of day 74731501
+[356806 ms] winrbd: diag: srb function 0x00 cdb 0x42, utc ms of day 74731538
+[356836 ms] winrbd: diag: srb function 0x00 cdb 0x42, utc ms of day 74731568
+[356871 ms] winrbd: diag: srb function 0x00 cdb 0x42, utc ms of day 74731603
+[356914 ms] winrbd: diag: srb function 0x00 cdb 0x42, utc ms of day 74731646
+[357215 ms] winrbd: diag: srb function 0x08 cdb 0x00, utc ms of day 74731947
+[357447 ms] winrbd: diag: srb function 0x08 cdb 0x00, utc ms of day 74732179
+[358103 ms] winrbd: diag: srb function 0x08 cdb 0x00, utc ms of day 74732835
+[358142 ms] winrbd: diag: srb function 0x08 cdb 0x00, utc ms of day 74732874
+[358196 ms] winrbd: diag: srb function 0x08 cdb 0x00, utc ms of day 74732928
+[358366 ms] winrbd: diag: srb function 0x08 cdb 0x00, utc ms of day 74733098
+[360180 ms] winrbd: diag: srb function 0x08 cdb 0x00, utc ms of day 74734912
+[361545 ms] winrbd: diag: srb function 0x08 cdb 0x00, utc ms of day 74736277
+[361557 ms] winrbd: diag: srb function 0x08 cdb 0x00, utc ms of day 74736289
+[361587 ms] winrbd: diag: srb function 0x08 cdb 0x00, utc ms of day 74736319
+[361669 ms] winrbd: diag: srb function 0x08 cdb 0x00, utc ms of day 74736401
+[361683 ms] winrbd: diag: srb function 0x00 cdb 0x42, utc ms of day 74736415
+[361705 ms] winrbd: diag: srb function 0x00 cdb 0x42, utc ms of day 74736437
+[361714 ms] winrbd: diag: srb function 0x00 cdb 0x42, utc ms of day 74736446
+[361733 ms] winrbd: diag: srb function 0x00 cdb 0x42, utc ms of day 74736465
+[361742 ms] winrbd: diag: srb function 0x00 cdb 0x42, utc ms of day 74736474
+[361750 ms] winrbd: diag: srb function 0x00 cdb 0x42, utc ms of day 74736482
+[361763 ms] winrbd: diag: srb function 0x00 cdb 0x42, utc ms of day 74736495
+[361776 ms] winrbd: diag: srb function 0x00 cdb 0x42, utc ms of day 74736508
+[361785 ms] winrbd: diag: srb function 0x00 cdb 0x42, utc ms of day 74736517
+[361798 ms] winrbd: diag: srb function 0x00 cdb 0x42, utc ms of day 74736530
+[361818 ms] winrbd: diag: srb function 0x00 cdb 0x42, utc ms of day 74736550
+[361843 ms] winrbd: diag: srb function 0x00 cdb 0x42, utc ms of day 74736575
+[361859 ms] winrbd: diag: srb function 0x00 cdb 0x42, utc ms of day 74736591
+[361880 ms] winrbd: diag: srb function 0x00 cdb 0x42, utc ms of day 74736612
+[361893 ms] winrbd: diag: srb function 0x00 cdb 0x42, utc ms of day 74736625
+[361905 ms] winrbd: diag: srb function 0x00 cdb 0x42, utc ms of day 74736637
+[361918 ms] winrbd: diag: srb function 0x00 cdb 0x42, utc ms of day 74736650
+[361927 ms] winrbd: diag: srb function 0x00 cdb 0x42, utc ms of day 74736659
+[361940 ms] winrbd: diag: srb function 0x00 cdb 0x42, utc ms of day 74736672
+[361953 ms] winrbd: diag: srb function 0x00 cdb 0x42, utc ms of day 74736685
+[361968 ms] winrbd: diag: srb function 0x00 cdb 0x42, utc ms of day 74736700
+[361988 ms] winrbd: diag: srb function 0x00 cdb 0x42, utc ms of day 74736720
+[362009 ms] winrbd: diag: srb function 0x00 cdb 0x42, utc ms of day 74736741
+[362029 ms] winrbd: diag: srb function 0x00 cdb 0x42, utc ms of day 74736761
+[362040 ms] winrbd: diag: srb function 0x00 cdb 0x42, utc ms of day 74736772
+[362063 ms] winrbd: diag: srb function 0x00 cdb 0x42, utc ms of day 74736796
+[362087 ms] winrbd: diag: srb function 0x00 cdb 0x42, utc ms of day 74736819
+[362105 ms] winrbd: diag: srb function 0x00 cdb 0x42, utc ms of day 74736837
+[362119 ms] winrbd: diag: srb function 0x00 cdb 0x42, utc ms of day 74736851
+[362130 ms] winrbd: diag: srb function 0x00 cdb 0x42, utc ms of day 74736862
+[362139 ms] winrbd: diag: srb function 0x00 cdb 0x42, utc ms of day 74736871
+[362165 ms] winrbd: diag: srb function 0x00 cdb 0x42, utc ms of day 74736897
+[362185 ms] winrbd: diag: srb function 0x00 cdb 0x42, utc ms of day 74736917
+[362207 ms] winrbd: diag: srb function 0x00 cdb 0x42, utc ms of day 74736939
+[362219 ms] winrbd: diag: srb function 0x00 cdb 0x42, utc ms of day 74736951
+[362228 ms] winrbd: diag: srb function 0x00 cdb 0x42, utc ms of day 74736960
+[362255 ms] winrbd: diag: srb function 0x00 cdb 0x42, utc ms of day 74736987
+[362278 ms] winrbd: diag: srb function 0x00 cdb 0x42, utc ms of day 74737010
+[362305 ms] winrbd: diag: srb function 0x00 cdb 0x42, utc ms of day 74737037
+[362925 ms] winrbd: diag: srb function 0x08 cdb 0x00, utc ms of day 74737657
+[364265 ms] winrbd: diag: srb function 0x08 cdb 0x00, utc ms of day 74738997
+[364336 ms] winrbd: diag: srb function 0x08 cdb 0x00, utc ms of day 74739068
+[364360 ms] winrbd: diag: srb function 0x08 cdb 0x00, utc ms of day 74739092
+[364384 ms] winrbd: diag: srb function 0x08 cdb 0x00, utc ms of day 74739116
+[364404 ms] winrbd: diag: srb function 0x08 cdb 0x00, utc ms of day 74739136
+[366580 ms] winrbd: stats io: state 2 acquired 45899 poolempty 0 backpressure 8828 orphaned 0 completed 45897 refused 0 free 254 of 256
+[366588 ms] winrbd: stats bounce: small 2 of 128 (high 33), large 0 of 8 (high 8), acquired 44571, empty 8828
+[366605 ms] winrbd: stats core: conns 7 (high 7), handshakes 0 (high 1), arena used 1484112, bulk used 18880512, secure 0, crc 7, secure failures 0
+[366616 ms] winrbd: stats random: reserve 1836 bytes (lowest 1836), taken 212, answered from CNG while the reserve was short 0, refills 8, cng failures 0
+[366703 ms] winrbd: diag: srb function 0x00 cdb 0x42, utc ms of day 74741435
+[366721 ms] winrbd: diag: srb function 0x00 cdb 0x42, utc ms of day 74741453
+[366733 ms] winrbd: diag: srb function 0x00 cdb 0x42, utc ms of day 74741465
+[366742 ms] winrbd: diag: srb function 0x00 cdb 0x42, utc ms of day 74741474
+[366822 ms] winrbd: diag: srb function 0x08 cdb 0x00, utc ms of day 74741554
+[366917 ms] winrbd: diag: srb function 0x08 cdb 0x00, utc ms of day 74741649
+[366944 ms] winrbd: diag: srb function 0x08 cdb 0x00, utc ms of day 74741676
+[366978 ms] winrbd: diag: srb function 0x08 cdb 0x00, utc ms of day 74741710
+[370919 ms] winrbd: diag: srb function 0x08 cdb 0x00, utc ms of day 74745651
+[370954 ms] winrbd: diag: srb function 0x08 cdb 0x00, utc ms of day 74745686
+[371722 ms] winrbd: diag: srb function 0x08 cdb 0x00, utc ms of day 74746454
+[371744 ms] winrbd: diag: srb function 0x00 cdb 0x42, utc ms of day 74746476
+[371762 ms] winrbd: diag: srb function 0x00 cdb 0x42, utc ms of day 74746494
+[371982 ms] winrbd: diag: srb function 0x00 cdb 0x42, utc ms of day 74746714
+[371992 ms] winrbd: diag: srb function 0x00 cdb 0x42, utc ms of day 74746724
+[372013 ms] winrbd: diag: srb function 0x00 cdb 0x42, utc ms of day 74746745
+[372023 ms] winrbd: diag: srb function 0x00 cdb 0x42, utc ms of day 74746755
+[372047 ms] winrbd: diag: srb function 0x00 cdb 0x42, utc ms of day 74746779
+[372056 ms] winrbd: diag: srb function 0x00 cdb 0x42, utc ms of day 74746788
+[372067 ms] winrbd: diag: srb function 0x00 cdb 0x42, utc ms of day 74746799
+[372088 ms] winrbd: diag: srb function 0x00 cdb 0x42, utc ms of day 74746820
+[372095 ms] winrbd: diag: srb function 0x00 cdb 0x42, utc ms of day 74746827
+[372451 ms] winrbd: diag: srb function 0x08 cdb 0x00, utc ms of day 74747183
+[373718 ms] winrbd: diag: srb function 0x08 cdb 0x00, utc ms of day 74748450
+[373744 ms] winrbd: diag: srb function 0x08 cdb 0x00, utc ms of day 74748476
+[373777 ms] winrbd: diag: srb function 0x08 cdb 0x00, utc ms of day 74748509
+[373795 ms] winrbd: diag: srb function 0x08 cdb 0x00, utc ms of day 74748527
+[373831 ms] winrbd: diag: srb function 0x08 cdb 0x00, utc ms of day 74748563
+[373851 ms] winrbd: diag: srb function 0x08 cdb 0x00, utc ms of day 74748583
+[373874 ms] winrbd: diag: srb function 0x08 cdb 0x00, utc ms of day 74748606
+[373923 ms] winrbd: diag: srb function 0x08 cdb 0x00, utc ms of day 74748655
+[373935 ms] winrbd: diag: srb function 0x08 cdb 0x00, utc ms of day 74748667
+[373963 ms] winrbd: diag: srb function 0x08 cdb 0x00, utc ms of day 74748695
+[373982 ms] winrbd: diag: srb function 0x08 cdb 0x00, utc ms of day 74748714
+[374006 ms] winrbd: diag: srb function 0x08 cdb 0x00, utc ms of day 74748738
+[374031 ms] winrbd: diag: srb function 0x08 cdb 0x00, utc ms of day 74748763
+[374045 ms] winrbd: diag: srb function 0x08 cdb 0x00, utc ms of day 74748777
+[375179 ms] winrbd: diag: srb function 0x08 cdb 0x00, utc ms of day 74749911
+[376167 ms] winrbd: diag: srb function 0x08 cdb 0x00, utc ms of day 74750899
+[376190 ms] winrbd: diag: srb function 0x08 cdb 0x00, utc ms of day 74750922
+[376607 ms] winrbd: stats io: state 2 acquired 46384 poolempty 0 backpressure 8828 orphaned 0 completed 46383 refused 0 free 255 of 256
+[376618 ms] winrbd: stats bounce: small 1 of 128 (high 33), large 0 of 8 (high 8), acquired 45016, empty 8828
+[376625 ms] winrbd: stats core: conns 7 (high 7), handshakes 0 (high 1), arena used 1484112, bulk used 18880512, secure 0, crc 7, secure failures 0
+[376641 ms] winrbd: stats random: reserve 1836 bytes (lowest 1836), taken 212, answered from CNG while the reserve was short 0, refills 8, cng failures 0
+[376780 ms] winrbd: diag: srb function 0x00 cdb 0x42, utc ms of day 74751512
+[380607 ms] winrbd: diag: srb function 0x08 cdb 0x00, utc ms of day 74755339
+[380692 ms] winrbd: diag: srb function 0x08 cdb 0x00, utc ms of day 74755424
+[380760 ms] winrbd: diag: srb function 0x08 cdb 0x00, utc ms of day 74755492
+[381826 ms] winrbd: diag: srb function 0x08 cdb 0x00, utc ms of day 74756558
+[381847 ms] winrbd: diag: srb function 0x00 cdb 0x42, utc ms of day 74756579
+[381862 ms] winrbd: diag: srb function 0x00 cdb 0x42, utc ms of day 74756594
+[381930 ms] winrbd: diag: srb function 0x00 cdb 0x42, utc ms of day 74756662
+[386608 ms] winrbd: stats io: state 2 acquired 46671 poolempty 0 backpressure 8828 orphaned 0 completed 46670 refused 0 free 255 of 256
+[386619 ms] winrbd: stats bounce: small 1 of 128 (high 33), large 0 of 8 (high 8), acquired 45282, empty 8828
+[386630 ms] winrbd: stats core: conns 7 (high 7), handshakes 0 (high 1), arena used 1484112, bulk used 18880512, secure 0, crc 7, secure failures 0
+[386639 ms] winrbd: stats random: reserve 1836 bytes (lowest 1836), taken 212, answered from CNG while the reserve was short 0, refills 8, cng failures 0
+[396611 ms] winrbd: stats io: state 2 acquired 47207 poolempty 0 backpressure 8828 orphaned 0 completed 47205 refused 0 free 254 of 256
+[396635 ms] winrbd: stats bounce: small 0 of 128 (high 33), large 2 of 8 (high 8), acquired 45801, empty 8828
+[396657 ms] winrbd: stats core: conns 7 (high 7), handshakes 0 (high 1), arena used 1484112, bulk used 18880512, secure 0, crc 7, secure failures 0
+[396666 ms] winrbd: stats random: reserve 1836 bytes (lowest 1836), taken 212, answered from CNG while the reserve was short 0, refills 8, cng failures 0
+[406611 ms] winrbd: stats io: state 2 acquired 47740 poolempty 0 backpressure 8828 orphaned 0 completed 47735 refused 0 free 251 of 256
+[406625 ms] winrbd: stats bounce: small 5 of 128 (high 33), large 0 of 8 (high 8), acquired 46322, empty 8828
+[406644 ms] winrbd: stats core: conns 7 (high 7), handshakes 0 (high 1), arena used 1484112, bulk used 18880512, secure 0, crc 7, secure failures 0
+[406659 ms] winrbd: stats random: reserve 1836 bytes (lowest 1836), taken 212, answered from CNG while the reserve was short 0, refills 8, cng failures 0
+[416611 ms] winrbd: stats io: state 2 acquired 48292 poolempty 0 backpressure 8828 orphaned 0 completed 48291 refused 0 free 255 of 256
+[416622 ms] winrbd: stats bounce: small 0 of 128 (high 33), large 1 of 8 (high 8), acquired 46802, empty 8828
+[416628 ms] winrbd: stats core: conns 7 (high 7), handshakes 0 (high 1), arena used 1484112, bulk used 18880512, secure 0, crc 7, secure failures 0
+[416647 ms] winrbd: stats random: reserve 1836 bytes (lowest 1836), taken 212, answered from CNG while the reserve was short 0, refills 8, cng failures 0
+[426619 ms] winrbd: stats io: state 2 acquired 48747 poolempty 0 backpressure 8828 orphaned 0 completed 48738 refused 0 free 247 of 256
+[426632 ms] winrbd: stats bounce: small 8 of 128 (high 33), large 1 of 8 (high 8), acquired 47243, empty 8828
+[426641 ms] winrbd: stats core: conns 7 (high 7), handshakes 0 (high 1), arena used 1484112, bulk used 18880512, secure 0, crc 7, secure failures 0
+[426652 ms] winrbd: stats random: reserve 1836 bytes (lowest 1836), taken 212, answered from CNG while the reserve was short 0, refills 8, cng failures 0
+[436623 ms] winrbd: stats io: state 2 acquired 49287 poolempty 0 backpressure 8828 orphaned 0 completed 49287 refused 0 free 256 of 256
+[436631 ms] winrbd: stats bounce: small 0 of 128 (high 33), large 0 of 8 (high 8), acquired 47750, empty 8828
+[436635 ms] winrbd: stats core: conns 7 (high 7), handshakes 0 (high 1), arena used 1484112, bulk used 18880512, secure 0, crc 7, secure failures 0
+[436652 ms] winrbd: stats random: reserve 1836 bytes (lowest 1836), taken 212, answered from CNG while the reserve was short 0, refills 8, cng failures 0
+[446624 ms] winrbd: stats io: state 2 acquired 49947 poolempty 0 backpressure 8828 orphaned 0 completed 49946 refused 0 free 255 of 256
+[446649 ms] winrbd: stats bounce: small 0 of 128 (high 33), large 1 of 8 (high 8), acquired 48405, empty 8828
+[446656 ms] winrbd: stats core: conns 7 (high 7), handshakes 0 (high 1), arena used 1484112, bulk used 18880512, secure 0, crc 7, secure failures 0
+[446666 ms] winrbd: stats random: reserve 1836 bytes (lowest 1836), taken 212, answered from CNG while the reserve was short 0, refills 8, cng failures 0
+[456627 ms] winrbd: stats io: state 2 acquired 51459 poolempty 0 backpressure 8828 orphaned 0 completed 51459 refused 0 free 256 of 256
+[456649 ms] winrbd: stats bounce: small 0 of 128 (high 33), large 0 of 8 (high 8), acquired 49909, empty 8828
+[456671 ms] winrbd: stats core: conns 7 (high 7), handshakes 0 (high 1), arena used 1484112, bulk used 18880512, secure 0, crc 7, secure failures 0
+[456698 ms] winrbd: stats random: reserve 1836 bytes (lowest 1836), taken 212, answered from CNG while the reserve was short 0, refills 8, cng failures 0
+[466627 ms] winrbd: stats io: state 2 acquired 53114 poolempty 0 backpressure 9711 orphaned 0 completed 53113 refused 0 free 255 of 256
+[466641 ms] winrbd: stats bounce: small 0 of 128 (high 39), large 1 of 8 (high 8), acquired 51538, empty 9711
+[466653 ms] winrbd: stats core: conns 7 (high 7), handshakes 0 (high 1), arena used 1484112, bulk used 18880512, secure 0, crc 7, secure failures 0
+[466660 ms] winrbd: stats random: reserve 1836 bytes (lowest 1836), taken 212, answered from CNG while the reserve was short 0, refills 8, cng failures 0
+[476628 ms] winrbd: stats io: state 2 acquired 54535 poolempty 0 backpressure 9711 orphaned 0 completed 54535 refused 0 free 256 of 256
+[476649 ms] winrbd: stats bounce: small 0 of 128 (high 39), large 0 of 8 (high 8), acquired 52940, empty 9711
+[476671 ms] winrbd: stats core: conns 7 (high 7), handshakes 0 (high 1), arena used 1484112, bulk used 18880512, secure 0, crc 7, secure failures 0
+[476701 ms] winrbd: stats random: reserve 1836 bytes (lowest 1836), taken 212, answered from CNG while the reserve was short 0, refills 8, cng failures 0
+[486628 ms] winrbd: stats io: state 2 acquired 55680 poolempty 0 backpressure 9711 orphaned 0 completed 55680 refused 0 free 256 of 256
+[486642 ms] winrbd: stats bounce: small 0 of 128 (high 39), large 0 of 8 (high 8), acquired 54062, empty 9711
+[486652 ms] winrbd: stats core: conns 7 (high 7), handshakes 0 (high 1), arena used 1484112, bulk used 18880512, secure 0, crc 7, secure failures 0
+[486673 ms] winrbd: stats random: reserve 1836 bytes (lowest 1836), taken 212, answered from CNG while the reserve was short 0, refills 8, cng failures 0
+[496645 ms] winrbd: stats io: state 2 acquired 56730 poolempty 0 backpressure 9711 orphaned 0 completed 56722 refused 0 free 248 of 256
+[496677 ms] winrbd: stats bounce: small 2 of 128 (high 39), large 6 of 8 (high 8), acquired 55090, empty 9711
+[496695 ms] winrbd: stats core: conns 7 (high 7), handshakes 0 (high 1), arena used 1484112, bulk used 18880512, secure 0, crc 7, secure failures 0
+[496704 ms] winrbd: stats random: reserve 1836 bytes (lowest 1836), taken 212, answered from CNG while the reserve was short 0, refills 8, cng failures 0
+[506645 ms] winrbd: stats io: state 2 acquired 58166 poolempty 0 backpressure 9711 orphaned 0 completed 58166 refused 0 free 256 of 256
+[506656 ms] winrbd: stats bounce: small 0 of 128 (high 39), large 0 of 8 (high 8), acquired 56513, empty 9711
+[506664 ms] winrbd: stats core: conns 7 (high 7), handshakes 0 (high 1), arena used 1484112, bulk used 18880512, secure 0, crc 7, secure failures 0
+[506673 ms] winrbd: stats random: reserve 1836 bytes (lowest 1836), taken 212, answered from CNG while the reserve was short 0, refills 8, cng failures 0
+[516647 ms] winrbd: stats io: state 2 acquired 60351 poolempty 0 backpressure 9711 orphaned 0 completed 60350 refused 0 free 255 of 256
+[516676 ms] winrbd: stats bounce: small 1 of 128 (high 39), large 0 of 8 (high 8), acquired 58654, empty 9711
+[516696 ms] winrbd: stats core: conns 7 (high 7), handshakes 0 (high 1), arena used 1484112, bulk used 18880512, secure 0, crc 7, secure failures 0
+[516719 ms] winrbd: stats random: reserve 1836 bytes (lowest 1836), taken 212, answered from CNG while the reserve was short 0, refills 8, cng failures 0
+[526647 ms] winrbd: stats io: state 2 acquired 62271 poolempty 0 backpressure 9711 orphaned 0 completed 62270 refused 0 free 255 of 256
+[526659 ms] winrbd: stats bounce: small 1 of 128 (high 39), large 0 of 8 (high 8), acquired 60564, empty 9711
+[526671 ms] winrbd: stats core: conns 7 (high 7), handshakes 0 (high 1), arena used 1484112, bulk used 18880512, secure 0, crc 7, secure failures 0
+[526687 ms] winrbd: stats random: reserve 1836 bytes (lowest 1836), taken 212, answered from CNG while the reserve was short 0, refills 8, cng failures 0
+[536648 ms] winrbd: stats io: state 2 acquired 64446 poolempty 0 backpressure 9711 orphaned 0 completed 64445 refused 0 free 255 of 256
+[536656 ms] winrbd: stats bounce: small 1 of 128 (high 39), large 0 of 8 (high 8), acquired 62717, empty 9711
+[536664 ms] winrbd: stats core: conns 7 (high 7), handshakes 0 (high 1), arena used 1484112, bulk used 18880512, secure 0, crc 7, secure failures 0
+[536689 ms] winrbd: stats random: reserve 1836 bytes (lowest 1836), taken 212, answered from CNG while the reserve was short 0, refills 8, cng failures 0
+[546650 ms] winrbd: stats io: state 2 acquired 66489 poolempty 0 backpressure 9711 orphaned 0 completed 66488 refused 0 free 255 of 256
+[546683 ms] winrbd: stats bounce: small 1 of 128 (high 39), large 0 of 8 (high 8), acquired 64741, empty 9711
+[546701 ms] winrbd: stats core: conns 7 (high 7), handshakes 0 (high 1), arena used 1484112, bulk used 18880512, secure 0, crc 7, secure failures 0
+[546728 ms] winrbd: stats random: reserve 1836 bytes (lowest 1836), taken 212, answered from CNG while the reserve was short 0, refills 8, cng failures 0
+[556651 ms] winrbd: stats io: state 2 acquired 68301 poolempty 0 backpressure 9711 orphaned 0 completed 68299 refused 0 free 254 of 256
+[556666 ms] winrbd: stats bounce: small 1 of 128 (high 39), large 1 of 8 (high 8), acquired 66528, empty 9711
+[556676 ms] winrbd: stats core: conns 7 (high 7), handshakes 0 (high 1), arena used 1484112, bulk used 18880512, secure 0, crc 7, secure failures 0
+[556688 ms] winrbd: stats random: reserve 1836 bytes (lowest 1836), taken 212, answered from CNG while the reserve was short 0, refills 8, cng failures 0
+[566651 ms] winrbd: stats io: state 2 acquired 70132 poolempty 0 backpressure 9711 orphaned 0 completed 70131 refused 0 free 255 of 256
+[566678 ms] winrbd: stats bounce: small 1 of 128 (high 39), large 0 of 8 (high 8), acquired 68345, empty 9711
+[566704 ms] winrbd: stats core: conns 7 (high 7), handshakes 0 (high 1), arena used 1484112, bulk used 18880512, secure 0, crc 7, secure failures 0
+[566730 ms] winrbd: stats random: reserve 1836 bytes (lowest 1836), taken 212, answered from CNG while the reserve was short 0, refills 8, cng failures 0
+[576653 ms] winrbd: stats io: state 2 acquired 71854 poolempty 0 backpressure 9711 orphaned 0 completed 71854 refused 0 free 256 of 256
+[576664 ms] winrbd: stats bounce: small 0 of 128 (high 39), large 0 of 8 (high 8), acquired 70044, empty 9711
+[576673 ms] winrbd: stats core: conns 7 (high 7), handshakes 0 (high 1), arena used 1484112, bulk used 18880512, secure 0, crc 7, secure failures 0
+[576684 ms] winrbd: stats random: reserve 1836 bytes (lowest 1836), taken 212, answered from CNG while the reserve was short 0, refills 8, cng failures 0
+[586659 ms] winrbd: stats io: state 2 acquired 73582 poolempty 0 backpressure 9711 orphaned 0 completed 73580 refused 0 free 254 of 256
+[586700 ms] winrbd: stats bounce: small 1 of 128 (high 39), large 1 of 8 (high 8), acquired 71767, empty 9711
+[586718 ms] winrbd: stats core: conns 7 (high 7), handshakes 0 (high 1), arena used 1484112, bulk used 18880512, secure 0, crc 7, secure failures 0
+[586749 ms] winrbd: stats random: reserve 1836 bytes (lowest 1836), taken 212, answered from CNG while the reserve was short 0, refills 8, cng failures 0
+[596661 ms] winrbd: stats io: state 2 acquired 75304 poolempty 0 backpressure 9711 orphaned 0 completed 75304 refused 0 free 256 of 256
+[596668 ms] winrbd: stats bounce: small 0 of 128 (high 39), large 0 of 8 (high 8), acquired 73476, empty 9711
+[596680 ms] winrbd: stats core: conns 7 (high 7), handshakes 0 (high 1), arena used 1484112, bulk used 18880512, secure 0, crc 7, secure failures 0
+[596725 ms] winrbd: stats random: reserve 1836 bytes (lowest 1836), taken 212, answered from CNG while the reserve was short 0, refills 8, cng failures 0
+[606663 ms] winrbd: stats io: state 2 acquired 76943 poolempty 0 backpressure 11656 orphaned 0 completed 76918 refused 0 free 231 of 256
+[606692 ms] winrbd: stats bounce: small 3 of 128 (high 39), large 8 of 8 (high 8), acquired 75048, empty 11656
+[606732 ms] winrbd: stats core: conns 7 (high 7), handshakes 0 (high 1), arena used 1484112, bulk used 18880512, secure 0, crc 7, secure failures 0
+[606762 ms] winrbd: stats random: reserve 1836 bytes (lowest 1836), taken 212, answered from CNG while the reserve was short 0, refills 8, cng failures 0
+[616666 ms] winrbd: stats io: state 2 acquired 77838 poolempty 0 backpressure 63991 orphaned 0 completed 77832 refused 0 free 250 of 256
+[616680 ms] winrbd: stats bounce: small 1 of 128 (high 39), large 5 of 8 (high 8), acquired 75885, empty 63991
+[616687 ms] winrbd: stats core: conns 7 (high 7), handshakes 0 (high 1), arena used 1484112, bulk used 18880512, secure 0, crc 7, secure failures 0
+[616700 ms] winrbd: stats random: reserve 1836 bytes (lowest 1836), taken 212, answered from CNG while the reserve was short 0, refills 8, cng failures 0
+[626672 ms] winrbd: stats io: state 2 acquired 78858 poolempty 0 backpressure 63991 orphaned 0 completed 78857 refused 0 free 255 of 256
+[626682 ms] winrbd: stats bounce: small 1 of 128 (high 39), large 0 of 8 (high 8), acquired 76759, empty 63991
+[626688 ms] winrbd: stats core: conns 7 (high 7), handshakes 0 (high 1), arena used 1484112, bulk used 18880512, secure 0, crc 7, secure failures 0
+[626699 ms] winrbd: stats random: reserve 1836 bytes (lowest 1836), taken 212, answered from CNG while the reserve was short 0, refills 8, cng failures 0
+[636970 ms] winrbd: stats io: state 2 acquired 79085 poolempty 0 backpressure 63991 orphaned 0 completed 79085 refused 0 free 256 of 256
+[636978 ms] winrbd: stats bounce: small 0 of 128 (high 39), large 0 of 8 (high 8), acquired 76932, empty 63991
+[636986 ms] winrbd: stats core: conns 7 (high 7), handshakes 0 (high 1), arena used 1484112, bulk used 18880512, secure 0, crc 7, secure failures 0
+[636995 ms] winrbd: stats random: reserve 1836 bytes (lowest 1836), taken 212, answered from CNG while the reserve was short 0, refills 8, cng failures 0
+[647102 ms] winrbd: stats io: state 2 acquired 79446 poolempty 0 backpressure 63991 orphaned 0 completed 79446 refused 0 free 256 of 256
+[647115 ms] winrbd: stats bounce: small 0 of 128 (high 39), large 0 of 8 (high 8), acquired 77273, empty 63991
+[647126 ms] winrbd: stats core: conns 7 (high 7), handshakes 0 (high 1), arena used 1484112, bulk used 18880512, secure 0, crc 7, secure failures 0
+[647137 ms] winrbd: stats random: reserve 1836 bytes (lowest 1836), taken 212, answered from CNG while the reserve was short 0, refills 8, cng failures 0
+[657102 ms] winrbd: stats io: state 2 acquired 80181 poolempty 0 backpressure 64001 orphaned 0 completed 80181 refused 0 free 256 of 256
+[657131 ms] winrbd: stats bounce: small 0 of 128 (high 39), large 0 of 8 (high 8), acquired 77974, empty 64001
+[657153 ms] winrbd: stats core: conns 7 (high 7), handshakes 0 (high 1), arena used 1484112, bulk used 18880512, secure 0, crc 7, secure failures 0
+[657186 ms] winrbd: stats random: reserve 1836 bytes (lowest 1836), taken 212, answered from CNG while the reserve was short 0, refills 8, cng failures 0
+[667102 ms] winrbd: stats io: state 2 acquired 82032 poolempty 0 backpressure 64001 orphaned 0 completed 82031 refused 0 free 255 of 256
+[667113 ms] winrbd: stats bounce: small 1 of 128 (high 39), large 0 of 8 (high 8), acquired 79638, empty 64001
+[667125 ms] winrbd: stats core: conns 7 (high 7), handshakes 0 (high 1), arena used 1484112, bulk used 18880512, secure 0, crc 7, secure failures 0
+[667135 ms] winrbd: stats random: reserve 1836 bytes (lowest 1836), taken 212, answered from CNG while the reserve was short 0, refills 8, cng failures 0
+[677105 ms] winrbd: stats io: state 2 acquired 83876 poolempty 0 backpressure 64001 orphaned 0 completed 83875 refused 0 free 255 of 256
+[677115 ms] winrbd: stats bounce: small 0 of 128 (high 39), large 0 of 8 (high 8), acquired 81254, empty 64001
+[677132 ms] winrbd: stats core: conns 7 (high 7), handshakes 0 (high 1), arena used 1484112, bulk used 18880512, secure 0, crc 7, secure failures 0
+[677159 ms] winrbd: stats random: reserve 1836 bytes (lowest 1836), taken 212, answered from CNG while the reserve was short 0, refills 8, cng failures 0
+[678716 ms] winrbd: diag: srb function 0x00 cdb 0x2a (rw, after the shutdown function), utc ms of day 75053448
+[678732 ms] winrbd: diag: srb function 0x00 cdb 0x2a (rw, after the shutdown function), utc ms of day 75053464
+[678748 ms] winrbd: diag: srb function 0x00 cdb 0x2a (rw, after the shutdown function), utc ms of day 75053480
+[678763 ms] winrbd: diag: srb function 0x00 cdb 0x2a (rw, after the shutdown function), utc ms of day 75053495
+[678769 ms] winrbd: diag: srb function 0x00 cdb 0x2a (rw, after the shutdown function), utc ms of day 75053501
+[678792 ms] winrbd: diag: srb function 0x00 cdb 0x2a (rw, after the shutdown function), utc ms of day 75053524
+[678798 ms] winrbd: diag: srb function 0x00 cdb 0x2a (rw, after the shutdown function), utc ms of day 75053530
+[678825 ms] winrbd: diag: srb function 0x00 cdb 0x2a (rw, after the shutdown function), utc ms of day 75053557
+[678838 ms] winrbd: diag: srb function 0x00 cdb 0x2a (rw, after the shutdown function), utc ms of day 75053570
+[678863 ms] winrbd: diag: srb function 0x00 cdb 0x2a (rw, after the shutdown function), utc ms of day 75053595
+[678863 ms] winrbd: diag: srb function 0x00 cdb 0x28 (rw, after the shutdown function), utc ms of day 75053595
+[678883 ms] winrbd: diag: srb function 0x00 cdb 0x2a (rw, after the shutdown function), utc ms of day 75053615
+[678893 ms] winrbd: diag: srb function 0x00 cdb 0x2a (rw, after the shutdown function), utc ms of day 75053625
+[678901 ms] winrbd: diag: srb function 0x00 cdb 0x2a (rw, after the shutdown function), utc ms of day 75053633
+[678913 ms] winrbd: diag: srb function 0x00 cdb 0x2a (rw, after the shutdown function), utc ms of day 75053645
+[678938 ms] winrbd: diag: srb function 0x00 cdb 0x2a (rw, after the shutdown function), utc ms of day 75053670
+[678946 ms] winrbd: diag: srb function 0x00 cdb 0x2a (rw, after the shutdown function), utc ms of day 75053678
+[678975 ms] winrbd: diag: srb function 0x00 cdb 0x2a (rw, after the shutdown function), utc ms of day 75053707
+[678991 ms] winrbd: diag: srb function 0x00 cdb 0x2a (rw, after the shutdown function), utc ms of day 75053723
+[679001 ms] winrbd: diag: srb function 0x00 cdb 0x2a (rw, after the shutdown function), utc ms of day 75053733
+[679014 ms] winrbd: diag: srb function 0x00 cdb 0x2a (rw, after the shutdown function), utc ms of day 75053746
+[679024 ms] winrbd: diag: srb function 0x00 cdb 0x2a (rw, after the shutdown function), utc ms of day 75053756
+[679031 ms] winrbd: diag: srb function 0x00 cdb 0x2a (rw, after the shutdown function), utc ms of day 75053763
+[679038 ms] winrbd: diag: srb function 0x00 cdb 0x2a (rw, after the shutdown function), utc ms of day 75053770
+[679060 ms] winrbd: diag: srb function 0x00 cdb 0x2a (rw, after the shutdown function), utc ms of day 75053792
+[679082 ms] winrbd: diag: srb function 0x00 cdb 0x2a (rw, after the shutdown function), utc ms of day 75053814
+[679085 ms] winrbd: diag: srb function 0x00 cdb 0x2a (rw, after the shutdown function), utc ms of day 75053817
+[679108 ms] winrbd: diag: srb function 0x00 cdb 0x2a (rw, after the shutdown function), utc ms of day 75053840
+[679113 ms] winrbd: diag: srb function 0x00 cdb 0x2a (rw, after the shutdown function), utc ms of day 75053845
+[679123 ms] winrbd: diag: srb function 0x00 cdb 0x2a (rw, after the shutdown function), utc ms of day 75053855
+[679140 ms] winrbd: diag: srb function 0x00 cdb 0x2a (rw, after the shutdown function), utc ms of day 75053872
+[679150 ms] winrbd: diag: srb function 0x00 cdb 0x2a (rw, after the shutdown function), utc ms of day 75053882
+[679158 ms] winrbd: diag: srb function 0x00 cdb 0x2a (rw, after the shutdown function), utc ms of day 75053890
+[679169 ms] winrbd: diag: srb function 0x00 cdb 0x2a (rw, after the shutdown function), utc ms of day 75053901
+[679184 ms] winrbd: diag: srb function 0x00 cdb 0x2a (rw, after the shutdown function), utc ms of day 75053916
+[679196 ms] winrbd: diag: srb function 0x00 cdb 0x2a (rw, after the shutdown function), utc ms of day 75053928
+[679202 ms] winrbd: diag: srb function 0x00 cdb 0x2a (rw, after the shutdown function), utc ms of day 75053934
+[679215 ms] winrbd: diag: srb function 0x00 cdb 0x2a (rw, after the shutdown function), utc ms of day 75053947
+[679222 ms] winrbd: diag: srb function 0x00 cdb 0x2a (rw, after the shutdown function), utc ms of day 75053954
+[679232 ms] winrbd: diag: srb function 0x00 cdb 0x2a (rw, after the shutdown function), utc ms of day 75053964
+[679244 ms] winrbd: diag: srb function 0x00 cdb 0x2a (rw, after the shutdown function), utc ms of day 75053976
+[679251 ms] winrbd: diag: srb function 0x00 cdb 0x2a (rw, after the shutdown function), utc ms of day 75053983
+[679259 ms] winrbd: diag: srb function 0x00 cdb 0x2a (rw, after the shutdown function), utc ms of day 75053991
+[679272 ms] winrbd: diag: srb function 0x00 cdb 0x2a (rw, after the shutdown function), utc ms of day 75054004
+[679288 ms] winrbd: diag: srb function 0x00 cdb 0x2a (rw, after the shutdown function), utc ms of day 75054020
+[679313 ms] winrbd: diag: srb function 0x00 cdb 0x2a (rw, after the shutdown function), utc ms of day 75054045
+[679325 ms] winrbd: diag: srb function 0x00 cdb 0x2a (rw, after the shutdown function), utc ms of day 75054057
+[679337 ms] winrbd: diag: srb function 0x00 cdb 0x2a (rw, after the shutdown function), utc ms of day 75054069
+[679350 ms] winrbd: diag: srb function 0x00 cdb 0x2a (rw, after the shutdown function), utc ms of day 75054082
+[679363 ms] winrbd: diag: srb function 0x00 cdb 0x2a (rw, after the shutdown function), utc ms of day 75054095
+[679377 ms] winrbd: diag: srb function 0x00 cdb 0x2a (rw, after the shutdown function), utc ms of day 75054109
+[679393 ms] winrbd: diag: srb function 0x00 cdb 0x2a (rw, after the shutdown function), utc ms of day 75054125
+[679405 ms] winrbd: diag: srb function 0x00 cdb 0x2a (rw, after the shutdown function), utc ms of day 75054137
+[679420 ms] winrbd: diag: srb function 0x00 cdb 0x2a (rw, after the shutdown function), utc ms of day 75054152
+[679431 ms] winrbd: diag: srb function 0x00 cdb 0x2a (rw, after the shutdown function), utc ms of day 75054163
+[679445 ms] winrbd: diag: srb function 0x00 cdb 0x2a (rw, after the shutdown function), utc ms of day 75054177
+[679470 ms] winrbd: diag: srb function 0x00 cdb 0x2a (rw, after the shutdown function), utc ms of day 75054202
+[679476 ms] winrbd: diag: srb function 0x00 cdb 0x28 (rw, after the shutdown function), utc ms of day 75054208
+[679495 ms] winrbd: diag: srb function 0x00 cdb 0x2a (rw, after the shutdown function), utc ms of day 75054227
+[679527 ms] winrbd: diag: srb function 0x00 cdb 0x2a (rw, after the shutdown function), utc ms of day 75054259
+[679544 ms] winrbd: diag: srb function 0x00 cdb 0x2a (rw, after the shutdown function), utc ms of day 75054276
+[679560 ms] winrbd: diag: srb function 0x00 cdb 0x2a (rw, after the shutdown function), utc ms of day 75054292
+[679577 ms] winrbd: diag: srb function 0x00 cdb 0x2a (rw, after the shutdown function), utc ms of day 75054309
+[679599 ms] winrbd: diag: srb function 0x00 cdb 0x2a (rw, after the shutdown function), utc ms of day 75054331
+[679612 ms] winrbd: diag: srb function 0x00 cdb 0x2a (rw, after the shutdown function), utc ms of day 75054344
+[679626 ms] winrbd: diag: srb function 0x00 cdb 0x2a (rw, after the shutdown function), utc ms of day 75054358
+[679652 ms] winrbd: diag: srb function 0x00 cdb 0x2a (rw, after the shutdown function), utc ms of day 75054384
+[679665 ms] winrbd: diag: srb function 0x00 cdb 0x2a (rw, after the shutdown function), utc ms of day 75054397
+[679773 ms] winrbd: diag: HwAdapterControl ScsiStopAdapter, utc ms of day 75054505

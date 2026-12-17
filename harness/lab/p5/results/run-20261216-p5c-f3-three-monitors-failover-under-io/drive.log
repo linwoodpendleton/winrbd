@@ -1,0 +1,40 @@
+P5-LAB setup INFO time service stopped
+P5-LAB setup INFO built C:\lab\p5\wrbverify.exe, 17408 bytes, sha256 D17FD3168A2C505E69192BA5054854B4FC60DB5CE8626E7C9E77B5EC65033311
+P5-LAB setup INFO built C:\lab\p5\wrbmem.exe, 10240 bytes, sha256 4BD0902281AE62CD59D55B9F095AE3952CDB75DEA0219BFA9718269D7F2B4489
+P5-LAB setup PASS
+2026-12-16T22:29:52Z drive: clock offset guest minus box: 2.313 s
+P5-LAB detach PASS pid 684
+2026-12-16T22:32:17Z drive: PHASE baseline begin
+2026-12-16T22:32:17Z drive: settle 60 s
+2026-12-16T22:33:31Z drive: wv: 2026-12-16T22:33:29.803Z t=96 ops 76 MB/s 12.9 slowest 145 ms errors 0 mismatches 0 mapped ops 20000 scan blocks 1868 passes 0 total errors 0 total mismatches 0
+2026-12-16T22:33:33Z drive: baseline: the driver's monitor session is with 10.77.0.10
+2026-12-16T22:33:33Z drive: PHASE baseline end
+2026-12-16T22:33:35Z drive: stop1: the driver is on 10.77.0.10 (mon.winrbd-p2-ceph)
+2026-12-16T22:33:35Z drive: PHASE stop1 begin
+2026-12-16T22:33:57Z drive: stop1: 20 s after the stop the driver is on 10.77.0.11
+2026-12-16T22:34:40Z drive: stop1: 60 s after: 10.77.0.11; quorum 2
+2026-12-16T22:34:48Z drive: PHASE stop1 end
+2026-12-16T22:34:50Z drive: stop1: quorum back 3
+2026-12-16T22:34:50Z drive: settle 60 s
+2026-12-16T22:36:09Z drive: wv: 2026-12-16T22:36:06.848Z t=251 ops 5 MB/s 0.8 slowest 574 ms errors 0 mismatches 0 mapped ops 12525 scan blocks 4768 passes 0 total errors 0 total mismatches 0
+2026-12-16T22:36:12Z drive: kill1: the driver is on 10.77.0.11 (mon.b)
+2026-12-16T22:36:12Z drive: PHASE kill1 begin
+Failed to kill unit ceph-3e2ea2d5-e750-11f1-a548-525400771201@mon.b.service: Failed to send signal SIGKILL to auxiliary processes: Invalid argument
+2026-12-16T22:36:34Z drive: kill1: 20 s after the kill the driver is on 10.77.0.12; quorum 3
+2026-12-16T22:36:35Z drive: PHASE kill1 end
+2026-12-16T22:36:37Z drive: kill1: quorum back 3
+2026-12-16T22:36:37Z drive: settle 60 s
+2026-12-16T22:37:50Z drive: wv: 2026-12-16T22:37:48.365Z t=341 ops 82 MB/s 12.1 slowest 127 ms errors 0 mismatches 0 mapped ops 19113 scan blocks 5867 passes 0 total errors 0 total mismatches 0
+2026-12-16T22:37:52Z drive: stop2: the driver is on 10.77.0.12 (mon.c)
+2026-12-16T22:37:52Z drive: PHASE stop2 begin
+2026-12-16T22:37:55Z drive: stop2: the driver moved to 10.77.0.10 (mon.winrbd-p2-ceph)
+2026-12-16T22:43:43Z drive: stop2: 45 s with one monitor left: the driver is on 10.77.0.11; quorum 
+2026-12-16T22:44:00Z drive: PHASE stop2 end
+2026-12-16T22:44:01Z drive: stop2: quorum back 3
+2026-12-16T22:44:01Z drive: settle 90 s
+2026-12-16T22:45:46Z drive: wv: 2026-12-16T22:45:44.860Z t=809 ops 67 MB/s 10.4 slowest 209 ms errors 0 mismatches 0 mapped ops 20864 scan blocks 14789 passes 0 total errors 0 total mismatches 0
+2026-12-16T22:45:46Z drive: PHASE finish begin
+2026-12-16T22:48:34Z drive: clock offset guest minus box: 3.058 s
+2026-12-16T22:47:28.543Z RESULT ops 54597 bytes 8931639296 blocks written 67786 blocks verified 68500 scan blocks 15002 scan passes 1 mapped ops 18037732 errors 0 mismatches 0 (mapped 0) final-check problems 0
+2026-12-16T22:48:37Z drive: PHASE finish end
+2026-12-16T22:48:37Z drive: M3 drive done

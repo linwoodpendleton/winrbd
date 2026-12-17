@@ -1,0 +1,20 @@
+  cluster:
+    id:     3e2ea2d5-e750-11f1-a548-525400771201
+    health: HEALTH_WARN
+            4 rotating auth service keys using insecure key types
+            (muted: AUTH_INSECURE_CLIENT_KEY_TYPE AUTH_INSECURE_KEYS_ALLOWED AUTH_INSECURE_KEYS_CREATABLE AUTH_INSECURE_SERVICE_TICKETS BLUESTORE_SLOW_OP_ALERT)
+ 
+  services:
+    mon: 3 daemons, quorum winrbd-p2-ceph,b,c (age 3m) [leader: winrbd-p2-ceph]
+    mgr: winrbd-p2-ceph.kzhhkv(active, since 5h)
+    osd: 6 osds: 6 up (since 2h), 6 in (since 5h)
+ 
+  data:
+    pools:   3 pools, 161 pgs
+    objects: 3.64k objects, 14 GiB
+    usage:   45 GiB used, 27 GiB / 72 GiB avail
+    pgs:     161 active+clean
+ 
+  io:
+    client:   2.0 MiB/s rd, 8.0 MiB/s wr, 21 op/s rd, 48 op/s wr
+ 

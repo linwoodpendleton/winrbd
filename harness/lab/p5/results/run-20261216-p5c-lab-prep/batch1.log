@@ -1,0 +1,29 @@
+Wed Dec 16 18:08:34 EST 2026
+== sign HEAD control package
+load 3.48 3.99 4.22 memavail_gb 392 ram_free_gb 79
+P3B-LAB sign INFO winrbd.sys: Valid, signer CN=winrbd lab test (throwaway), sha256 C61045CD1E4127A66D42607D8A3B4C46878B42521D00D3B062388C5692CCCC9D
+P3B-LAB sign INFO winrbd.cat: Valid, signer CN=winrbd lab test (throwaway), sha256 CF3DB9E51B1828D63CA660618A788B08E342F063226D197BECED3128BF748FB4
+P3B-LAB sign INFO certificate thumbprint 823094455D4AE78FF4DE950CC77387F1DD165EBD (public part trusted in Root and TrustedPublisher of this guest; private key deleted)
+P3B-LAB sign PASS signed and key deleted
+winrbd-w11 stopped (ACPI power-off)
+== A: wrong image address (10.77.0.98), final driver, console login
+NAME    PROVISIONED  USED  
+p4-f2b       32 GiB  13 GiB
+stop: ssh answered at 175 s; facts collected; ssh up at: 175; driver log: 1811 lines; frames: 76
+== B: Psched boot-start, final driver, console login
+No problems found. 10173 free sectors (5.0 MiB) available in 2
+segments, the largest of which is 8159 (4.0 MiB) in size.
+image: $P3B_RAM/p4/psched.raw (13G of data)
+NAME       PROVISIONED  USED  
+p4-psched       32 GiB  13 GiB
+stop: ssh answered at 122 s; facts collected; ssh up at: 122; driver log: 1639 lines; frames: 54
+== C: control, the driver of design 30.2 (every failed bound connect counts), dead monitors
+segments, the largest of which is 8159 (4.0 MiB) in size.
+image: $P3B_RAM/p4/head.raw (13G of data); inject log: $P3B_RAM/p4/head.raw.inject.log
+image: $P3B_RAM/p4/head.raw (13G of data)
+NAME     PROVISIONED  USED  
+p4-head       32 GiB  13 GiB
+stop: ssh answered at 160 s; facts collected; ssh up at: 160; driver log: 586 lines; frames: 58
+1
+Wed Dec 16 19:00:20 EST 2026
+BATCH1-DONE

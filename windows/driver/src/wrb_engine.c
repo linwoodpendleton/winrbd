@@ -27,6 +27,7 @@
  *   SrbGetTimeOutValue (srbhelper.h)         <= DISPATCH_LEVEL (an inline over the SRB)
  */
 #include "wrb_engine_int.h"
+#include "wrb_engine_calc.h"
 #include "wrb_driver.h"
 
 /* ---- small helpers ----------------------------------------------------------------------------------------------------------- */
@@ -552,6 +553,21 @@ _Use_decl_annotations_ VOID WrbEngineOrphanAll(WRB_ENGINE *Eng, UCHAR SrbStatus)
 _Use_decl_annotations_ VOID WrbEngineSetPaused(WRB_ENGINE *Eng, BOOLEAN Paused)
 {
 	(VOID)InterlockedExchange(&Eng->Paused, Paused ? 1 : 0);
+	if (!Paused) {
+		(VOID)InterlockedExchange64(&Eng->ShutdownAtMs, 0); /* a restart: the adapter's shutdown function of an earlier stop no longer limits the requests (design 31.2.4) */
+	}
+}
+
+_Use_decl_annotations_ VOID WrbEngineNoteShutdown(WRB_ENGINE *Eng)
+{
+	LONG64 Now = (LONG64)(KeQueryInterruptTime() / 10000ull);
+
+	if (Now == 0) {
+		Now = 1; /* 0 means "not seen" */
+	}
+	if (InterlockedCompareExchange64(&Eng->ShutdownAtMs, Now, 0) == 0) {
+		WRB_LOG_INFO("shutdown: the adapter's shutdown function was seen; requests queued from now on live at most %lu ms\n", (ULONG)WRB_ENG_SHUTDOWN_IO_MS);
+	}
 }
 
 _Use_decl_annotations_ VOID WrbEngineSetPortReady(WRB_ENGINE *Eng, BOOLEAN Ready)

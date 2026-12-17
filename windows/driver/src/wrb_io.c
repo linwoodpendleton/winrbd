@@ -187,6 +187,28 @@ _Use_decl_annotations_ BOOLEAN WrbIoPoolDestroy(WRB_IO_POOL *Pool)
 	return TRUE;
 }
 
+#ifdef WRB_LAB_SERIAL_LOG
+_Use_decl_annotations_ VOID WrbIoPoolLabDumpBusy(const WRB_IO_POOL *Pool, ULONG Max)
+{
+	ULONG I;
+	ULONG Shown = 0;
+	ULONGLONG Now = (ULONGLONG)KeQueryInterruptTime();
+
+	for (I = 0; I < Pool->Count && Shown < Max; I++) {
+		const WRB_IO *Io = &Pool->Ios[I];
+		LONG St = Io->State;
+
+		if (St == (LONG)WRB_IO_FREE) {
+			continue;
+		}
+		Shown++;
+		WRB_LOG_INFO("diag: busy io kind %lu state %ld incore %lu offset %I64u length %I64u age %I64u ms\n", Io->Kind, St, (ULONG)Io->InCore, Io->Offset, Io->Length,
+			     Now >= Io->QueuedAt ? (Now - Io->QueuedAt) / 10000ull : 0ull);
+	}
+	WRB_LOG_INFO("diag: %lu busy contexts shown (limit %lu)\n", Shown, Max);
+}
+#endif
+
 _Use_decl_annotations_ VOID WrbIoPoolGetStats(const WRB_IO_POOL *Pool, WRB_IO_STATS *Stats)
 {
 	RtlZeroMemory(Stats, sizeof(*Stats));

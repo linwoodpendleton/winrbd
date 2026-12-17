@@ -220,7 +220,7 @@ static void WrbCoreLog(void *Ctx, const wr_log_rec *Rec)
 		   (ULONG)Rec->module, Rec->conn, Rec->status, Rec->a0, Rec->a1, Rec->a2, Rec->a3);
 #ifdef WRB_LAB_SERIAL_LOG
 	/* Lab builds: the core's records of level INFO and above also go to the lab serial port (design 30.9 H2: a lost session and its reconnect are in the core's own
-	 * lines). The message is the core's static literal, the rest are numbers; the line is cut at 192 bytes by the sink, so only two numbers are written. */
+	 * lines). The message is the core's static literal, the rest are numbers; the lab sink takes 512 bytes a line (it took 192 until design 31.6), so only two numbers are written. */
 	if (Rec->level <= WR_LOG_INFO) {
 		WrbLabSerialLog("winrbd core: %s mod=%u conn=%u st=%d a=%llx %llx\n", Rec->msg, (ULONG)Rec->module, (ULONG)Rec->conn, (int)Rec->status, Rec->a0, Rec->a1);
 	}

@@ -1,0 +1,12 @@
+baseline: the driver's monitor session is with 10.77.0.10
+stop1: the driver is on 10.77.0.10 (mon.winrbd-p2-ceph)
+stop1: 20 s after the stop the driver is on 10.77.0.11
+stop1: 60 s after: 10.77.0.11; quorum 2
+stop1: quorum back 3
+kill1: the driver is on 10.77.0.11 (mon.b)
+kill1: 20 s after the kill the driver is on 10.77.0.12; quorum 3
+kill1: quorum back 3
+stop2: the driver is on 10.77.0.12 (mon.c)
+stop2: the driver moved to 10.77.0.10 (mon.winrbd-p2-ceph)
+stop2: 45 s with one monitor left: the driver is on 10.77.0.11; quorum 
+stop2: quorum back 3

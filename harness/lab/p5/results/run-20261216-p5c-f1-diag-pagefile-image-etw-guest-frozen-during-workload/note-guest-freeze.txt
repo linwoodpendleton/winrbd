@@ -1,0 +1,13 @@
+What was seen of this run, written down by hand (summaries only; no register dump or code listing is kept):
+
+* The driver's log ends at 386.7 s of uptime, about 3 s after the verified workload was started; its counters (a block every 10 s) had been printed until 386.1 s and stopped.
+* The guest was not asked for a shutdown. The drive script waited for the workload's result; its ssh calls to the guest never returned.
+* 17 minutes later QEMU still used about 290 % of the box's CPU (four virtual processors) and the screen sampler's last frame (the lock screen) had not changed.
+* The guest's four processors, read through QEMU's monitor with the screen sampler stopped: one was halted (idle); two sat in a pause loop that reads a field of one structure
+  (the same address on both: a wait for another processor); the fourth stayed on ONE instruction of the kernel's interrupt-return path across three readings (interrupts disabled, the
+  saved flags of the frame it was returning through had the trap flag set).
+* What it is was not found. It is not the driver's shutdown path (no shutdown was asked for), the driver's own lines stop with everything else, and nothing in the driver's log
+  precedes it. It happened once in the 27 boots of this part whose logs are kept (and in a handful more that are not kept); the others, with and without the pagefile, with and without the trace session, ran their workload to the end.
+  The lab's QEMU runs under KVM inside the Linux side of a Windows host (nested virtualisation), which is the first suspect for a processor that does not leave an interrupt-return
+  instruction; that is a guess, not a finding.
+* The run was stopped by hand; the trace file on the scratch disk was read afterwards in the tool guest and is summarised in the neighbouring runs' note-etw-digest.txt.

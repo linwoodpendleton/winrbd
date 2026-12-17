@@ -1,0 +1,6 @@
+# Review of Phase 5 part C: the host tests on the Linux side of the lab box after the review changes (gcc, -O0 / -O2, plain and ASan + UBSan = 4 builds each; a clean PATH).
+# The driver sources changed in this review (wrb_adapter.c, wrb_engine.c, wrb_engine_loop.c, comments in wrb_wsk*.[ch]) are not part of these tests; the tests show that the pure functions and the rule did not change.
+wrb_engine_shutdown_test: 12000021 checks, 0 failed   (4 builds)
+wrb_wsk_slot_test:        3960978 checks, 0 failed    (4 builds)
+wrb_entropy_test:         737627 checks, 0 failed     (4 builds)
+check-driver-sources: clean

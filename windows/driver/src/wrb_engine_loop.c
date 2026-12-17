@@ -211,6 +211,9 @@ static VOID WrbEngEvents(WRB_ENGINE *Eng)
 			break;
 		case WR_EV_IO_STALL:
 			WRB_LOG_INFO("event: I/O stall, core status %d (%s)\n", Eng->Ev.err.status, wr_status_name(Eng->Ev.err.status));
+#ifdef WRB_LAB_SERIAL_LOG
+			WrbIoPoolLabDumpBusy(Eng->IoPool, 6); /* design 31.2: which requests are unanswered */
+#endif
 			break;
 		case WR_EV_IO_RESUME:
 			WRB_LOG_INFO("event: I/O resume\n");
@@ -353,6 +356,11 @@ static BOOLEAN WrbEngHandleIo(WRB_ENGINE *Eng, WRB_IO *Io, WRB_ENG_DRAIN *D)
 	QueuedMs = Io->QueuedAt / 10000ull;
 	Elapsed = (D->NowMs > QueuedMs) ? (D->NowMs - QueuedMs) : 0ull;
 	Total = WrbEngCalcTotalMs(Eng->IoTimeoutMs, SrbSec);
+	if (Io->Kind != (ULONG)WRB_IOK_FLUSH) {
+		/* Not the barrier: the adapter's own shutdown function queues one, and it must keep its ordinary lifetime. It completes when the writes accepted before it have
+		 * completed (WrbEngOrderMustWait), so cutting it to 5 s would let the shutdown go on while those writes are still in flight (design 31.2.4). */
+		Total = WrbEngCalcShutdownTotalMs(Total, QueuedMs, (ULONGLONG)InterlockedCompareExchange64(&Eng->ShutdownAtMs, 0, 0));
+	}
 	if (Elapsed >= Total) {
 		WrbEngFailIo(Eng, Io, WR_E_TIMEOUT); /* its time ran out waiting (not admitted, a full op table, a pause): the retryable status of 10 */
 		return FALSE;

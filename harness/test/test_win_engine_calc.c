@@ -68,6 +68,43 @@ static void test_total_ms(void)
 	}
 }
 
+/* ---- 1b. the request's lifetime after the adapter's shutdown function (design 31.2) ------------------------------------------- */
+
+static void test_shutdown_total_ms(void)
+{
+	ULONG total;
+	ULONGLONG q;
+
+	WRT_CHECK_U64(WRB_ENG_SHUTDOWN_IO_MS, 5000u);
+	/* the shutdown function was not seen: nothing changes, for any request */
+	WRT_CHECK_U64(WrbEngCalcShutdownTotalMs(45000u, 0ull, 0ull), 45000u);
+	WRT_CHECK_U64(WrbEngCalcShutdownTotalMs(45000u, 123456789ull, 0ull), 45000u);
+	WRT_CHECK_U64(WrbEngCalcShutdownTotalMs(500u, 7ull, 0ull), 500u);
+	/* seen at 1,000,000 ms: a request that was queued before it keeps its lifetime (the flush of the file systems, writes in flight) */
+	WRT_CHECK_U64(WrbEngCalcShutdownTotalMs(45000u, 999999ull, 1000000ull), 45000u);
+	WRT_CHECK_U64(WrbEngCalcShutdownTotalMs(45000u, 0ull, 1000000ull), 45000u);
+	/* queued at or after it: at most 5 s, never more than the ordinary lifetime, never 0 */
+	WRT_CHECK_U64(WrbEngCalcShutdownTotalMs(45000u, 1000000ull, 1000000ull), 5000u);
+	WRT_CHECK_U64(WrbEngCalcShutdownTotalMs(45000u, 1000022ull, 1000000ull), 5000u);
+	WRT_CHECK_U64(WrbEngCalcShutdownTotalMs(5000u, 2000000ull, 1000000ull), 5000u);
+	WRT_CHECK_U64(WrbEngCalcShutdownTotalMs(4999u, 2000000ull, 1000000ull), 4999u);
+	WRT_CHECK_U64(WrbEngCalcShutdownTotalMs(500u, 2000000ull, 1000000ull), 500u);
+	WRT_CHECK_U64(WrbEngCalcShutdownTotalMs(1u, 2000000ull, 1000000ull), 1u);
+	/* a sweep: the result is never 0 for a non-zero lifetime, never above the ordinary one, and at most 5 s from the mark on */
+	for (total = 1u; total < 200000u; total += 997u) {
+		for (q = 999000ull; q <= 1001000ull; q += 250ull) {
+			ULONG r = WrbEngCalcShutdownTotalMs(total, q, 1000000ull);
+
+			WRT_CHECK(r >= 1u && r <= total);
+			if (q >= 1000000ull) {
+				WRT_CHECK(r <= WRB_ENG_SHUTDOWN_IO_MS);
+			} else {
+				WRT_CHECK(r == total);
+			}
+		}
+	}
+}
+
 /* ---- 2. the disk an image becomes -------------------------------------------------------------------------------------- */
 
 static wr_image_info info(uint64_t size, uint32_t object, uint32_t max_io, int writable)
@@ -456,6 +493,7 @@ int main(void)
 	test_loop_pin();
 	test_flush_order();
 	test_total_ms();
+	test_shutdown_total_ms();
 	test_geometry();
 	return wrt_finish();
 }

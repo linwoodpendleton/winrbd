@@ -481,9 +481,9 @@ static BOOLEAN WrbWskReap(WRB_WSK_SLOT *Slot, wr_client *Client, ULONGLONG NowMs
 		if (NT_SUCCESS(Status) && Status != STATUS_TIMEOUT && Info == 0) {
 			Status = STATUS_UNSUCCESSFUL; /* a success without a socket would be dereferenced by the next receive: a provider fault, a failed connect */
 		}
-		/* What the completion says about the table's address, judged from the slot as it was before the completion is consumed: a connect that the slot
-		 * itself cancelled (its owner closed it, or the slot was quarantined) says nothing about the address (design 29.5). */
-		BindClass = WrbBindClassify(Slot->Sm.State, Slot->Sm.ErrSet, Slot->Sm.Err, (int32_t)Status);
+		/* What the completion says about the table's address: only the stack's own refusal of the local address counts against it; a refusal, a time-out,
+		 * an unreachable network, a reset or a connect the slot cancelled say nothing about it (owner decision of 2026-12-16, design 31.3). */
+		BindClass = WrbBindClassify((int32_t)Status);
 		R = WrbSlotConnectDone(&Slot->Sm, Status, NowMs);
 		Wsk = Slot->Owner;
 		Wsk->ConnSeen++;
@@ -502,11 +502,12 @@ static BOOLEAN WrbWskReap(WRB_WSK_SLOT *Slot, wr_client *Client, ULONGLONG NowMs
 		} else {
 			Wsk->ConnRun++;
 		}
-		/* The table's address is given up after WRB_BIND_FALLBACK_FAILS failures in a row, counted only from WRB_BIND_GRACE_MS after the adapter's start (owner decisions of
-		 * 2026-12-15 and 2026-12-16, design 29.5, 30.2): once, no address in the line. */
+		/* The table's address is given up after WRB_BIND_FALLBACK_FAILS address failures in a row, counted only from WRB_BIND_GRACE_MS after the adapter's start
+		 * (owner decisions of 2026-12-15 and 2026-12-16, design 29.5, 30.2, 31.3): once, no address in the line. The lab serial sink formats into 512 bytes (time stamp and
+		 * prefix included; 192 until design 31.6) and replaces a longer line by "(log line too long)": keep this one short anyway (the first version of the rule's line was 216 bytes and was lost in a run). */
 		if (BindClass != WRB_BC_IGNORE && WrbBindNoteConnect(&Wsk->Bind, Slot->ConnectBound, BindClass == WRB_BC_OK, NowMs)) {
-			WRB_LOG_WARN("WSK: %lu connects in a row bound to the table's address failed after the first %lu s (last status 0x%08x): from now on connects use the wildcard local address\n",
-				     (ULONG)WRB_BIND_FALLBACK_FAILS, (ULONG)(WRB_BIND_GRACE_MS / 1000u), (ULONG)Status);
+			WRB_LOG_WARN("WSK: %lu bound connects in a row refused as an unusable local address (last status 0x%08x): from now on connects use the wildcard local address\n",
+				     (ULONG)WRB_BIND_FALLBACK_FAILS, (ULONG)Status);
 		}
 		Slot->ConnectBound = FALSE;
 		if (Slot->Sm.HaveSocket) {

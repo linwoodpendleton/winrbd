@@ -169,6 +169,11 @@ _IRQL_requires_(PASSIVE_LEVEL) WR_MUST_CHECK NTSTATUS WrbIoPoolCreate(_In_ const
 _IRQL_requires_(PASSIVE_LEVEL) WR_MUST_CHECK BOOLEAN WrbIoPoolDestroy(_In_ WRB_IO_POOL *Pool);
 
 VOID WrbIoPoolGetStats(_In_ const WRB_IO_POOL *Pool, _Out_ WRB_IO_STATS *Stats);
+#ifdef WRB_LAB_SERIAL_LOG
+/* LAB BUILDS ONLY (design 31.2): one log line for each of the (at most `Max`) contexts that are not free, with its kind, state, offset, length and age: the requests that are in flight
+ * when the engine reports an I/O stall. Reads the contexts without their locks (a hint, not a snapshot). */
+VOID WrbIoPoolLabDumpBusy(_In_ const WRB_IO_POOL *Pool, _In_ ULONG Max);
+#endif
 /* The largest request a bounce slot holds (what Arm accepts as the length of a READ or WRITE). */
 ULONG WrbIoPoolMaxTransfer(_In_ const WRB_IO_POOL *Pool);
 

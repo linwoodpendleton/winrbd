@@ -16,6 +16,7 @@
 #define WRB_LAB_COM2_BASE 0x2F8u
 #define WRB_LAB_LSR_THRE  0x20u
 #define WRB_LAB_WAIT_LOOP 20000u /* a bounded busy wait per character: a missing port must not hang the caller */
+#define WRB_LAB_LINE_MAX  512u   /* the longest line (time stamp and prefix included); a longer one is replaced by a short note. It was 192: a 216-byte line of a run was lost (design 31.3) */
 
 static KSPIN_LOCK WrbLabLock; /* zero is the initial state of a spin lock; there is no attach step to initialise it in */
 
@@ -33,7 +34,7 @@ static VOID WrbLabPut(UCHAR C)
 
 VOID WrbLabSerialLog(const char *Format, ...)
 {
-	char Line[192];
+	char Line[WRB_LAB_LINE_MAX];
 	va_list Args;
 	size_t Len = 0;
 	size_t I;

@@ -17,7 +17,7 @@
  *   WrbEngineCreate / Start / Destroy / WaitAttached   PASSIVE_LEVEL (HwFindAdapter, HwFreeAdapterResources)
  *   WrbEngineQueueIo, WrbEngineAbort, WrbEngineOrphanAll, WrbEngineState, WrbEngineDiskInfo   <= DISPATCH_LEVEL
  *   WrbEnginePool (declared in wrb_scsi.h, defined in wrb_engine.c)   <= DISPATCH_LEVEL
- *   WrbEngineSetPaused, WrbEngineSetPortReady   any level up to DIRQL: one interlocked store, nothing else
+ *   WrbEngineSetPaused, WrbEngineSetPortReady   any level up to DIRQL: interlocked stores only (one; SetPaused(FALSE) two)
  */
 #ifndef WRB_ENGINE_H
 #define WRB_ENGINE_H
@@ -120,9 +120,13 @@ _IRQL_requires_max_(DISPATCH_LEVEL) VOID WrbEngineOrphanAll(_In_ WRB_ENGINE *Eng
 /*
  * ScsiStopAdapter / ScsiRestartAdapter run at DIRQL with the InterruptLock held: nothing but an interlocked store is possible there
  * (design 3.6). The engine notices the flag at its next pass (it never sleeps longer than 50 ms while the flag is set), admits no new
- * request while paused (they wait in its list, each bounded by IoTimeoutMs) and resumes on the restart.
+ * request while paused (they wait in its list, each bounded by IoTimeoutMs) and resumes on the restart (which also takes back the shutdown mark of
+ * WrbEngineNoteShutdown: a second interlocked store).
  */
 VOID WrbEngineSetPaused(_In_ WRB_ENGINE *Eng, _In_ BOOLEAN Paused);
+/* The adapter's own shutdown function was seen (the second SRB_FUNCTION_SHUTDOWN, design 31.2): requests queued from now on live at most WRB_ENG_SHUTDOWN_IO_MS. At most DISPATCH_LEVEL;
+ * one interlocked store and one log line, the first time only. */
+VOID WrbEngineNoteShutdown(_In_ WRB_ENGINE *Eng);
 /* HwInitialize (DIRQL) has run: Storport is ready to take notifications for this adapter. Also one interlocked store (design 3.3 P1). */
 VOID WrbEngineSetPortReady(_In_ WRB_ENGINE *Eng, _In_ BOOLEAN Ready);
 

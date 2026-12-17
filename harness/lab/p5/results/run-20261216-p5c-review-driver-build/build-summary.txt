@@ -1,0 +1,23 @@
+# Review of Phase 5 part C: the six flavours built from the changed tree (MSVC /W4 /WX, NuGet WDK 10.0.26100.6584, build host, 2026-12-17).
+# The tree has the two review changes of design 31.2.4 (the restart of the adapter takes the shutdown marks back; the flush barrier keeps its ordinary
+# lifetime) and the comment changes (the build was run twice; the second, after the last comment edit, is the one kept here; the file hashes differ between builds by the PE timestamp). Built only: not signed, not booted.
+# Exit codes (result.txt):
+LabRelease exit 0
+LabBootExp exit 0
+Release exit 0
+Debug exit 0
+CA-Release exit 0
+CA-Debug exit 0
+ALLDONE
+
+# Each build log ends with "Errors: None" and "Warnings: None" (Code Analysis builds: the WDK's DriverMustFixRules, warnings as errors);
+# winrbd.sys.lastcodeanalysissucceeded is present in the output of both CA-Release and CA-Debug.
+
+# Sizes and SHA-256 of the kept outputs (the plain Release and Debug outputs were rebuilt by the Code Analysis builds):
+LabRelease   343040 bytes  b354d421c81daf87a6741ecd4e887b8c00c5d236b6cc87225c551f96127b33b9
+LabBootExp   351744 bytes  5d76db6074455dd14a5df0c45ac69eccb5c12c742674e629ced0c74b570a98b7
+Release      332800 bytes  3ff9c4264698536a692c7e37d4e9fc7a81cf520022710b4d3eb568743a1a6571
+Debug (Code Analysis build) 530944 bytes
+
+# Strings check: the line text "requests queued from now on live at most" (the one log line of the shutdown limit) is in LabRelease and in Release.
+# The two changes add no string, so the check shows only that the shutdown limit is still linked; it does not show the changes. They have no run in a guest.

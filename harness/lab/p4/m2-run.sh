@@ -25,6 +25,8 @@
 #            --extra SCRIPT[,SCRIPT...] (Phase 5 part A) more guest scripts of this tree's harness/lab/p5/guest or p4/guest, copied into the guest and run over ssh right after the collect; each output goes to guest/<script name>.txt
 #            --drive SCRIPT [--drive-secs N] (Phase 5 part A step 2) a host-side bash script that drives the running guest for at most N seconds (workloads over ssh, faults on the lab cluster), its environment names the
 #                          way in (P5_SSH_PORT, P5_KEY, P5_GUEST_USER, P5_OUT, P5_QMP, P5_PIDF, P5_NAME, P5_SECS, P5_HERE); its output is drive.log in DIR
+#            --scratch RAW (Phase 5 part C, design 31.1) a local scratch disk (a raw file below the RAM disk, an AHCI disk with the serial P5SCRATCH) for a trace file that has to survive the loss of the network system disk
+#            --mon HOSTS (Phase 5 part C, design 31.4) the monitors of the iPXE script, ip[:port][,ip[:port]...] (default 10.77.0.10:3300; three of them for the monitor failover run)
 #            --hold S (after the first collect, wait S seconds and collect again)  --no-shm (ivshmem mode without the shared memory device: the control)  --label TEXT
 # Output in DIR: command.txt, serial1.log (COM1), driver.log (COM2: the lab-serial driver's lines, each with the time since boot), shots/*.png,
 # shots/shots.txt, shots/qmp-events.txt, guest/ (when ssh answered). Nothing else is kept; the disk is the caller's to delete.
@@ -32,11 +34,11 @@ set -u -o pipefail
 HERE=$(cd "$(dirname "$0")" && pwd)
 . "$HERE/../p3b/lib.sh"
 p3b_need_box
-extra="" login="" drive="" drivesecs=0 ipxe_opts=() image="" user="" keyf="" ipxe_dir="$P3B_RAM/p4/q/ipxe" ip=10.77.0.97 hold=0 shutdown=0 noshm=0 kdsock="" mode="" disk="" out="" secs=900 every=3 mem=8192 cpus=4 label=""
+extra="" scratch="" mons=10.77.0.10:3300 login="" drive="" drivesecs=0 ipxe_opts=() image="" user="" keyf="" ipxe_dir="$P3B_RAM/p4/q/ipxe" ip=10.77.0.97 hold=0 shutdown=0 noshm=0 kdsock="" mode="" disk="" out="" secs=900 every=3 mem=8192 cpus=4 label=""
 while [ $# -gt 0 ]; do case $1 in
   --mode) mode=$2; shift 2;; --disk) disk=$2; shift 2;; --out) out=$2; shift 2;; --secs) secs=$2; shift 2;; --every) every=$2; shift 2;;
   --opt) ipxe_opts+=(--opt "$2"); shift 2;; --image) image=$2; shift 2;; --user) user=$2; shift 2;; --key-file) keyf=$2; shift 2;; --ipxe-dir) ipxe_dir=$2; shift 2;; --ip) ip=$2; shift 2;;
-  --no-shm) noshm=1; shift;; --kd-socket) kdsock=$2; shift 2;; --hold) hold=$2; shift 2;; --shutdown) shutdown=$2; shift 2;; --mem) mem=$2; shift 2;; --cpus) cpus=$2; shift 2;; --label) label=$2; shift 2;; --login) login=$2; shift 2;; --drive) drive=$2; shift 2;; --drive-secs) drivesecs=$2; shift 2;; --extra) extra=$2; shift 2;;
+  --no-shm) noshm=1; shift;; --kd-socket) kdsock=$2; shift 2;; --hold) hold=$2; shift 2;; --shutdown) shutdown=$2; shift 2;; --mem) mem=$2; shift 2;; --cpus) cpus=$2; shift 2;; --label) label=$2; shift 2;; --login) login=$2; shift 2;; --drive) drive=$2; shift 2;; --drive-secs) drivesecs=$2; shift 2;; --extra) extra=$2; shift 2;; --scratch) scratch=$2; shift 2;; --mon) mons=$2; shift 2;;
   *) p3b_die "unknown option $1";; esac; done
 [ -n "$mode" ] && [ -n "$out" ] && { [ -n "$disk" ] || [ "$mode" = pxe ]; } || p3b_die "usage: see the header"
 [[ $secs =~ ^[0-9]{1,6}$ && $hold =~ ^[0-9]{1,6}$ && $every =~ ^[0-9]{1,4}$ ]] || p3b_die "--secs, --hold and --every are whole numbers of seconds"
@@ -75,7 +77,7 @@ if [ "$mode" = pxe ]; then
     [ -f "$ipxe_dir/ipxe.efi" ] || p3b_die "no $ipxe_dir/ipxe.efi"
     mkdir -m 700 "$D/tftp"; cp "$ipxe_dir/ipxe.efi" "$D/tftp/ipxe.efi"
     # the iPXE run script (it holds the key: mode 600, in $D, deleted with it at the end); the lab NIC is found by its MAC
-    "$HERE/../p2/qemu/gen-script.sh" -o "$D/tftp/autoexec.ipxe" --row E-B --ip "$ip" --lab-mac "$MAC2" --user "$user" --mon 10.77.0.10:3300 --pool winrbd-boot --image "$image" \
+    "$HERE/../p2/qemu/gen-script.sh" -o "$D/tftp/autoexec.ipxe" --row E-B --ip "$ip" --lab-mac "$MAC2" --user "$user" --mon "$mons" --pool winrbd-boot --image "$image" \
         --key-file "$keyf" --action sanboot --on-fail hold "${ipxe_opts[@]}" || p3b_die "gen-script.sh failed"
     tftp_opts=",tftp=$D/tftp,bootfile=ipxe.efi"; nic1_opts=",romfile=,bootindex=1"
 fi
@@ -96,6 +98,11 @@ args=(-name "$NAME" -machine "q35,accel=kvm" -cpu host -smp "$cpus" -m "$mem" -r
     -device ich9-ahci,id=ahci
     -netdev "user,id=n0,hostfwd=tcp:127.0.0.1:$PORT-:22${tftp_opts:-}" -device "e1000e,netdev=n0,mac=$MAC1${nic1_opts:-}"
     -netdev "socket,id=lab,mcast=230.77.12.1:7712,localaddr=127.0.0.1" -device "e1000e,netdev=lab,mac=$MAC2")
+if [ -n "$scratch" ]; then
+    case $(readlink -f "$scratch") in "$P3B_RAM"/*) ;; *) p3b_die "--scratch must be below $P3B_RAM";; esac
+    [ -f "$scratch" ] || p3b_die "no scratch disk $scratch"
+    args+=(-drive "if=none,id=scr,file=$scratch,format=raw" -device "ide-hd,drive=scr,bus=ahci.0,serial=P5SCRATCH")
+fi
 case $mode in
   ivshmem)
     fmt=raw; case $disk in *.qcow2) fmt=qcow2; noshm=1 ;; esac    # a qcow2 overlay cannot be mapped: control runs only (virtio-blk, no shared memory)
@@ -119,7 +126,9 @@ args+=(-no-reboot -no-shutdown -D "$out/qemu.log" -d guest_errors -daemonize -pi
 p3b_load > "$out/box-load-before.txt"
 p3b_launch "${args[@]}" || exit $?
 t0=$(date +%s)
-python3 -I "$HERE/shots.py" "$QMP" "$out/shots" "$every" "$secs" &
+# the sampler owns the QMP connection and is the only reader of QEMU's events (qmp-events.txt: SHUTDOWN, RESET): it must run for as long as anything below waits for one. Phase 5 part C (design 31.2):
+# it used to run for --secs only, so a clean shutdown that ended after that was never seen and the run said "no power-off event within S s" for a guest that had powered off
+python3 -I "$HERE/shots.py" "$QMP" "$out/shots" "$every" "$(( secs + hold + drivesecs + shutdown + 120 ))" &
 spid=$!
 sshok=0
 while p3b_pid_alive "$PIDF" "$NAME"; do
